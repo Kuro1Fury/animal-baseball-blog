@@ -154,21 +154,44 @@ M2 的审查把“测试里能过”推到了“真实物理帧里也能过”�
 
 两次审查的共同点是：**审查不是写意见，是改代码**。如果审查只留下“建议优化”，那 417 项断言和 0 漏接都不会出现。
 
-## 试玩与下载（待挂链）
+## 实机预览
 
-长期规范：每个 Milestone 完成后都附 Web 在线试玩与可下载 zip 包。当前先保留占位，挂链后直接替换。
+以下三张截图是当前 3D 视觉升级的 Metal 实机渲染样例，仅代表当前开发版，不是最终美术。
+
+![本垒后方打击机位](/images/v2/01_batting_stadium.png)
+
+*图 1：当前 3D 视觉升级样例——本垒后方打击机位。*
+
+![高角度守备机位与球路弧线](/images/v2/02_fielding_ball_arc.png)
+
+*图 2：当前 3D 视觉升级样例——高角度守备机位与球路弧线。*
+
+![五种动物同场与专属动作预览](/images/v2/03_animals_lineup_skills.png)
+
+*图 3：当前 3D 视觉升级样例——五种动物同场与专属动作预览。*
+
+## 试玩与下载
+
+长期规范：每个 Milestone 完成后都附 Web 在线试玩与可下载 zip 包。当前 Web 与演示视频已挂链，zip 包仍待生成。
 
 ::: info M1 试玩与下载
-- **Web 在线试玩**：待挂链 <!-- TODO: 挂接 M1 Web 试玩链接 -->
-- **可下载 zip 包**：待挂链 <!-- TODO: 挂接 M1 zip 下载链接 -->
+- **Web 在线试玩**：[打开当前线上预览](https://kuro1fury.github.io/animal-baseball-v2-preview/)（模式菜单可进入 Training Sandbox；当前线上为最新构建）
+- **可下载 zip 包**：待挂链（构建包生成后补）
 :::
 
 ::: info M2 试玩与下载
-- **Web 在线试玩**：待挂链 <!-- TODO: 挂接 M2 Web 试玩链接 -->
-- **可下载 zip 包**：待挂链 <!-- TODO: 挂接 M2 zip 下载链接 -->
+- **Web 在线试玩**：[打开当前线上预览](https://kuro1fury.github.io/animal-baseball-v2-preview/)
+- **可下载 zip 包**：待挂链（构建包生成后补）
 :::
 
-<!-- TODO: 插入 M1 / M2 实战协作演示录屏 -->
+### 演示视频
+
+<video controls playsinline preload="metadata" poster="https://kuro1fury.github.io/animal-baseball-blog/images/v2/02_fielding_ball_arc.png" style="width:100%;border-radius:8px;">
+  <source src="https://kuro1fury.github.io/animal-baseball-v2-preview/media/demo.mp4" type="video/mp4">
+  你的浏览器不支持 HTML5 视频，请直接打开 <a href="https://kuro1fury.github.io/animal-baseball-v2-preview/media/demo.mp4">demo.mp4</a>。
+</video>
+
+> 视频预览页：[Animal Baseball Demo](https://kuro1fury.github.io/animal-baseball-v2-preview/preview.html) ｜ 直链 MP4：[demo.mp4](https://kuro1fury.github.io/animal-baseball-v2-preview/media/demo.mp4)
 
 ## 读完你应该能回答
 
