@@ -4,7 +4,7 @@ layout: home
 hero:
   name: Animal Baseball v2
   text: Godot 4.6.3 · 真 3D 动物棒球
-  tagline: 从 2D 原型重启为真 3D 球场，由 7-Bot Agent Team 协作开发；M1 训练场已完成，M2 三局人机待实机试玩验收。
+  tagline: 从 2D 原型重启为真 3D 球场，由 7-Bot Agent Team 协作开发；M3 已通过 Kuro 实机验收，10 动物、Rules V2、全中文 UI 与 Tunic 视觉已上线。
   image:
     src: /images/v2/01_batting_stadium.png
     alt: Animal Baseball v2 本垒后方打击机位实机预览
@@ -13,25 +13,28 @@ hero:
       text: 在线试玩 Web 版
       link: https://kuro1fury.github.io/animal-baseball-v2-preview/
     - theme: alt
-      text: v2 最新开发日志
-      link: /devlog/2026-12-10-v2-restart-m1-m2
+      text: M3 最新开发日志
+      link: /devlog/2026-12-10-v2-m3-rules-roster-polish
+    - theme: alt
+      text: 下载 macOS / Web 包
+      link: https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/tag/v2-m3-preview
     - theme: alt
       text: Agent 团队协作日记
       link: /team-diary/
 
 features:
-  - title: M1 · 3D 投打守闭环
-    details: 真 3D 训练场、两段式经典镜头、5 种动物基础守备；M1 已由 Kuro 实机确认。
-    link: /devlog/2026-12-10-v2-restart-m1-m2
-  - title: M2 · 三局人机 + 5 动物技能
-    details: 双模式共存、四垒得分、3 局人机、变速盲投、手柄菱形 + Numpad 双轨输入。
-    link: /devlog/2026-12-10-v2-restart-m1-m2
-  - title: Web 远程预览 + MP4
-    details: 浏览器直接试玩；演示视频和 3 张 Metal 实机渲染样例已上线。
-    link: https://kuro1fury.github.io/animal-baseball-v2-preview/
-  - title: Agent Team 跨模型审查
-    details: 7-Bot 分工、限流交接、作者不自审；M1 / M2 两轮独立审查的真实记录。
-    link: /team-diary/02-m1-m2-collaboration
+  - title: M3 · 10 动物完整九守位
+    details: 蜘蛛 C、鼹鼠 LF、猫头鹰 P、雪鼬 RF、长臂猿可选 P；3/9 局、九人守备与打序可在赛前配置。
+    link: /devlog/2026-12-10-v2-m3-rules-roster-polish
+  - title: Rules V2 · 独立跑者状态机
+    details: 动态封杀/触杀、MLB 5.08(a) 第三出局计分、统一 5 轨投球、外野活球结算、W/↑ 冲垒与 S/↓ 停垒回垒。
+    link: /devlog/2026-12-10-v2-m3-rules-roster-polish
+  - title: Tunic 视觉 + 12 音效 + 全中文 UI
+    details: Low-Poly 球场与动物、12 个程序化 WAV 音效、342 码点子集字体；1,533 项回归全绿。
+    link: /devlog/2026-12-10-v2-m3-rules-roster-polish
+  - title: M3 已发布 · Web + macOS/Web zip
+    details: 线上试玩、macOS Universal 包与 Web 离线包均已挂链；六项长远愿景已归档。
+    link: https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/tag/v2-m3-preview
 ---
 
 ## v2 现在到哪了
@@ -41,13 +44,16 @@ Animal Baseball v2 是当前主线：Godot 4.6.3、真 3D、米制球场，用 7
 | 里程碑 | 状态 | 关键结果 |
 |--------|------|----------|
 | M1 · 3D 训练场 | ✅ Done | 投打守闭环、两段式镜头、5 动物基础守备；Kuro 实机确认 |
-| M2 · 三局人机 | 🟡 待实机试玩验收 | 双模式、四垒得分、变速盲投、5 动物专属操作；417 项无头测试通过 |
-| Web 预览 | ✅ 在线 | 浏览器可直接试玩；MP4 演示视频与 3 张实机渲染样例已挂链 |
-| Agent Team | ✅ 持续 | Hoshi / Akane / Gin / Subaru / Aoi 等真实分工，两轮独立审查 |
+| M2 · 三局人机 | ✅ 已验收（并入 M3） | 双模式、四垒得分、变速盲投、5 动物专属操作；417 项无头测试通过 |
+| M3 · 十动物 + Rules V2 | ✅ 已验收并发布 | 10 动物九守位、独立跑者状态机、全中文 UI、Tunic 视觉、12 音效；1,533 项回归全绿 |
+| Web 预览 | ✅ 在线 | 浏览器可直接试玩；M3 最新构建已发布 |
+| Release | ✅ v2-m3-preview | macOS Universal zip 63.1 MB、Web 离线 zip 10.5 MB，均实测可下载 |
+| Agent Team | ✅ 持续 | Hoshi / Gin / Shiro / Subaru / Aoi 等真实分工，Rules V2 与 Item 22 关键复审 |
 
 ::: tip 当前入口
 - **想直接玩**：[在线试玩 Web 版](https://kuro1fury.github.io/animal-baseball-v2-preview/)
-- **想先看进展**：[v2 最新开发日志：从 2D 假高度到 M1 → M2](/devlog/2026-12-10-v2-restart-m1-m2)
+- **想先看进展**：[M3 开发日志：十动物完整阵容、Rules V2 与 1.0 发布](/devlog/2026-12-10-v2-m3-rules-roster-polish)
+- **想下载**：[GitHub Release v2-m3-preview](https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/tag/v2-m3-preview)
 - **想看团队怎么协作**：[Agent 团队协作日记](/team-diary/)
 :::
 
@@ -57,7 +63,7 @@ Animal Baseball v2 是当前主线：Godot 4.6.3、真 3D、米制球场，用 7
 
 *当前 3D 视觉升级样例——五种动物同场与专属动作预览。Metal 实机渲染，仅代表当前开发版，不是最终美术。*
 
-更多机位与细节见 [v2 开发日志](/devlog/2026-12-10-v2-restart-m1-m2)。
+更多机位与细节见 [M3 开发日志](/devlog/2026-12-10-v2-m3-rules-roster-polish)。
 
 ## 演示视频
 
@@ -67,8 +73,18 @@ Animal Baseball v2 是当前主线：Godot 4.6.3、真 3D、米制球场，用 7
 这段片段只展示训练场的「投球 → 挥棒 → 守备镜头切换」，用于确认流程跑通；它不是完整对局，画面也不代表当前 Metal 视觉样例。
 :::
 
+## 下载 M3
+
+::: info 桌面版与离线包
+- **macOS Universal zip（63.1 MB）**：[animal-baseball-v2-m3-macos.zip](https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/download/v2-m3-preview/animal-baseball-v2-m3-macos.zip)（x86_64 + arm64，ad-hoc 签名、未公证；首次打开如被拦截，请右键“打开”）
+- **Web 离线包 zip（10.5 MB）**：[animal-baseball-v2-m3-web.zip](https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/download/v2-m3-preview/animal-baseball-v2-m3-web.zip)
+- **Release 页面**：[v2-m3-preview](https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/tag/v2-m3-preview)
+:::
+
 ## 最新文章
 
+- **[2026-12-10 — M3：十动物完整阵容、Rules V2 与 1.0 发布](/devlog/2026-12-10-v2-m3-rules-roster-polish)** — 十动物九守位、Rules V2 跑者状态机、Tunic 视觉与 12 音效、1,533 项回归和 Web/zip 发布。
+- **[03 — M3 多 Agent 冲刺与发布](/team-diary/03-m3-multi-agent-sprint)** — 多线分工、Rules V2 与 Item 22 两轮关键复审、Kuro 实机试玩如何驱动重写。
 - **[2026-12-10 — Animal Baseball v2：从 2D 假高度重启，到 M1→M2 真 3D](/devlog/2026-12-10-v2-restart-m1-m2)** — 重启原因、M1/M2 实现、两次独立审查与 200 回合 0 漏接。
 - **[02 — M1 & M2 实战协作日记](/team-diary/02-m1-m2-collaboration)** — 每个 Milestone 各 Bot 实际做了什么，两次限流交接如何发生。
 - **[01 — 协作模式缘起：我们为什么这样组建 7-Bot Agent Team](/team-diary/01-why-seven-bots)** — 7 个职责入口、三个共享订阅池、选人顺序与独立审查规则。

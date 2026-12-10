@@ -1,6 +1,8 @@
 # 02 — M1 & M2 实战协作日记：每个 Milestone，各 Bot 实际做了什么
 
 > 依据：真实提交 `eeb29fa`、`0635c51`、`068a17f`、`f662477`，以及 M1 / M2 的派发、审查和限流交接回执。
+>
+> 后续更新：Kuro 的实机试玩随后直接驱动 Rules V2 重写与 M3 交付；M2 的待验收项已并入 M3 基线确认。M3 记录见 [03 — M3 多 Agent 冲刺与发布](/team-diary/03-m3-multi-agent-sprint)。
 
 M1 和 M2 都不是一条平滑的直线。M1 中途遇到 Antigravity Claude 的 5 小时限流，M2 中途遇到 Codex 会话限流；两次都是交接，不是停摆。两次独立审查也都不是盖章：一次把 1 个 P0 和 3 个 P1 打回，一次把满垒补位从“测试里能过”推到“真实物理帧里 0 漏接”。
 
@@ -133,7 +135,7 @@ Subaru 二轮实跑：
 
 结论是 `PASS`。
 
-但 M2 还没有 Done。当前 `f662477` 保持待 Kuro 晚上实机试玩验收。自动测试和独立审查能证明规则与时序自洽，不能证明手感、镜头和难度合适。
+但 M2 当时还没有 Done。`f662477` 保持待 Kuro 晚上实机试玩验收；这项在后续 M3 实机试玩中确认。自动测试和独立审查能证明规则与时序自洽，不能证明手感、镜头和难度合适。
 
 ### M2 的出口
 
@@ -143,8 +145,8 @@ Subaru 二轮实跑：
 | 断言数 | 286 → 417 |
 | 审查 | `CHANGES_REQUESTED` → `PASS` |
 | 满垒压力 | 200 回合 AI 0 漏接；16 组合玩家 0 漏接 |
-| 实机 | 待 Kuro 晚上试玩验收 |
-| 状态 | 待验收，不是 Done |
+| 实机 | Kuro 后续实机试玩确认（并入 M3） |
+| 状态 | ✅ 已验收（M3 基线） |
 
 ## 两次审查改变了什么
 
@@ -172,16 +174,18 @@ M2 的审查把“测试里能过”推到了“真实物理帧里也能过”�
 
 ## 试玩与下载
 
-长期规范：每个 Milestone 完成后都附 Web 在线试玩与可下载 zip 包。当前 Web 与演示视频已挂链，zip 包仍待生成。
+长期规范：每个 Milestone 完成后都附 Web 在线试玩与可下载 zip 包。M3 发布后，Web 与 macOS/Web 两个 zip 包均已挂链；M1/M2 的内容包含在当前构建中。
 
 ::: info M1 试玩与下载
-- **Web 在线试玩**：[打开当前线上预览](https://kuro1fury.github.io/animal-baseball-v2-preview/)（模式菜单可进入 Training Sandbox；当前线上为最新构建）
-- **可下载 zip 包**：待挂链（构建包生成后补）
+- **Web 在线试玩**：[打开当前线上预览](https://kuro1fury.github.io/animal-baseball-v2-preview/)（M3 最新构建；训练沙盒仍可从模式菜单进入）
+- **macOS Universal zip（63.1 MB，未公证）**：[animal-baseball-v2-m3-macos.zip](https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/download/v2-m3-preview/animal-baseball-v2-m3-macos.zip)（首次打开如被拦截，请右键“打开”）
+- **Web 离线包 zip（10.5 MB）**：[animal-baseball-v2-m3-web.zip](https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/download/v2-m3-preview/animal-baseball-v2-m3-web.zip)
 :::
 
 ::: info M2 试玩与下载
 - **Web 在线试玩**：[打开当前线上预览](https://kuro1fury.github.io/animal-baseball-v2-preview/)
-- **可下载 zip 包**：待挂链（构建包生成后补）
+- **macOS Universal zip（63.1 MB，未公证）**：[animal-baseball-v2-m3-macos.zip](https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/download/v2-m3-preview/animal-baseball-v2-m3-macos.zip)（首次打开如被拦截，请右键“打开”）
+- **Web 离线包 zip（10.5 MB）**：[animal-baseball-v2-m3-web.zip](https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/download/v2-m3-preview/animal-baseball-v2-m3-web.zip)
 :::
 
 ### 演示视频
@@ -201,8 +205,8 @@ M2 的审查把“测试里能过”推到了“真实物理帧里也能过”�
 - Subaru 在 M1 打回的 P0 和 3 项 P1 分别是什么？为什么“测试瞬移”本身也算问题？
 - M2 的 30 场压测零死锁，为什么仍然判 `CHANGES_REQUESTED`？
 - Aoi 接手的 4 项修复为什么能快速完成？审查回执在这之前起了什么作用？
-- 为什么 M1 可以标记 Done，M2 只能“待验收”？
+- 为什么 M1 可以标记 Done，M2 当时只能“待验收”？（后续 M3 已确认）
 
 ---
 
-上一篇：**[01 — 协作模式缘起](/team-diary/01-why-seven-bots)**，讲这套分工、订阅池和独立审查规则最初是怎么定的。
+上一篇：**[01 — 协作模式缘起](/team-diary/01-why-seven-bots)**，讲这套分工、订阅池和独立审查规则最初是怎么定的。下一篇：**[03 — M3 多 Agent 冲刺与发布](/team-diary/03-m3-multi-agent-sprint)**。

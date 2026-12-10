@@ -107,4 +107,4 @@ Kuro 定这套模式时，优先级很明确：
 
 ---
 
-下一篇：**[02 — M1 & M2 实战协作日记](/team-diary/02-m1-m2-collaboration)**，看这些规则在真实提交里是怎么被验证、打回和修复的。
+下一篇：**[02 — M1 & M2 实战协作日记](/team-diary/02-m1-m2-collaboration)**，看这些规则在真实提交里是怎么被验证、打回和修复的；再下一篇是 **[03 — M3 多 Agent 冲刺与发布](/team-diary/03-m3-multi-agent-sprint)**。

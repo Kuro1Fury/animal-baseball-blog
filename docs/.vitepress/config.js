@@ -11,7 +11,7 @@ export default defineConfig({
       { text: '在线试玩', link: 'https://kuro1fury.github.io/animal-baseball-v2-preview/' },
       {
         text: 'v2 开发日志',
-        link: '/devlog/2026-12-10-v2-restart-m1-m2',
+        link: '/devlog/2026-12-10-v2-m3-rules-roster-polish',
         activeMatch: '^/devlog/2026-12-10'
       },
       {
@@ -46,6 +46,7 @@ export default defineConfig({
         {
           text: 'v2 开发日志（当前）',
           items: [
+            { text: '2026-12-10 — M3：十动物完整阵容、Rules V2 与 1.0 发布', link: '/devlog/2026-12-10-v2-m3-rules-roster-polish' },
             { text: '2026-12-10 — v2 重启：M1 训练场 → M2 三局人机', link: '/devlog/2026-12-10-v2-restart-m1-m2' },
           ]
         },
@@ -74,6 +75,7 @@ export default defineConfig({
             { text: '专栏说明', link: '/team-diary/' },
             { text: '01 — 协作模式缘起', link: '/team-diary/01-why-seven-bots' },
             { text: '02 — M1 & M2 实战协作日记', link: '/team-diary/02-m1-m2-collaboration' },
+            { text: '03 — M3 多 Agent 冲刺与发布', link: '/team-diary/03-m3-multi-agent-sprint' },
           ]
         }
       ],
