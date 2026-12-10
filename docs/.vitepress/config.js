@@ -39,6 +39,7 @@ export default defineConfig({
             { text: '2026-06-11 — 双杀（Double Play）', link: '/devlog/2026-06-11-double-play' },
             { text: '2026-06-12 — 弧线传球（Arc Throw）', link: '/devlog/2026-06-12-arc-throw' },
             { text: '2026-06-21 — 三垒、得分与强迫推进链', link: '/devlog/2026-06-21-3b-scoring' },
+            { text: '2026-12-10 — v2 重启：M1 训练场 → M2 三局人机', link: '/devlog/2026-12-10-v2-restart-m1-m2' },
           ]
         }
       ],
