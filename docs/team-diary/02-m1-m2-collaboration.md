@@ -186,7 +186,9 @@ M2 的审查把“测试里能过”推到了“真实物理帧里也能过”�
 
 ### 演示视频
 
-<video controls playsinline preload="metadata" poster="https://kuro1fury.github.io/animal-baseball-blog/images/v2/02_fielding_ball_arc.png" style="width:100%;border-radius:8px;">
+下面这段 2 秒片段只展示训练场的「投球 → 挥棒 → 守备镜头切换」，用于确认流程跑通；它不是完整对局，画面也不代表当前 Metal 视觉样例。
+
+<video controls playsinline preload="metadata" poster="https://kuro1fury.github.io/animal-baseball-blog/images/v2/demo-poster.png" style="width:100%;border-radius:8px;">
   <source src="https://kuro1fury.github.io/animal-baseball-v2-preview/media/demo.mp4" type="video/mp4">
   你的浏览器不支持 HTML5 视频，请直接打开 <a href="https://kuro1fury.github.io/animal-baseball-v2-preview/media/demo.mp4">demo.mp4</a>。
 </video>
