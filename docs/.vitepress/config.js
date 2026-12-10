@@ -10,6 +10,7 @@ export default defineConfig({
       { text: '首页', link: '/' },
       { text: '项目时间线', link: '/timeline/' },
       { text: '开发日志', link: '/devlog/2026-05-28-init' },
+      { text: '协作日记', link: '/team-diary/' },
       { text: '代码阅读', link: '/code-reading/ball_controller' },
       {
         text: 'Godot 学习',
@@ -40,6 +41,16 @@ export default defineConfig({
             { text: '2026-06-12 — 弧线传球（Arc Throw）', link: '/devlog/2026-06-12-arc-throw' },
             { text: '2026-06-21 — 三垒、得分与强迫推进链', link: '/devlog/2026-06-21-3b-scoring' },
             { text: '2026-12-10 — v2 重启：M1 训练场 → M2 三局人机', link: '/devlog/2026-12-10-v2-restart-m1-m2' },
+          ]
+        }
+      ],
+      '/team-diary/': [
+        {
+          text: 'Agent 团队协作日记',
+          items: [
+            { text: '专栏说明', link: '/team-diary/' },
+            { text: '01 — 协作模式缘起', link: '/team-diary/01-why-seven-bots' },
+            { text: '02 — M1 & M2 实战协作日记', link: '/team-diary/02-m1-m2-collaboration' },
           ]
         }
       ],
