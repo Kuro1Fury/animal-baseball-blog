@@ -2,120 +2,77 @@
 layout: home
 
 hero:
-  name: Animal Baseball
-  text: 动物棒球开发日志
-  tagline: 一个 Godot 2D 棒球游戏的开发记录与学习笔记
+  name: Animal Baseball v2
+  text: Godot 4.6.3 · 真 3D 动物棒球
+  tagline: 从 2D 原型重启为真 3D 球场，由 7-Bot Agent Team 协作开发；M1 训练场已完成，M2 三局人机待实机试玩验收。
+  image:
+    src: /images/v2/01_batting_stadium.png
+    alt: Animal Baseball v2 本垒后方打击机位实机预览
   actions:
     - theme: brand
-      text: 查看时间线
-      link: /timeline/
+      text: 在线试玩 Web 版
+      link: https://kuro1fury.github.io/animal-baseball-v2-preview/
     - theme: alt
-      text: 开始阅读代码
-      link: /code-reading/ball_controller
-
+      text: v2 最新开发日志
+      link: /devlog/2026-12-10-v2-restart-m1-m2
+    - theme: alt
+      text: Agent 团队协作日记
+      link: /team-diary/
 
 features:
-  - title: 开发日志
-    details: 按日期记录项目从零开始的进展，每篇对应真实 commit 阶段。
-    link: /devlog/2026-05-28-init
-  - title: 代码阅读指南
-    details: 按文件组织的阅读指南，告诉你先看哪里、能学到什么。
-    link: /code-reading/ball_controller
-  - title: Godot 基础（独立成体系）
-    details: 从 Java 开发者视角系统学习 Godot，覆盖 Node/Scene/信号/物理/输入等核心概念。
-    link: /godot-basics/scene-and-node
-  - title: 项目视角笔记
-    details: 从项目真实代码提炼的 Godot 用法，对应具体的实现决策。
-    link: /godot-notes/z-height-simulation
+  - title: M1 · 3D 投打守闭环
+    details: 真 3D 训练场、两段式经典镜头、5 种动物基础守备；M1 已由 Kuro 实机确认。
+    link: /devlog/2026-12-10-v2-restart-m1-m2
+  - title: M2 · 三局人机 + 5 动物技能
+    details: 双模式共存、四垒得分、3 局人机、变速盲投、手柄菱形 + Numpad 双轨输入。
+    link: /devlog/2026-12-10-v2-restart-m1-m2
+  - title: Web 远程预览 + MP4
+    details: 浏览器直接试玩；演示视频和 3 张 Metal 实机渲染样例已上线。
+    link: https://kuro1fury.github.io/animal-baseball-v2-preview/
+  - title: Agent Team 跨模型审查
+    details: 7-Bot 分工、限流交接、作者不自审；M1 / M2 两轮独立审查的真实记录。
+    link: /team-diary/02-m1-m2-collaboration
 ---
 
-## 当前项目状态
+## v2 现在到哪了
 
-> 最后同步：2026-06-21（commit `a8a21d5`）
+Animal Baseball v2 是当前主线：Godot 4.6.3、真 3D、米制球场，用 7-Bot Agent Team 做跨模型协作开发。v1 的 2D 原型已完整归档，不再作为首页内容。
 
-| 系统 | 状态 |
-|------|------|
-| 投球 + 物理弧线 | ✅ 完成 |
-| 挥棒判定（Perfect / Good / Early / Late / Miss）| ✅ 完成 |
-| 球的 z 高度模拟（飞球 / 地滚球）| ✅ 完成 |
-| 动物守备系统（5 种动物）| ✅ 完成 |
-| 接球椭圆判定区 | ✅ 完成 |
-| 传球（守备员到守备员）| ✅ 完成 |
-| Hold-and-Stamp（持球走到垒踩垒）| ✅ 完成 |
-| Numpad 守备编号传球（1-9）| ✅ 完成 |
-| 跑垒（击球者跑一垒）| ✅ 完成 |
-| Force Out（封杀出局）| ✅ 完成 |
-| Strike / Out 计数 + 半局结束 | ✅ 完成 |
-| 垒位占用状态（1B / 2B）| ✅ 完成 |
-| 一垒→二垒推进 + Force Out at 2B | ✅ 完成 |
-| 二垒→三垒推进 + Force Out at 3B | ✅ 完成 |
-| 三垒→本垒得分（offense_score）| ✅ 完成 |
-| 飞球接杀所有跑者回原垒 | ✅ 完成（MVP，无 tag up）|
-| Multi-Result Play（最多 4 条结果合并展示）| ✅ 完成 |
-| 双杀（Double Play）| ✅ 完成 |
-| Force Chain Continuation（踩垒后续传）| ✅ 完成 |
-| 弧线传球（Arc Throw + 弹跳地滚）| ✅ 完成 |
-| 手动确认下一球（Space/A）| ✅ 完成 |
-| 训练场景（F10 菜单，Setup/Debug 双 Tab）| ✅ 完成 |
-| 调试可视化（F1-F5，可在 Debug Tab 切换）| ✅ 完成 |
-| Hit Type / Direction Override（调试强制覆盖）| ✅ 完成 |
+| 里程碑 | 状态 | 关键结果 |
+|--------|------|----------|
+| M1 · 3D 训练场 | ✅ Done | 投打守闭环、两段式镜头、5 动物基础守备；Kuro 实机确认 |
+| M2 · 三局人机 | 🟡 待实机试玩验收 | 双模式、四垒得分、变速盲投、5 动物专属操作；417 项无头测试通过 |
+| Web 预览 | ✅ 在线 | 浏览器可直接试玩；MP4 演示视频与 3 张实机渲染样例已挂链 |
+| Agent Team | ✅ 持续 | Hoshi / Akane / Gin / Subaru / Aoi 等真实分工，两轮独立审查 |
 
-## 两条并行轨道
+::: tip 当前入口
+- **想直接玩**：[在线试玩 Web 版](https://kuro1fury.github.io/animal-baseball-v2-preview/)
+- **想先看进展**：[v2 最新开发日志：从 2D 假高度到 M1 → M2](/devlog/2026-12-10-v2-restart-m1-m2)
+- **想看团队怎么协作**：[Agent 团队协作日记](/team-diary/)
+:::
 
-本博客内容分两类，可以独立阅读也可以交叉：
+## 实机预览
 
-### 轨道 A：Godot 基础（给零基础 Godot 的 Java 开发者）
+![Animal Baseball v2 五种动物同场与专属动作预览](/images/v2/03_animals_lineup_skills.png)
 
-适合先读这条轨道，建立对 Godot 概念的正确认知。共 19 篇，分 4 组：
+*当前 3D 视觉升级样例——五种动物同场与专属动作预览。Metal 实机渲染，仅代表当前开发版，不是最终美术。*
 
-**核心概念（必读）**
-1. **[Scene 与 Node](/godot-basics/scene-and-node)** — 基本单元，类比 Spring Bean / ApplicationContext
-2. **[GDScript 速览](/godot-basics/gdscript-for-java)** — 语法对照表，Java 开发者 30 分钟上手
-3. **[GDScript 进阶](/godot-basics/gdscript-advanced)** — await / Callable / Lambda / preload
-4. **[节点生命周期](/godot-basics/node-lifecycle)** — `_ready` / `_process` / `_physics_process` 的分工
-5. **[场景树与节点引用](/godot-basics/scene-tree-references)** — `$`、`@onready`，类比 @Autowired
-6. **[Autoload / 全局单例](/godot-basics/autoload)** — 全局服务，类比 Spring @Service
+更多机位与细节见 [v2 开发日志](/devlog/2026-12-10-v2-restart-m1-m2)。
 
-**交互与逻辑**
+## 演示视频
 
-7. **[信号系统](/godot-basics/signals)** — Godot 的 EventBus / Observer 模式
-8. **[输入系统](/godot-basics/input-system)** — Input Map 与事件处理
-9. **[枚举状态机](/godot-basics/state-machine)** — 游戏里最常用的设计模式
-10. **[Timer](/godot-basics/timer)** — 节点 vs float 变量，两种倒计时方案
-11. **[@export 与资源系统](/godot-basics/export-and-resources)** — 参数外化与资源加载
+::: info 演示视频（2 秒流程片段）
+[视频预览页](https://kuro1fury.github.io/animal-baseball-v2-preview/preview.html) ｜ [直链 MP4](https://kuro1fury.github.io/animal-baseball-v2-preview/media/demo.mp4)
 
-**物理与渲染**
+这段片段只展示训练场的「投球 → 挥棒 → 守备镜头切换」，用于确认流程跑通；它不是完整对局，画面也不代表当前 Metal 视觉样例。
+:::
 
-12. **[物理节点](/godot-basics/physics-bodies)** — CharacterBody2D 与 move_and_slide
-13. **[CollisionShape2D 与碰撞层](/godot-basics/collision)** — 碰撞形状与 Layer/Mask 系统
-14. **[Area2D](/godot-basics/area2d)** — 感知区域，不产生阻挡
-15. **[Camera2D 与视口](/godot-basics/camera2d)** — 控制玩家看到的世界范围
-16. **[Tween 动画](/godot-basics/tween)** — 属性插值动画，一行代码做过渡效果
-17. **[Control 节点与 UI 系统](/godot-basics/control-and-ui)** — 按钮/标签/布局容器
+## 最新文章
 
-**进阶技巧**
+- **[2026-12-10 — Animal Baseball v2：从 2D 假高度重启，到 M1→M2 真 3D](/devlog/2026-12-10-v2-restart-m1-m2)** — 重启原因、M1/M2 实现、两次独立审查与 200 回合 0 漏接。
+- **[02 — M1 & M2 实战协作日记](/team-diary/02-m1-m2-collaboration)** — 每个 Milestone 各 Bot 实际做了什么，两次限流交接如何发生。
+- **[01 — 协作模式缘起：我们为什么这样组建 7-Bot Agent Team](/team-diary/01-why-seven-bots)** — 7 个职责入口、三个共享订阅池、选人顺序与独立审查规则。
 
-18. **[动态节点创建](/godot-basics/dynamic-nodes)** — new() / add_child() / queue_free()
-19. **[调试工具](/godot-basics/debugging)** — assert、Remote 场景树、Profiler
+## v1 历史归档
 
-### 轨道 B：项目深潜（结合真实 commit 和代码）
-
-了解了基础后，可以直接进入项目：
-
-1. **[项目时间线](/timeline/)** — 5 分钟了解项目演进历史
-2. **[z 高度模拟](/godot-notes/z-height-simulation)** — 整个物理系统的核心设计
-3. **[ball_controller.gd](/code-reading/ball_controller)** — 球的状态机，逻辑与视觉分离
-4. **[击球判定系统](/code-reading/batting_controller)** — 时机窗口的数学逻辑
-5. **[game_director.gd](/code-reading/game_director)** — 游戏总控：信号 + 状态机的综合运用
-
-## 最近进展（2026-06-21）
-
-- `a8a21d5` / `06f0e87` 三垒/计分回归 Bug 修复
-- `5cd8a0f` 3B/Home/Scoring Step 3：三垒封杀（Force at 3B）+ 链式续传
-- `e42f2c1` 3B/Home/Scoring Step 2：强迫推进链延伸到三垒 + 本垒得分
-- `84a48d8` 3B/Home/Scoring Step 1：场景节点 + 状态变量基础
-- `c6e571b` Double Play v0.1：基于 Multi-Result Play 实现，零新增状态
-- `e8f539c` Arc Throw + Simple Bounce/Roll：传球弧线物理 + 弹跳地滚
-- `8f6aae1` 实现一垒→二垒推进原型（MVP，不含回垒逻辑）
-- `aab5bf7` Throw UX Polish：持球时动态显示可传球目标列表
-- `a50797b` Numpad 1-9 按守备编号传球，控制权自动转移到接球者
+v1 的 2D 原型开发日志、项目时间线、代码阅读和项目视角笔记全部保留，统一收进 **[v1 历史归档（2D 原型）](/v1-archive/)**。归档内容不再更新，也不出现在当前主线导航里。

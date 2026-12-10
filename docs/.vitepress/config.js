@@ -1,33 +1,57 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  title: 'Animal Baseball Devlog',
-  description: '动物棒球游戏开发日志与 Godot/GDScript 学习笔记',
+  title: 'Animal Baseball v2 · Devlog',
+  description: 'Godot 4.6.3 真 3D 动物棒球 v2 开发日志、在线试玩与 Agent Team 协作记录',
   lang: 'zh-CN',
   base: '/animal-baseball-blog/',
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
-      { text: '项目时间线', link: '/timeline/' },
-      { text: '开发日志', link: '/devlog/2026-05-28-init' },
-      { text: '协作日记', link: '/team-diary/' },
-      { text: '代码阅读', link: '/code-reading/ball_controller' },
+      { text: '在线试玩', link: 'https://kuro1fury.github.io/animal-baseball-v2-preview/' },
       {
-        text: 'Godot 学习',
+        text: 'v2 开发日志',
+        link: '/devlog/2026-12-10-v2-restart-m1-m2',
+        activeMatch: '^/devlog/2026-12-10'
+      },
+      {
+        text: '协作日记',
+        link: '/team-diary/',
+        activeMatch: '^/team-diary/'
+      },
+      {
+        text: 'v1 历史归档（2D 原型）',
+        activeMatch: '^/(v1-archive|timeline|code-reading|godot-notes|glossary)/|^/devlog/2026-0[5-6]',
         items: [
-          { text: '· Godot 基础（独立成体系）', link: '/godot-basics/scene-and-node' },
-          { text: '· 项目视角笔记', link: '/godot-notes/z-height-simulation' },
+          { text: '归档说明与目录', link: '/v1-archive/' },
+          { text: 'v1 项目时间线', link: '/timeline/' },
+          { text: 'v1 开发日志（11 篇）', link: '/devlog/2026-05-28-init' },
+          { text: 'v1 代码阅读', link: '/code-reading/ball_controller' },
+          { text: 'v1 项目视角笔记', link: '/godot-notes/z-height-simulation' },
+          { text: '术语表', link: '/glossary/' },
         ]
       },
-      { text: '术语表', link: '/glossary/' },
+      { text: 'Godot 基础', link: '/godot-basics/scene-and-node' },
     ],
     sidebar: {
-      '/timeline/': [
-        { text: '项目时间线', link: '/timeline/' }
+      '/v1-archive/': [
+        {
+          text: 'v1 历史归档（2D 原型）',
+          items: [
+            { text: '归档说明与目录', link: '/v1-archive/' },
+          ]
+        }
       ],
       '/devlog/': [
         {
-          text: '开发日志',
+          text: 'v2 开发日志（当前）',
+          items: [
+            { text: '2026-12-10 — v2 重启：M1 训练场 → M2 三局人机', link: '/devlog/2026-12-10-v2-restart-m1-m2' },
+          ]
+        },
+        {
+          text: 'v1 历史归档（2D 原型）',
+          collapsed: true,
           items: [
             { text: '2026-05-28 — 项目启动', link: '/devlog/2026-05-28-init' },
             { text: '2026-05-29 — 投球、挥棒、地滚球', link: '/devlog/2026-05-29-core-mechanics' },
@@ -40,7 +64,6 @@ export default defineConfig({
             { text: '2026-06-11 — 双杀（Double Play）', link: '/devlog/2026-06-11-double-play' },
             { text: '2026-06-12 — 弧线传球（Arc Throw）', link: '/devlog/2026-06-12-arc-throw' },
             { text: '2026-06-21 — 三垒、得分与强迫推进链', link: '/devlog/2026-06-21-3b-scoring' },
-            { text: '2026-12-10 — v2 重启：M1 训练场 → M2 三局人机', link: '/devlog/2026-12-10-v2-restart-m1-m2' },
           ]
         }
       ],
@@ -54,10 +77,20 @@ export default defineConfig({
           ]
         }
       ],
+      '/timeline/': [
+        {
+          text: 'v1 历史归档（2D 原型）',
+          items: [
+            { text: '归档说明与目录', link: '/v1-archive/' },
+            { text: 'v1 项目时间线', link: '/timeline/' },
+          ]
+        }
+      ],
       '/code-reading/': [
         {
-          text: '代码阅读指南',
+          text: 'v1 历史归档（2D 原型）· 代码阅读',
           items: [
+            { text: '归档说明与目录', link: '/v1-archive/' },
             { text: 'ball_controller.gd — 球物理', link: '/code-reading/ball_controller' },
             { text: 'batting_controller.gd — 击球判定', link: '/code-reading/batting_controller' },
             { text: 'game_director.gd — 游戏总控', link: '/code-reading/game_director' },
@@ -67,9 +100,24 @@ export default defineConfig({
           ]
         }
       ],
+      '/godot-notes/': [
+        {
+          text: 'v1 历史归档（2D 原型）· 项目视角笔记',
+          items: [
+            { text: '归档说明与目录', link: '/v1-archive/' },
+            { text: '用 z 变量模拟 2D 高度', link: '/godot-notes/z-height-simulation' },
+            { text: '@export 与 Inspector 调参', link: '/godot-notes/export-and-inspector' },
+            { text: '_process 与 _physics_process', link: '/godot-notes/process-and-physics' },
+            { text: 'signal 信号系统', link: '/godot-notes/signals' },
+            { text: '2D 坐标系与 Vector2', link: '/godot-notes/2d-coordinate-system' },
+            { text: 'Line2D / Polygon2D 程序化绘图', link: '/godot-notes/line2d-polygon2d' },
+            { text: '手动斜抛物理 — 不用 RigidBody2D 的原因', link: '/godot-notes/projectile-physics' },
+          ]
+        }
+      ],
       '/godot-basics/': [
         {
-          text: '核心概念',
+          text: 'Godot 基础（独立学习体系）',
           items: [
             { text: 'Scene 与 Node：基本单元', link: '/godot-basics/scene-and-node' },
             { text: 'GDScript 速览（Java 视角）', link: '/godot-basics/gdscript-for-java' },
@@ -108,27 +156,19 @@ export default defineConfig({
           ]
         },
       ],
-      '/godot-notes/': [
+      '/glossary/': [
         {
-          text: '项目视角笔记',
+          text: 'v1 历史归档（2D 原型）',
           items: [
-            { text: '用 z 变量模拟 2D 高度', link: '/godot-notes/z-height-simulation' },
-            { text: '@export 与 Inspector 调参', link: '/godot-notes/export-and-inspector' },
-            { text: '_process 与 _physics_process', link: '/godot-notes/process-and-physics' },
-            { text: 'signal 信号系统', link: '/godot-notes/signals' },
-            { text: '2D 坐标系与 Vector2', link: '/godot-notes/2d-coordinate-system' },
-            { text: 'Line2D / Polygon2D 程序化绘图', link: '/godot-notes/line2d-polygon2d' },
-            { text: '手动斜抛物理 — 不用 RigidBody2D 的原因', link: '/godot-notes/projectile-physics' },
+            { text: '归档说明与目录', link: '/v1-archive/' },
+            { text: '术语表', link: '/glossary/' },
           ]
         }
-      ],
-      '/glossary/': [
-        { text: '术语表', link: '/glossary/' }
       ],
     },
     socialLinks: [],
     footer: {
-      message: '基于真实 commit 历史生成，内容与主项目同步更新'
+      message: 'v2 是当前主线；v1（2D 原型）内容已归档保留'
     }
   }
 })
