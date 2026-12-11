@@ -4,7 +4,7 @@ layout: home
 hero:
   name: Animal Baseball v2
   text: Godot 4.6.3 · 真 3D 动物棒球
-  tagline: 从 2D 原型重启为真 3D 球场，由 7-Bot Agent Team 协作开发；M3 已上线，12-11 上午 M4 WP-2 局内 2v2/4v4 与两步式《大乱斗》菜单蓝图完成，2,290 项测试全绿。
+  tagline: 从 2D 原型重启为真 3D 球场，由 7-Bot Agent Team 协作开发；M3 已上线，12-11 午后 M4 + M4.5 完整整合预览版完成，三步《大乱斗》×《街霸 6》菜单与 5×5 九宫格投打全量合流，2,703 项测试全绿。
   image:
     src: /images/v2/01_batting_stadium.png
     alt: Animal Baseball v2 本垒后方打击机位实机预览
@@ -13,8 +13,8 @@ hero:
       text: 在线试玩 Web 版
       link: https://kuro1fury.github.io/animal-baseball-v2-preview/
     - theme: alt
-      text: 12-11 M4 WP-2 最新进展
-      link: /devlog/2026-12-11-v2-m4-wp2-and-smash-menu-blueprint
+      text: 12-11 M4 完整预览版最新进展
+      link: /devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone
     - theme: alt
       text: 下载 macOS / Web 包
       link: https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/tag/v2-m3-preview
@@ -23,24 +23,24 @@ hero:
       link: /team-diary/
 
 features:
-  - title: M4 WP-2 · 2v2 / 4v4 局内协同
-    details: 通用 `position_owner` 位置归属、5:4 / 6:3 / 4v4 预设与真人 + AI 混搭、4 色光环与头顶标牌、单屏盲选；2,290 项回归全绿，Codex 终审 PASS。
-    link: /devlog/2026-12-11-v2-m4-wp2-and-smash-menu-blueprint
-  - title: Item 29 · 两步式大乱斗菜单蓝图
-    details: 9 位置拖拽 Tag、P1/P2/P3 投手牛棚、同队复选换色转移操控权、红蓝球场对照与 1~9 棒拖拽编排；待 WP-3 实现。
-    link: /devlog/2026-12-11-v2-m4-wp2-and-smash-menu-blueprint
+  - title: M4 + M4.5 · 完整整合预览版
+    details: 三步菜单、客/主双配色与 5×5 九宫格投打全部合流；25 组套件 + 主场景冒烟 2,703 项全绿，字库 542 码点 0 缺字。
+    link: /devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone
+  - title: 三步《大乱斗》×《街霸 6》赛前流程
+    details: 设备连接三栏滑轨与三灯检测、9 守位拖拽 Tag、1~9 棒左右双列编排，纯手柄可完成全流程。
+    link: /devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone
+  - title: M4.5 · 5×5 九宫格投打
+    details: 内 3×3 好球区 + 外圈坏球区、25 格离散落点、打者甜区仰角、投手控球散布；PvP 盲选统一中性切档音。
+    link: /devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone
+  - title: 客 / 主双配色 3D 皮肤
+    details: 10 只动物蓝宝石客队 vs 绯红主队围巾与腕带，局内非阻塞断连 AI 托管浮层。
+    link: /devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone
   - title: M3 · 10 动物完整九守位
     details: 蜘蛛 C、鼹鼠 LF、猫头鹰 P、雪鼬 RF、长臂猿可选 P；3/9 局、九人守备与打序可在赛前配置。
-    link: /devlog/2026-12-10-v2-m3-rules-roster-polish
-  - title: Rules V2 · 独立跑者状态机
-    details: 动态封杀/触杀、MLB 5.08(a) 第三出局计分、统一 5 轨投球、外野活球结算、W/↑ 冲垒与 S/↓ 停垒回垒。
     link: /devlog/2026-12-10-v2-m3-rules-roster-polish
   - title: Tunic 视觉 + 12 音效 + 全中文 UI
     details: Low-Poly 球场与动物、12 个程序化 WAV 音效、342 码点子集字体；1,533 项回归全绿。
     link: /devlog/2026-12-10-v2-m3-rules-roster-polish
-  - title: M3 已发布 · Web + macOS/Web zip
-    details: 线上试玩、macOS Universal 包与 Web 离线包均已挂链；六项长远愿景已归档。
-    link: https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/tag/v2-m3-preview
 ---
 
 ## v2 现在到哪了
@@ -52,17 +52,21 @@ Animal Baseball v2 是当前主线：Godot 4.6.3、真 3D、米制球场，用 7
 | M1 · 3D 训练场 | ✅ Done | 投打守闭环、两段式镜头、5 动物基础守备；Kuro 实机确认 |
 | M2 · 三局人机 | ✅ 已验收（并入 M3） | 双模式、四垒得分、变速盲投、5 动物专属操作；417 项无头测试通过 |
 | M3 · 十动物 + Rules V2 | ✅ 已验收并发布 | 10 动物九守位、独立跑者状态机、全中文 UI、Tunic 视觉、12 音效；1,533 项回归全绿 |
-| Item 23 · M3+ 实战体验 | 🧪 分支待实机 | Walk-off 与同帧第三出局、守备自动切人、高仰角分布；1,682 项全绿、二轮复审 PASS，`c31ebf2` |
-| Item 24 · 记分板 + 全景镜头 | 🧪 分支待合并 | 外野 3D 记分板实时联动 + 按住 `[V]` 全场全景；1,657 项全绿，`4ae583f` |
+| Item 23 · M3+ 实战体验 | ✅ 已并入完整预览 | Walk-off 与同帧第三出局、守备自动切人、高仰角分布；1,682 项全绿、二轮复审 PASS，`c31ebf2` |
+| Item 24 · 记分板 + 全景镜头 | ✅ 已并入完整预览 | 外野 3D 记分板实时联动 + 按住 `[V]` 全场全景；1,657 项全绿，`4ae583f` |
 | Item 25 · M4 输入契约 | 📝 契约已冻结 | 2v2 保底 / 4v4 拉伸、单屏不分屏、4 个关键坑、WP-1/2/3 拆分 |
-| Item 26 · M4 WP-1 输入与大厅 | ✅ 分支已闭环 | 设备隔离、1 键盘 + 3 手柄混搭、中文三栏选边大厅；1,679 项全绿，Codex 二轮 PASS，`9967f6e` |
-| Item 28 · M4 WP-2 局内多人 | ✅ 分支已闭环 | 通用 `position_owner`、5:4 / 6:3 / 4v4 预设、4 色光环、单屏盲选；2,290 项全绿，Codex 终审 PASS，`dea9234` |
-| Item 29 · 两步式大乱斗菜单 | 📐 蓝图定稿 | 9 位置拖拽 Tag、P1/P2/P3 投手牛棚、红蓝球场对照、1~9 棒拖拽编排；待 WP-3 实现 |
-| Web 预览 | ✅ 在线 | 浏览器可直接试玩；M4 WP-2 最新构建已发布 |
+| Item 26 · M4 WP-1 输入与大厅 | ✅ 已并入完整预览 | 设备隔离、1 键盘 + 3 手柄混搭、中文三栏选边大厅；1,679 项全绿，Codex 二轮 PASS，`9967f6e` |
+| Item 28 · M4 WP-2 局内多人 | ✅ 已并入完整预览 | 通用 `position_owner`、5:4 / 6:3 / 4v4 预设、4 色光环、单屏盲选；2,290 项全绿，Codex 终审 PASS，`dea9234` |
+| Item 29 · 两步式大乱斗菜单 | ✅ 已实现 | 9 位置拖拽 Tag、P1/P2/P3 投手牛棚、红蓝球场对照、1~9 棒拖拽编排；`cf2555e`，Codex 二轮 PASS |
+| Item 32 · WP-4 设备连接前导 | ✅ 已闭环 | 三栏滑轨、三灯实时检测、空位 AI 补位、4 个程序化音效；`97689bb`，Codex 二轮 PASS |
+| M4.5 · 5×5 九宫格投打 | ✅ 已闭环 | 内 3×3 好球区 + 外圈坏球区、甜区仰角、控球散布；`b6fa2c1`，Codex 二轮 PASS |
+| M4 + M4.5 完整预览 | 🧪 集成预览待实机 | 全量合流；25 组 + 主场景冒烟 2,703 / 2,703，字库 542 码点；`9b3fe41`，20:00 实机后合 `main` |
+| Web 预览 | ✅ 在线 | 完整合流版已发布，HTTP 200、Chromium 0 报错 |
 | Release | ✅ v2-m3-preview | macOS Universal zip 63.1 MB、Web 离线 zip 10.5 MB，均实测可下载 |
 | Agent Team | ✅ 持续 | Hoshi / Gin / Shiro / Subaru / Aoi 等真实分工，Rules V2 与 Item 22 关键复审 |
 
 ::: tip 当前入口
+- **想看今天的 M4 + M4.5 完整预览**：[2026-12-11 M4 完整预览版开发日志](/devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone)
 - **想看今早 M4 WP-2 与菜单蓝图**：[2026-12-11 M4 WP-2 开发日志](/devlog/2026-12-11-v2-m4-wp2-and-smash-menu-blueprint)
 - **想看昨晚三线进展**：[2026-12-11 通宵三线开发日志](/devlog/2026-12-11-v2-m3-plus-and-m4-contract)
 - **想直接玩**：[在线试玩 Web 版](https://kuro1fury.github.io/animal-baseball-v2-preview/)
@@ -81,15 +85,19 @@ Animal Baseball v2 是当前主线：Godot 4.6.3、真 3D、米制球场，用 7
 
 *12-11 新增：外野 3D 记分板实时显示局数、比分、BSO 与垒包亮灯；按住 `[V]` 可拉高到全场微缩球场全景。*
 
-![M4 WP-2 2P 合作守备：P1 蓝与 P2 橙光环、头顶标牌](/images/v2/28_m4_wp2_2p_fielding_rings.png)
+![M4 WP-4 第 0 步设备连接：三栏滑轨、三灯检测与空位 AI 补位](/images/v2/32_m4_wp4_device_connect_metal.png)
 
-*12-11 上午新增：M4 WP-2 的 2P 合作守备实机。P1 蓝、P2 橙脚下光环与头顶 `P1` / `P2` 标牌同步，底部 HUD 显示多人职责；5:4 / 6:3 / 4v4 预设可在大厅切换。*
+*12-11 午后新增：三步赛前流程的第 0 步「设备连接」。《街霸 6》式三栏滑轨，`L+R` / `A` / `空格` 弹入，三颗灯实时检测方向 / 确认 / 取消，空位由 AI 自动补位。*
 
-![M4 WP-2 2v2 本地对战：P3 盲选主投，HUD 零泄密](/images/v2/28_m4_wp2_blind_pitch_pvp.png)
+![M4 WP-3 第 1 步选人与守位：9 守位拖拽 Tag 与红蓝双格对照](/images/v2/30_m4_wp3_step1_roster_metal.png)
 
-*12-11 上午新增：2v2 本地 PvP 盲选投球。HUD 只显示中立提示，看不出球速、5 轨落点与预装填技能；切档音统一，边界与冷却静音。*
+*12-11 午后新增：第 1 步把选人与守位压成一次拖拽。9 个守位 Tag、`P1` 必填 + `P2/P3` 可选牛棚、同队复选自动换色转移操控权，右侧红主 / 蓝客 9 守位实时对照。*
 
-更多机位与细节见 [12-11 M4 WP-2 开发日志](/devlog/2026-12-11-v2-m4-wp2-and-smash-menu-blueprint)、[12-11 通宵三线开发日志](/devlog/2026-12-11-v2-m3-plus-and-m4-contract) 和 [M3 开发日志](/devlog/2026-12-10-v2-m3-rules-roster-polish)。
+![M4.5 5×5 九宫格投打：内 3×3 好球区与外圈坏球区](/images/v2/31_m45_nine_zone_strikebox.png)
+
+*12-11 午后新增：M4.5 的 5×5 离散本垒板网格。内 3×3 好球区加外圈坏球区，25 个落点提示点、目标准星与投手控球散布环同屏；PvP 盲选统一中性切档音。*
+
+更多机位与细节见 [12-11 M4 完整预览版开发日志](/devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone)、[12-11 M4 WP-2 开发日志](/devlog/2026-12-11-v2-m4-wp2-and-smash-menu-blueprint)、[12-11 通宵三线开发日志](/devlog/2026-12-11-v2-m3-plus-and-m4-contract) 和 [M3 开发日志](/devlog/2026-12-10-v2-m3-rules-roster-polish)。
 
 ## 演示视频
 
@@ -109,6 +117,8 @@ Animal Baseball v2 是当前主线：Godot 4.6.3、真 3D、米制球场，用 7
 
 ## 最新文章
 
+- **[2026-12-11 — M4 + M4.5 完整整合预览版：三步菜单、5×5 九宫格与 2,703 项全绿](/devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone)** — WP-2 / M4.5 / WP-3 / WP-4 全量合流，25 组套件 + 主场景冒烟 2,703 / 2,703，字库 542 码点，完整合流版 Web 试玩已上线。
+- **[06 — M4 完整冲刺：从 WP-2 到全量合流](/team-diary/06-m4-full-sprint-five-features-one-day)** — 半天内五个阶段收口，以及 Codex 跨模型复审在每一环抓出的真实缺陷与清零过程。
 - **[2026-12-11 — M4 WP-2：通用位置归属、4 色光环与单屏盲选](/devlog/2026-12-11-v2-m4-wp2-and-smash-menu-blueprint)** — 12 分钟三分支集成 1,930 全绿、35 分钟 WP-2 推到 2,290 全绿、Codex 三轮复审闭环，并归档 Item 29 两步式大乱斗菜单蓝图。
 - **[05 — M4 WP-2 与大乱斗菜单设计：一个上午的三次收口](/team-diary/05-m4-wp2-and-smash-menu-design)** — 三分支集成、WP-2 实现与三次复审打回、以及 3 轮快速出图定稿菜单的真实协作链路。
 - **[2026-12-11 — 通宵三线：M3+ 实战深化、外野 3D 记分板与 M4 多人契约](/devlog/2026-12-11-v2-m3-plus-and-m4-contract)** — Item 23 二轮复审 PASS、Item 24 记分板与 `[V]` 全景实机图、Item 25 M4 2v2/4v4 输入契约。
