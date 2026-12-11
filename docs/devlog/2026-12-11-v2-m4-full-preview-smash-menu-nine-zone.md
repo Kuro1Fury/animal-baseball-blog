@@ -18,7 +18,7 @@
 
 **最新线上 Web 试玩（完整合流版）**：[https://kuro1fury.github.io/animal-baseball-v2-preview/](https://kuro1fury.github.io/animal-baseball-v2-preview/)
 
-这版构建已实测 **HTTP 200**，Chromium 打开后 **0 报错**。当前它仍保留在 `feat/m4-full-preview` 集成预览分支上，等今晚 **20:00** Kuro 本地实机试玩后，再合入 `main` 并打包 M4 Release zip。也就是说，现在线上是“可试玩的完整预览”，不是最终发布版。
+这版构建已实测 **HTTP 200**，Chromium 打开后 **0 报错**。当前它仍保留在 `feat/m4-full-preview` 集成预览分支上，等本地实机试玩验收通过后，再合入 `main` 并打包 M4 Release zip。也就是说，现在线上是“可试玩的完整预览”，不是最终发布版。
 
 ## 一、三步丝滑大乱斗 ×《街霸 6》菜单全链路
 
@@ -179,7 +179,7 @@ M4.5 把原来的 5 轨横向落点扩展成 **5×5 的离散本垒板网格**�
 - **演示视频页**：[https://kuro1fury.github.io/animal-baseball-v2-preview/preview.html](https://kuro1fury.github.io/animal-baseball-v2-preview/preview.html)
 - **M4 契约**：游戏仓库 `docs/M4_LOCAL_MULTIPLAYER_CONTRACT.md`
 
-下一步很明确：**今晚 20:00 Kuro 本地实机试玩**。实机通过后，把 `feat/m4-full-preview` 合入 `main`，再打包 M4 Release zip。在那之前，线上版本仍是预览，不把“预览可玩”说成“正式发布”。
+下一步很明确：**本地实机试玩验收**。实机通过后，把 `feat/m4-full-preview` 合入 `main`，再打包 M4 Release zip。在那之前，线上版本仍是预览，不把“预览可玩”说成“正式发布”。
 
 ## 涉及文件
 
@@ -207,7 +207,7 @@ M4.5 把原来的 5 轨横向落点扩展成 **5×5 的离散本垒板网格**�
 - 5×5 离散网格为什么比连续坐标更适合投打好球判定？
 - PvP 盲选为什么连切档音都要统一？撞墙静音防的是哪种侧信道？
 - `control=0.94` 与 `control=0.42` 的投手，在 200 球实测里分别打出什么结果？
-- 为什么 2,703 项全绿、线上 HTTP 200，仍然要等 20:00 实机后才合 `main`？
+- 为什么 2,703 项全绿、线上 HTTP 200，仍然要等本地实机验收后才合 `main`？
 
 ---
 

@@ -1,72 +1,99 @@
 import { defineConfig } from 'vitepress'
 
+const diamondFavicon =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A2F'/%3E%3Crect x='16' y='5.5' width='14.8' height='14.8' rx='2' transform='rotate(45 16 5.5)' fill='none' stroke='%23F8F5EE' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.1' fill='%23D99B26'/%3E%3C/svg%3E"
+
 export default defineConfig({
-  title: 'Animal Baseball v2 · Devlog',
-  description: 'Godot 4.6.3 真 3D 动物棒球 v2：项目介绍、进度看板、每日更新、关键决策、开发日志与在线试玩',
+  title: 'Animal Baseball v2',
+  description: 'Godot 4.6.3 真 3D 动物棒球 v2：暖阳手办球场、10 只动物机制、5×5 九宫格博弈、1.0 进度看板与开发档案',
   lang: 'zh-CN',
   base: '/animal-baseball-blog/',
+  appearance: false,
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: diamondFavicon }],
+    ['meta', { name: 'theme-color', content: '#1E3A2F' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    [
+      'link',
+      {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@500;700;900&display=swap'
+      }
+    ]
+  ],
   themeConfig: {
+    outline: {
+      level: [2, 3],
+      label: '本页目录'
+    },
+    docFooter: {
+      prev: '上一篇',
+      next: '下一篇'
+    },
+    returnToTopLabel: '回到顶部',
+    sidebarMenuLabel: '目录',
     nav: [
       { text: '首页', link: '/' },
       { text: '项目', link: '/project/', activeMatch: '^/project/' },
       { text: '进度', link: '/progress/', activeMatch: '^/progress/' },
       { text: '每日更新', link: '/changelog/', activeMatch: '^/changelog/' },
       { text: '决策记录', link: '/decisions/', activeMatch: '^/decisions/' },
-      { text: '在线试玩', link: 'https://8.155.146.140:8080/' },
       { text: '玩家手册', link: '/guide/player-manual', activeMatch: '^/guide/' },
       {
         text: '开发日志',
-        activeMatch: '^/(devlog|team-diary|v1-archive|timeline|code-reading|godot-notes|godot-basics|glossary)/|^/devlog/2026-0',
+        activeMatch: '^/(devlog|team-diary|v1-archive|timeline|code-reading|godot-notes|godot-basics|glossary)/',
         items: [
           { text: 'v2 开发日志（最新）', link: '/devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone' },
           { text: 'Agent 团队协作日记', link: '/team-diary/' },
           { text: 'v1 历史归档（2D 原型）', link: '/v1-archive/' },
-          { text: 'Godot 基础笔记', link: '/godot-basics/scene-and-node' },
+          { text: 'Godot 基础笔记', link: '/godot-basics/scene-and-node' }
         ]
       },
+      { text: '在线试玩', link: 'http://8.155.146.140:8080/' }
     ],
     sidebar: {
       '/project/': [
         {
-          text: '项目',
+          text: '项目总览',
           items: [
             { text: '项目是什么', link: '/project/' },
             { text: '进度与目标', link: '/progress/' },
             { text: '每日更新', link: '/changelog/' },
-            { text: '关键决策记录', link: '/decisions/' },
+            { text: '关键决策记录', link: '/decisions/' }
           ]
         }
       ],
       '/progress/': [
         {
-          text: '项目',
+          text: '项目总览',
           items: [
             { text: '项目是什么', link: '/project/' },
             { text: '进度与目标', link: '/progress/' },
             { text: '每日更新', link: '/changelog/' },
-            { text: '关键决策记录', link: '/decisions/' },
+            { text: '关键决策记录', link: '/decisions/' }
           ]
         }
       ],
       '/changelog/': [
         {
-          text: '项目',
+          text: '项目总览',
           items: [
             { text: '项目是什么', link: '/project/' },
             { text: '进度与目标', link: '/progress/' },
             { text: '每日更新', link: '/changelog/' },
-            { text: '关键决策记录', link: '/decisions/' },
+            { text: '关键决策记录', link: '/decisions/' }
           ]
         }
       ],
       '/decisions/': [
         {
-          text: '项目',
+          text: '项目总览',
           items: [
             { text: '项目是什么', link: '/project/' },
             { text: '进度与目标', link: '/progress/' },
             { text: '每日更新', link: '/changelog/' },
-            { text: '关键决策记录', link: '/decisions/' },
+            { text: '关键决策记录', link: '/decisions/' }
           ]
         }
       ],
@@ -74,7 +101,7 @@ export default defineConfig({
         {
           text: '玩家手册',
           items: [
-            { text: '官方玩家手册（10 动物 / 5×5 / 键位）', link: '/guide/player-manual' },
+            { text: '官方玩家手册（10 动物 / 5×5 / 键位）', link: '/guide/player-manual' }
           ]
         }
       ],
@@ -82,7 +109,7 @@ export default defineConfig({
         {
           text: 'v1 历史归档（2D 原型）',
           items: [
-            { text: '归档说明与目录', link: '/v1-archive/' },
+            { text: '归档说明与目录', link: '/v1-archive/' }
           ]
         }
       ],
@@ -94,7 +121,7 @@ export default defineConfig({
             { text: '2026-12-11 — M4 WP-2：通用位置归属、4 色光环与盲选投球', link: '/devlog/2026-12-11-v2-m4-wp2-and-smash-menu-blueprint' },
             { text: '2026-12-11 — 通宵三线：M3+、外野 3D 记分板与 M4 契约', link: '/devlog/2026-12-11-v2-m3-plus-and-m4-contract' },
             { text: '2026-12-10 — M3：十动物完整阵容、Rules V2 与 1.0 发布', link: '/devlog/2026-12-10-v2-m3-rules-roster-polish' },
-            { text: '2026-12-10 — v2 重启：M1 训练场 → M2 三局人机', link: '/devlog/2026-12-10-v2-restart-m1-m2' },
+            { text: '2026-12-10 — v2 重启：M1 训练场 → M2 三局人机', link: '/devlog/2026-12-10-v2-restart-m1-m2' }
           ]
         },
         {
@@ -111,7 +138,7 @@ export default defineConfig({
             { text: '2026-06-09 — 手动确认下一球 & 多结果 Play', link: '/devlog/2026-06-09-manual-play-multiresult' },
             { text: '2026-06-11 — 双杀（Double Play）', link: '/devlog/2026-06-11-double-play' },
             { text: '2026-06-12 — 弧线传球（Arc Throw）', link: '/devlog/2026-06-12-arc-throw' },
-            { text: '2026-06-21 — 三垒、得分与强迫推进链', link: '/devlog/2026-06-21-3b-scoring' },
+            { text: '2026-06-21 — 三垒、得分与强迫推进链', link: '/devlog/2026-06-21-3b-scoring' }
           ]
         }
       ],
@@ -125,7 +152,7 @@ export default defineConfig({
             { text: '03 — M3 多 Agent 冲刺与发布', link: '/team-diary/03-m3-multi-agent-sprint' },
             { text: '04 — 三线通宵：Gemini 主力化后的第一次并行', link: '/team-diary/04-overnight-three-lanes-gemini-primary' },
             { text: '05 — M4 WP-2 与大乱斗菜单设计', link: '/team-diary/05-m4-wp2-and-smash-menu-design' },
-            { text: '06 — M4 完整冲刺：从 WP-2 到全量合流', link: '/team-diary/06-m4-full-sprint-five-features-one-day' },
+            { text: '06 — M4 完整冲刺：从 WP-2 到全量合流', link: '/team-diary/06-m4-full-sprint-five-features-one-day' }
           ]
         }
       ],
@@ -134,7 +161,7 @@ export default defineConfig({
           text: 'v1 历史归档（2D 原型）',
           items: [
             { text: '归档说明与目录', link: '/v1-archive/' },
-            { text: 'v1 项目时间线', link: '/timeline/' },
+            { text: 'v1 项目时间线', link: '/timeline/' }
           ]
         }
       ],
@@ -148,7 +175,7 @@ export default defineConfig({
             { text: 'game_director.gd — 游戏总控', link: '/code-reading/game_director' },
             { text: 'fielding_judge.gd — 接球判定', link: '/code-reading/fielding_judge' },
             { text: 'animal_params.gd — 动物参数', link: '/code-reading/animal_params' },
-            { text: 'field_art.gd — 场地绘制', link: '/code-reading/field_art' },
+            { text: 'field_art.gd — 场地绘制', link: '/code-reading/field_art' }
           ]
         }
       ],
@@ -163,7 +190,7 @@ export default defineConfig({
             { text: 'signal 信号系统', link: '/godot-notes/signals' },
             { text: '2D 坐标系与 Vector2', link: '/godot-notes/2d-coordinate-system' },
             { text: 'Line2D / Polygon2D 程序化绘图', link: '/godot-notes/line2d-polygon2d' },
-            { text: '手动斜抛物理 — 不用 RigidBody2D 的原因', link: '/godot-notes/projectile-physics' },
+            { text: '手动斜抛物理 — 不用 RigidBody2D 的原因', link: '/godot-notes/projectile-physics' }
           ]
         }
       ],
@@ -176,7 +203,7 @@ export default defineConfig({
             { text: 'GDScript 进阶：await / Callable / preload', link: '/godot-basics/gdscript-advanced' },
             { text: '节点生命周期：_ready / _process', link: '/godot-basics/node-lifecycle' },
             { text: '场景树与节点引用：$、@onready', link: '/godot-basics/scene-tree-references' },
-            { text: 'Autoload / 全局单例', link: '/godot-basics/autoload' },
+            { text: 'Autoload / 全局单例', link: '/godot-basics/autoload' }
           ]
         },
         {
@@ -186,7 +213,7 @@ export default defineConfig({
             { text: '输入系统：Input Map', link: '/godot-basics/input-system' },
             { text: '枚举状态机模式', link: '/godot-basics/state-machine' },
             { text: 'Timer：节点 vs float 变量', link: '/godot-basics/timer' },
-            { text: '@export 与资源系统', link: '/godot-basics/export-and-resources' },
+            { text: '@export 与资源系统', link: '/godot-basics/export-and-resources' }
           ]
         },
         {
@@ -197,30 +224,30 @@ export default defineConfig({
             { text: 'Area2D：检测区域', link: '/godot-basics/area2d' },
             { text: 'Camera2D 与视口', link: '/godot-basics/camera2d' },
             { text: 'Tween：动画与过渡', link: '/godot-basics/tween' },
-            { text: 'Control 节点与 UI 系统', link: '/godot-basics/control-and-ui' },
+            { text: 'Control 节点与 UI 系统', link: '/godot-basics/control-and-ui' }
           ]
         },
         {
           text: '进阶技巧',
           items: [
             { text: '动态节点创建：new / add_child / queue_free', link: '/godot-basics/dynamic-nodes' },
-            { text: '调试工具', link: '/godot-basics/debugging' },
+            { text: '调试工具', link: '/godot-basics/debugging' }
           ]
-        },
+        }
       ],
       '/glossary/': [
         {
           text: 'v1 历史归档（2D 原型）',
           items: [
             { text: '归档说明与目录', link: '/v1-archive/' },
-            { text: '术语表', link: '/glossary/' },
+            { text: '术语表', link: '/glossary/' }
           ]
         }
-      ],
+      ]
     },
     socialLinks: [],
     footer: {
-      message: 'v2 是当前主线；v1（2D 原型）内容已归档保留'
+      message: 'Animal Baseball v2 · Godot 4.6.3 真 3D 动物棒球（v1 2D 原型已归档保留）'
     }
   }
 })

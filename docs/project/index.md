@@ -45,8 +45,8 @@ Animal Baseball v2 是一款 3D 街机向棒球游戏。你选一支由动物组
 ## 技术选择 {#tech}
 
 - **引擎**：Godot 4.6.3 + GDScript；真 3D、米制球场，镜头有两段式（本垒后方 / 全场全景）。
-- **分发**：桌面 macOS zip + Web（Godot Web 导出，WASM 约 37 MB，gzip 后约 9 MB）。
-- **质量**：无头自动化测试约 3,000 条断言，覆盖规则、状态机、跑垒与批量对抗模拟；每次合流必跑全量。
+- **分发**：桌面 macOS zip（当前基线 `v2-m3`）+ Web（Godot 4.6.3 Web 导出，WASM 约 37 MB，gzip 后约 9.4 MB；提供 [HTTP 国内镜像](http://8.155.146.140:8080/) 与 [GitHub Pages 原版](https://kuro1fury.github.io/animal-baseball-v2-preview/)）。
+- **质量**：本地整合分支无头自动化测试已达 **3,421/3,421 通过（36 套件 + 12 帧冒烟）**，覆盖规则、状态机、跑垒与批量对抗模拟；每次合流必跑全量。
 - **视觉**：Low-Poly「Tunic 风」球场与动物，程序化生成音效。
 
 ## 我们是怎么做的 {#how-we-work}
