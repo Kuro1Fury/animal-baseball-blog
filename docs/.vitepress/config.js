@@ -2,39 +2,74 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: 'Animal Baseball v2 · Devlog',
-  description: 'Godot 4.6.3 真 3D 动物棒球 v2 开发日志、在线试玩与 Agent Team 协作记录',
+  description: 'Godot 4.6.3 真 3D 动物棒球 v2：项目介绍、进度看板、每日更新、关键决策、开发日志与在线试玩',
   lang: 'zh-CN',
   base: '/animal-baseball-blog/',
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
-      { text: '在线试玩', link: 'https://kuro1fury.github.io/animal-baseball-v2-preview/' },
+      { text: '项目', link: '/project/', activeMatch: '^/project/' },
+      { text: '进度', link: '/progress/', activeMatch: '^/progress/' },
+      { text: '每日更新', link: '/changelog/', activeMatch: '^/changelog/' },
+      { text: '决策记录', link: '/decisions/', activeMatch: '^/decisions/' },
+      { text: '在线试玩', link: 'https://8.155.146.140:8080/' },
       { text: '玩家手册', link: '/guide/player-manual', activeMatch: '^/guide/' },
       {
-        text: 'v2 开发日志',
-        link: '/devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone',
-        activeMatch: '^/devlog/2026-12-1'
-      },
-      {
-        text: '协作日记',
-        link: '/team-diary/',
-        activeMatch: '^/team-diary/'
-      },
-      {
-        text: 'v1 历史归档（2D 原型）',
-        activeMatch: '^/(v1-archive|timeline|code-reading|godot-notes|glossary)/|^/devlog/2026-0[5-6]',
+        text: '开发日志',
+        activeMatch: '^/(devlog|team-diary|v1-archive|timeline|code-reading|godot-notes|godot-basics|glossary)/|^/devlog/2026-0',
         items: [
-          { text: '归档说明与目录', link: '/v1-archive/' },
-          { text: 'v1 项目时间线', link: '/timeline/' },
-          { text: 'v1 开发日志（11 篇）', link: '/devlog/2026-05-28-init' },
-          { text: 'v1 代码阅读', link: '/code-reading/ball_controller' },
-          { text: 'v1 项目视角笔记', link: '/godot-notes/z-height-simulation' },
-          { text: '术语表', link: '/glossary/' },
+          { text: 'v2 开发日志（最新）', link: '/devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone' },
+          { text: 'Agent 团队协作日记', link: '/team-diary/' },
+          { text: 'v1 历史归档（2D 原型）', link: '/v1-archive/' },
+          { text: 'Godot 基础笔记', link: '/godot-basics/scene-and-node' },
         ]
       },
-      { text: 'Godot 基础', link: '/godot-basics/scene-and-node' },
     ],
     sidebar: {
+      '/project/': [
+        {
+          text: '项目',
+          items: [
+            { text: '项目是什么', link: '/project/' },
+            { text: '进度与目标', link: '/progress/' },
+            { text: '每日更新', link: '/changelog/' },
+            { text: '关键决策记录', link: '/decisions/' },
+          ]
+        }
+      ],
+      '/progress/': [
+        {
+          text: '项目',
+          items: [
+            { text: '项目是什么', link: '/project/' },
+            { text: '进度与目标', link: '/progress/' },
+            { text: '每日更新', link: '/changelog/' },
+            { text: '关键决策记录', link: '/decisions/' },
+          ]
+        }
+      ],
+      '/changelog/': [
+        {
+          text: '项目',
+          items: [
+            { text: '项目是什么', link: '/project/' },
+            { text: '进度与目标', link: '/progress/' },
+            { text: '每日更新', link: '/changelog/' },
+            { text: '关键决策记录', link: '/decisions/' },
+          ]
+        }
+      ],
+      '/decisions/': [
+        {
+          text: '项目',
+          items: [
+            { text: '项目是什么', link: '/project/' },
+            { text: '进度与目标', link: '/progress/' },
+            { text: '每日更新', link: '/changelog/' },
+            { text: '关键决策记录', link: '/decisions/' },
+          ]
+        }
+      ],
       '/guide/': [
         {
           text: '玩家手册',
