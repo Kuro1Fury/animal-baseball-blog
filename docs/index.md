@@ -13,6 +13,9 @@ hero:
       text: 在线试玩 Web 版
       link: https://kuro1fury.github.io/animal-baseball-v2-preview/
     - theme: alt
+      text: 玩家手册 · 10 动物 / 5×5 / 键位
+      link: /guide/player-manual
+    - theme: alt
       text: 12-11 M4 完整预览版最新进展
       link: /devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone
     - theme: alt
@@ -66,6 +69,7 @@ Animal Baseball v2 是当前主线：Godot 4.6.3、真 3D、米制球场，用 7
 | Agent Team | ✅ 持续 | Hoshi / Gin / Shiro / Subaru / Aoi 等真实分工，Rules V2 与 Item 22 关键复审 |
 
 ::: tip 当前入口
+- **想查怎么玩**：[官方玩家手册：10 动物图鉴、5×5 九宫格与键位速查](/guide/player-manual)
 - **想看今天的 M4 + M4.5 完整预览**：[2026-12-11 M4 完整预览版开发日志](/devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone)
 - **想看今早 M4 WP-2 与菜单蓝图**：[2026-12-11 M4 WP-2 开发日志](/devlog/2026-12-11-v2-m4-wp2-and-smash-menu-blueprint)
 - **想看昨晚三线进展**：[2026-12-11 通宵三线开发日志](/devlog/2026-12-11-v2-m3-plus-and-m4-contract)

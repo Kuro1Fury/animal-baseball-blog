@@ -9,6 +9,7 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       { text: '在线试玩', link: 'https://kuro1fury.github.io/animal-baseball-v2-preview/' },
+      { text: '玩家手册', link: '/guide/player-manual', activeMatch: '^/guide/' },
       {
         text: 'v2 开发日志',
         link: '/devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone',
@@ -34,6 +35,14 @@ export default defineConfig({
       { text: 'Godot 基础', link: '/godot-basics/scene-and-node' },
     ],
     sidebar: {
+      '/guide/': [
+        {
+          text: '玩家手册',
+          items: [
+            { text: '官方玩家手册（10 动物 / 5×5 / 键位）', link: '/guide/player-manual' },
+          ]
+        }
+      ],
       '/v1-archive/': [
         {
           text: 'v1 历史归档（2D 原型）',
