@@ -208,7 +208,7 @@ Chinese UI 集成测试有 124 项，覆盖菜单、HUD、暂停、跑垒文案�
 最终 main 为 `459209e`。在 main 实跑：
 
 ```sh
-GODOT_BIN=/Users/ziheji/Downloads/Godot.app/Contents/MacOS/Godot bash scripts/tools/run_tests.sh
+GODOT_BIN=/path/to/Godot.app/Contents/MacOS/Godot bash scripts/tools/run_tests.sh
 ```
 
 退出码 0，**1,533 passed、0 failed、0 ERROR**，另有主场景 12 帧 smoke 通过。分组如下：
