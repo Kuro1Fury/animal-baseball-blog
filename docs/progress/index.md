@@ -8,16 +8,16 @@
 
 <div class="aba-cards">
   <div class="aba-card">
-    <h4>main · v2-m3（稳定基线）</h4>
-    <p>10 动物九守位、Rules V2 独立跑者状态机、Tunic 暖阳视觉、12 条音效与全中文 UI；对应当前桌面离线 zip（v2-m3）。<strong>1,533 项测试通过</strong>。</p>
+    <h4>main · v2-m5（稳定基线）</h4>
+    <p>10 动物九守位、Rules V2 跑者状态机、三步赛前流程与 5×5 九宫格、视听打击感、延长赛 / 内野高飞 / 牛棚换投 / Box Score 全部入主线并留档。<strong>40 套件 + 12 帧冒烟，3,704/3,704 通过</strong>。桌面离线 zip 仍为 v2-m3。</p>
   </div>
   <div class="aba-card">
-    <h4>Web · M4 / M4.5（线上公开预览）</h4>
-    <p>三步赛前流程、2v2 单屏盲选多人、客主双配色与 5×5 九宫格好坏球博弈。<strong>2,703 项全绿</strong>，可通过 <a href="http://8.155.146.140:8080/" target="_blank" rel="noopener">HTTP 国内镜像</a> 或 <a href="https://kuro1fury.github.io/animal-baseball-v2-preview/" target="_blank" rel="noopener">GitHub Pages</a> 直接试玩。</p>
+    <h4>Web · v2-m5（线上公开预览）</h4>
+    <p>GitHub Pages 与 <a href="http://8.155.146.140:8080/" target="_blank" rel="noopener">国内 2C2G 镜像</a> 均已同步到 v2-m5，打开即玩：三步赛前流程、2v2 单屏盲选、5×5 九宫格、视听打击感与规则补强。<strong>3,704 项全绿</strong>。</p>
   </div>
   <div class="aba-card">
-    <h4>本地整合 · M5 + 试金石 + Wave 1</h4>
-    <p>视听打击感、延长赛、内野高飞必死球、牛棚换投、Box Score &amp; MVP；Wave 1 四项已合流本地整合分支，实机调优中。<strong>3,421/3,421 通过（36 套件 + 12 帧冒烟）</strong>。</p>
+    <h4>本地整合 · feat/w2-local-preview（待验收）</h4>
+    <p>Wave 2.5 + Wave 3 整包：Squad Strike 选人重构、开屏 3D 实战背景、挥棒动画与低平传球、局内一页键位图、垒间夹杀与 9 局闭环、高光慢动作演出。<strong>48 套件 + 12 帧冒烟，4,553/4,553 通过，字库 657 码点 0 缺字</strong>。</p>
   </div>
 </div>
 
@@ -30,21 +30,21 @@
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>核心棒球规则：投打守、好坏球、出局、得分、封杀触杀、回垒、Walk-off</span><b>85%</b></div>
-  <div class="aba-bar"><i style="width:85%"></i></div>
-  <div class="aba-progress-note">线上主流程已可用；延长赛与内野高飞必死球已合流本地整合分支，实机调优中。</div>
+  <div class="aba-progress-head"><span>核心棒球规则：投打守、好坏球、出局、得分、封杀触杀、回垒、Walk-off</span><b>90%</b></div>
+  <div class="aba-bar"><i style="width:90%"></i></div>
+  <div class="aba-progress-note">主流程随 v2-m5 发布；垒间夹杀与 9 局端到端闭环已在本地整合分支完成，待实机验收。</div>
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>赛前三步流程：设备连接 / 选人排阵 / 棒次编排</span><b>85%</b></div>
-  <div class="aba-bar"><i style="width:85%"></i></div>
-  <div class="aba-progress-note">功能闭环完整；光标抖动与平面感排在 Wave 2 统一重构。</div>
+  <div class="aba-progress-head"><span>赛前三步流程：设备连接 / 选人排阵 / 棒次编排</span><b>88%</b></div>
+  <div class="aba-bar"><i style="width:88%"></i></div>
+  <div class="aba-progress-note">功能闭环完整；选人菜单已重构为 Squad Strike 同队同步自由落点，待实机验收。</div>
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>发布与分发：Web、桌面包、国内镜像</span><b>75%</b></div>
-  <div class="aba-bar"><i style="width:75%"></i></div>
-  <div class="aba-progress-note">Web 预览、桌面离线 zip（当前 v2-m3）与阿里云 2C2G HTTP 国内镜像（<code>http://8.155.146.140:8080/</code>）均已贯通；大文件走 CDN 待评估。</div>
+  <div class="aba-progress-head"><span>发布与分发：Web、桌面包、国内镜像</span><b>78%</b></div>
+  <div class="aba-bar"><i style="width:78%"></i></div>
+  <div class="aba-progress-note">Web 预览（两站）已同步 v2-m5，国内镜像（<code>http://8.155.146.140:8080/</code>）可用；桌面离线 zip 仍为 v2-m3，待 1.0 统一打包；大文件走 CDN 待评估。</div>
 </div>
 
 <div class="aba-progress">
@@ -54,21 +54,21 @@
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>打击手感与视听：挥棒轨迹、投手准备、镜头、音效、BGM</span><b>55%</b></div>
-  <div class="aba-bar aba-bar--low"><i style="width:55%"></i></div>
-  <div class="aba-progress-note">BGM / 顿帧 / HR 粒子 / 扬尘与 Wave 1 四项（3D 挥棒轨迹与投手准备节奏、AI 配球与选球博弈、防守传球按键气泡、跑垒方案 A）均已合流本地整合分支，实机调优中。</div>
-</div>
-
-<div class="aba-progress">
-  <div class="aba-progress-head"><span>菜单与 UI 打磨</span><b>35%</b></div>
-  <div class="aba-bar aba-bar--low"><i style="width:35%"></i></div>
-  <div class="aba-progress-note">按「先手感、后包装」策略放到核心对局稳定后统一重构，并加入 3D 开屏动态背景。</div>
-</div>
-
-<div class="aba-progress">
-  <div class="aba-progress-head"><span>1.0 整体完成度</span><b>约 70%</b></div>
+  <div class="aba-progress-head"><span>打击手感与视听：挥棒轨迹、投手准备、镜头、音效、BGM</span><b>70%</b></div>
   <div class="aba-bar"><i style="width:70%"></i></div>
-  <div class="aba-progress-note">主体功能和内容已成型，剩下的是手感调优、菜单重构与实机验收——这三块的投入产出比最高。</div>
+  <div class="aba-progress-note">BGM / 顿帧 / 粒子与 Wave 1 四项已随 v2-m5 发布；挥棒动画全轴翻正、外野低平一弹 / 二弹传球、高光慢动作演出在本地整合分支待验收。</div>
+</div>
+
+<div class="aba-progress">
+  <div class="aba-progress-head"><span>菜单与 UI 打磨</span><b>55%</b></div>
+  <div class="aba-bar"><i style="width:55%"></i></div>
+  <div class="aba-progress-note">Squad Strike 选人菜单与 3D 开屏实战背景已完成、待验收；剩余为局内 HUD 与结算页细化。</div>
+</div>
+
+<div class="aba-progress">
+  <div class="aba-progress-head"><span>1.0 整体完成度</span><b>约 77%</b></div>
+  <div class="aba-bar"><i style="width:77%"></i></div>
+  <div class="aba-progress-note">主体功能与内容已成批量交付；剩下的是本地整合验收、手柄专项与提前拉进来的两块 2.0 内容。</div>
 </div>
 
 ## 里程碑状态 {#milestones}
@@ -81,18 +81,19 @@
 | M3+ · 实战深化 | ✅ 已并入预览 | Walk-off、自动切人、协同补位、击球高仰角 |
 | M4 · 本地多人骨架 | ✅ 已发布 | 设备连接、位置归属、四色光环、单屏盲选；三步赛前流程 |
 | M4.5 · 5×5 九宫格 | ✅ 已发布 | 内 3×3 好球区 + 外圈坏球区、甜区仰角、控球散布；2,703 项全绿（线上 Web 预览） |
-| M5 · 视听与打击感 | 🧪 本地整合 | 顿帧 / 微震 / HR 粒子 / 扬尘 / 球场 BGM |
-| 试金石规则补强 | 🧪 本地整合 | 延长赛、内野高飞必死球、局内牛棚换投、Box Score & MVP |
-| Wave 1 · 对局手感四项 | 🧪 本地整合（实机调优中） | 3D 挥棒轨迹与投手准备、AI 投打博弈、传球按键气泡、跑垒方案 A；本地整合全量 **3,421/3,421 通过（36 套件 + 12 帧冒烟）** |
-| Wave 2 · 菜单与 UI 重构 | ⏳ 排期中 | 先出设计预览图确认，再重构选人界面防抖与 3D 开屏动态背景 |
+| M5 · 视听与打击感 | ✅ 已发布（v2-m5） | 顿帧 / 微震 / HR 粒子 / 扬尘 / 球场 BGM |
+| 试金石规则补强 | ✅ 已发布（v2-m5） | 延长赛、内野高飞必死球、局内牛棚换投、Box Score & MVP |
+| Wave 1 · 对局手感四项 | ✅ 已发布（v2-m5） | 3D 挥棒轨迹与投手准备、AI 投打博弈、传球按键气泡、跑垒方案 A |
+| Wave 1.5 · 规则与视差校准 | ✅ 已发布（v2-m5） | 空垒高飞即停、小键盘气泡对齐、回合制技能冷却、右下角电子好球带回放 |
+| Wave 2.5/3 · 菜单与规则深水区 | 🧪 本地整合（待验收） | Squad Strike 选人、开屏 3D 实战背景、挥棒动画翻正与低平传球、局内键位图、垒间夹杀、9 局闭环、高光慢动作；**4,553/4,553 通过（48 套件 + 12 帧冒烟）** |
 | 手柄专项验收 | ⏳ 待做 | 键盘版实机验收稳定后再做 |
 | 1.0 发布 | 🎯 2026-12-26 | Web + 桌面包 + 国内镜像统一发布 |
 
 ## 短期目标（接下来几天）{#short-term}
 
-1. **Wave 1 实机调优与验收**：Wave 1 四项（挥棒轨迹动画与投手准备节奏、AI 投打好坏球博弈、传球按键气泡、跑垒方案 A）已合流本地整合分支，正在结合实机试玩持续调优。
-2. **Wave 2 · 菜单重构**：选人界面防抖与层次重构（先出设计图再写代码）、Tag 拖拽互换（Swap）、开屏 3D 实战背景。
-3. **发布门槛**：键盘版实机验收通过并跑绿全量回归后，再合入主分支并同步更新线上 Web 与桌面离线包，随后进入手柄专项验收。
+1. **验收 `feat/w2-local-preview`**：Squad Strike 选人、开屏 3D 实战背景、挥棒动画与低平传球、局内键位图、垒间夹杀与 9 局、高光慢动作——通过后合入 main 并更新双站 Web。
+2. **手柄专项验收**：键盘版稳定后，验一遍单人与 2v2/4v4 的手柄操作与选人导航。
+3. **提前拉进来的两块 2.0 内容**：多地图地形 / 天气（草原灌木、雪地冰面）与局内轻量词条抽卡，按 12.19–12.21 排期推进。
 
 ## 长期目标（12.26 之后）{#long-term}
 
@@ -105,15 +106,15 @@
   <div class="aba-bar aba-bar--todo"><i style="width:20%"></i></div>
 </div>
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>地形与天气（草原 / 雪地 / 灌木 + 天气联动）</span><b>0%</b></div>
-  <div class="aba-bar aba-bar--todo"><i style="width:2%"></i></div>
+  <div class="aba-progress-head"><span>地形与天气（草原 / 雪地 / 灌木 + 天气联动）<em>（已提前进 1.0）</em></span><b>12%</b></div>
+  <div class="aba-bar aba-bar--todo"><i style="width:12%"></i></div>
 </div>
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>装备、养成与代币抽卡</span><b>0%</b></div>
-  <div class="aba-bar aba-bar--todo"><i style="width:2%"></i></div>
+  <div class="aba-progress-head"><span>装备、养成与代币抽卡<em>（局内词条抽卡已提前进 1.0）</em></span><b>10%</b></div>
+  <div class="aba-bar aba-bar--todo"><i style="width:10%"></i></div>
 </div>
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>Boss 战、9 局完整赛制、更高精模型</span><b>0%</b></div>
+  <div class="aba-progress-head"><span>Boss 战与更高精模型（9 局赛制已随 1.0 完成）</span><b>0%</b></div>
   <div class="aba-bar aba-bar--todo"><i style="width:2%"></i></div>
 </div>
 
@@ -137,4 +138,4 @@
 
 百分比是**按任务清单估算的完成度**，依据是「功能是否可用 + 是否通过实机验收 + 是否已发布」，不是工时或代码量统计。三个状态各占权重：可用但未验收约 60–70%，验收通过但未发布约 80–90%，已发布才算满。
 
-每周随交付更新一次，最近更新：**2026-12-12**。
+每周随交付更新一次，最近更新：**2026-12-13**。

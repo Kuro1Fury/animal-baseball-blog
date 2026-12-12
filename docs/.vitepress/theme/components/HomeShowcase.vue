@@ -31,6 +31,20 @@ const heroSlides = [
     code: 'FIG. 04',
     text: '长臂猿主投 · 外野 3D 记分板',
     tab: '04 投手丘'
+  },
+  {
+    src: withBase('/images/v2/33_w2_title_live_demo.png'),
+    alt: '开屏主菜单背后的 3D 球场 AI 对 AI 实战演示',
+    code: 'FIG. 05',
+    text: '开屏 3D 实战 · AI 对 AI 巡场',
+    tab: '05 开屏'
+  },
+  {
+    src: withBase('/images/v2/34_w2_squad_draft_mid.png'),
+    alt: 'Squad Strike 选人菜单：同队同步逐位自由落点大筹码',
+    code: 'FIG. 06',
+    text: 'Squad Strike 选人 · 同队同步落点',
+    tab: '06 选人'
   }
 ]
 
@@ -67,21 +81,21 @@ const progressBars = [
   },
   {
     name: '核心棒球规则（投打守 / 封杀触杀 / Walk-off）',
-    pct: 85,
+    pct: 90,
     tone: 'pine',
-    note: '主流程已上线；延长赛与内野高飞必死球已合流本地整合分支，实机调优中。'
+    note: '主流程已上线并随 v2-m5 发布；垒间夹杀与 9 局端到端闭环已在本地整合分支完成，待实机验收。'
   },
   {
     name: '赛前三步流程（设备连接 / 选人排阵 / 棒次）',
-    pct: 85,
+    pct: 88,
     tone: 'pine',
-    note: '功能闭环完整；选人界面防抖与视觉层次留待 Wave 2 统一重做。'
+    note: '功能闭环完整；选人菜单已重构为 Squad Strike 同队同步落点，待实机验收。'
   },
   {
     name: '发布与分发（Web / 桌面离线包 / 国内镜像）',
-    pct: 75,
+    pct: 78,
     tone: 'pine',
-    note: 'GitHub Pages、桌面离线 zip（当前 v2-m3）与 2C2G HTTP 国内镜像已贯通，持续优化首屏加载速度。'
+    note: 'GitHub Pages 与国内 2C2G 镜像均已同步到 v2-m5；桌面离线 zip 仍为 v2-m3，待 1.0 统一打包。'
   },
   {
     name: '本地多人（2v2 保底，4v4 拉伸目标）',
@@ -91,15 +105,15 @@ const progressBars = [
   },
   {
     name: '打击手感与视听（挥棒轨迹 / 镜头 / 音效 / BGM）',
-    pct: 55,
+    pct: 70,
     tone: 'gold',
-    note: 'BGM、顿帧、HR 粒子、扬尘与 Wave 1 四项（挥棒轨迹/投手节奏/AI 配球/传球气泡与跑垒方案 A）已合流本地整合分支，实机调优中。'
+    note: 'BGM、顿帧、粒子与 Wave 1 四项已随 v2-m5 发布；挥棒动画全轴翻正、低平一弹/二弹传球与高光慢动作在本地整合分支待验收。'
   },
   {
     name: '菜单与 UI 视觉重构打磨',
-    pct: 35,
+    pct: 55,
     tone: 'terra',
-    note: '按“先手感、后包装”策略排在核心对局稳定之后，将同步引入 3D 开屏动态背景。'
+    note: 'Squad Strike 选人菜单与 3D 开屏实战背景已完成，等实机验收；剩余为局内 HUD 与结算页细化。'
   }
 ]
 
@@ -107,8 +121,16 @@ const decisions = [
   {
     date: '2026.12.12',
     datetime: '2026-12-12',
-    badge: '手感重塑与分发',
+    badge: '野心回归',
     latest: true,
+    title: '把 2.0 的多地图地形与局内词条抽卡提前纳入 12.26',
+    body: '手感与规则主干比预期更早稳定，制作人判断仍有富余，于是把原计划留到 2.0 的「多地图地形/天气」与「局内轻量词条抽卡」提前拉进 1.0 冲刺，让派对盘有真正的变量与翻盘感。'
+  },
+  {
+    date: '2026.12.12',
+    datetime: '2026-12-12',
+    badge: '手感重塑与分发',
+    latest: false,
     title: '拍板跑垒方案 A，并落地轻量化 2C2G 河源国内镜像',
     body: '直面实机试玩中“自动冲垒来不及刹车”的挫败痛点，果断改用「到安全垒自动停 + 当前玩家领跑者优先 + 强迫保护」；同步确立轻量化 2C2G HTTP 国内镜像方案，让国内试玩零门槛、秒开即玩。'
   },
@@ -436,37 +458,37 @@ const decisions = [
               <div class="ab-track-item">
                 <div>
                   <div class="ab-track-status"><span class="ab-status-dot" /><span>稳定基线标签</span></div>
-                  <div class="ab-track-code">main · v2-m3</div>
+                  <div class="ab-track-code">main · v2-m5</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">十动物与 Rules V2 基线</div>
-                  <p class="ab-track-desc">完整 10 动物九守位、独立跑者状态机、Tunic 暖阳视觉、12 条音效与全中文 UI，对应当前桌面 zip 离线包。</p>
+                  <div class="ab-track-label">十动物 + 多人 + 视听 + 规则补强</div>
+                  <p class="ab-track-desc">10 动物九守位、Rules V2 跑者状态机、三步赛前流程与 5×5 九宫格、视听打击感、延长赛/内野高飞/牛棚换投/Box Score，全部合入主线并留档。</p>
                 </div>
-                <div class="ab-track-tests">1,533 项自动化测试通过</div>
+                <div class="ab-track-tests">40 套件 + 12 帧冒烟，3,704/3,704 通过</div>
               </div>
 
               <div class="ab-track-item is-live">
                 <div>
                   <div class="ab-track-status"><span class="ab-status-dot gold" /><span>当前线上 Web 预览</span></div>
-                  <div class="ab-track-code">Web · M4 / M4.5</div>
+                  <div class="ab-track-code">Web · v2-m5</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">三步流程与 5×5 九宫格</div>
-                  <p class="ab-track-desc">设备连接/选人/棒次三步流程、2v2 单屏盲选多人、客主双配色与 5×5 好坏球博弈。</p>
+                  <div class="ab-track-label">与主分支同步的公开预览</div>
+                  <p class="ab-track-desc">GitHub Pages 与国内 2C2G HTTP 镜像均已更新到 v2-m5，打开即玩；桌面离线 zip 仍为 v2-m3。</p>
                 </div>
-                <div class="ab-track-tests">2,703 项全绿 · 公开可玩</div>
+                <div class="ab-track-tests">3,704 项全绿 · 公开可玩</div>
               </div>
 
               <div class="ab-track-item is-local">
                 <div>
-                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · 实机调优中</span></div>
-                  <div class="ab-track-code">M5 + 试金石 + Wave 1</div>
+                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · 待实机验收</span></div>
+                  <div class="ab-track-code">feat/w2-local-preview</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">视听打击感与 Wave 1 四项</div>
-                  <p class="ab-track-desc">顿帧/微震/HR 粒子/球场 BGM、延长赛、内野高飞、牛棚换投、Box Score &amp; MVP；Wave 1 四项已合流本地整合分支，实机调优中。</p>
+                  <div class="ab-track-label">Wave 2.5 + Wave 3 整包</div>
+                  <p class="ab-track-desc">Squad Strike 选人重构、开屏 3D 实战背景、挥棒动画与低平传球、局内键位图、垒间夹杀与 9 局闭环、高光慢动作演出。</p>
                 </div>
-                <div class="ab-track-tests">3,421/3,421 通过（36 套件 + 12 帧冒烟）</div>
+                <div class="ab-track-tests">48 套件 + 12 帧冒烟，4,553/4,553 通过</div>
               </div>
             </div>
           </div>
@@ -475,7 +497,7 @@ const decisions = [
           <div class="ab-bento-card ab-bento-bars">
             <div class="ab-bento-card-head">
               <h3 class="ab-bento-card-title">1.0 核心维度完成度拆解</h3>
-              <span class="ab-bento-card-hint">7 CORE DIMENSIONS · AS OF 2026.12.12</span>
+              <span class="ab-bento-card-hint">7 CORE DIMENSIONS · AS OF 2026.12.13</span>
             </div>
 
             <div class="ab-progress-matrix">
