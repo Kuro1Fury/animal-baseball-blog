@@ -1905,3 +1905,55 @@ body::before {
     align-items: flex-start;
   }
 }
+
+/* ==========================================================================
+   Fixes 2026-12-12 — 右上角 CTA 对齐 + 代码块配色对比度
+   ========================================================================== */
+
+/* 1) 顶栏「在线试玩」胶囊：外链箭头上下错位，改为 flex 居中 */
+.VPNavBarMenu a.VPNavBarMenuLink[href*="8.155.146.140"] {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  line-height: 1 !important;
+}
+
+/* 胶囊按钮不显示外链小箭头：在 13px 中文旁它总是显得偏高、像“歪了”，
+   整颗胶囊本身就是外链入口，去掉更干净 */
+.VPNavBarMenu a.VPNavBarMenuLink[href*="8.155.146.140"]::after {
+  display: none !important;
+}
+
+/* 2) 代码块：浅色主题下沿用深松林底色，必须强制用 shiki 的 dark 令牌，
+      否则 github-light 的深字压在深底上几乎看不见 */
+.vp-doc .shiki,
+.vp-doc .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: transparent !important;
+}
+
+.vp-doc div[class*='language-'] {
+  background-color: var(--vp-code-block-bg) !important;
+  border: 1px solid rgba(248, 245, 238, 0.14);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.vp-doc div[class*='language-'] span.lang,
+.vp-doc div[class*='language-'] button.copy {
+  color: rgba(248, 245, 238, 0.66) !important;
+}
+
+.vp-doc div[class*='language-'] button.copy:hover {
+  color: var(--ab-cream) !important;
+}
+
+.vp-doc div[class*='language-'] .line.highlighted {
+  background-color: rgba(248, 245, 238, 0.08) !important;
+}
+
+/* 代码块内的行内代码在深底上也要用浅色 */
+.vp-doc div[class*='language-'] code {
+  color: var(--shiki-dark, #e1e4e8) !important;
+}
