@@ -95,9 +95,9 @@ const progressBars = [
   },
   {
     name: '核心棒球规则（投打守 / 封杀触杀 / Walk-off）',
-    pct: 93,
+    pct: 95,
     tone: 'pine',
-    note: '随 v2-m6 发布：垒间夹杀、9 局闭环、延长赛与内野高飞必死球全部上线。'
+    note: '线上已有夹杀与 9 局；本地整合版又补了活球终结审计与身高动态好球带。'
   },
   {
     name: '赛前三步流程（设备连接 / 选人排阵 / 棒次）',
@@ -119,15 +119,15 @@ const progressBars = [
   },
   {
     name: '打击手感与视听（挥棒轨迹 / 镜头 / 音效 / BGM）',
-    pct: 82,
+    pct: 85,
     tone: 'gold',
-    note: '线上 v2-m6 已有 3D 球棒穿点、电子好球带与低平传球；高度分层、身高好球带与心跳氛围在 Wave 4.5 / 4.6 里推进。'
+    note: '本地整合版补齐立体高度、老鹰 3D 冲刺、身高好球带、打席遮挡清零与残局心跳氛围，待实机验收。'
   },
   {
     name: '菜单与 UI 视觉重构打磨',
-    pct: 75,
+    pct: 82,
     tone: 'terra',
-    note: 'Squad Strike 选人、3D 开屏实战背景与局内 HUD 极简瘦身已随 v2-m6 上线；剩余为结算页与美术质感收口。'
+    note: '独立场地与天气页已实装；主页与选人界面质感翻新的预览图已出，等审图后开工。'
   }
 ]
 
@@ -458,7 +458,7 @@ const decisions = [
           <div class="ab-bento-card ab-bento-hero-metric">
             <div>
               <div class="ab-metric-kicker">1.0 MILESTONE OVERVIEW</div>
-              <div class="ab-metric-big">85<small>%</small></div>
+              <div class="ab-metric-big">88<small>%</small></div>
               <p class="ab-metric-sub">v2-m6 已是可玩稳定基线；本地整合正在跑多地图/天气与 14 只动物，之后是手柄验收与 1.0 打包。</p>
             </div>
             <div class="ab-metric-date-pill">
@@ -503,14 +503,14 @@ const decisions = [
 
               <div class="ab-track-item is-local">
                 <div>
-                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · 试玩验收中</span></div>
-                  <div class="ab-track-code">feat/w4-local-preview</div>
+                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · 待实机验收</span></div>
+                  <div class="ab-track-code">feat/w4-local-preview · e9a2629</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">Wave 4 · 外野扩容 + 3 地图/3 天气 + 14 只动物</div>
-                  <p class="ab-track-desc">外野扩到 68~76m、经典/林间巨石/雪地冰原 × 晴/雨/雪、企鹅/袋鼠/猎豹/犀牛；Wave 4.5 / 4.6 同夜并行。</p>
+                  <div class="ab-track-label">Wave 4.5 + 4.6 · 立体高度与场地收口</div>
+                  <p class="ab-track-desc">外野 68~76m、3 地图 × 3 天气、14 只动物；新增立体高度感知、老鹰 3D 追踪冲刺、按身高动态好球带、活球终结审计、独立场地天气页与心跳氛围。</p>
                 </div>
-                <div class="ab-track-tests">54 套件 + 12 帧冒烟，5,417/5,417 通过</div>
+                <div class="ab-track-tests">60 套件 + 12 帧冒烟，6,205/6,205 通过</div>
               </div>
             </div>
           </div>

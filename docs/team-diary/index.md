@@ -10,3 +10,4 @@
 - **[04 — 三线通宵：Gemini 主力化后的第一次并行](/team-diary/04-overnight-three-lanes-gemini-primary)** — 额度实测后的分工切换、Item 23 / 24 / 25 三线并行的实际出口，以及 WP-1 的二轮复审。
 - **[05 — M4 WP-2 与大乱斗菜单设计](/team-diary/05-m4-wp2-and-smash-menu-design)** — 12 分钟三分支集成、35 分钟 WP-2、Codex 三轮复审打回，以及 3 轮出图定稿两步式菜单。
 - **[06 — M4 完整冲刺：从 WP-2 到全量合流](/team-diary/06-m4-full-sprint-five-features-one-day)** — 半天内 WP-2 → M4.5 → WP-3 → WP-4 → 2,703 项全绿的协作复盘，以及 Codex 跨模型复审在每一环抓出的真实缺陷与清零过程。
+- **[07 — 三池互审：一夜拦下的三个真 Bug](/team-diary/07-three-pools-cross-review-bugs)** — Wave 4.5 + 4.6 里 Codex / DeepSeek / Gemini 分别抓到的：换打者残留旧好球带、看不见的冰面、双杀封杀链上的 Walk-off 漏判。

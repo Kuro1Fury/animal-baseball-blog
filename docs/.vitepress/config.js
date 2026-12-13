@@ -152,7 +152,8 @@ export default defineConfig({
             { text: '03 — M3 多 Agent 冲刺与发布', link: '/team-diary/03-m3-multi-agent-sprint' },
             { text: '04 — 三线通宵：Gemini 主力化后的第一次并行', link: '/team-diary/04-overnight-three-lanes-gemini-primary' },
             { text: '05 — M4 WP-2 与大乱斗菜单设计', link: '/team-diary/05-m4-wp2-and-smash-menu-design' },
-            { text: '06 — M4 完整冲刺：从 WP-2 到全量合流', link: '/team-diary/06-m4-full-sprint-five-features-one-day' }
+            { text: '06 — M4 完整冲刺：从 WP-2 到全量合流', link: '/team-diary/06-m4-full-sprint-five-features-one-day' },
+            { text: '07 — 三池互审：一夜拦下的三个真 Bug', link: '/team-diary/07-three-pools-cross-review-bugs' }
           ]
         }
       ],
