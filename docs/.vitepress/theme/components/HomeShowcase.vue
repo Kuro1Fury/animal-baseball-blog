@@ -45,6 +45,20 @@ const heroSlides = [
     code: 'FIG. 06',
     text: 'Squad Strike 选人 · 同队同步落点',
     tab: '06 选人'
+  },
+  {
+    src: withBase('/images/v2/40_w4_forest_boulder_rain.png'),
+    alt: '林间巨石球场雨天：巨石反弹、树干减速与雨丝',
+    code: 'FIG. 07',
+    text: '林间巨石 · 雨天物理',
+    tab: '07 场地'
+  },
+  {
+    src: withBase('/images/v2/42_w4_roster_14.png'),
+    alt: '14 只动物 5×3 无滚动条选人屏',
+    code: 'FIG. 08',
+    text: '14 只动物 · 全员同屏',
+    tab: '08 阵容'
   }
 ]
 
