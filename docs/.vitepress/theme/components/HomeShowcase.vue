@@ -74,10 +74,10 @@ const links = {
 
 const progressBars = [
   {
-    name: '10 动物阵容、9 守位与专属技能',
-    pct: 90,
+    name: '动物阵容、9 守位与专属技能（已扩到 14 只）',
+    pct: 92,
     tone: 'pine',
-    note: '线上已满编可用；数值与守备范围平衡正结合实机试玩反馈持续微调。'
+    note: '线上 v2-m6 为 10 只；本地整合版已扩到 14 只，身高好球带与数值平衡在 Wave 4.5 复核中。'
   },
   {
     name: '核心棒球规则（投打守 / 封杀触杀 / Walk-off）',
@@ -105,9 +105,9 @@ const progressBars = [
   },
   {
     name: '打击手感与视听（挥棒轨迹 / 镜头 / 音效 / BGM）',
-    pct: 80,
+    pct: 82,
     tone: 'gold',
-    note: '随 v2-m6 上线：3D 球棒按瞄准点解析穿点、电子好球带升级、外野低平一弹/二弹传球、高光慢动作；剩余为微调与美术打磨。'
+    note: '线上 v2-m6 已有 3D 球棒穿点、电子好球带与低平传球；高度分层、身高好球带与心跳氛围在 Wave 4.5 / 4.6 里推进。'
   },
   {
     name: '菜单与 UI 视觉重构打磨',
@@ -119,10 +119,18 @@ const progressBars = [
 
 const decisions = [
   {
+    date: '2026.12.14',
+    datetime: '2026-12-14',
+    badge: '节奏与场地',
+    latest: true,
+    title: '博客每天更新，线上预览只随大功能节点刷新',
+    body: '预览不再跟着每次提交变动，只有大功能完成、实机验收通过才换新版；博客则每天同步进展，让白天只能看文字与截图的人跟得上节奏。同一天还定下“冰归场地、雪归天气”：冰川自带随机冰面，下雪可叠加在任何场地并随半局越下越大。'
+  },
+  {
     date: '2026.12.12',
     datetime: '2026-12-12',
     badge: '野心回归',
-    latest: true,
+    latest: false,
     title: '把 2.0 的多地图地形与局内词条抽卡提前纳入 12.26',
     body: '手感与规则主干比预期更早稳定，制作人判断仍有富余，于是把原计划留到 2.0 的「多地图地形/天气」与「局内轻量词条抽卡」提前拉进 1.0 冲刺，让派对盘有真正的变量与翻盘感。'
   },
@@ -203,7 +211,7 @@ const decisions = [
 
           <div class="ab-hero-facts">
             <div>
-              <div class="ab-hero-fact-num">10<span>只</span></div>
+              <div class="ab-hero-fact-num">14<span>只</span></div>
               <div class="ab-hero-fact-label">身体轮廓即守备机制的动物阵容</div>
             </div>
             <div>
@@ -436,8 +444,8 @@ const decisions = [
           <div class="ab-bento-card ab-bento-hero-metric">
             <div>
               <div class="ab-metric-kicker">1.0 MILESTONE OVERVIEW</div>
-              <div class="ab-metric-big">70<small>%</small></div>
-              <p class="ab-metric-sub">主体玩法、棒球规则闭环与 10 动物阵容均已成型；冲刺阶段全力投向打击手感、菜单重构与实机验收。</p>
+              <div class="ab-metric-big">85<small>%</small></div>
+              <p class="ab-metric-sub">v2-m6 已是可玩稳定基线；本地整合正在跑多地图/天气与 14 只动物，之后是手柄验收与 1.0 打包。</p>
             </div>
             <div class="ab-metric-date-pill">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -481,14 +489,14 @@ const decisions = [
 
               <div class="ab-track-item is-local">
                 <div>
-                  <div class="ab-track-status"><span class="ab-status-dot" /><span>桌面离线包 · 待统一打包</span></div>
-                  <div class="ab-track-code">zip · v2-m3</div>
+                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · 试玩验收中</span></div>
+                  <div class="ab-track-code">feat/w4-local-preview</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">下载包落后两个里程碑</div>
-                  <p class="ab-track-desc">macOS / Web 离线 zip 仍是 v2-m3，等 1.0 收口时统一打包成新版本；线上 Web 预览已是最新。</p>
+                  <div class="ab-track-label">Wave 4 · 外野扩容 + 3 地图/3 天气 + 14 只动物</div>
+                  <p class="ab-track-desc">外野扩到 68~76m、经典/林间巨石/雪地冰原 × 晴/雨/雪、企鹅/袋鼠/猎豹/犀牛；Wave 4.5 / 4.6 同夜并行。</p>
                 </div>
-                <div class="ab-track-tests">待 1.0 统一打包</div>
+                <div class="ab-track-tests">54 套件 + 12 帧冒烟，5,417/5,417 通过</div>
               </div>
             </div>
           </div>
@@ -497,7 +505,7 @@ const decisions = [
           <div class="ab-bento-card ab-bento-bars">
             <div class="ab-bento-card-head">
               <h3 class="ab-bento-card-title">1.0 核心维度完成度拆解</h3>
-              <span class="ab-bento-card-hint">7 CORE DIMENSIONS · AS OF 2026.12.13</span>
+              <span class="ab-bento-card-hint">7 CORE DIMENSIONS · AS OF 2026.12.14</span>
             </div>
 
             <div class="ab-progress-matrix">
