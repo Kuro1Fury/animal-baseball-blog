@@ -8,16 +8,16 @@
 
 <div class="aba-cards">
   <div class="aba-card">
-    <h4>main · v2-m5（稳定基线）</h4>
-    <p>10 动物九守位、Rules V2 跑者状态机、三步赛前流程与 5×5 九宫格、视听打击感、延长赛 / 内野高飞 / 牛棚换投 / Box Score 全部入主线并留档。<strong>40 套件 + 12 帧冒烟，3,704/3,704 通过</strong>。桌面离线 zip 仍为 v2-m3。</p>
+    <h4>main · v2-m6（稳定基线）</h4>
+    <p>v2-m6 整体存档：10 动物九守位、Rules V2、三步赛前流程与 5×5 九宫格、视听打击感、延长赛 / 内野高飞 / 牛棚换投 / Box Score，以及 Wave 1 / 1.5 / 2.5 / 3 / 3.5 全部入主线。<strong>50 套件 + 12 帧冒烟，4,845/4,845 通过，字库 658 码点 0 缺字</strong>。</p>
   </div>
   <div class="aba-card">
-    <h4>Web · v2-m5（线上公开预览）</h4>
-    <p>GitHub Pages 与 <a href="http://8.155.146.140:8080/" target="_blank" rel="noopener">国内 2C2G 镜像</a> 均已同步到 v2-m5，打开即玩：三步赛前流程、2v2 单屏盲选、5×5 九宫格、视听打击感与规则补强。<strong>3,704 项全绿</strong>。</p>
+    <h4>Web · v2-m6（线上公开预览）</h4>
+    <p>GitHub Pages 与 <a href="http://8.155.146.140:8080/" target="_blank" rel="noopener">国内 2C2G 镜像</a> 均已同步到 v2-m6，打开即玩：Squad Strike 选人、开屏 3D 实战、3D 球棒打击、5×5 九宫格、垒间夹杀与 9 局。<strong>4,845 项全绿</strong>。</p>
   </div>
   <div class="aba-card">
-    <h4>本地整合 · feat/w2-local-preview（待验收）</h4>
-    <p>Wave 2.5 + Wave 3 整包：Squad Strike 选人重构、开屏 3D 实战背景、挥棒动画与低平传球、局内一页键位图、垒间夹杀与 9 局闭环、高光慢动作演出。<strong>48 套件 + 12 帧冒烟，4,553/4,553 通过，字库 657 码点 0 缺字</strong>。</p>
+    <h4>桌面离线包 · v2-m3（待统一打包）</h4>
+    <p>当前下载的 macOS / Web 离线 zip 仍是 v2-m3，功能落后于 Web 两个里程碑；等 1.0 收口时统一打包成 v2-m6 之后的新包。</p>
   </div>
 </div>
 
@@ -30,21 +30,21 @@
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>核心棒球规则：投打守、好坏球、出局、得分、封杀触杀、回垒、Walk-off</span><b>90%</b></div>
-  <div class="aba-bar"><i style="width:90%"></i></div>
-  <div class="aba-progress-note">主流程随 v2-m5 发布；垒间夹杀与 9 局端到端闭环已在本地整合分支完成，待实机验收。</div>
+  <div class="aba-progress-head"><span>核心棒球规则：投打守、好坏球、出局、得分、封杀触杀、回垒、Walk-off</span><b>93%</b></div>
+  <div class="aba-bar"><i style="width:93%"></i></div>
+  <div class="aba-progress-note">随 v2-m6 发布：垒间夹杀、9 局闭环、延长赛与内野高飞必死球全部上线。</div>
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>赛前三步流程：设备连接 / 选人排阵 / 棒次编排</span><b>88%</b></div>
-  <div class="aba-bar"><i style="width:88%"></i></div>
-  <div class="aba-progress-note">功能闭环完整；选人菜单已重构为 Squad Strike 同队同步自由落点，待实机验收。</div>
+  <div class="aba-progress-head"><span>赛前三步流程：设备连接 / 选人排阵 / 棒次编排</span><b>92%</b></div>
+  <div class="aba-bar"><i style="width:92%"></i></div>
+  <div class="aba-progress-note">Squad Strike 同队同步自由落点已随 v2-m6 上线；剩余为零散操作细节打磨。</div>
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>发布与分发：Web、桌面包、国内镜像</span><b>78%</b></div>
-  <div class="aba-bar"><i style="width:78%"></i></div>
-  <div class="aba-progress-note">Web 预览（两站）已同步 v2-m5，国内镜像（<code>http://8.155.146.140:8080/</code>）可用；桌面离线 zip 仍为 v2-m3，待 1.0 统一打包；大文件走 CDN 待评估。</div>
+  <div class="aba-progress-head"><span>发布与分发：Web、桌面包、国内镜像</span><b>82%</b></div>
+  <div class="aba-bar"><i style="width:82%"></i></div>
+  <div class="aba-progress-note">双站 Web 已同步 v2-m6，国内镜像（<code>http://8.155.146.140:8080/</code>）可用；桌面离线 zip 仍为 v2-m3，待 1.0 统一打包；大文件走 CDN 待评估。</div>
 </div>
 
 <div class="aba-progress">
@@ -54,21 +54,21 @@
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>打击手感与视听：挥棒轨迹、投手准备、镜头、音效、BGM</span><b>70%</b></div>
-  <div class="aba-bar"><i style="width:70%"></i></div>
-  <div class="aba-progress-note">BGM / 顿帧 / 粒子与 Wave 1 四项已随 v2-m5 发布；挥棒动画全轴翻正、外野低平一弹 / 二弹传球、高光慢动作演出在本地整合分支待验收。</div>
+  <div class="aba-progress-head"><span>打击手感与视听：挥棒轨迹、投手准备、镜头、音效、BGM</span><b>80%</b></div>
+  <div class="aba-bar"><i style="width:80%"></i></div>
+  <div class="aba-progress-note">随 v2-m6 上线：3D 球棒按瞄准点解析穿点、电子好球带升级、外野低平一弹 / 二弹传球、高光慢动作；剩余为手感微调与美术打磨。</div>
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>菜单与 UI 打磨</span><b>55%</b></div>
-  <div class="aba-bar"><i style="width:55%"></i></div>
-  <div class="aba-progress-note">Squad Strike 选人菜单与 3D 开屏实战背景已完成、待验收；剩余为局内 HUD 与结算页细化。</div>
+  <div class="aba-progress-head"><span>菜单与 UI 打磨</span><b>75%</b></div>
+  <div class="aba-bar"><i style="width:75%"></i></div>
+  <div class="aba-progress-note">Squad Strike 选人、开屏 3D 实战背景与局内 HUD 极简瘦身已随 v2-m6 上线；剩余为结算页与美术质感收口。</div>
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>1.0 整体完成度</span><b>约 77%</b></div>
-  <div class="aba-bar"><i style="width:77%"></i></div>
-  <div class="aba-progress-note">主体功能与内容已成批量交付；剩下的是本地整合验收、手柄专项与提前拉进来的两块 2.0 内容。</div>
+  <div class="aba-progress-head"><span>1.0 整体完成度</span><b>约 83%</b></div>
+  <div class="aba-bar"><i style="width:83%"></i></div>
+  <div class="aba-progress-note">v2-m6 已把两条线全部收进主线；剩下的是手柄专项、提前拉进来的两块 2.0 内容与最后的打包发布。</div>
 </div>
 
 ## 里程碑状态 {#milestones}
@@ -85,15 +85,17 @@
 | 试金石规则补强 | ✅ 已发布（v2-m5） | 延长赛、内野高飞必死球、局内牛棚换投、Box Score & MVP |
 | Wave 1 · 对局手感四项 | ✅ 已发布（v2-m5） | 3D 挥棒轨迹与投手准备、AI 投打博弈、传球按键气泡、跑垒方案 A |
 | Wave 1.5 · 规则与视差校准 | ✅ 已发布（v2-m5） | 空垒高飞即停、小键盘气泡对齐、回合制技能冷却、右下角电子好球带回放 |
-| Wave 2.5/3 · 菜单与规则深水区 | 🧪 本地整合（待验收） | Squad Strike 选人、开屏 3D 实战背景、挥棒动画翻正与低平传球、局内键位图、垒间夹杀、9 局闭环、高光慢动作；**4,553/4,553 通过（48 套件 + 12 帧冒烟）** |
+| Wave 2.5/3 · 菜单与规则深水区 | ✅ 已发布（v2-m6） | Squad Strike 选人、开屏 3D 实战背景、挥棒动画翻正与低平传球、局内键位图、垒间夹杀、9 局闭环、高光慢动作 |
+| Wave 3.5 · 打击与 HUD 精修 | ✅ 已发布（v2-m6） | 3D 球棒解析穿点、HUD 极简瘦身、电子好球带升级、防守防误切、慢速动物打击上调 |
+| v2-m6 整体存档 | ✅ 已发布 | `c443344` / tag `v2-m6`；12 帧冒烟 + 50 套件 **4,845/4,845**，字库 658 码点 0 缺字；双站 Web 同步 |
 | 手柄专项验收 | ⏳ 待做 | 键盘版实机验收稳定后再做 |
 | 1.0 发布 | 🎯 2026-12-26 | Web + 桌面包 + 国内镜像统一发布 |
 
 ## 短期目标（接下来几天）{#short-term}
 
-1. **验收 `feat/w2-local-preview`**：Squad Strike 选人、开屏 3D 实战背景、挥棒动画与低平传球、局内键位图、垒间夹杀与 9 局、高光慢动作——通过后合入 main 并更新双站 Web。
-2. **手柄专项验收**：键盘版稳定后，验一遍单人与 2v2/4v4 的手柄操作与选人导航。
-3. **提前拉进来的两块 2.0 内容**：多地图地形 / 天气（草原灌木、雪地冰面）与局内轻量词条抽卡，按 12.19–12.21 排期推进。
+1. **手柄专项验收**：键盘版已随 v2-m6 稳定，接下来验一遍单人与 2v2/4v4 的手柄操作、选人导航与键位提示。
+2. **提前拉进来的两块 2.0 内容**：多地图地形 / 天气（草原灌木、雪地冰面）与局内轻量词条抽卡，按 12.19–12.21 推进。
+3. **1.0 打包与发布**：桌面离线 zip 从 v2-m3 升级、双站同步、最终美术质感收口。
 
 ## 长期目标（12.26 之后）{#long-term}
 

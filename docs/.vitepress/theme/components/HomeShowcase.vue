@@ -81,21 +81,21 @@ const progressBars = [
   },
   {
     name: '核心棒球规则（投打守 / 封杀触杀 / Walk-off）',
-    pct: 90,
+    pct: 93,
     tone: 'pine',
-    note: '主流程已上线并随 v2-m5 发布；垒间夹杀与 9 局端到端闭环已在本地整合分支完成，待实机验收。'
+    note: '随 v2-m6 发布：垒间夹杀、9 局闭环、延长赛与内野高飞必死球全部上线。'
   },
   {
     name: '赛前三步流程（设备连接 / 选人排阵 / 棒次）',
-    pct: 88,
+    pct: 92,
     tone: 'pine',
-    note: '功能闭环完整；选人菜单已重构为 Squad Strike 同队同步落点，待实机验收。'
+    note: 'Squad Strike 同队同步自由落点已随 v2-m6 上线；剩余为零散操作细节打磨。'
   },
   {
     name: '发布与分发（Web / 桌面离线包 / 国内镜像）',
-    pct: 78,
+    pct: 82,
     tone: 'pine',
-    note: 'GitHub Pages 与国内 2C2G 镜像均已同步到 v2-m5；桌面离线 zip 仍为 v2-m3，待 1.0 统一打包。'
+    note: 'GitHub Pages 与国内 2C2G 镜像均已同步到 v2-m6；桌面离线 zip 仍为 v2-m3，待 1.0 统一打包。'
   },
   {
     name: '本地多人（2v2 保底，4v4 拉伸目标）',
@@ -105,15 +105,15 @@ const progressBars = [
   },
   {
     name: '打击手感与视听（挥棒轨迹 / 镜头 / 音效 / BGM）',
-    pct: 70,
+    pct: 80,
     tone: 'gold',
-    note: 'BGM、顿帧、粒子与 Wave 1 四项已随 v2-m5 发布；挥棒动画全轴翻正、低平一弹/二弹传球与高光慢动作在本地整合分支待验收。'
+    note: '随 v2-m6 上线：3D 球棒按瞄准点解析穿点、电子好球带升级、外野低平一弹/二弹传球、高光慢动作；剩余为微调与美术打磨。'
   },
   {
     name: '菜单与 UI 视觉重构打磨',
-    pct: 55,
+    pct: 75,
     tone: 'terra',
-    note: 'Squad Strike 选人菜单与 3D 开屏实战背景已完成，等实机验收；剩余为局内 HUD 与结算页细化。'
+    note: 'Squad Strike 选人、3D 开屏实战背景与局内 HUD 极简瘦身已随 v2-m6 上线；剩余为结算页与美术质感收口。'
   }
 ]
 
@@ -458,37 +458,37 @@ const decisions = [
               <div class="ab-track-item">
                 <div>
                   <div class="ab-track-status"><span class="ab-status-dot" /><span>稳定基线标签</span></div>
-                  <div class="ab-track-code">main · v2-m5</div>
+                  <div class="ab-track-code">main · v2-m6</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">十动物 + 多人 + 视听 + 规则补强</div>
-                  <p class="ab-track-desc">10 动物九守位、Rules V2 跑者状态机、三步赛前流程与 5×5 九宫格、视听打击感、延长赛/内野高飞/牛棚换投/Box Score，全部合入主线并留档。</p>
+                  <div class="ab-track-label">全线收口 · v2-m6 整体存档</div>
+                  <p class="ab-track-desc">10 动物九守位、Rules V2、三步赛前、5×5 九宫格、视听打击感、规则补强，以及 Wave 1 / 1.5 / 2.5 / 3 / 3.5 全部入主线。</p>
                 </div>
-                <div class="ab-track-tests">40 套件 + 12 帧冒烟，3,704/3,704 通过</div>
+                <div class="ab-track-tests">50 套件 + 12 帧冒烟，4,845/4,845 通过</div>
               </div>
 
               <div class="ab-track-item is-live">
                 <div>
                   <div class="ab-track-status"><span class="ab-status-dot gold" /><span>当前线上 Web 预览</span></div>
-                  <div class="ab-track-code">Web · v2-m5</div>
+                  <div class="ab-track-code">Web · v2-m6</div>
                 </div>
                 <div>
                   <div class="ab-track-label">与主分支同步的公开预览</div>
-                  <p class="ab-track-desc">GitHub Pages 与国内 2C2G HTTP 镜像均已更新到 v2-m5，打开即玩；桌面离线 zip 仍为 v2-m3。</p>
+                  <p class="ab-track-desc">GitHub Pages 与国内 2C2G HTTP 镜像均已更新到 v2-m6，打开即玩：Squad Strike 选人、开屏 3D 实战、3D 球棒打击、垒间夹杀与 9 局。</p>
                 </div>
-                <div class="ab-track-tests">3,704 项全绿 · 公开可玩</div>
+                <div class="ab-track-tests">4,845 项全绿 · 公开可玩</div>
               </div>
 
               <div class="ab-track-item is-local">
                 <div>
-                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · 待实机验收</span></div>
-                  <div class="ab-track-code">feat/w2-local-preview</div>
+                  <div class="ab-track-status"><span class="ab-status-dot" /><span>桌面离线包 · 待统一打包</span></div>
+                  <div class="ab-track-code">zip · v2-m3</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">Wave 2.5 + Wave 3 整包</div>
-                  <p class="ab-track-desc">Squad Strike 选人重构、开屏 3D 实战背景、挥棒动画与低平传球、局内键位图、垒间夹杀与 9 局闭环、高光慢动作演出。</p>
+                  <div class="ab-track-label">下载包落后两个里程碑</div>
+                  <p class="ab-track-desc">macOS / Web 离线 zip 仍是 v2-m3，等 1.0 收口时统一打包成新版本；线上 Web 预览已是最新。</p>
                 </div>
-                <div class="ab-track-tests">48 套件 + 12 帧冒烟，4,553/4,553 通过</div>
+                <div class="ab-track-tests">待 1.0 统一打包</div>
               </div>
             </div>
           </div>
