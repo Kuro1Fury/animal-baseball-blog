@@ -50,7 +50,7 @@ export default defineConfig({
           { text: 'Godot 基础笔记', link: '/godot-basics/scene-and-node' }
         ]
       },
-      { text: '在线试玩', link: 'http://8.155.146.140:8080/' }
+      { text: '在线试玩', link: 'https://kuro1fury.github.io/animal-baseball-v2-preview/' }
     ],
     sidebar: {
       '/project/': [

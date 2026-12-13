@@ -13,7 +13,7 @@
   </div>
   <div class="aba-card">
     <h4>Web · v2-m6（线上公开预览）</h4>
-    <p>GitHub Pages 与 <a href="http://8.155.146.140:8080/" target="_blank" rel="noopener">国内 2C2G 镜像</a> 均已同步到 v2-m6，打开即玩：Squad Strike 选人、开屏 3D 实战、3D 球棒打击、5×5 九宫格、垒间夹杀与 9 局。<strong>4,845 项全绿</strong>。</p>
+    <p>公开预览已同步 v2-m6，打开即玩：Squad Strike 选人、开屏 3D 实战、3D 球棒打击、5×5 九宫格、垒间夹杀与 9 局。<strong>4,845 项全绿</strong>。试玩必须走 HTTPS：<a href="https://kuro1fury.github.io/animal-baseball-v2-preview/" target="_blank" rel="noopener">GitHub Pages 入口</a>；国内 2C2G 镜像目前只提供博客与下载。</p>
   </div>
   <div class="aba-card">
     <h4>桌面离线包 · v2-m3（待统一打包）</h4>
@@ -44,7 +44,7 @@
 <div class="aba-progress">
   <div class="aba-progress-head"><span>发布与分发：Web、桌面包、国内镜像</span><b>82%</b></div>
   <div class="aba-bar"><i style="width:82%"></i></div>
-  <div class="aba-progress-note">双站 Web 已同步 v2-m6，国内镜像（<code>http://8.155.146.140:8080/</code>）可用；桌面离线 zip 仍为 v2-m3，待 1.0 统一打包；大文件走 CDN 待评估。</div>
+  <div class="aba-progress-note">Web 试玩走 GitHub Pages（HTTPS，Godot 需要安全上下文）；国内镜像（<code>http://8.155.146.140:8080/</code>）目前提供博客与下载，试玩需等域名配好 HTTPS；桌面离线 zip 仍为 v2-m3。</div>
 </div>
 
 <div class="aba-progress">

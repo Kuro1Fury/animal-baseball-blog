@@ -58,7 +58,7 @@ const plates = {
 }
 
 const links = {
-  mirrorPlay: 'http://8.155.146.140:8080/',
+  play: 'https://kuro1fury.github.io/animal-baseball-v2-preview/',
   mirrorDownloads: 'http://8.155.146.140:8080/downloads/',
   ghPlay: 'https://kuro1fury.github.io/animal-baseball-v2-preview/',
   ghVideo: 'https://kuro1fury.github.io/animal-baseball-v2-preview/preview.html',
@@ -188,12 +188,12 @@ const decisions = [
           </p>
 
           <div class="ab-hero-actions">
-            <a class="ab-btn-primary" :href="links.mirrorPlay" target="_blank" rel="noopener">
+            <a class="ab-btn-primary" :href="links.play" target="_blank" rel="noopener">
               <span>在线试玩</span>
-              <span class="ab-btn-sub">HTTP 国内镜像</span>
+              <span class="ab-btn-sub">HTTPS · 浏览器直接开玩</span>
             </a>
-            <a class="ab-btn-secondary" :href="links.ghPlay" target="_blank" rel="noopener">
-              <span>GitHub Pages 原版</span>
+            <a class="ab-btn-secondary" :href="links.ghRelease" target="_blank" rel="noopener">
+              <span>下载离线包（v2-m3）</span>
             </a>
             <a class="ab-btn-link" :href="links.manual">
               <span>玩家手册</span>
@@ -578,9 +578,9 @@ const decisions = [
           <div>
             <div class="ab-footer-heading">Play Now · 在线试玩</div>
             <ul class="ab-footer-links">
-              <li><a :href="links.mirrorPlay" target="_blank" rel="noopener">HTTP 国内镜像（推荐直连）</a></li>
-              <li><a :href="links.ghPlay" target="_blank" rel="noopener">GitHub Pages 原版预览</a></li>
+              <li><a :href="links.play" target="_blank" rel="noopener">在线试玩（HTTPS · GitHub Pages）</a></li>
               <li><a :href="links.ghVideo" target="_blank" rel="noopener">实机流程演示视频</a></li>
+              <li><span style="opacity:.66">国内镜像的试玩需 HTTPS 域名，配置后启用；当前镜像仅提供博客与下载。</span></li>
             </ul>
           </div>
 
