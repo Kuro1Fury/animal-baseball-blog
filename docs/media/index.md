@@ -8,6 +8,16 @@
 - 线上可玩版本见 [在线试玩](https://kuro1fury.github.io/animal-baseball-v2-preview/)。
 :::
 
+## Wave 8.5（2026-12-15 · 本地整合）
+
+![1B / 3B 对称内野站位](/images/v2/81_w85_infield.png)
+
+*1B / 3B 初始站位修正后的对称红土扇形。*
+
+![半局结算大横幅](/images/v2/82_w85_side_retired.png)
+
+*「三出局，攻守交换」居中大横幅。*
+
 ## Step 1 视觉设计稿 · 待拍板（2026-12-15）
 
 > 视觉交互设计稿，未改游戏仓代码；待拍板后启动 Step 2 过渡动画层与 Step 3 实装。

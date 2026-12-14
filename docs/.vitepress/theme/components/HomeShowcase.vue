@@ -511,14 +511,14 @@ const decisions = [
 
               <div class="ab-track-item is-local">
                 <div>
-                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>Wave 8 已复测通过并留档</span></div>
-                  <div class="ab-track-code">archive/w8-playtest-20261215 · 9251595</div>
+                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · Wave 8.5 待验收</span></div>
+                  <div class="ab-track-code">feat/w4-local-preview · 952d09d</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">下一阶段 · 经典模式 + GGST 教学关</div>
-                  <p class="ab-track-desc">Wave 8（10 项实机反馈）已复测通过并留档；下一阶段做经典模式 ZL/ZR 四阶段与 GGST / 街霸 6 风格单人教学关，Step 1 视觉稿进行中。</p>
+                  <div class="ab-track-label">Wave 8.5 · 6 项实机修复 + Step 1 视觉稿待审</div>
+                  <p class="ab-track-desc">在 Wave 8 留档之上合入半局结算大横幅、技能键 ZR→X、跑垒按键即停、漏接 AI 补位、老鹰 CF 防撞墙与 1B/3B 站位修正；经典模式 Step 1 视觉交互稿待拍板。</p>
                 </div>
-                <div class="ab-track-tests">74 套件 + 12 帧冒烟，106,314 断言通过</div>
+                <div class="ab-track-tests">75 套件 + 12 帧冒烟，106,365 断言通过</div>
               </div>
             </div>
           </div>
