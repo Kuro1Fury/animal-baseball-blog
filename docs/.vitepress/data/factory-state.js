@@ -1,20 +1,20 @@
 // Live state for the /factory/ 研发车间看板.
 // Update this file when the blog is synced (metrics, station tasks, queue, done cards).
 export const factoryState = {
-  updatedAt: '2026-12-14 18:20',
+  updatedAt: '2026-12-14 20:40',
   day: '2026.12.14　周一',
   live: true,
   metrics: [
     { label: '在岗', value: '0/7', unit: '' },
-    { label: '今日过审', value: '12', unit: '' },
-    { label: '拦下 P1', value: '9', unit: '' },
-    { label: '断言', value: '102,448', unit: '✓' },
+    { label: '今日过审', value: '15', unit: '' },
+    { label: '拦下 P1', value: '10', unit: '' },
+    { label: '断言', value: '105,482', unit: '✓' },
     { label: '距 1.0', value: '12', unit: '天' }
   ],
   // Index order matches the canvas station locations in factory-scene.js.
   stations: [
-    { id: 0, name: 'Gin', model: 'GPT 6.2 Astra', task: 'Wave 6.5-A 已过审合流 · 待命', bubble: '6.5-A 已过审 ✓', state: 'idle' },
-    { id: 1, name: 'Sol', model: 'GPT 6.1 Sol', task: 'Wave 6.5-B 已过审合流 · 待命', bubble: '6.5-B 已过审 ✓', state: 'idle' },
+    { id: 0, name: 'Gin', model: 'GPT 6.2 Astra', task: 'Wave 7 已过审合流 · 待命', bubble: 'Wave 7 已过审 ✓', state: 'idle' },
+    { id: 1, name: 'Sol', model: 'GPT 6.1 Sol', task: 'Wave 6.6 已过审合流 · 待命', bubble: '6.6 已过审 ✓', state: 'idle' },
     { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客与看板同步完成', bubble: '看板已更新', state: 'idle' },
     { id: 3, name: 'Hoshi', model: 'Gemini Neon', task: '待命监工 · 静候厂长验收', bubble: '待命监工', state: 'dispatch' },
     { id: 4, name: '质检台', model: '红蓝互审', task: '跨模型复核（已全过）', bubble: '', state: 'review' },
@@ -22,14 +22,14 @@ export const factoryState = {
     { id: 6, name: 'Subaru', model: 'Gemini Carbon', task: '💤 省额度待命', bubble: '💤', state: 'rest' }
   ],
   work: [
-    { id: 0, name: 'Gin', model: 'GPT 6.2 Astra', task: '6.5-A 已过审 · 待命', progress: 100 },
-    { id: 1, name: 'Sol', model: 'GPT 6.1 Sol', task: '6.5-B 已过审 · 待命', progress: 100 },
+    { id: 0, name: 'Gin', model: 'GPT 6.2 Astra', task: 'Wave 7 已过审 · 待命', progress: 100 },
+    { id: 1, name: 'Sol', model: 'GPT 6.1 Sol', task: 'Wave 6.6 已过审 · 待命', progress: 100 },
     { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客与看板同步', progress: 100 }
   ],
   decision: {
     title: '🔔 待 Kuro 拍板',
-    text: '今晚 20:00 试玩',
-    code: '80acb71'
+    text: '今晚试玩',
+    code: '4b0fc1f'
   },
   queue: [
     { no: '01', text: '经典分段投球与子弹时间' },
@@ -41,6 +41,7 @@ export const factoryState = {
     { wave: '4.6', title: '冰雪解耦与独立场地页' },
     { wave: '5', title: '主机界面、音效与热插拔' },
     { wave: '6', title: '动作精修与打包预演' },
-    { wave: '6.5', title: '球场生机与 AI 博弈' }
+    { wave: '6.5', title: '球场生机与 AI 博弈' },
+    { wave: '7', title: '四池选人与教练棒教学关' }
   ]
 }

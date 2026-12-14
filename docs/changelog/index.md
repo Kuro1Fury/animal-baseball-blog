@@ -4,6 +4,39 @@
 
 状态标记：<span class="aba-pill done">已发布</span> 线上可玩 / <span class="aba-pill doing">本地整合</span> 已合流但未对外 / <span class="aba-pill todo">排期中</span> 独立分支或待开始 / <span class="aba-pill">基础设施</span> 非玩法改动。
 
+## 2026-12-14（夜间）
+
+<span class="aba-pill doing">本地整合</span> **Wave 6.6 + Wave 7 收口**（`feat/w4-local-preview` @ `4b0fc1f`，12 帧冒烟 + **69/69 套件 / 105,482 断言**全绿，字库 1,399 码点 0 缺字，待实机验收）
+
+- **Wave 6.6-A · 浮层 UI 统一**：局内 5 块浮层（暂停/换投/键位/记分条/Box Score）统一成 v2 主机风
+- **Wave 6.6-B · 仓库清理**：清理 44 个旧 worktree，释放 1.06 GiB
+- **Wave 7-A · 选人与守备数值**：四池分组选人，`[V/R3]` 一键切换守备数值，每个席位可选现代/经典模式
+- **Wave 7-B · 教练棒教学关**：多人群像教学关 5 个课题；经典模式原子高阶动作初版与三档局部倍速
+
+![浮层 UI 统一：键位图](/images/v2/63_w66_controls.png)
+
+*Wave 6.6 把局内键位图、换投、暂停等浮层统一为 v2 主机风。*
+
+![浮层 UI 统一：Box Score](/images/v2/64_w66_box_score.png)
+
+*赛后 Box Score 同步采用统一浮层风格。*
+
+![四池分组选人](/images/v2/65_w7_roster_4pools.png)
+
+*Wave 7 的四池分组选人界面。*
+
+![四池选人 · 守备数值切换](/images/v2/66_w7_roster_stats.png)
+
+*每个席位可一键切换守备数值，并选择现代/经典操作模式。*
+
+![教练棒教学关 · 投球示范](/images/v2/67_w7_tutorial_pitch.png)
+
+*教练棒多人群像教学关：投球示范课题。*
+
+![教练棒教学关 · 守备试炼](/images/v2/68_w7_tutorial_field.png)
+
+*教学关的守备试炼画面。*
+
 ## 2026-12-14（傍晚）
 
 <span class="aba-pill doing">本地整合</span> **Wave 6.5 收口**（`feat/w4-local-preview` @ `80acb71`，12 帧冒烟 + **67/67 套件 / 102,448 断言**全绿，字库 0 缺字，待实机验收）

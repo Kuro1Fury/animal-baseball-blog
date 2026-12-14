@@ -8,6 +8,32 @@
 - 线上可玩版本见 [在线试玩](https://kuro1fury.github.io/animal-baseball-v2-preview/)。
 :::
 
+## Wave 6.6 + Wave 7（2026-12-14 · 本地整合）
+
+![浮层 UI 统一：键位图](/images/v2/63_w66_controls.png)
+
+*Wave 6.6：局内浮层（键位图/换投/暂停/记分条/Box Score）统一 v2 主机风。*
+
+![浮层 UI 统一：Box Score](/images/v2/64_w66_box_score.png)
+
+*统一后的赛后 Box Score。*
+
+![四池分组选人](/images/v2/65_w7_roster_4pools.png)
+
+*Wave 7：四池分组选人界面。*
+
+![四池选人 · 守备数值切换](/images/v2/66_w7_roster_stats.png)
+
+*每个席位可一键切换守备数值与现代/经典模式。*
+
+![教练棒教学关 · 投球示范](/images/v2/67_w7_tutorial_pitch.png)
+
+*教练棒多人群像教学关：投球示范课题。*
+
+![教练棒教学关 · 守备试炼](/images/v2/68_w7_tutorial_field.png)
+
+*教学关的守备试炼。*
+
 ## Wave 6（2026-12-14 · 本地整合）
 
 <MediaVideo src="/media/w6-anim-tour.mp4" poster="/images/v2/62_w6_homerun.png" caption="Wave 6 动作片段（8 秒）：投手四段投球 → Perfect 击球 → 本垒打庆祝" />

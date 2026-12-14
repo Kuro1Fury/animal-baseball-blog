@@ -16,8 +16,8 @@
     <p>公开预览已同步 v2-m6，打开即玩：Squad Strike 选人、开屏 3D 实战、3D 球棒打击、5×5 九宫格、垒间夹杀与 9 局。<strong>4,845 项全绿</strong>。试玩必须走 HTTPS：<a href="https://kuro1fury.github.io/animal-baseball-v2-preview/" target="_blank" rel="noopener">GitHub Pages 入口</a>；国内 2C2G 镜像目前只提供博客与下载。</p>
   </div>
   <div class="aba-card">
-    <h4>本地整合 · Wave 6.5（待实机验收）</h4>
-    <p>在 Wave 6 动作精修与打包预演之上，再补上 390 名看台观众的动态欢呼、7 面随风旗帜，以及单人 AI 的智能配球 / 跑垒判断 / 死球自动换投。<strong>67 套件 + 12 帧冒烟，102,448/102,448 断言通过，字库 0 缺字</strong>；分支 <code>feat/w4-local-preview</code> @ <code>80acb71</code>。</p>
+    <h4>本地整合 · Wave 7（待实机验收）</h4>
+    <p>在 Wave 6.5 之上再合入局内 5 块浮层 UI 统一 v2 主机风、四池分组选人与 <code>[V/R3]</code> 一键守备数值切换、每席位现代/经典开关，以及教练棒多人群像教学关 5 课题与经典模式原子高阶动作初版。<strong>69/69 套件 + 12 帧冒烟，105,482/105,482 断言通过，字库 1,399 码点 0 缺字</strong>；分支 <code>feat/w4-local-preview</code> @ <code>4b0fc1f</code>。</p>
   </div>
   <div class="aba-card">
     <h4>桌面离线包 · v2-m3（待统一打包）</h4>
@@ -70,9 +70,9 @@
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>1.0 整体完成度</span><b>约 95%</b></div>
-  <div class="aba-bar"><i style="width:95%"></i></div>
-  <div class="aba-progress-note">本地整合版已到 Wave 6.5（102,448 断言全绿、打包预演通过），验收通过即合 main 打 v2-m7；剩下真机手柄验收与正式发布。</div>
+  <div class="aba-progress-head"><span>1.0 整体完成度</span><b>约 96%</b></div>
+  <div class="aba-bar"><i style="width:96%"></i></div>
+  <div class="aba-progress-note">本地整合版已到 Wave 7（105,482 断言全绿、打包预演通过），验收通过即合 main 打 v2-m7；剩下真机手柄验收与正式发布。</div>
 </div>
 
 ## 里程碑状态 {#milestones}
@@ -102,12 +102,14 @@
 | Wave 6-Polish · P2 修补与打包预演 | 🧪 本地整合（待验收） | 投手丘 320 seeds × 144 采样零隐形冰、冰雪层贴地微调、选人页牛棚角标避让；本地打包预演 Web 38.88 MiB / macOS 通用 ZIP 62.39 MiB |
 | Wave 6.5-A · 球场生机与观众欢呼 | 🧪 本地整合（待验收） | 390 名看台观众随得分/本垒打动态欢呼，7 面天气联动旗帜；Metal P95 9.45ms / WebGL 58.7 FPS |
 | Wave 6.5-B · 单人 AI 博弈与节奏 | 🧪 本地整合（待验收） | AI 投手按球数与打者身高配球、AI 跑垒按 ETA 与风险判断冲停、死球自动合法牛棚换投 |
+| Wave 6.6 · 浮层 UI 统一与仓库清理 | 🧪 本地整合（待验收） | 局内 5 块浮层 UI（暂停/换投/键位/记分条/Box Score）统一 v2 主机风；清理 44 个旧 worktree 释放 1.06 GiB |
+| Wave 7 · 四池选人与教练棒教学关 | 🧪 本地整合（待验收） | 四池分组选人 + `[V/R3]` 一键守备数值切换 + 每席位现代/经典开关；教练棒多人群像教学关 5 课题；经典模式原子高阶动作初版与三档局部倍速 |
 | 手柄专项验收 | ⏳ 待做 | 键盘版实机验收稳定后再做 |
 | 1.0 发布 | 🎯 2026-12-26 | Web + 桌面包 + 国内镜像统一发布 |
 
 ## 短期目标（接下来几天）{#short-term}
 
-1. **验收 Wave 6.5**：3D 动作精修、球场生机、AI 博弈与打包预演——通过后合 `main` 打 `v2-m7` 并刷新双站 Web。
+1. **验收 Wave 7**：四池选人、教练棒教学关、经典模式动作初版与整套浮层 UI——通过后合 `main` 打 `v2-m7` 并刷新双站 Web。
 2. **真机手柄验收**：自动化压测已过，仍需插上手柄实机跑 2v2/4v4 一遍。
 3. **1.0 正式发布**：用预演过的打包管线出正式 Web 与 macOS 包，替换当前的 v2-m3 离线包。
 

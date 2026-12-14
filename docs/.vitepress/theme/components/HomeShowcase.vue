@@ -458,7 +458,7 @@ const decisions = [
           <div class="ab-bento-card ab-bento-hero-metric">
             <div>
               <div class="ab-metric-kicker">1.0 MILESTONE OVERVIEW</div>
-              <div class="ab-metric-big">95<small>%</small></div>
+              <div class="ab-metric-big">96<small>%</small></div>
               <p class="ab-metric-sub">v2-m6 已是可玩稳定基线；本地整合正在跑多地图/天气与 14 只动物，之后是手柄验收与 1.0 打包。</p>
             </div>
             <div class="ab-metric-date-pill">
@@ -504,13 +504,13 @@ const decisions = [
               <div class="ab-track-item is-local">
                 <div>
                   <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · 待实机验收</span></div>
-                  <div class="ab-track-code">feat/w4-local-preview · 80acb71</div>
+                  <div class="ab-track-code">feat/w4-local-preview · 4b0fc1f</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">Wave 6.5 · 球场生机 + AI 博弈</div>
-                  <p class="ab-track-desc">390 名观众动态欢呼、7 面天气联动旗帜；单人 AI 智能配球、跑垒 ETA 判断与死球自动换投；承 Wave 6 动作精修与打包预演。</p>
+                  <div class="ab-track-label">Wave 7 · 四池选人 + 教练棒教学关</div>
+                  <p class="ab-track-desc">四池分组选人、`[V/R3]` 一键守备数值与每席位现代/经典开关；教练棒多人群像教学关 5 课题、经典模式动作初版与三档局部倍速。</p>
                 </div>
-                <div class="ab-track-tests">67 套件 + 12 帧冒烟，102,448 断言通过</div>
+                <div class="ab-track-tests">69 套件 + 12 帧冒烟，105,482 断言通过</div>
               </div>
             </div>
           </div>

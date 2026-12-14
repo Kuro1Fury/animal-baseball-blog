@@ -319,10 +319,10 @@ onBeforeUnmount(() => {
 .fb-queue i { font-family: Menlo, monospace; color: #89917c; font-size: 12px; margin-right: 9px; font-style: normal; }
 
 .fb-done { padding-bottom: 10px; }
-.fb-timeline { display: flex; gap: 12px; padding: 8px 11px; }
+.fb-timeline { display: flex; flex-wrap: wrap; gap: 12px; padding: 8px 11px; }
 .fb-ticket {
   position: relative;
-  flex: 1 1 0;
+  flex: 1 1 210px;
   min-width: 0;
   padding: 10px 14px;
   background: #efe9d4;
