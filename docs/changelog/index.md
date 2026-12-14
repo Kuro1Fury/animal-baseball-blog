@@ -4,6 +4,28 @@
 
 状态标记：<span class="aba-pill done">已发布</span> 线上可玩 / <span class="aba-pill doing">本地整合</span> 已合流但未对外 / <span class="aba-pill todo">排期中</span> 独立分支或待开始 / <span class="aba-pill">基础设施</span> 非玩法改动。
 
+## 2026-12-15（凌晨）· Step 1 视觉交互稿出炉（待拍板）
+
+<span class="aba-pill todo">待拍板</span> **经典模式 + GGST / 街霸 6 风格单人教学关：Step 1 视觉交互设计稿**
+
+> 说明：以下 4 张是**视觉交互设计稿**，还没有改游戏仓代码；等 Kuro 拍板后再启动 Step 2 共用过渡动画层与 Step 3 实装。同时 Wave 8.5（6 项实机修复）正在由 Codex `gpt-6.3-astra` 夜间推进中。
+
+![Step 1 · 单人 6 课列表](/images/v2/77_step1_lesson_list.png)
+
+*GGST / 街霸 6 风格的单人 6 课列表：打勾进度与按键流。*
+
+![Step 1 · 投球试炼](/images/v2/78_step1_trial_pitch.png)
+
+*投球试炼：红绿灯 + 3 次 Trial + 实时虚拟手柄输入历史 + 红黄绿时机计量表 + 左摇杆自由瞄准。*
+
+![Step 1 · 强袭球扑接 QTE 与子弹时间](/images/v2/79_step1_fielding_qte.png)
+
+*守备：强袭球限时扑接 QTE、四向接球 X/Y/A/B、子弹时间缩放锁定环、3 秒倒数弧与 ZL 传球计量表。*
+
+![Step 1 · 单课结算与角落 HUD](/images/v2/80_step1_clear_hud.png)
+
+*单课 3/3 CLEAR 结算，以及正式局的高质感角落 HUD 与居中攻守交换横幅。*
+
 ## 2026-12-15（凌晨）· 版本留档与下一阶段定稿
 
 <span class="aba-pill done">已留档</span> **`9251595` 实机复测通过并存档**——Kuro 复测 Wave 8 总体通过，确认先留档再往下做：本地附注标签 + 归档分支 **`archive/w8-playtest-20261215`**（`feat/w4-local-preview` @ `9251595`，12 帧冒烟 + **74/74 套件 / 106,314 断言**全绿，字库 1,398 码点 0 缺字）。`main` 与线上 Web 预览仍为 `v2-m6`（`c443344`）。

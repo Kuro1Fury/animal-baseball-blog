@@ -3,7 +3,7 @@
 // 拉取失败或 404 时静默回退到这里的静态数据，零报错。
 // 每次博客同步更新时维护这里的基线（metrics、工位任务、排产、过审卡片）。
 export const factoryState = {
-  updatedAt: '2026-12-15 03:10',
+  updatedAt: '2026-12-15 04:40',
   day: '2026.12.14　周一',
   live: true,
   metrics: [
@@ -11,11 +11,11 @@ export const factoryState = {
     { label: '断言', value: '106,314', unit: '✓' },
     { label: '动物', value: '14', unit: '只' },
     { label: '版本', value: '9251595', unit: '' },
-    { label: '状态', value: '设计稿中', unit: '' }
+    { label: '状态', value: '审图待拍板', unit: '' }
   ],
   // Index order matches the canvas station locations in factory-scene.js.
   stations: [
-    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Item 102 Step 1 · GGST 教学关与经典计量表/子弹时间/HUD 视觉交互稿', bubble: '画教学关稿', state: 'working' },
+    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 8.5 实机修复 6 项 + 角落 HUD（夜间推进）', bubble: '修 8.5 待办', state: 'working' },
     { id: 1, name: 'Sol', model: 'GPT 6.1 Sol', task: '待命', bubble: '待命中', state: 'idle' },
     { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客与看板同步完成', bubble: '看板已更新', state: 'idle' },
     { id: 3, name: 'Hoshi', model: 'Gemini Neon', task: '统筹下一阶段 · 留档已落盘', bubble: '留档已落盘 ✓', state: 'dispatch' },
@@ -24,7 +24,7 @@ export const factoryState = {
     { id: 6, name: 'Subaru', model: 'Gemini Carbon', task: '💤 省额度待命', bubble: '💤', state: 'rest' }
   ],
   work: [
-    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Item 102 Step 1 视觉交互稿', progress: 35 },
+    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 8.5 修复 6 项 + HUD', progress: 20 },
     { id: 1, name: 'Sol', model: 'GPT 6.1 Sol', task: '待命 · 等审图后开工', progress: 0 },
     { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客与看板同步', progress: 100 }
   ],

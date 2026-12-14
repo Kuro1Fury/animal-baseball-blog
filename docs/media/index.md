@@ -8,6 +8,26 @@
 - 线上可玩版本见 [在线试玩](https://kuro1fury.github.io/animal-baseball-v2-preview/)。
 :::
 
+## Step 1 视觉设计稿 · 待拍板（2026-12-15）
+
+> 视觉交互设计稿，未改游戏仓代码；待拍板后启动 Step 2 过渡动画层与 Step 3 实装。
+
+![Step 1 · 单人 6 课列表](/images/v2/77_step1_lesson_list.png)
+
+*GGST / 街霸 6 风格单人 6 课列表 + 打勾进度 + 按键流。*
+
+![Step 1 · 投球试炼](/images/v2/78_step1_trial_pitch.png)
+
+*投球试炼：红绿灯 + 3 次 Trial + 虚拟手柄输入历史 + 时机计量表 + 左摇杆自由瞄准。*
+
+![Step 1 · 强袭球扑接 QTE](/images/v2/79_step1_fielding_qte.png)
+
+*强袭球限时扑接 QTE + 四向接球 X/Y/A/B + 子弹时间锁定环 + 3 秒倒数弧 + ZL 传球计量表。*
+
+![Step 1 · 单课结算与角落 HUD](/images/v2/80_step1_clear_hud.png)
+
+*单课 3/3 CLEAR 结算 + 正式局高质感角落 HUD 与攻守交换横幅。*
+
 ## Wave 8（2026-12-15 · 本地整合）
 
 ![棒次界面防超屏](/images/v2/73_w8_lineup.png)
