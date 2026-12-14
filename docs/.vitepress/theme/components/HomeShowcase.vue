@@ -133,10 +133,18 @@ const progressBars = [
 
 const decisions = [
   {
+    date: '2026.12.15',
+    datetime: '2026-12-15',
+    badge: '经典模式定稿',
+    latest: true,
+    title: '教学关推翻重做，经典模式统一 ZL 蓄力 / ZR 出手',
+    body: '教学关按 GGST 与街霸 6 的路子重做：课程打勾、运镜示范加按键流、红绿灯 3 次 Trial 通关；经典模式四阶段统一 ZL 准备蓄力、ZR 出手挥棒传球，手柄投球用左摇杆自由位置（键盘仍用 5×5）。零失误显著强于现代模式，过渡动画全量反哺现代模式；这轮打磨完成前不推进抽卡与装备。'
+  },
+  {
     date: '2026.12.14',
     datetime: '2026-12-14',
     badge: '节奏与场地',
-    latest: true,
+    latest: false,
     title: '博客每天更新，线上预览只随大功能节点刷新',
     body: '预览不再跟着每次提交变动，只有大功能完成、实机验收通过才换新版；博客则每天同步进展，让白天只能看文字与截图的人跟得上节奏。同一天还定下“冰归场地、雪归天气”：冰川自带随机冰面，下雪可叠加在任何场地并随半局越下越大。'
   },
@@ -503,12 +511,12 @@ const decisions = [
 
               <div class="ab-track-item is-local">
                 <div>
-                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · 待实机验收</span></div>
-                  <div class="ab-track-code">feat/w4-local-preview · 9251595</div>
+                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>Wave 8 已复测通过并留档</span></div>
+                  <div class="ab-track-code">archive/w8-playtest-20261215 · 9251595</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">Wave 8 · 10 项实机反馈全量闭环</div>
-                  <p class="ab-track-desc">选人按住 A 抓起筹码、冰面物理重做、恢复垒间夹杀并修中继不停球、局内 HUD 极简角落收纳。</p>
+                  <div class="ab-track-label">下一阶段 · 经典模式 + GGST 教学关</div>
+                  <p class="ab-track-desc">Wave 8（10 项实机反馈）已复测通过并留档；下一阶段做经典模式 ZL/ZR 四阶段与 GGST / 街霸 6 风格单人教学关，Step 1 视觉稿进行中。</p>
                 </div>
                 <div class="ab-track-tests">74 套件 + 12 帧冒烟，106,314 断言通过</div>
               </div>
@@ -519,7 +527,7 @@ const decisions = [
           <div class="ab-bento-card ab-bento-bars">
             <div class="ab-bento-card-head">
               <h3 class="ab-bento-card-title">1.0 核心维度完成度拆解</h3>
-              <span class="ab-bento-card-hint">7 CORE DIMENSIONS · AS OF 2026.12.14</span>
+              <span class="ab-bento-card-hint">7 CORE DIMENSIONS · AS OF 2026.12.15</span>
             </div>
 
             <div class="ab-progress-matrix">
