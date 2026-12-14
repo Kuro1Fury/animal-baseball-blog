@@ -16,8 +16,8 @@
     <p>公开预览已同步 v2-m6，打开即玩：Squad Strike 选人、开屏 3D 实战、3D 球棒打击、5×5 九宫格、垒间夹杀与 9 局。<strong>4,845 项全绿</strong>。试玩必须走 HTTPS：<a href="https://kuro1fury.github.io/animal-baseball-v2-preview/" target="_blank" rel="noopener">GitHub Pages 入口</a>；国内 2C2G 镜像目前只提供博客与下载。</p>
   </div>
   <div class="aba-card">
-    <h4>本地整合 · Wave 7（待实机验收）</h4>
-    <p>在 Wave 6.5 之上再合入局内 5 块浮层 UI 统一 v2 主机风、四池分组选人与 <code>[V/R3]</code> 一键守备数值切换、每席位现代/经典开关，以及教练棒多人群像教学关 5 课题与经典模式原子高阶动作初版。<strong>69/69 套件 + 12 帧冒烟，105,482/105,482 断言通过，字库 1,399 码点 0 缺字</strong>；分支 <code>feat/w4-local-preview</code> @ <code>4b0fc1f</code>。</p>
+    <h4>本地整合 · Wave 7.5（待实机验收）</h4>
+    <p>在 Wave 7 之上再补上 Nintendo Switch Pro 手柄全面适配与 55 个原创矢量键帽 / Switch 面键图标，全界面按当前活跃设备纯净单键显示。<strong>71/71 套件 + 12 帧冒烟，105,916/105,916 断言通过，字库 1,398 码点 0 缺字</strong>；分支 <code>feat/w4-local-preview</code> @ <code>9c06ca9</code>。</p>
   </div>
   <div class="aba-card">
     <h4>桌面离线包 · v2-m3（待统一打包）</h4>
@@ -70,9 +70,9 @@
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>1.0 整体完成度</span><b>约 96%</b></div>
-  <div class="aba-bar"><i style="width:96%"></i></div>
-  <div class="aba-progress-note">本地整合版已到 Wave 7（105,482 断言全绿、打包预演通过），验收通过即合 main 打 v2-m7；剩下真机手柄验收与正式发布。</div>
+  <div class="aba-progress-head"><span>1.0 整体完成度</span><b>约 97%</b></div>
+  <div class="aba-bar"><i style="width:97%"></i></div>
+  <div class="aba-progress-note">本地整合版已到 Wave 7.5（105,916 断言全绿、Switch Pro 适配完成），验收通过即合 main 打 v2-m7；剩下实机手柄验收与正式发布。</div>
 </div>
 
 ## 里程碑状态 {#milestones}
@@ -104,13 +104,15 @@
 | Wave 6.5-B · 单人 AI 博弈与节奏 | 🧪 本地整合（待验收） | AI 投手按球数与打者身高配球、AI 跑垒按 ETA 与风险判断冲停、死球自动合法牛棚换投 |
 | Wave 6.6 · 浮层 UI 统一与仓库清理 | 🧪 本地整合（待验收） | 局内 5 块浮层 UI（暂停/换投/键位/记分条/Box Score）统一 v2 主机风；清理 44 个旧 worktree 释放 1.06 GiB |
 | Wave 7 · 四池选人与教练棒教学关 | 🧪 本地整合（待验收） | 四池分组选人 + `[V/R3]` 一键守备数值切换 + 每席位现代/经典开关；教练棒多人群像教学关 5 课题；经典模式原子高阶动作初版与三档局部倍速 |
+| Wave 7.5-A · Switch Pro 适配 | 🧪 本地整合（待验收） | A 确认 / B 返回（暂停菜单 1 帧防穿透）/ L·R·ZL·ZR / +/-；兼容 Switch Pro 物理方位与 ZL 数字扳机；教学关实操试练回归正式比赛操作机位 |
+| Wave 7.5-B · 键帽与手柄图标库 | 🧪 本地整合（待验收） | 55 个原创矢量实体键帽 + Switch Pro 4 点方位面键图标；全界面/教学关/暂停/HUD 按当前活跃设备纯净单键显示；修教学关课题 4 试练期 B/Y 冲突与残留 [F5]/[F10] |
 | 手柄专项验收 | ⏳ 待做 | 键盘版实机验收稳定后再做 |
 | 1.0 发布 | 🎯 2026-12-26 | Web + 桌面包 + 国内镜像统一发布 |
 
 ## 短期目标（接下来几天）{#short-term}
 
-1. **验收 Wave 7**：四池选人、教练棒教学关、经典模式动作初版与整套浮层 UI——通过后合 `main` 打 `v2-m7` 并刷新双站 Web。
-2. **真机手柄验收**：自动化压测已过，仍需插上手柄实机跑 2v2/4v4 一遍。
+1. **验收 Wave 7.5**：Switch Pro 适配、实体键帽与图标库、四池选人与教学关——通过后合 `main` 打 `v2-m7` 并刷新双站 Web。
+2. **真机手柄验收**：Switch Pro 适配已落地，仍需插上手柄实机跑一遍教学关与 2v2/4v4。
 3. **1.0 正式发布**：用预演过的打包管线出正式 Web 与 macOS 包，替换当前的 v2-m3 离线包。
 
 ## 长期目标（12.26 之后）{#long-term}

@@ -4,6 +4,29 @@
 
 状态标记：<span class="aba-pill done">已发布</span> 线上可玩 / <span class="aba-pill doing">本地整合</span> 已合流但未对外 / <span class="aba-pill todo">排期中</span> 独立分支或待开始 / <span class="aba-pill">基础设施</span> 非玩法改动。
 
+## 2026-12-14（晚间）
+
+<span class="aba-pill doing">本地整合</span> **Wave 7.5 收口**（`feat/w4-local-preview` @ `9c06ca9`，12 帧冒烟 + **71/71 套件 / 105,916 断言**全绿，字库 1,398 码点 0 缺字，待实机验收）
+
+- **Wave 7.5-A · Switch Pro 全面适配**：A 确认、B 返回（暂停菜单加 1 帧防穿透）、L / R / ZL / ZR 与 +/-；兼容 Switch Pro 物理方位与 ZL 数字扳机；教学关实操试练回归正式比赛操作机位
+- **Wave 7.5-B · 实体键帽与手柄图标库**：产出 55 个原创矢量实体键盘键帽与 Switch Pro 4 点方位面键图标（已登记仓库 `docs/ASSET_CREDITS.md`）；全界面 / 教学关 / 暂停 / HUD 按当前活跃设备纯净单键显示，彻底告别键鼠与手柄混排；同时修掉教学关课题 4 试练期 B/Y 键冲突与暂停 / 训练 HUD 残留
+
+![标题页实体键帽提示](/images/v2/69_w75_title_keyboard.png)
+
+*标题页：键鼠设备下显示实体键帽。*
+
+![场地选择页 Switch Pro 图标](/images/v2/70_w75_stage_switch.png)
+
+*场地选择页：接到 Switch Pro 后自动切为手柄图标。*
+
+![四池选人页 Switch Pro 图标](/images/v2/71_w75_roster_switch.png)
+
+*选人页的 Switch Pro 按键提示。*
+
+![教学关课题 4 · 正式守备机位](/images/v2/72_w75_tutorial_switch.png)
+
+*教学关课题 4 实操试练：回归正式比赛守备机位，并带 3D 悬浮手柄图标。*
+
 ## 2026-12-14（夜间）
 
 <span class="aba-pill doing">本地整合</span> **Wave 6.6 + Wave 7 收口**（`feat/w4-local-preview` @ `4b0fc1f`，12 帧冒烟 + **69/69 套件 / 105,482 断言**全绿，字库 1,399 码点 0 缺字，待实机验收）

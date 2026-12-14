@@ -458,7 +458,7 @@ const decisions = [
           <div class="ab-bento-card ab-bento-hero-metric">
             <div>
               <div class="ab-metric-kicker">1.0 MILESTONE OVERVIEW</div>
-              <div class="ab-metric-big">96<small>%</small></div>
+              <div class="ab-metric-big">97<small>%</small></div>
               <p class="ab-metric-sub">v2-m6 已是可玩稳定基线；本地整合正在跑多地图/天气与 14 只动物，之后是手柄验收与 1.0 打包。</p>
             </div>
             <div class="ab-metric-date-pill">
@@ -504,13 +504,13 @@ const decisions = [
               <div class="ab-track-item is-local">
                 <div>
                   <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · 待实机验收</span></div>
-                  <div class="ab-track-code">feat/w4-local-preview · 4b0fc1f</div>
+                  <div class="ab-track-code">feat/w4-local-preview · 9c06ca9</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">Wave 7 · 四池选人 + 教练棒教学关</div>
-                  <p class="ab-track-desc">四池分组选人、`[V/R3]` 一键守备数值与每席位现代/经典开关；教练棒多人群像教学关 5 课题、经典模式动作初版与三档局部倍速。</p>
+                  <div class="ab-track-label">Wave 7.5 · Switch Pro 适配 + 键帽图标库</div>
+                  <p class="ab-track-desc">Nintendo Switch Pro 全面适配、55 个原创矢量键帽与面键图标，全界面按当前活跃设备纯净单键显示。</p>
                 </div>
-                <div class="ab-track-tests">69 套件 + 12 帧冒烟，105,482 断言通过</div>
+                <div class="ab-track-tests">71 套件 + 12 帧冒烟，105,916 断言通过</div>
               </div>
             </div>
           </div>

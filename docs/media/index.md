@@ -8,6 +8,24 @@
 - 线上可玩版本见 [在线试玩](https://kuro1fury.github.io/animal-baseball-v2-preview/)。
 :::
 
+## Wave 7.5（2026-12-14 · 本地整合）
+
+![标题页实体键帽提示](/images/v2/69_w75_title_keyboard.png)
+
+*标题页：实体键帽提示。*
+
+![场地选择页 Switch Pro 图标](/images/v2/70_w75_stage_switch.png)
+
+*场地选择页：Switch Pro 图标。*
+
+![四池选人页 Switch Pro 图标](/images/v2/71_w75_roster_switch.png)
+
+*四池选人页：Switch Pro 图标。*
+
+![教学关课题 4 实操试练](/images/v2/72_w75_tutorial_switch.png)
+
+*教学关课题 4：正式守备机位 + 3D 悬浮手柄图标。*
+
 ## Wave 6.6 + Wave 7（2026-12-14 · 本地整合）
 
 ![浮层 UI 统一：键位图](/images/v2/63_w66_controls.png)

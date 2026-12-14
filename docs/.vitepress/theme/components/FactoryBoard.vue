@@ -380,10 +380,9 @@ onBeforeUnmount(() => {
 .fb-queue i { font-family: Menlo, monospace; color: #89917c; font-size: 12px; margin-right: 9px; font-style: normal; }
 
 .fb-done { padding-bottom: 10px; }
-.fb-timeline { display: flex; flex-wrap: wrap; gap: 12px; padding: 8px 11px; }
+.fb-timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; padding: 8px 11px; }
 .fb-ticket {
   position: relative;
-  flex: 1 1 210px;
   min-width: 0;
   padding: 10px 14px;
   background: #efe9d4;
@@ -428,7 +427,7 @@ onBeforeUnmount(() => {
   .fb-row { flex-wrap: wrap; gap: 4px; }
   .fb-badge { font-size: 11px; }
   .fb-task { margin-left: 0; width: 100%; font-size: 13px; }
-  .fb-timeline { flex-direction: column; }
+  .fb-timeline { grid-template-columns: 1fr; }
   .fb-ticket h3 { font-size: 15px; }
 }
 </style>
