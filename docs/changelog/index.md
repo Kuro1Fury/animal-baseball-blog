@@ -4,6 +4,13 @@
 
 状态标记：<span class="aba-pill done">已发布</span> 线上可玩 / <span class="aba-pill doing">本地整合</span> 已合流但未对外 / <span class="aba-pill todo">排期中</span> 独立分支或待开始 / <span class="aba-pill">基础设施</span> 非玩法改动。
 
+## 2026-12-14（傍晚）
+
+<span class="aba-pill doing">本地整合</span> **Wave 6.5 收口**（`feat/w4-local-preview` @ `80acb71`，12 帧冒烟 + **67/67 套件 / 102,448 断言**全绿，字库 0 缺字，待实机验收）
+
+- **Wave 6.5-A · 3D 球场生机**：390 名看台观众随得分与本垒打做动态欢呼，7 面旗帜与天气联动随风摆动；性能实测 Metal P95 9.45ms、WebGL 2.0 58.7 FPS
+- **Wave 6.5-B · 单人 AI 博弈**：AI 投手按球数与打者身高配球、AI 跑垒按 ETA 与风险判断冲垒或停垒、死球时自动走合法牛棚换投流程，单人打电脑更有真实对抗感
+
 ## 2026-12-14（下午）
 
 <span class="aba-pill doing">本地整合</span> **Wave 6 收口**（`feat/w4-local-preview` @ `2e0a6d1`，12 帧冒烟 + **65 套件 / 102,337 断言**全绿，字库 0 缺字，待实机验收）
