@@ -8,6 +8,24 @@
 - 线上可玩版本见 [在线试玩](https://kuro1fury.github.io/animal-baseball-v2-preview/)。
 :::
 
+## Wave 8（2026-12-15 · 本地整合）
+
+![棒次界面防超屏](/images/v2/73_w8_lineup.png)
+
+*棒次界面：按钮屏内留边、图标与文案垂直居中。*
+
+![选人页按住 A 抓放筹码](/images/v2/74_w8_roster_grab.png)
+
+*大乱斗式抓放筹码占位。*
+
+![冰川场操控指示环浮于冰雪之上](/images/v2/75_w8_ice_ring.png)
+
+*操控指示环抬升到雪冠之上。*
+
+![局内 HUD 极简角落收纳](/images/v2/76_w8_hud.png)
+
+*局内 HUD 极简角落收纳（Switch Pro 按键图标）。*
+
 ## Wave 7.5（2026-12-14 · 本地整合）
 
 ![标题页实体键帽提示](/images/v2/69_w75_title_keyboard.png)

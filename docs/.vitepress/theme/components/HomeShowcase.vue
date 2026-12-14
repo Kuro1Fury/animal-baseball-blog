@@ -504,13 +504,13 @@ const decisions = [
               <div class="ab-track-item is-local">
                 <div>
                   <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · 待实机验收</span></div>
-                  <div class="ab-track-code">feat/w4-local-preview · 9c06ca9</div>
+                  <div class="ab-track-code">feat/w4-local-preview · 9251595</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">Wave 7.5 · Switch Pro 适配 + 键帽图标库</div>
-                  <p class="ab-track-desc">Nintendo Switch Pro 全面适配、55 个原创矢量键帽与面键图标，全界面按当前活跃设备纯净单键显示。</p>
+                  <div class="ab-track-label">Wave 8 · 10 项实机反馈全量闭环</div>
+                  <p class="ab-track-desc">选人按住 A 抓起筹码、冰面物理重做、恢复垒间夹杀并修中继不停球、局内 HUD 极简角落收纳。</p>
                 </div>
-                <div class="ab-track-tests">71 套件 + 12 帧冒烟，105,916 断言通过</div>
+                <div class="ab-track-tests">74 套件 + 12 帧冒烟，106,314 断言通过</div>
               </div>
             </div>
           </div>
