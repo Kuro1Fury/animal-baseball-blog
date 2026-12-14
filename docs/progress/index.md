@@ -16,8 +16,8 @@
     <p>公开预览已同步 v2-m6，打开即玩：Squad Strike 选人、开屏 3D 实战、3D 球棒打击、5×5 九宫格、垒间夹杀与 9 局。<strong>4,845 项全绿</strong>。试玩必须走 HTTPS：<a href="https://kuro1fury.github.io/animal-baseball-v2-preview/" target="_blank" rel="noopener">GitHub Pages 入口</a>；国内 2C2G 镜像目前只提供博客与下载。</p>
   </div>
   <div class="aba-card">
-    <h4>本地整合 · Wave 4.5 + 4.6（待实机验收）</h4>
-    <p>外野 68~76m、3 地图 × 3 天气、14 只动物，加上立体高度感知、按身高动态好球带、活球终结审计、独立场地与天气页、心跳氛围与退出按钮。<strong>60 套件 + 12 帧冒烟，6,205/6,205 通过，字库 1,354 码点 0 缺字</strong>；分支 <code>feat/w4-local-preview</code> @ <code>e9a2629</code>。</p>
+    <h4>本地整合 · Wave 5（待实机验收）</h4>
+    <p>在 Wave 4.5/4.6 之上又合入主页 / 场地页 / 选人页的主机级视觉翻新、分层音效与 2v2/4v4 多人手柄压测。<strong>63 套件 + 12 帧冒烟，9,012/9,012 通过，字库 1,397 码点 0 缺字</strong>；分支 <code>feat/w4-local-preview</code> @ <code>2cb3e02</code>。</p>
   </div>
   <div class="aba-card">
     <h4>桌面离线包 · v2-m3（待统一打包）</h4>
@@ -52,27 +52,27 @@
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>本地多人：2v2 保底（4 手柄），4v4 拉伸目标</span><b>60%</b></div>
-  <div class="aba-bar aba-bar--low"><i style="width:60%"></i></div>
-  <div class="aba-progress-note">2v2 位置归属、四色光环、单屏静音盲选已可用；4v4 位置映射与手柄专项验收排在键盘版之后。</div>
+  <div class="aba-progress-head"><span>本地多人：2v2 保底（4 手柄），4v4 拉伸目标</span><b>78%</b></div>
+  <div class="aba-bar"><i style="width:78%"></i></div>
+  <div class="aba-progress-note">Wave 5-MP 已做 2v2/4v4 端到端压测 1,038 项，热插拔与重连守位恢复修通；真机手柄验收待做。</div>
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>打击手感与视听：挥棒轨迹、投手准备、镜头、音效、BGM</span><b>85%</b></div>
-  <div class="aba-bar"><i style="width:85%"></i></div>
-  <div class="aba-progress-note">本地整合版补齐了立体高度感知、老鹰 3D 追踪冲刺、身高好球带、打席遮挡清零与残局心跳氛围；等实机验收。</div>
-</div>
-
-<div class="aba-progress">
-  <div class="aba-progress-head"><span>菜单与 UI 打磨</span><b>82%</b></div>
-  <div class="aba-bar"><i style="width:82%"></i></div>
-  <div class="aba-progress-note">独立场地与天气页已实装（模式/设备 → 场地天气 → 选人 → 开打），选人与开屏已随 v2-m6 上线；主页与选人界面质感翻新正在审图。</div>
-</div>
-
-<div class="aba-progress">
-  <div class="aba-progress-head"><span>1.0 整体完成度</span><b>约 88%</b></div>
+  <div class="aba-progress-head"><span>打击手感与视听：挥棒轨迹、投手准备、镜头、音效、BGM</span><b>88%</b></div>
   <div class="aba-bar"><i style="width:88%"></i></div>
-  <div class="aba-progress-note">v2-m6 是已发布稳定基线；本地整合版已到 Wave 4.5 + 4.6（6,205 断言全绿），验收通过即合 main 打 v2-m7，之后剩手柄专项与 1.0 打包。</div>
+  <div class="aba-progress-note">本地整合版补齐立体高度、身高好球带与残局心跳，Wave 5-Audio 又加了 3 档击球分层、地形音效与看台动态反应；等实机验收。</div>
+</div>
+
+<div class="aba-progress">
+  <div class="aba-progress-head"><span>菜单与 UI 打磨</span><b>90%</b></div>
+  <div class="aba-bar"><i style="width:90%"></i></div>
+  <div class="aba-progress-note">Wave 5-UI：主页、场地页、选人页三页主机级翻新已入本地整合版，14 动物改用 640px 透明 3D 头像；待实机看一眼质感。</div>
+</div>
+
+<div class="aba-progress">
+  <div class="aba-progress-head"><span>1.0 整体完成度</span><b>约 92%</b></div>
+  <div class="aba-bar"><i style="width:92%"></i></div>
+  <div class="aba-progress-note">v2-m6 是已发布稳定基线；本地整合版已到 Wave 5（9,012 断言全绿），验收通过即合 main 打 v2-m7，之后剩真机手柄验收与 1.0 打包。</div>
 </div>
 
 ## 里程碑状态 {#milestones}
@@ -95,14 +95,17 @@
 | Wave 4 · 外野扩容 + 3 地图/3 天气 + 14 动物 | 🧪 本地整合（试玩验收中） | 外野 68~76m、接球转体 0.28s、撞墙吸能；经典/林间巨石/雪地冰原 × 晴/雨/雪；企鹅/袋鼠/猎豹/犀牛；**5,417/5,417** |
 | Wave 4.5 · 立体高度与身高好球带 | 🧪 本地整合（待验收） | 老鹰高空悬浮与 3D 追踪冲刺、好球带按身高 0.72x–1.18x 缩放、14 动物 Idle 遮挡清零（净空 +48.3px） |
 | Wave 4.6 · 场地与体验收口 | 🧪 本地整合（待验收） | 活球终结审计（4 项漏洞）、外野追球归属与巨石绕行、冰归场地/雪归天气解耦、独立场地与天气页、心跳氛围与退出按钮 |
+| Wave 5-UI · 主机级视觉翻新 | 🧪 本地整合（待验收） | 14 动物 640px 透明 3D 头像管线；主页 / 场地页 / 选人页三页深森绿 × 暖米 × 砖红统一翻新 |
+| Wave 5-Audio · 分层音效 | 🧪 本地整合（待验收） | 100% 程序化：3 档击球分层、力度分级入套闷响、冰/雪/巨石/灌木地形音效、看台动态反应与紧张底噪；零外部音频版权 |
+| Wave 5-MP · 多人手柄清雷 | 🧪 本地整合（待验收） | 2v2/4v4 端到端压测 1,038 项；热插拔断连、双序重连守位恢复、跨队自定义隔离与防幽灵真人复活 |
 | 手柄专项验收 | ⏳ 待做 | 键盘版实机验收稳定后再做 |
 | 1.0 发布 | 🎯 2026-12-26 | Web + 桌面包 + 国内镜像统一发布 |
 
 ## 短期目标（接下来几天）{#short-term}
 
-1. **验收 Wave 4.5 + 4.6**：立体高度、老鹰空战、身高好球带、独立场地天气页、心跳氛围与退出按钮——通过后合 `main` 打 `v2-m7` 并刷新双站 Web。
-2. **主页与选人界面质感翻新**：3D 球场与 14 只动物真实头像的预览图已出，等你审图后开工。
-3. **手柄专项与 1.0 发布**：键盘版稳定后验手柄；桌面离线 zip 从 v2-m3 升级、1.0 统一打包。
+1. **验收 Wave 5**：主机级视觉翻新、分层音效与多人手柄压测——通过后合 `main` 打 `v2-m7` 并刷新双站 Web。
+2. **真机手柄验收**：自动化压测已过，仍需插上手柄实机跑 2v2/4v4 一遍。
+3. **1.0 发布**：桌面离线 zip 从 v2-m3 升级、最终美术质感收口、统一打包。
 
 ## 长期目标（12.26 之后）{#long-term}
 

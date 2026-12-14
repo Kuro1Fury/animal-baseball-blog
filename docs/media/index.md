@@ -8,6 +8,20 @@
 - 线上可玩版本见 [在线试玩](https://kuro1fury.github.io/animal-baseball-v2-preview/)。
 :::
 
+## Wave 5（2026-12-14 · 本地整合）
+
+![新主页：3D 球场与 14 只动物真实头像](/images/v2/59_w5_title.png)
+
+*Wave 5-UI 新主页。*
+
+![独立场地与天气页（翻新后）](/images/v2/60_w5_stage.png)
+
+*场地与天气页同步翻新。*
+
+![选人页：640px 透明 3D 头像](/images/v2/61_w5_roster.png)
+
+*选人页：14 只动物 640px 透明 3D 头像。*
+
 ## Wave 4.5 + 4.6（2026-12-14 · 本地整合）
 
 <MediaVideo src="/media/w45-w46-tour.mp4" poster="/images/v2/44_w45_stage_select.png" caption="场景巡览（16 秒）：独立场地与天气选择页 → 冰川纯冰球场 → 森林非对称巨石。" />

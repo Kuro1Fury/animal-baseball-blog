@@ -113,9 +113,9 @@ const progressBars = [
   },
   {
     name: '本地多人（2v2 保底，4v4 拉伸目标）',
-    pct: 60,
+    pct: 78,
     tone: 'gold',
-    note: '2v2 位置归属、四色光环与单屏盲选已上线；4v4 位置映射与手柄专项验收排在键盘版之后。'
+    note: 'Wave 5-MP 已做 2v2/4v4 端到端压测 1,038 项，热插拔与重连守位恢复修通；真机手柄验收待做。'
   },
   {
     name: '打击手感与视听（挥棒轨迹 / 镜头 / 音效 / BGM）',
@@ -125,9 +125,9 @@ const progressBars = [
   },
   {
     name: '菜单与 UI 视觉重构打磨',
-    pct: 82,
+    pct: 90,
     tone: 'terra',
-    note: '独立场地与天气页已实装；主页与选人界面质感翻新的预览图已出，等审图后开工。'
+    note: 'Wave 5-UI：主页、场地页、选人页三页主机级翻新已入本地整合版，14 动物改用 640px 透明 3D 头像。'
   }
 ]
 
@@ -458,7 +458,7 @@ const decisions = [
           <div class="ab-bento-card ab-bento-hero-metric">
             <div>
               <div class="ab-metric-kicker">1.0 MILESTONE OVERVIEW</div>
-              <div class="ab-metric-big">88<small>%</small></div>
+              <div class="ab-metric-big">92<small>%</small></div>
               <p class="ab-metric-sub">v2-m6 已是可玩稳定基线；本地整合正在跑多地图/天气与 14 只动物，之后是手柄验收与 1.0 打包。</p>
             </div>
             <div class="ab-metric-date-pill">
@@ -504,13 +504,13 @@ const decisions = [
               <div class="ab-track-item is-local">
                 <div>
                   <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · 待实机验收</span></div>
-                  <div class="ab-track-code">feat/w4-local-preview · e9a2629</div>
+                  <div class="ab-track-code">feat/w4-local-preview · 2cb3e02</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">Wave 4.5 + 4.6 · 立体高度与场地收口</div>
-                  <p class="ab-track-desc">外野 68~76m、3 地图 × 3 天气、14 只动物；新增立体高度感知、老鹰 3D 追踪冲刺、按身高动态好球带、活球终结审计、独立场地天气页与心跳氛围。</p>
+                  <div class="ab-track-label">Wave 5 · 视觉翻新 + 分层音效 + 多人清雷</div>
+                  <p class="ab-track-desc">主页 / 场地页 / 选人页主机级翻新、14 动物 640px 透明 3D 头像、100% 程序化分层音效，以及 2v2/4v4 手柄端到端压测。</p>
                 </div>
-                <div class="ab-track-tests">60 套件 + 12 帧冒烟，6,205/6,205 通过</div>
+                <div class="ab-track-tests">63 套件 + 12 帧冒烟，9,012/9,012 通过</div>
               </div>
             </div>
           </div>

@@ -4,6 +4,26 @@
 
 状态标记：<span class="aba-pill done">已发布</span> 线上可玩 / <span class="aba-pill doing">本地整合</span> 已合流但未对外 / <span class="aba-pill todo">排期中</span> 独立分支或待开始 / <span class="aba-pill">基础设施</span> 非玩法改动。
 
+## 2026-12-14（白天）
+
+<span class="aba-pill doing">本地整合</span> **Wave 5 全量合流**（`feat/w4-local-preview` @ `2cb3e02`，12 帧冒烟 + **63 套件 / 9,012 断言**全绿，全仓字库 1,397 码点 0 缺字，待实机验收）
+
+- **Wave 5-UI · 主机级视觉翻新**：14 只动物改用 640px 透明真实 3D 头像；主页、独立场地页、选人页三页统一为深森绿 × 暖米 × 砖红
+- **Wave 5-Audio · 分层音效**：100% 程序化——3 档击球分层、力度分级入套闷响、冰面/积雪/巨石/灌木的地形音效（企鹅免疫）、看台动态反应与紧张底噪；零外部音频版权，素材台账见仓库 `docs/ASSET_CREDITS.md`
+- **Wave 5-MP · 多人手柄清雷**：2v2/4v4 端到端压测 1,038 项，修通热插拔断连、双序重连守位恢复、跨队自定义隔离与防幽灵真人复活
+
+![Wave 5 新主页](/images/v2/59_w5_title.png)
+
+*新主页：3D 球场与 14 只动物真实头像，深森绿 × 暖米 × 砖红。*
+
+![Wave 5 新独立场地页](/images/v2/60_w5_stage.png)
+
+*独立场地与天气页同步翻新，卡片与地形图解更清晰。*
+
+![Wave 5 新选人页](/images/v2/61_w5_roster.png)
+
+*选人页：640px 透明 3D 头像，14 只动物同屏不拥挤。*
+
 ## 2026-12-14（凌晨）
 
 <span class="aba-pill doing">本地整合</span> **Wave 4：外野扩容 + 3 地图 / 3 天气 + 14 只动物**（`feat/w4-local-preview` @ `23f71b9`，54 套件 + 12 帧冒烟 **5,417/5,417** 通过，字库 711 码点 0 缺字，试玩验收中）
