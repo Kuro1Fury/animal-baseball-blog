@@ -38,6 +38,7 @@ export default defineConfig({
       { text: '项目', link: '/project/', activeMatch: '^/project/' },
       { text: '进度', link: '/progress/', activeMatch: '^/progress/' },
       { text: '每日更新', link: '/changelog/', activeMatch: '^/changelog/' },
+      { text: '媒体库', link: '/media/', activeMatch: '^/media/' },
       { text: '决策记录', link: '/decisions/', activeMatch: '^/decisions/' },
       { text: '玩家手册', link: '/guide/player-manual', activeMatch: '^/guide/' },
       {
@@ -72,6 +73,18 @@ export default defineConfig({
             { text: '进度与目标', link: '/progress/' },
             { text: '每日更新', link: '/changelog/' },
             { text: '关键决策记录', link: '/decisions/' }
+          ]
+        }
+      ],
+      '/media/': [
+        {
+          text: '项目总览',
+          items: [
+            { text: '项目是什么', link: '/project/' },
+            { text: '进度与目标', link: '/progress/' },
+            { text: '每日更新', link: '/changelog/' },
+            { text: '关键决策记录', link: '/decisions/' },
+            { text: '媒体库', link: '/media/' }
           ]
         }
       ],
