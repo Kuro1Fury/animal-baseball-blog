@@ -56,6 +56,42 @@
 
 *开屏不再是静态画面。*
 
+## 补档：早期功能（2026-12-14 补齐）
+
+这一组是把之前只存在于开发日志文字里的功能补上实机图，全部 1600×900 Metal 渲染。
+
+![全中文 UI · 训练场](/images/v2/47_zh_ui_training.png)
+
+*全中文 UI：HUD、提示与技能名全部中文，默认键盘操作。*
+
+![暂停菜单与键位入口](/images/v2/48_zh_ui_pause.png)
+
+*暂停菜单：比赛内随时 `Esc / P` 呼出，键位图、设置与退出都在这里。*
+
+![Setup 局面设定面板](/images/v2/49_zh_ui_setup.png)
+
+*训练场的 Setup 面板：切投手、切打者、改局数与局面。*
+
+![局内一页键位图 · 键盘 / 小键盘 / 手柄](/images/v2/50_w3_controls.png)
+
+*局内一页键位图：键盘、小键盘、手柄三栏对照，`H` 或暂停随时呼出。*
+
+![局内键位图 · 手柄页](/images/v2/51_w3_controls_gamepad.png)
+
+*手柄页签：菱形传球键位与各动作对照。*
+
+![M5 打击特效：Perfect 强袭平飞](/images/v2/52_m5_hit_feel.png)
+
+*M5 打击反馈：Perfect 击球的金色冲击环、星火粒子、球路拖尾与扬尘。*
+
+![局内牛棚换投](/images/v2/53_ds_bullpen.png)
+
+*牛棚换投：P1 先发退场、P2 长臂猿登板，投手丘模型与皮肤实时切换。*
+
+![赛后技术统计与 MVP](/images/v2/54_ds_box_score.png)
+
+*Box Score & MVP：中文技术统计、局分表与单场 MVP。*
+
 ## 更早的里程碑
 
 ![M4 + M4.5 完整预览：设备连接](/images/v2/32_m4_wp4_device_connect_metal.png)
