@@ -1,5 +1,7 @@
-// Live state for the /factory/ 研发车间看板.
-// Update this file when the blog is synced (metrics, station tasks, queue, done cards).
+// 静态基线 for the /factory/ 研发车间看板（离线兜底）。
+// 页面优先轮询 factory-live.json（本机 5s / 公网 30s 实时快照，见 scripts/factory-live/）；
+// 拉取失败或 404 时静默回退到这里的静态数据，零报错。
+// 每次博客同步更新时维护这里的基线（metrics、工位任务、排产、过审卡片）。
 export const factoryState = {
   updatedAt: '2026-12-14 20:40',
   day: '2026.12.14　周一',

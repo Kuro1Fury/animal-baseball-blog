@@ -6,7 +6,7 @@ description: 动物棒球 v2 的 24H 研发车间看板：谁在岗、在做什�
 
 <div class="factory-page">
   <FactoryBoard />
-  <p class="factory-note">数据随每日博客同步更新；点击工位或左栏工单可高亮对应任务。</p>
+  <p class="factory-note">本机直连 orca 每 5 秒实时刷新；公网镜像每 30 秒拉取同步快照；无 live 数据时自动回退静态基线。点击工位或左栏工单可高亮对应任务。</p>
 </div>
 
 <style>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  com.kuro.factory-live-sync.plist.example — 阿里云准实时同步 launchd 模板（按需启用，默认不安装）。
+
+  安装步骤：
+    1. 把本文件复制到 ~/Library/LaunchAgents/com.kuro.factory-live-sync.plist
+    2. 把下面 ProgramArguments / WorkingDirectory 里的路径改成你的实际路径
+    3. launchctl load ~/Library/LaunchAgents/com.kuro.factory-live-sync.plist
+  卸载：
+    launchctl unload ~/Library/LaunchAgents/com.kuro.factory-live-sync.plist
+
+  说明：脚本自带 --watch 30 循环，因此这里只需 RunAtLoad + KeepAlive，
+        无需 StartInterval。日志落在 /tmp/factory-live-sync.log。
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.kuro.factory-live-sync</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <!-- 改成你的仓库路径 -->
+        <string>/Users/YOURNAME/Documents/Projects/animal-baseball-blog/scripts/factory-live/sync_factory_live.sh</string>
+        <string>--watch</string>
+        <string>30</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/YOURNAME/Documents/Projects/animal-baseball-blog</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/factory-live-sync.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/factory-live-sync.log</string>
+</dict>
+</plist>

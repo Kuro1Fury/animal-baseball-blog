@@ -335,11 +335,36 @@ export function createFactoryScene(canvas) {
     [141, 18, 11]
   ]
 
+  // 状态指示灯配色：working 绿 / dispatch·review 金 / rest 蓝 / idle 灰
+  const LAMP = {
+    working: ['#86dd94', '#37765d'],
+    dispatch: ['#ffe298', '#926637'],
+    review: ['#ffe298', '#926637'],
+    rest: ['#a0c8c7', '#4d737b'],
+    idle: ['#9aa39a', '#5c655c']
+  }
+
+  function lamps(states) {
+    if (!states) return
+    locations.forEach((a, i) => {
+      const [u, v] = pt(...a)
+      const [on, off] = LAMP[states[i]] || LAMP.idle
+      rect(u - 3, v - 17, 1, 3, off)
+      rect(u - 1, v - 18, 1, 1, off)
+      rect(u + 2, v - 17, 1, 3, off)
+      rect(u - 2, v - 16, 3, 3, on)
+      if (states[i] === 'working' && frame % 6 < 3) {
+        rect(u - 3, v - 21, 6, 1, '#eaf5cd')
+      }
+    })
+  }
+
   return {
     stations: locations.map((a) => pt(...a)),
-    render(f) {
+    render(f, states) {
       frame = f
       scene()
+      lamps(states)
       steam(144, 32, 20, 0)
       steam(154, 33, 20, 1)
       steam(167, 13, 22, 2)

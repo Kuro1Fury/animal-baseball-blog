@@ -1,15 +1,23 @@
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
 import { factoryState } from '../../data/factory-state.js'
 import { createFactoryScene } from './factory-scene.js'
 
-const state = factoryState
+// 静态基线兜底（fetch 失败/404 时静默回退），实时数据来了就整包换血
+const state = reactive(JSON.parse(JSON.stringify(factoryState)))
 const canvas = ref(null)
 const selected = ref(0)
 const stations = ref([])
+const liveMode = ref(false)
+const lastLiveTime = ref('')
 let scene = null
 let raf = 0
 let timer = 0
+let lastFrame = 0
+
+const isLocal = typeof window !== 'undefined' &&
+  /^(localhost|127\.0\.0\.1|::1|0\.0\.0\.0)$/.test(window.location.hostname)
+const POLL_MS = isLocal ? 5000 : 30000
 
 const bubbles = computed(() =>
   state.stations.filter((s) => s.bubble && s.id !== 4).map((s) => {
@@ -18,8 +26,51 @@ const bubbles = computed(() =>
   })
 )
 
+const lampStates = computed(() => state.stations.map((s) => s.state))
+
 function select(id) {
   selected.value = id
+}
+
+function mergeLive(data) {
+  if (!data || !Array.isArray(data.stations) || data.stations.length !== 7) return false
+  state.live = true
+  if (data.updatedAt) state.updatedAt = data.updatedAt
+  if (data.day) state.day = data.day
+  if (Array.isArray(data.metrics) && data.metrics.length) state.metrics = data.metrics
+  if (Array.isArray(data.work)) state.work = data.work
+  if (data.decision && typeof data.decision === 'object') state.decision = data.decision
+  if (Array.isArray(data.queue) && data.queue.length) state.queue = data.queue
+  if (Array.isArray(data.done) && data.done.length) state.done = data.done
+  // 工位数据最后换，保证 7 个工位与 canvas 工位顺序一致
+  state.stations = data.stations.map((s, i) => ({
+    id: i,
+    name: s.name,
+    model: s.model,
+    task: s.task,
+    bubble: s.bubble,
+    state: s.state
+  }))
+  const d = new Date()
+  const pad = (n) => String(n).padStart(2, '0')
+  lastLiveTime.value = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`
+  return true
+}
+
+async function fetchLive() {
+  try {
+    const res = await fetch(`factory-live.json?t=${Date.now()}`, { cache: 'no-store' })
+    if (!res.ok) throw new Error('live-404')
+    const data = await res.json()
+    if (mergeLive(data)) {
+      liveMode.value = true
+      return
+    }
+    throw new Error('live-bad-data')
+  } catch (e) {
+    // 静默回退静态基线：不打印、不报错，胶囊切回 ○ 静态快照
+    liveMode.value = false
+  }
 }
 
 function onCanvasClick(event) {
@@ -43,7 +94,9 @@ onMounted(() => {
   if (!canvas.value) return
   scene = createFactoryScene(canvas.value)
   stations.value = scene.stations
-  scene.render(0)
+  scene.render(0, lampStates.value)
+  fetchLive()
+  timer = setInterval(fetchLive, POLL_MS)
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const start = performance.now()
   let prev = -1
@@ -51,7 +104,8 @@ onMounted(() => {
     const frame = Math.floor((now - start) / 110) % 32
     if (frame !== prev) {
       prev = frame
-      scene.render(frame)
+      lastFrame = frame
+      scene.render(frame, lampStates.value)
     }
     raf = requestAnimationFrame(tick)
   }
@@ -75,8 +129,10 @@ onBeforeUnmount(() => {
         </div>
       </div>
       <div class="fb-status">
+        <b class="fb-capsule" :class="{ on: liveMode }">
+          <i>{{ liveMode ? '●' : '○' }}</i>{{ liveMode ? '实时直连 Orca' : '静态快照' }}<em v-if="liveMode">{{ lastLiveTime }}</em>
+        </b>
         <span>{{ state.day }}</span>
-        <b v-if="state.live"><i>●</i>　车间运行中</b>
       </div>
     </header>
 
@@ -207,12 +263,16 @@ onBeforeUnmount(() => {
 .fb-header h1 { font-size: 30px; letter-spacing: 1px; line-height: 1.22; margin: 0; }
 .fb-header small { font-family: 'SFMono-Regular', Menlo, monospace; font-size: 11px; letter-spacing: 1px; color: #51594c; }
 .fb-status { display: flex; align-items: center; gap: 16px; font-size: 12px; font-weight: bold; letter-spacing: 1px; font-family: 'SFMono-Regular', Menlo, monospace; }
-.fb-status b { background: #254e39; color: #eaf5cd; padding: 7px 12px; }
-.fb-status i { font-style: normal; color: #9fe08a; }
+.fb-capsule { display: inline-flex; align-items: center; gap: 6px; background: #5a5a54; color: #e8e3d2; padding: 7px 12px; }
+.fb-capsule.on { background: #254e39; color: #eaf5cd; }
+.fb-capsule i { font-style: normal; color: #cfcfc4; }
+.fb-capsule.on i { color: #9fe08a; animation: fb-pulse 2s infinite; }
+.fb-capsule em { font-style: normal; font-weight: 600; color: #ffe298; }
+@keyframes fb-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 
 .fb-metrics {
   display: grid;
-  grid-template-columns: 1fr 1.1fr 1.15fr 1.4fr 1.1fr;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   background: #242d27;
   border: 3px solid #384136;
   box-shadow: inset 0 1px #827d69, 0 3px #a29b83;
@@ -258,6 +318,7 @@ onBeforeUnmount(() => {
   border-radius: 5px;
   box-shadow: 2px 2px #413a2d;
   cursor: pointer;
+  transition: background-color .35s ease;
 }
 .fb-bubble::after {
   content: '';
@@ -353,7 +414,7 @@ onBeforeUnmount(() => {
   .fb-header h1 { font-size: 20px; white-space: normal; overflow-wrap: anywhere; }
   .fb-ball { width: 44px; height: 41px; font-size: 26px; margin-right: 10px; flex: 0 0 auto; }
   .fb-status { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
-  .fb-status b { white-space: nowrap; }
+  .fb-capsule { white-space: normal; flex-wrap: wrap; row-gap: 2px; }
   .fb-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fb-metric { min-width: 0; padding: 5px 10px; }
   .fb-metric label { letter-spacing: 1px; font-size: 11px; }
