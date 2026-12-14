@@ -458,7 +458,7 @@ const decisions = [
           <div class="ab-bento-card ab-bento-hero-metric">
             <div>
               <div class="ab-metric-kicker">1.0 MILESTONE OVERVIEW</div>
-              <div class="ab-metric-big">92<small>%</small></div>
+              <div class="ab-metric-big">94<small>%</small></div>
               <p class="ab-metric-sub">v2-m6 已是可玩稳定基线；本地整合正在跑多地图/天气与 14 只动物，之后是手柄验收与 1.0 打包。</p>
             </div>
             <div class="ab-metric-date-pill">
@@ -504,13 +504,13 @@ const decisions = [
               <div class="ab-track-item is-local">
                 <div>
                   <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · 待实机验收</span></div>
-                  <div class="ab-track-code">feat/w4-local-preview · 2cb3e02</div>
+                  <div class="ab-track-code">feat/w4-local-preview · 2e0a6d1</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">Wave 5 · 视觉翻新 + 分层音效 + 多人清雷</div>
-                  <p class="ab-track-desc">主页 / 场地页 / 选人页主机级翻新、14 动物 640px 透明 3D 头像、100% 程序化分层音效，以及 2v2/4v4 手柄端到端压测。</p>
+                  <div class="ab-track-label">Wave 6 · 3D 动作精修 + 1.0 打包预演</div>
+                  <p class="ab-track-desc">14 动物投手四段投球、野手飞扑与转体传球、跑垒与冲刺扇翅、庆祝零双影；P2 修补与本地打包预演（Web 38.88 MiB / macOS ZIP 62.39 MiB）。</p>
                 </div>
-                <div class="ab-track-tests">63 套件 + 12 帧冒烟，9,012/9,012 通过</div>
+                <div class="ab-track-tests">65 套件 + 12 帧冒烟，102,337 断言通过</div>
               </div>
             </div>
           </div>
