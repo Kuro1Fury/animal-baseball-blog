@@ -13,6 +13,10 @@
 - **Wave 6-Polish**：实体投手丘 320 seeds × 144 采样点验证零隐形冰、冰雪层视觉贴地微调、选人页牛棚 P1/P2/P3 角标避开多人归属色点并区分队色
 - **1.0 打包预演（仅本地验证，未发布）**：Web 包 38.88 MiB、macOS 通用 ZIP 62.39 MiB，导出模板齐备，14 张头像与中文字库完整入包
 
+<MediaVideo src="/media/w6-anim-tour.mp4" poster="/images/v2/62_w6_homerun.png" caption="Wave 6 动作片段（8 秒）：投手四段投球 → Perfect 击球 → 本垒打庆祝" />
+
+*引擎 30fps 固定帧率录制的实机片段：前 3 秒是投手完整出手，随后切到击球与本垒打镜头。*
+
 ## 2026-12-14（白天）
 
 <span class="aba-pill doing">本地整合</span> **Wave 5 全量合流**（`feat/w4-local-preview` @ `2cb3e02`，12 帧冒烟 + **63 套件 / 9,012 断言**全绿，全仓字库 1,397 码点 0 缺字，待实机验收）

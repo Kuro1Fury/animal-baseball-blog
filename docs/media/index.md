@@ -8,6 +8,14 @@
 - 线上可玩版本见 [在线试玩](https://kuro1fury.github.io/animal-baseball-v2-preview/)。
 :::
 
+## Wave 6（2026-12-14 · 本地整合）
+
+<MediaVideo src="/media/w6-anim-tour.mp4" poster="/images/v2/62_w6_homerun.png" caption="Wave 6 动作片段（8 秒）：投手四段投球 → Perfect 击球 → 本垒打庆祝" />
+
+![本垒打瞬间（片段截帧）](/images/v2/62_w6_homerun.png)
+
+*本垒打瞬间的庆祝画面（片段截帧）。*
+
 ## Wave 5（2026-12-14 · 本地整合）
 
 ![新主页：3D 球场与 14 只动物真实头像](/images/v2/59_w5_title.png)
