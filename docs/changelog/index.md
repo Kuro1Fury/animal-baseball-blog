@@ -4,6 +4,24 @@
 
 状态标记：<span class="aba-pill done">已发布</span> 线上可玩 / <span class="aba-pill doing">本地整合</span> 已合流但未对外 / <span class="aba-pill todo">排期中</span> 独立分支或待开始 / <span class="aba-pill">基础设施</span> 非玩法改动。
 
+## 2026-12-15（中午）· 1/4 圆弧贴身时机计量表 视觉先审（待拍板）
+
+<span class="aba-pill todo">待拍板</span> **经典模式 1/4 圆弧贴身时机计量表：高质感视觉先审图**（Antigravity Gemini 4 Neon 产出）
+
+> 说明：以下是**视觉先审图**，还没有替换游戏里的计量表。**Wave 10-A**（经典模式 4 环节核心动作引擎 @ `4ec2fc4`）已通过 DeepSeek 首轮跨模型只读复审 PASS（78/78 套件 / 108,033 断言），正在合入本地预览轨；拍板 1/4 圆弧后会直接升级实装，并与 **Wave 10-B**（GGST 6 课单人教学关）同步落地。
+
+![1/4 圆弧贴身计量表 · 投手视角](/images/v2/90_arc_meter_pitcher.png)
+
+*投手视角：猫头鹰头顶左上方 9 点 → 12 点精确 90° 弧 + 自由落点。*
+
+![1/4 圆弧贴身计量表 · 守备视角](/images/v2/91_arc_meter_fielder.png)
+
+*守备视角：游击手头顶左上方同款 1/4 圆弧 + 虚线指向一垒金色锁定环与纯净圆形 A。*
+
+![1/4 圆弧贴身计量表 · 3× 质感剖析](/images/v2/92_arc_meter_craft.png)
+
+*双场景对照 + 3× 珐琅金属斜角质感剖析 + 宽 / 窄绿区对比。*
+
 ## 2026-12-15（上午）· Wave 9-A + 9-B 双线完工合流
 
 <span class="aba-pill doing">本地整合</span> **Wave 9-A + 9-B 合流**（`feat/w4-local-preview` @ `03dbd54`，12 帧冒烟 + **77/77 套件 / 107,735 断言**全绿，字库 1,398 码点 0 缺字，待实机验收）

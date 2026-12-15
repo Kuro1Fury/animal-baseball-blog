@@ -8,6 +8,22 @@
 - 线上可玩版本见 [在线试玩](https://kuro1fury.github.io/animal-baseball-v2-preview/)。
 :::
 
+## 1/4 圆弧贴身计量表 · 视觉先审（2026-12-15）
+
+> 视觉先审图：还没有替换游戏里的计量表；拍板后将升级实装，并与 Wave 10-B（GGST 6 课单人教学关）同步落地。
+
+![1/4 圆弧贴身计量表 · 投手视角](/images/v2/90_arc_meter_pitcher.png)
+
+*投手视角：头顶左上方 9 点 → 12 点 90° 弧 + 自由落点。*
+
+![1/4 圆弧贴身计量表 · 守备视角](/images/v2/91_arc_meter_fielder.png)
+
+*守备视角：游击手头顶同款 1/4 圆弧 + 虚线指向一垒金色锁定环与纯净圆形 A。*
+
+![1/4 圆弧贴身计量表 · 3× 质感剖析](/images/v2/92_arc_meter_craft.png)
+
+*双场景对照 + 3× 珐琅金属斜角质感剖析 + 宽 / 窄绿区对比。*
+
 ## Wave 9-A + 9-B（2026-12-15 · 本地整合）
 
 ![Wave 9-B · Switch Pro 实机 HUD](/images/v2/87_w9_hud_switch.png)

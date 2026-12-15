@@ -3,7 +3,7 @@
 // 拉取失败或 404 时静默回退到这里的静态数据，零报错。
 // 每次博客同步更新时维护这里的基线（metrics、工位任务、排产、过审卡片）。
 export const factoryState = {
-  updatedAt: '2026-12-15 11:20',
+  updatedAt: '2026-12-15 11:50',
   day: '2026.12.14　周一',
   live: true,
   metrics: [
@@ -11,32 +11,32 @@ export const factoryState = {
     { label: '断言', value: '107,735', unit: '✓' },
     { label: '动物', value: '14', unit: '只' },
     { label: '版本', value: '03dbd54', unit: '' },
-    { label: '状态', value: '等拍板', unit: '' }
+    { label: '状态', value: '视觉先审', unit: '' }
   ],
   // Index order matches the canvas station locations in factory-scene.js.
   stations: [
-    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 9-A 已过审合流 · 待命', bubble: '9-A 已过审 ✓', state: 'idle' },
+    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 10-A 已过审 · 合入本地预览轨中（78 套件 / 108,033）', bubble: '10-A 合入中', state: 'working' },
     { id: 1, name: 'Sol', model: 'Gemini 4 Neon', task: 'Wave 9-B 已过审合流 · 待命', bubble: '9-B 已过审 ✓', state: 'idle' },
     { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客与看板同步完成', bubble: '看板已更新', state: 'idle' },
-    { id: 3, name: 'Hoshi', model: 'Gemini Neon', task: '待命监工 · 等 Kuro 拍板 Step 1-v2', bubble: '等拍板 Step 1-v2', state: 'dispatch' },
+    { id: 3, name: 'Hoshi', model: 'Gemini Neon', task: '统筹合入 · 等 Kuro 审 1/4 圆弧', bubble: '等审 1/4 圆弧', state: 'dispatch' },
     { id: 4, name: '质检台', model: '红蓝互审', task: '跨模型复核（已全过）', bubble: '', state: 'review' },
     { id: 5, name: 'Akane', model: 'Claude Opus', task: '☕ 省额度待命', bubble: '☕ 省额度', state: 'rest' },
     { id: 6, name: 'Subaru', model: 'Gemini Carbon', task: '💤 省额度待命', bubble: '💤', state: 'rest' }
   ],
   work: [
-    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 9-A · 过渡动画 · 已合流', progress: 100 },
+    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 10-A · 4 环节动作引擎 · 合入中', progress: 85 },
     { id: 1, name: 'Sol', model: 'Gemini 4 Neon', task: 'Wave 9-B · 角落 HUD · 已合流', progress: 100 },
     { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客与看板同步', progress: 100 }
   ],
   decision: {
     title: '🔔 待 Kuro 拍板',
-    text: 'Step 1-v2 极简终审稿（纯净圆形 ABXY + 细长悬浮计量表）',
-    code: 'Step 1-v2'
+    text: '1/4 圆弧贴身时机计量表 视觉先审（投手 + 守备 + 3× 质感剖析）',
+    code: 'Item 111'
   },
   queue: [
-    { no: '01', text: 'Step 2 过渡动画 → Step 3 教学关与手感实机打磨' },
-    { no: '02', text: 'Step 4 正式比赛接入 · 2v2 切人打截转传' },
-    { no: '03', text: '真机多手柄实战 · 12.26 正式版打包' }
+    { no: '01', text: '拍板 1/4 圆弧 → 升级实装计量表' },
+    { no: '02', text: 'Wave 10-B · GGST 6 课单人教学关' },
+    { no: '03', text: '正式比赛接入 · 12.26 正式版打包' }
   ],
   done: [
     { wave: '4.5', title: '立体高度与犀牛零遮挡' },
