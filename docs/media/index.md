@@ -8,6 +8,52 @@
 - 线上可玩版本见 [在线试玩](https://kuro1fury.github.io/animal-baseball-v2-preview/)。
 :::
 
+## Wave 11 · 全 14 动物技能、多关节骨骼与街霸 6 动物教学关（2026-12-15）
+
+<MediaVideo src="/media/w11-batting.mp4" poster="/images/v2/105_w11_rig_batting.png" caption="Wave 11-B · 打击姿态骨骼演示（60fps，5 秒）" />
+
+*60fps 骨骼演示：打击姿态。*
+
+<MediaVideo src="/media/w11-motion.mp4" poster="/images/v2/106_w11_rig_windup.png" caption="Wave 11-B · 蓄力 / 扑接 / 冲刺 / 滑垒 动作演示（60fps，6 秒）" />
+
+*60fps 骨骼演示：蓄力、飞扑接球、冲刺与滑垒。*
+
+![街霸 6 风格 14 动物 28 关技能挑战 · 选关](/images/v2/101_w11_trial_select.png)
+
+*Wave 11-F：街霸 6 连招挑战风的动物技能挑战选关界面。*
+
+![动物挑战 · 实战投打](/images/v2/102_w11_trial_pitch.png)
+
+*实战中的投打课题。*
+
+![动物挑战 · 守备与地形](/images/v2/103_w11_trial_field.png)
+
+*守备与地形课题。*
+
+![动物挑战 · 通关结算](/images/v2/104_w11_trial_clear.png)
+
+*通关结算弹窗。*
+
+![多关节骨骼 · 打击](/images/v2/105_w11_rig_batting.png)
+
+*打击姿态。*
+
+![多关节骨骼 · 蓄力](/images/v2/106_w11_rig_windup.png)
+
+*投球蓄力。*
+
+![多关节骨骼 · 飞扑](/images/v2/107_w11_rig_dive.png)
+
+*飞扑接球。*
+
+![多关节骨骼 · 冲刺](/images/v2/108_w11_rig_sprint.png)
+
+*冲刺。*
+
+![多关节骨骼 · 滑垒](/images/v2/109_w11_rig_slide.png)
+
+*滑垒。*
+
 ## 14 动物差异化技能提案 · 待 18:00 讨论（2026-12-15）
 
 > 纯设计提案稿，未动游戏代码；等今晚 18:00 讨论拍板后再排期实现。

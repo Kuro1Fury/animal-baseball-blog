@@ -4,6 +4,59 @@
 
 状态标记：<span class="aba-pill done">已发布</span> 线上可玩 / <span class="aba-pill doing">本地整合</span> 已合流但未对外 / <span class="aba-pill todo">排期中</span> 独立分支或待开始 / <span class="aba-pill">基础设施</span> 非玩法改动。
 
+## 2026-12-15（晚间）· Wave 11 全量合流收口
+
+<span class="aba-pill doing">本地整合</span> **Wave 11 一次性串行合入**（`feat/w4-local-preview` @ `9f9f0b6`，main smoke + **89/89 套件 / 134,823 断言**全绿，字库 1,421 码点 0 missing，待 Kuro 实机试玩）
+
+- **Wave 11-A · 运镜与子弹时间**：子弹时间靠近规则优化 + 打击到守备的平滑运镜过渡
+- **Wave 11-B · 14 动物多关节骨骼**：全 14 只动物换成多关节骨骼结构，加入临界阻尼与尾耳弹簧，跑跳扑滑都更有血肉
+- **Wave 11-C/D/E · 14/14 动物技能收官**：全部 14 只动物技能到位，蜘蛛带常驻反触击被动，HUD 按阶段只显示当前单技能
+- **Wave 11-F · 街霸 6 风格 14 动物 28 关技能挑战**：连招挑战式教学，每只动物两关
+
+<MediaVideo src="/media/w11-batting.mp4" poster="/images/v2/105_w11_rig_batting.png" caption="Wave 11-B · 打击姿态骨骼演示（60fps，5 秒）" />
+
+*60fps 骨骼演示：打击姿态。*
+
+<MediaVideo src="/media/w11-motion.mp4" poster="/images/v2/106_w11_rig_windup.png" caption="Wave 11-B · 蓄力 / 扑接 / 冲刺 / 滑垒 动作演示（60fps，6 秒）" />
+
+*60fps 骨骼演示：蓄力、飞扑接球、冲刺与滑垒。*
+
+![街霸 6 风格 14 动物 28 关技能挑战 · 选关](/images/v2/101_w11_trial_select.png)
+
+*Wave 11-F：街霸 6 连招挑战风的动物技能挑战选关界面。*
+
+![动物挑战 · 实战投打](/images/v2/102_w11_trial_pitch.png)
+
+*实战中的投打课题。*
+
+![动物挑战 · 守备与地形](/images/v2/103_w11_trial_field.png)
+
+*守备与地形课题。*
+
+![动物挑战 · 通关结算](/images/v2/104_w11_trial_clear.png)
+
+*通关结算弹窗。*
+
+![多关节骨骼 · 打击](/images/v2/105_w11_rig_batting.png)
+
+*打击姿态。*
+
+![多关节骨骼 · 蓄力](/images/v2/106_w11_rig_windup.png)
+
+*投球蓄力。*
+
+![多关节骨骼 · 飞扑](/images/v2/107_w11_rig_dive.png)
+
+*飞扑接球。*
+
+![多关节骨骼 · 冲刺](/images/v2/108_w11_rig_sprint.png)
+
+*冲刺。*
+
+![多关节骨骼 · 滑垒](/images/v2/109_w11_rig_slide.png)
+
+*滑垒。*
+
 ## 2026-12-15（下午）· Wave 10 全量合流收口
 
 <span class="aba-pill doing">本地整合</span> **Wave 9–10 全部合流**（`feat/w4-local-preview` @ `6f8c38d`，12 帧冒烟 + **83/83 套件 / 108,937 断言**全绿，字库 1,402 码点 0 缺字，等今晚 20:00 Switch Pro 实机验收）

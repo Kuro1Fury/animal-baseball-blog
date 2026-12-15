@@ -511,14 +511,14 @@ const decisions = [
 
               <div class="ab-track-item is-local">
                 <div>
-                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · Wave 10 待今晚验收</span></div>
-                  <div class="ab-track-code">feat/w4-local-preview · 6f8c38d</div>
+                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · Wave 11 待实机试玩</span></div>
+                  <div class="ab-track-code">feat/w4-local-preview · 9f9f0b6</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">Wave 10 · 经典模式 + GGST 教学关</div>
-                  <p class="ab-track-desc">经典模式四环节引擎、GGST 6 课单人教学关、待击区下一棒、1/4 圆弧贴身时机表与 3D 抛物线传球虚线，以及经典音效与震动反馈。</p>
+                  <div class="ab-track-label">Wave 11 · 14 动物技能 + 多关节骨骼 + 28 关挑战</div>
+                  <p class="ab-track-desc">全 14 动物多关节骨骼与技能收官、子弹时间靠近规则与平滑运镜、街霸 6 风格 14 动物 28 关技能挑战。</p>
                 </div>
-                <div class="ab-track-tests">83 套件 + 12 帧冒烟，108,937 断言通过</div>
+                <div class="ab-track-tests">89 套件 + main smoke，134,823 断言通过</div>
               </div>
             </div>
           </div>
