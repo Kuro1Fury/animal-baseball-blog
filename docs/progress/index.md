@@ -28,27 +28,27 @@
 ## 1.0 目标拆解（12.26）{#v1-scope}
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>动物阵容、9 守位与专属技能（已扩到 14 只）</span><b>92%</b></div>
-  <div class="aba-bar"><i style="width:92%"></i></div>
-  <div class="aba-progress-note">线上 v2-m6 为 10 只；本地整合版已扩到 14 只（企鹅 / 袋鼠 / 猎豹 / 犀牛），身高好球带与数值平衡在 Wave 4.5 复核中。</div>
+  <div class="aba-progress-head"><span>动物阵容、9 守位与专属技能（已扩到 14 只）</span><b>96%</b></div>
+  <div class="aba-bar"><i style="width:96%"></i></div>
+  <div class="aba-progress-note">线上 v2-m6 为 10 只；本地整合版 14 只齐全、多关节骨骼与 14/14 技能收官，鼹鼠/投手多球种与夸张动画的 T2 方案已通过、待 Wave 12-B 实装。</div>
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>核心棒球规则：投打守、好坏球、出局、得分、封杀触杀、回垒、Walk-off</span><b>95%</b></div>
+  <div class="aba-progress-head"><span>核心棒球规则：投打守、好坏球、出局、得分、封杀触杀、回垒、Walk-off</span><b>97%</b></div>
+  <div class="aba-bar"><i style="width:97%"></i></div>
+  <div class="aba-progress-note">线上已有垒间夹杀、9 局与延长赛；本地整合版补上活球终结审计、身高动态好球带、经典模式四环节与 1/4 圆弧表；T3 还会补单球上垒结算提示与 2D 守备范围高亮。</div>
+</div>
+
+<div class="aba-progress">
+  <div class="aba-progress-head"><span>赛前流程：模式 / 设备 → 场地与天气 → 选人排阵 → 开打</span><b>95%</b></div>
   <div class="aba-bar"><i style="width:95%"></i></div>
-  <div class="aba-progress-note">线上已有垒间夹杀、9 局与延长赛；本地整合版又补上活球终结审计（场内 HR 清垒即停、封杀链 Walk-off、深外野防死锁）与身高动态好球带。</div>
+  <div class="aba-progress-note">Squad Strike 选人与独立场地天气页已就位，逐席可切换经典 / 现代；选人页主机级质感翻新与 14 动物头像已入本地整合版。</div>
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>赛前三步流程：设备连接 / 选人排阵 / 棒次编排</span><b>92%</b></div>
-  <div class="aba-bar"><i style="width:92%"></i></div>
-  <div class="aba-progress-note">Squad Strike 同队同步自由落点已随 v2-m6 上线；剩余为零散操作细节打磨。</div>
-</div>
-
-<div class="aba-progress">
-  <div class="aba-progress-head"><span>发布与分发：Web、桌面包、国内镜像</span><b>88%</b></div>
-  <div class="aba-bar"><i style="width:88%"></i></div>
-  <div class="aba-progress-note">1.0 打包预演已完成（Web 38.88 MiB / macOS 通用 ZIP 62.39 MiB，仅本地验证）；线上仍是 v2-m6，试玩走 HTTPS GitHub Pages，国内镜像提供博客与下载。</div>
+  <div class="aba-progress-head"><span>发布与分发：Web、桌面包、国内镜像</span><b>90%</b></div>
+  <div class="aba-bar"><i style="width:90%"></i></div>
+  <div class="aba-progress-note">1.0 打包预演已完成（Web 38.88 MiB / macOS 通用 ZIP 62.39 MiB，仅本地验证）；线上仍是 v2-m6，试玩走 HTTPS GitHub Pages，国内镜像提供博客与下载，桌面离线 zip 待 1.0 统一打包升级。</div>
 </div>
 
 <div class="aba-progress">
@@ -58,21 +58,21 @@
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>打击手感与视听：挥棒轨迹、投手准备、镜头、音效、BGM</span><b>88%</b></div>
-  <div class="aba-bar"><i style="width:88%"></i></div>
-  <div class="aba-progress-note">本地整合版补齐立体高度、身高好球带与残局心跳，Wave 5-Audio 又加了 3 档击球分层、地形音效与看台动态反应；等实机验收。</div>
+  <div class="aba-progress-head"><span>打击手感与视听：挥棒轨迹、投手准备、镜头、音效、BGM</span><b>93%</b></div>
+  <div class="aba-bar"><i style="width:93%"></i></div>
+  <div class="aba-progress-note">多关节骨骼与临界阻尼、1/4 圆弧时机表、分层程序化音效与震动、金绿粒子都已在本地整合版；动作连贯性（不半途刷新）与动作深度精修列入后续打磨。</div>
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>菜单与 UI 打磨</span><b>90%</b></div>
-  <div class="aba-bar"><i style="width:90%"></i></div>
-  <div class="aba-progress-note">Wave 5-UI：主页、场地页、选人页三页主机级翻新已入本地整合版，14 动物改用 640px 透明 3D 头像；待实机看一眼质感。</div>
+  <div class="aba-progress-head"><span>菜单与 UI 打磨</span><b>95%</b></div>
+  <div class="aba-bar"><i style="width:95%"></i></div>
+  <div class="aba-progress-note">主页、场地页、选人页主机级翻新，角落 HUD 低信息密度重做与纯净圆形 ABXY 图标，街霸 6 风格 28 关挑战界面；旧教学关待 T4 全部挂实战引擎。</div>
 </div>
 
 <div class="aba-progress">
   <div class="aba-progress-head"><span>1.0 整体完成度</span><b>约 99%</b></div>
   <div class="aba-bar"><i style="width:99%"></i></div>
-  <div class="aba-progress-note">本地整合版已到 Wave 10（108,937 断言全绿，经典模式四环节 + GGST 教学关 + 1/4 圆弧表全部就位），等今晚 Switch Pro 实机验收。</div>
+  <div class="aba-progress-note">本地整合版已到 Wave 12-A（90/90 套件 / 134,973 断言全绿）；接下来是凌晨 Wave 12-B（统一键位、动物技能、2D 守备范围与单球结算、角色教学挂实战引擎）与 12.26 打包发布。</div>
 </div>
 
 ## 里程碑状态 {#milestones}
@@ -128,9 +128,9 @@
 
 ## 短期目标（接下来几天）{#short-term}
 
-1. **凌晨推 Wave 12-B**：全游戏统一 `L` 技能 + 四垒统一 + 现代左摇杆 + 守备 2D 范围高亮 + 14 动物角色教学挂实战引擎。
-2. **待 Kuro 审阅**：Item 141 14 动物技能方案确认后开工 T2；之后是明天白天的无拼接短片与 12.26 正式版打包。
-3. **1.0 正式发布**：用预演过的打包管线出正式 Web 与 macOS 包，替换当前的 v2-m3 离线包。
+1. **凌晨 Wave 12-B 自动接力**：T1 统一键位与全引擎输入层 → T2 动物技能（鼹鼠钻地被动、投手多球种、夸张动画）与 T3 2D 守备范围高亮 + 单球结算横幅 + 普通教学合并升级并行 → T4 14 动物角色教学挂实战引擎。
+2. **每天晚间验收后合流 + 更新博客**：新节拍固定执行；明天白天补录一镜到底实机短片。
+3. **正式比赛实装与 1.0 发布**：2v2 打截转传、关键局面 Polish、用预演过的打包管线出正式 Web 与 macOS 包替换 v2-m3 离线包。
 
 ## 长期目标（12.26 之后）{#long-term}
 
@@ -143,11 +143,11 @@
   <div class="aba-bar aba-bar--todo"><i style="width:20%"></i></div>
 </div>
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>地形与天气（草地 / 森林巨石 / 冰川 + 晴雨雪）<em>（已提前进 1.0，本地预览已实现）</em></span><b>55%</b></div>
-  <div class="aba-bar aba-bar--todo"><i style="width:55%"></i></div>
+  <div class="aba-progress-head"><span>地形与天气（草地 / 森林巨石 / 冰川 + 晴雨雪）<em>（已提前进 1.0，本地预览已实现）</em></span><b>85%</b></div>
+  <div class="aba-bar aba-bar--todo"><i style="width:85%"></i></div>
 </div>
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>装备、养成与代币抽卡<em>（局内词条抽卡已提前进 1.0）</em></span><b>10%</b></div>
+  <div class="aba-progress-head"><span>装备、养成与代币抽卡<em>（本轮暂缓：先打磨核心手感与经典模式）</em></span><b>10%</b></div>
   <div class="aba-bar aba-bar--todo"><i style="width:10%"></i></div>
 </div>
 <div class="aba-progress">
@@ -171,8 +171,10 @@
 
 **设计契约 → 独立分支实现 → 跨模型独立复审 → 全量自动化测试 → 本地实机验收 → 合入主分支 → 对外发布**
 
+从 2026-12-15 起，节奏固定为：**白天推进 → 晚间主人实机验收 → 验收后立刻合流一版并更新博客 → 夜间自动接力下一批任务**。
+
 ## 百分比怎么算 {#how-percent}
 
 百分比是**按任务清单估算的完成度**，依据是「功能是否可用 + 是否通过实机验收 + 是否已发布」，不是工时或代码量统计。三个状态各占权重：可用但未验收约 60–70%，验收通过但未发布约 80–90%，已发布才算满。
 
-每天随交付更新，最近更新：**2026-12-15**。
+每天随交付更新，最近更新：**2026-12-16**。

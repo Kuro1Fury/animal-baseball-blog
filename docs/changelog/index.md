@@ -109,7 +109,7 @@
 
 <span class="aba-pill todo">待讨论</span> **14 只动物差异化技能升级：概念总览图（纯设计提案，未动游戏代码）**
 
-> 说明：这是**设计提案稿**，还没有改游戏代码；等今晚 18:00 讨论拍板后再排期实现。当前本地整合基线为 `ce387db`（80 套件 / 108,124 断言），Wave 10-C 正在复审中。
+> 说明：这是**设计提案稿**，还没有改游戏代码；**当晚讨论已获通过**，14 动物技能与夸张动画排入 Wave 12-B T2 实装（当时本地整合基线为 `ce387db`，80 套件 / 108,124 断言）。
 
 ![14 动物差异化技能提案 · 投捕与内野 9 只](/images/v2/93_skills_overview_p1.png)
 
@@ -123,7 +123,7 @@
 
 <span class="aba-pill todo">待拍板</span> **经典模式 1/4 圆弧贴身时机计量表：高质感视觉先审图**（Antigravity Gemini 4 Neon 产出）
 
-> 说明：以下是**视觉先审图**，还没有替换游戏里的计量表。**Wave 10-A**（经典模式 4 环节核心动作引擎 @ `4ec2fc4`）已通过 DeepSeek 首轮跨模型只读复审 PASS（78/78 套件 / 108,033 断言），正在合入本地预览轨；拍板 1/4 圆弧后会直接升级实装，并与 **Wave 10-B**（GGST 6 课单人教学关）同步落地。
+> 说明：以下是**视觉先审图**，还没有替换游戏里的计量表。**Wave 10-A**（经典模式 4 环节核心动作引擎 @ `4ec2fc4`）已通过 DeepSeek 首轮跨模型只读复审 PASS（78/78 套件 / 108,033 断言），正在合入本地预览轨；**随后已按此方向实装于 Wave 10-C**，并与 **Wave 10-B**（GGST 6 课单人教学关）同步落地。
 
 ![1/4 圆弧贴身计量表 · 投手视角](/images/v2/90_arc_meter_pitcher.png)
 
@@ -160,7 +160,7 @@
 
 <span class="aba-pill todo">待拍板</span> **经典模式 + GGST / 街霸 6 风格教学关：Step 1-v2 极简终审稿**
 
-> 说明：以下 4 张是**视觉交互设计稿的 v2 极简终审稿**，还没有改游戏仓代码；等 Kuro 拍板后启动 Step 2 与 Step 3 实装。随后的 Wave 9-A（Step 2 全 14 动物过渡动画，Codex `gpt-6.3-astra`）与 Wave 9-B（高质感角落 HUD + 纯净 ABXY 图标，Antigravity Gemini 4 Neon）已完成合流，见上一节。
+> 说明：以下 4 张是**视觉交互设计稿的 v2 极简终审稿**，还没有改游戏仓代码；等 Kuro 拍板后启动 Step 2 与 Step 3 实装。随后的 Wave 9-A（Step 2 全 14 动物过渡动画，Codex `gpt-6.3-astra`）与 Wave 9-B（高质感角落 HUD + 纯净 ABXY 图标，Antigravity Gemini 4 Neon）已完成合流，见上一节；教学关最终演进为 Wave 10-B 的 GGST 6 课与 Wave 11-F 的 28 关挑战。
 
 ![Step 1-v2 · 极简斜分 6 课列表](/images/v2/83_step1v2_lesson_list.png)
 

@@ -78,6 +78,8 @@ const links = {
   ghVideo: 'https://kuro1fury.github.io/animal-baseball-v2-preview/preview.html',
   ghRelease: 'https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/tag/v2-m3-preview',
   manual: withBase('/guide/player-manual'),
+  media: withBase('/media/'),
+  factory: withBase('/factory/'),
   progress: withBase('/progress/'),
   changelog: withBase('/changelog/'),
   decisions: withBase('/decisions/'),
@@ -89,27 +91,27 @@ const links = {
 const progressBars = [
   {
     name: '动物阵容、9 守位与专属技能（已扩到 14 只）',
-    pct: 92,
+    pct: 96,
     tone: 'pine',
-    note: '线上 v2-m6 为 10 只；本地整合版已扩到 14 只，身高好球带与数值平衡在 Wave 4.5 复核中。'
+    note: '本地整合版 14 只齐全，多关节骨骼与 14/14 技能收官；鼹鼠/投手多球种与夸张动画的 T2 方案已通过、待实装。'
   },
   {
     name: '核心棒球规则（投打守 / 封杀触杀 / Walk-off）',
-    pct: 95,
+    pct: 97,
     tone: 'pine',
-    note: '线上已有夹杀与 9 局；本地整合版又补了活球终结审计与身高动态好球带。'
+    note: '本地整合版补上活球终结审计、身高动态好球带、经典四环节与 1/4 圆弧表；单球结算提示与 2D 守备范围高亮在 T3。'
   },
   {
-    name: '赛前三步流程（设备连接 / 选人排阵 / 棒次）',
-    pct: 92,
+    name: '赛前流程（模式/设备 → 场地与天气 → 选人排阵 → 开打）',
+    pct: 95,
     tone: 'pine',
-    note: 'Squad Strike 同队同步自由落点已随 v2-m6 上线；剩余为零散操作细节打磨。'
+    note: 'Squad Strike 选人与独立场地天气页已就位，逐席可切换经典/现代；选人页质感与 14 动物头像已翻新。'
   },
   {
     name: '发布与分发（Web / 桌面离线包 / 国内镜像）',
-    pct: 82,
+    pct: 90,
     tone: 'pine',
-    note: 'GitHub Pages 与国内 2C2G 镜像均已同步到 v2-m6；桌面离线 zip 仍为 v2-m3，待 1.0 统一打包。'
+    note: '1.0 打包预演已完成（Web 38.88 MiB / macOS 通用 ZIP 62.39 MiB）；线上仍为 v2-m6，桌面离线 zip 仍 v2-m3，待 1.0 统一打包。'
   },
   {
     name: '本地多人（2v2 保底，4v4 拉伸目标）',
@@ -119,24 +121,32 @@ const progressBars = [
   },
   {
     name: '打击手感与视听（挥棒轨迹 / 镜头 / 音效 / BGM）',
-    pct: 85,
+    pct: 93,
     tone: 'gold',
-    note: '本地整合版补齐立体高度、老鹰 3D 冲刺、身高好球带、打席遮挡清零与残局心跳氛围，待实机验收。'
+    note: '多关节骨骼、1/4 圆弧时机表、分层程序化音效与震动、金绿粒子都已入本地整合版；动作连贯性深度打磨在后续队列。'
   },
   {
     name: '菜单与 UI 视觉重构打磨',
-    pct: 90,
+    pct: 95,
     tone: 'terra',
-    note: 'Wave 5-UI：主页、场地页、选人页三页主机级翻新已入本地整合版，14 动物改用 640px 透明 3D 头像。'
+    note: '三页主机级翻新、角落 HUD 重做与纯净圆形 ABXY 图标、28 关挑战界面已就位；旧教学关待 T4 挂实战引擎。'
   }
 ]
 
 const decisions = [
   {
+    date: '2026.12.16',
+    datetime: '2026-12-16',
+    badge: '统一键位',
+    latest: true,
+    title: '全游戏统一 L 技能，投打守跑各归其位',
+    body: '投打守跑全部按 L 放主动技能，四垒统一 B 一 / Y 二 / X 三 / A 本；投球现代与经典都先 A 合手套、A/B/X/Y 盲选球种、方向+R 牵制，经典 ZL 起 1/4 圆弧表、ZR 出手，打击 ZL 蓄力后 ZR 强打 / R 巧打、不蓄力直接 R 或 ZR 为触击。现代模式手柄也改左摇杆自由定位。同时定下守备范围 2D 高亮、单球结算醒目提示，以及所有动画不半途刷新的铁律。'
+  },
+  {
     date: '2026.12.15',
     datetime: '2026-12-15',
     badge: '经典模式定稿',
-    latest: true,
+    latest: false,
     title: '教学关推翻重做，经典模式统一 ZL 蓄力 / ZR 出手',
     body: '教学关按 GGST 与街霸 6 的路子重做：课程打勾、运镜示范加按键流、红绿灯 3 次 Trial 通关；经典模式四阶段统一 ZL 准备蓄力、ZR 出手挥棒传球，手柄投球用左摇杆自由位置（键盘仍用 5×5）。零失误显著强于现代模式，过渡动画全量反哺现代模式；这轮打磨完成前不推进抽卡与装备。'
   },
@@ -214,7 +224,7 @@ const decisions = [
           <div class="ab-hero-subtitle-cn">暖阳手办球场 · 真 3D 动物棒球</div>
 
           <p class="ab-hero-lead">
-            一款<strong>《Tunic》暖阳手办质感</strong>、兼顾<strong>真实棒球心理博弈</strong>与<strong>本地沙发派对爽感</strong>的 3D 动物棒球。十只体态各异的动物踏上真实尺度球场，两键即可开局，每球都在赌对手的心思。
+            一款<strong>《Tunic》暖阳手办质感</strong>、兼顾<strong>真实棒球心理博弈</strong>与<strong>本地沙发派对爽感</strong>的 3D 动物棒球。十四只体态各异的动物踏上真实尺度球场，现代 / 经典双模式可选，每球都在赌对手的心思。
           </p>
 
           <div class="ab-hero-actions">
@@ -302,7 +312,7 @@ const decisions = [
                 <span class="ab-pillar-num">01</span>
                 <span class="ab-pillar-tag">ANATOMY IS MECHANICS</span>
               </div>
-              <h3 class="ab-pillar-title">身体即机制的 10 只动物</h3>
+              <h3 class="ab-pillar-title">身体即机制的 14 只动物</h3>
               <p class="ab-pillar-copy">
                 这里的动物绝不是“换皮贴图加不同数值”。每一种生物的<strong>物理体态与行为直觉</strong>都与九大守位深度耦合——看一眼它们站在场上的轮廓，你就立刻懂它能接住什么球、又怕什么打法。
               </p>
@@ -395,7 +405,7 @@ const decisions = [
               </div>
               <h3 class="ab-pillar-title">5×5 九宫格与好坏球心理战</h3>
               <p class="ab-pillar-copy">
-                棒球最窒息的乐趣，在于球离手那零点几秒里“赌他挥不挥”的心理悬停。我们构建了<strong>内 3×3 好球区 + 外圈 16 格引诱坏球</strong>的离散矩阵，叠加球数压力与投手控球散布，将真实棒球的配球博弈浓缩进极简两键直觉中。
+                棒球最窒息的乐趣，在于球离手那零点几秒里“赌他挥不挥”的心理悬停。我们构建了<strong>内 3×3 好球区 + 外圈 16 格引诱坏球</strong>的离散矩阵，叠加球数压力与投手控球散布，将真实棒球的配球博弈浓缩进极简两键直觉中。本地整合版又加入经典模式：`ZL` 起 1/4 圆弧贴身时机表、`ZR` 精准出手，现代模式手柄也可用左摇杆连续定位。
               </p>
 
               <div class="ab-plate-box">
@@ -467,7 +477,7 @@ const decisions = [
             <div>
               <div class="ab-metric-kicker">1.0 MILESTONE OVERVIEW</div>
               <div class="ab-metric-big">99<small>%</small></div>
-              <p class="ab-metric-sub">v2-m6 已是可玩稳定基线；本地整合正在跑多地图/天气与 14 只动物，之后是手柄验收与 1.0 打包。</p>
+              <p class="ab-metric-sub">线上 v2-m6 是稳定基线；本地整合已到 Wave 12-A（经典模式 + GGST 教学关 + 14 动物技能），凌晨推进统一键位与守备可视化后冲刺 12.26 打包。</p>
             </div>
             <div class="ab-metric-date-pill">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -527,7 +537,7 @@ const decisions = [
           <div class="ab-bento-card ab-bento-bars">
             <div class="ab-bento-card-head">
               <h3 class="ab-bento-card-title">1.0 核心维度完成度拆解</h3>
-              <span class="ab-bento-card-hint">7 CORE DIMENSIONS · AS OF 2026.12.15</span>
+              <span class="ab-bento-card-hint">7 CORE DIMENSIONS · AS OF 2026.12.16</span>
             </div>
 
             <div class="ab-progress-matrix">
@@ -617,7 +627,7 @@ const decisions = [
           <div>
             <div class="ab-footer-heading">Guide &amp; Builds · 手册与下载</div>
             <ul class="ab-footer-links">
-              <li><a :href="links.manual">玩家手册（10 动物与键位速查）</a></li>
+              <li><a :href="links.manual">玩家手册（14 动物与键位速查）</a></li>
               <li><a :href="links.mirrorDownloads" target="_blank" rel="noopener">macOS / Web 离线包（当前 v2-m3 · 镜像）</a></li>
               <li><a :href="links.ghRelease" target="_blank" rel="noopener">GitHub Release（桌面 zip 当前 v2-m3）</a></li>
             </ul>
@@ -630,6 +640,8 @@ const decisions = [
               <li><a :href="links.changelog">每日更新记录</a></li>
               <li><a :href="links.latestDevlog">最新开发日志</a></li>
               <li><a :href="links.teamDiary">Agent 团队协作日记</a></li>
+              <li><a :href="links.media">媒体库（实机图与短片）</a></li>
+              <li><a :href="links.factory">研发车间看板</a></li>
             </ul>
           </div>
         </div>
