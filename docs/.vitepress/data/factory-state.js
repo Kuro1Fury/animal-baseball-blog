@@ -15,8 +15,8 @@ export const factoryState = {
   ],
   // Index order matches the canvas station locations in factory-scene.js.
   stations: [
-    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 12-A 已合流 · 待命', bubble: '12-A 已合流 ✓', state: 'idle' },
-    { id: 1, name: 'Sol', model: 'Gemini 4 Neon', task: '待命 · 等 Kuro 审阅 Item 141', bubble: '待命中', state: 'idle' },
+    { id: 0, name: 'Gin', model: 'GPT 6.3 Astra', task: 'Wave 12-A 已合流 · 待命', bubble: '12-A 已合流 ✓', state: 'idle' },
+    { id: 1, name: 'Sol', model: 'GPT 6.1 Sol', task: '待命 · 等 Kuro 审阅 Item 141', bubble: '待命中', state: 'idle' },
     { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客、媒体库与看板同步完成', bubble: '看板已更新', state: 'idle' },
     { id: 3, name: 'Hoshi', model: 'Gemini Neon', task: '统筹 · 凌晨推进 Wave 12-B', bubble: '准备 12-B', state: 'dispatch' },
     { id: 4, name: '质检台', model: '红蓝互审', task: '跨模型复核（已全过）', bubble: '', state: 'review' },
@@ -24,8 +24,8 @@ export const factoryState = {
     { id: 6, name: 'Subaru', model: 'Gemini Carbon', task: '💤 省额度待命', bubble: '💤', state: 'rest' }
   ],
   work: [
-    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 12-A 6 项手感精修 · 已合流', progress: 100 },
-    { id: 1, name: 'Sol', model: 'Gemini 4 Neon', task: '待命 · 等 Item 141 审阅', progress: 0 },
+    { id: 0, name: 'Gin', model: 'GPT 6.3 Astra', task: 'Wave 12-A 6 项手感精修 · 已合流', progress: 100 },
+    { id: 1, name: 'Sol', model: 'GPT 6.1 Sol', task: '待命 · 等 Item 141 审阅', progress: 0 },
     { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '同步博客 / 看板', progress: 100 }
   ],
   decision: {

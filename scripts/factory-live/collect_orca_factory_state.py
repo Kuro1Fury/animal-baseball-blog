@@ -34,7 +34,7 @@ BOT_DIR = os.path.expanduser("~/.orca/bots")
 
 # 与 factory-state.js / factory-scene.js 的工位顺序严格一致
 STATIONS = [
-    {"id": 0, "name": "Gin", "model": "GPT 6.2 Astra", "role": "codex-astra"},
+    {"id": 0, "name": "Gin", "model": "GPT 6.3 Astra", "role": "codex-astra"},
     {"id": 1, "name": "Sol", "model": "GPT 6.1 Sol", "role": "codex-sol"},
     {"id": 2, "name": "Aoi", "model": "DeepSeek max", "role": "dsh"},
     {"id": 3, "name": "Hoshi", "model": "Gemini Neon", "role": "coordinator"},
@@ -60,7 +60,7 @@ BASELINE = {
         {"label": "距 1.0", "value": "12", "unit": "天"},
     ],
     "stations": [
-        {"id": 0, "name": "Gin", "model": "GPT 6.2 Astra", "task": "Wave 7 已过审合流 · 待命", "bubble": "Wave 7 已过审 ✓", "state": "idle"},
+        {"id": 0, "name": "Gin", "model": "GPT 6.3 Astra", "task": "Wave 7 已过审合流 · 待命", "bubble": "Wave 7 已过审 ✓", "state": "idle"},
         {"id": 1, "name": "Sol", "model": "GPT 6.1 Sol", "task": "Wave 6.6 已过审合流 · 待命", "bubble": "6.6 已过审 ✓", "state": "idle"},
         {"id": 2, "name": "Aoi", "model": "DeepSeek max", "task": "博客与看板同步完成", "bubble": "看板已更新", "state": "idle"},
         {"id": 3, "name": "Hoshi", "model": "Gemini Neon", "task": "待命监工 · 静候厂长验收", "bubble": "待命监工", "state": "dispatch"},
