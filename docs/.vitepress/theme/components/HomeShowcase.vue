@@ -466,7 +466,7 @@ const decisions = [
           <div class="ab-bento-card ab-bento-hero-metric">
             <div>
               <div class="ab-metric-kicker">1.0 MILESTONE OVERVIEW</div>
-              <div class="ab-metric-big">98<small>%</small></div>
+              <div class="ab-metric-big">99<small>%</small></div>
               <p class="ab-metric-sub">v2-m6 已是可玩稳定基线；本地整合正在跑多地图/天气与 14 只动物，之后是手柄验收与 1.0 打包。</p>
             </div>
             <div class="ab-metric-date-pill">
@@ -511,14 +511,14 @@ const decisions = [
 
               <div class="ab-track-item is-local">
                 <div>
-                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · Wave 9 待验收</span></div>
-                  <div class="ab-track-code">feat/w4-local-preview · 03dbd54</div>
+                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · Wave 10 待今晚验收</span></div>
+                  <div class="ab-track-code">feat/w4-local-preview · 6f8c38d</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">Wave 9 · 14 动物过渡动画 + 角落 HUD 重做</div>
-                  <p class="ab-track-desc">8 组经典/现代共用 3D 过渡动画；角落 HUD 主机风重做与纯净圆形 ABXY 按钮；等 Kuro 拍板 Step 1-v2 后启动教学关与经典四环节实装。</p>
+                  <div class="ab-track-label">Wave 10 · 经典模式 + GGST 教学关</div>
+                  <p class="ab-track-desc">经典模式四环节引擎、GGST 6 课单人教学关、待击区下一棒、1/4 圆弧贴身时机表与 3D 抛物线传球虚线，以及经典音效与震动反馈。</p>
                 </div>
-                <div class="ab-track-tests">77 套件 + 12 帧冒烟，107,735 断言通过</div>
+                <div class="ab-track-tests">83 套件 + 12 帧冒烟，108,937 断言通过</div>
               </div>
             </div>
           </div>

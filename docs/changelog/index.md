@@ -4,6 +4,41 @@
 
 状态标记：<span class="aba-pill done">已发布</span> 线上可玩 / <span class="aba-pill doing">本地整合</span> 已合流但未对外 / <span class="aba-pill todo">排期中</span> 独立分支或待开始 / <span class="aba-pill">基础设施</span> 非玩法改动。
 
+## 2026-12-15（下午）· Wave 10 全量合流收口
+
+<span class="aba-pill doing">本地整合</span> **Wave 9–10 全部合流**（`feat/w4-local-preview` @ `6f8c38d`，12 帧冒烟 + **83/83 套件 / 108,937 断言**全绿，字库 1,402 码点 0 缺字，等今晚 20:00 Switch Pro 实机验收）
+
+- **Wave 10-A · 经典模式 4 环节引擎**：投球 / 挥棒 / 传球 / 接球四环节的核心动作引擎
+- **Wave 10-B · GGST 6 课单人教学关**：参考 GGST 与街霸 6 的课程列表 + 打勾进度 + 3/3 CLEAR 通关结算
+- **Item 112 · 待击区下一棒**：下一棒动物在待击区热身挥棒，随打席轮转自动切换
+- **Wave 10-C · 1/4 圆弧计量表**：投手与守备头顶的 1/4 圆弧贴身时机表 + 传球压暗高亮 + 真实 3D 抛物线传球虚线
+- **Wave 10-D · 经典反馈**：7 种程序化经典音效 + 5 档震动分级 + Tunic 金绿粒子
+- **Wave 10-E · 清理与对局验证**：清理 15 个旧 worktree 释放 671.61 MiB；经典 3 局正式对战 453 条断言全通
+
+<MediaVideo src="/media/w10-classic.mp4" poster="/images/v2/100_w10_poster.png" caption="Wave 10 经典模式实机片段（约 10 秒）：1/4 圆弧投球 → 子弹时间守备转传 → 待击区下一棒热身" />
+
+*引擎 30fps 录制的实机片段：前段是猫头鹰投手的 1/4 圆弧时机表与 PERFECT 出手，中段是游击手接球后的子弹时间锁定与 3D 抛物线传球虚线，末段是正式局里的待击区下一棒与角落 HUD。*
+
+![GGST / 街霸 6 风格单人 6 课列表](/images/v2/95_w10_lesson_list.png)
+
+*Wave 10-B：斜分 6 课列表 + 打勾进度。*
+
+![单课 3/3 CLEAR 结算](/images/v2/96_w10_lesson_clear.png)
+
+*3/3 CLEAR 通关的三出口结算（重试 / 下一项 / 回列表）。*
+
+![投手头顶 1/4 圆弧计量表](/images/v2/97_w10_arc_pitcher.png)
+
+*Wave 10-C：猫头鹰头顶左上方的 1/4 圆弧贴身时机计量表。*
+
+![传球压暗高亮与 3D 抛物线虚线](/images/v2/98_w10_arc_throw.png)
+
+*传球阶段：压暗背景、高亮目标、真实 3D 抛物线虚线 + 1/4 圆弧传球表。*
+
+![待击区下一棒热身挥棒](/images/v2/99_w10_on_deck.png)
+
+*Wave 10 Item 112：蓝队在 1B 待击区，下一棒蓝熊正在热身挥棒。*
+
 ## 2026-12-15（下午）· 14 动物差异化技能升级提案先审（待 18:00 讨论）
 
 <span class="aba-pill todo">待讨论</span> **14 只动物差异化技能升级：概念总览图（纯设计提案，未动游戏代码）**

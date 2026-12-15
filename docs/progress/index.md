@@ -16,8 +16,8 @@
     <p>公开预览已同步 v2-m6，打开即玩：Squad Strike 选人、开屏 3D 实战、3D 球棒打击、5×5 九宫格、垒间夹杀与 9 局。<strong>4,845 项全绿</strong>。试玩必须走 HTTPS：<a href="https://kuro1fury.github.io/animal-baseball-v2-preview/" target="_blank" rel="noopener">GitHub Pages 入口</a>；国内 2C2G 镜像目前只提供博客与下载。</p>
   </div>
   <div class="aba-card">
-    <h4>本地整合 · Wave 9-A + 9-B（待实机验收）</h4>
-    <p>在 Wave 8.5 之上再合入全 14 动物 8 组经典/现代共用 3D 过渡动画，以及角落 HUD 主机级重做 + 纯净圆形 ABXY 按钮。<strong>77/77 套件 + 12 帧冒烟，107,735/107,735 断言通过，字库 1,398 码点 0 缺字</strong>；分支 <code>feat/w4-local-preview</code> @ <code>03dbd54</code>。</p>
+    <h4>本地整合 · Wave 10（待今晚实机验收）</h4>
+    <p>Wave 9–10 全部合流：经典模式四环节引擎、GGST 6 课单人教学关、待击区下一棒、1/4 圆弧时机计量表与 3D 抛物线传球虚线、7 种经典音效与 5 档震动。<strong>83/83 套件 + 12 帧冒烟，108,937/108,937 断言通过，字库 1,402 码点 0 缺字</strong>；分支 <code>feat/w4-local-preview</code> @ <code>6f8c38d</code>。</p>
   </div>
   <div class="aba-card">
     <h4>桌面离线包 · v2-m3（待统一打包）</h4>
@@ -70,9 +70,9 @@
 </div>
 
 <div class="aba-progress">
-  <div class="aba-progress-head"><span>1.0 整体完成度</span><b>约 98%</b></div>
-  <div class="aba-bar"><i style="width:98%"></i></div>
-  <div class="aba-progress-note">本地整合版已到 Wave 9（107,735 断言全绿，过渡动画层与角落 HUD 就位），等 Kuro 拍板 Step 1-v2 后启动教学关与经典四环节实装。</div>
+  <div class="aba-progress-head"><span>1.0 整体完成度</span><b>约 99%</b></div>
+  <div class="aba-bar"><i style="width:99%"></i></div>
+  <div class="aba-progress-note">本地整合版已到 Wave 10（108,937 断言全绿，经典模式四环节 + GGST 教学关 + 1/4 圆弧表全部就位），等今晚 Switch Pro 实机验收。</div>
 </div>
 
 ## 里程碑状态 {#milestones}
@@ -114,13 +114,17 @@
 | Wave 8.5 · 6 项实机修复 | 🧪 本地整合（待验收） | 半局结算居中大横幅、主动技能 ZR→X、跑垒按键即停、漏接后 AI 补位、老鹰 CF 1.15m 防撞墙缓冲、1B/3B 对称站位 |
 | Wave 9-A · 全 14 动物过渡动画（Step 2） | 🧪 本地整合（待验收） | 8 组经典/现代共用动作：登板合手套、引棒蓄力/黄金窗/乏力/撤棒、触击、挥手套接球、强袭飞扑起身、鞭甩/下手抛、头朝前扑垒、夹杀转身；新增 1,161 项校验，零退化 |
 | Wave 9-B · 角落 HUD 与纯净 ABXY | 🧪 本地整合（待验收） | 纯净圆形 A/B/X/Y 按钮（55/55 SVG）；左下 3D 头像 + 体力 + X 技能卡、右下比分垒包 BSO 与好球带融合卡；砖红暖金折尾缎带半局结算 |
+| Wave 10-A · 经典模式 4 环节引擎 | 🧪 本地整合（待验收） | 投球 / 挥棒 / 传球 / 接球四环节核心动作引擎 |
+| Wave 10-B · GGST 6 课单人教学关 | 🧪 本地整合（待验收） | 斜分 6 课列表 + 打勾进度 + 3/3 CLEAR 通关结算 |
+| Wave 10-C/D/E · 圆弧表与反馈 | 🧪 本地整合（待验收） | 1/4 圆弧贴身时机表 + 3D 抛物线传球虚线 + 压暗高亮；7 种程序化经典音效 + 5 档震动 + 金绿粒子；清理 15 个旧 worktree；经典 3 局对战 453 断言 |
+| 待击区下一棒（Item 112） | 🧪 本地整合（待验收） | 下一棒动物在待击区热身挥棒，随打席轮转切换 |
 | 手柄专项验收 | ⏳ 待做 | 键盘版实机验收稳定后再做 |
 | 1.0 发布 | 🎯 2026-12-26 | Web + 桌面包 + 国内镜像统一发布 |
 
 ## 短期目标（接下来几天）{#short-term}
 
-1. **验收 Wave 9 并拍板 Step 1-v2**：实机验收过渡动画与角落 HUD，审 Step 1-v2 极简终审稿。
-2. **经典模式 + GGST 教学关**：Step 1 视觉稿 → Step 2 过渡动画（已完成）→ Step 3 单人教学关与经典四环节实装 → Step 4 正式比赛接入与 2v2 切人打截转传；完成前不推进抽卡与装备系统。
+1. **今晚验收 Wave 10**：20:00 Switch Pro 实机试玩 `6f8c38d`（经典模式四环节 + GGST 教学关 + 1/4 圆弧表）。
+2. **18:00 讨论**：14 动物差异化技能升级提案；之后是正式比赛接入与 2v2 切人打截转传、12.26 正式版打包。
 3. **1.0 正式发布**：用预演过的打包管线出正式 Web 与 macOS 包，替换当前的 v2-m3 离线包。
 
 ## 长期目标（12.26 之后）{#long-term}
