@@ -3,39 +3,39 @@
 // 拉取失败或 404 时静默回退到这里的静态数据，零报错。
 // 每次博客同步更新时维护这里的基线（metrics、工位任务、排产、过审卡片）。
 export const factoryState = {
-  updatedAt: '2026-12-15 11:50',
+  updatedAt: '2026-12-15 13:31',
   day: '2026.12.14　周一',
   live: true,
   metrics: [
-    { label: '套件', value: '77', unit: '套' },
-    { label: '断言', value: '107,735', unit: '✓' },
+    { label: '套件', value: '80', unit: '套' },
+    { label: '断言', value: '108,124', unit: '✓' },
     { label: '动物', value: '14', unit: '只' },
-    { label: '版本', value: '03dbd54', unit: '' },
-    { label: '状态', value: '视觉先审', unit: '' }
+    { label: '版本', value: 'ce387db', unit: '' },
+    { label: '状态', value: '等 18:00 讨论', unit: '' }
   ],
   // Index order matches the canvas station locations in factory-scene.js.
   stations: [
-    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 10-A 已过审 · 合入本地预览轨中（78 套件 / 108,033）', bubble: '10-A 合入中', state: 'working' },
-    { id: 1, name: 'Sol', model: 'Gemini 4 Neon', task: 'Wave 9-B 已过审合流 · 待命', bubble: '9-B 已过审 ✓', state: 'idle' },
-    { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客与看板同步完成', bubble: '看板已更新', state: 'idle' },
-    { id: 3, name: 'Hoshi', model: 'Gemini Neon', task: '统筹合入 · 等 Kuro 审 1/4 圆弧', bubble: '等审 1/4 圆弧', state: 'dispatch' },
+    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 10-A / 10-B 已合流 · 待命', bubble: '10-A/B 已合流 ✓', state: 'idle' },
+    { id: 1, name: 'Sol', model: 'Gemini 4 Neon', task: '待命 · 等 18:00 讨论', bubble: '待命中', state: 'idle' },
+    { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '复审 Wave 10-C 中', bubble: '复审 10-C', state: 'working' },
+    { id: 3, name: 'Hoshi', model: 'Gemini Neon', task: '统筹 · 等 18:00 讨论 14 动物技能提案', bubble: '等 18:00 讨论', state: 'dispatch' },
     { id: 4, name: '质检台', model: '红蓝互审', task: '跨模型复核（已全过）', bubble: '', state: 'review' },
     { id: 5, name: 'Akane', model: 'Claude Opus', task: '☕ 省额度待命', bubble: '☕ 省额度', state: 'rest' },
     { id: 6, name: 'Subaru', model: 'Gemini Carbon', task: '💤 省额度待命', bubble: '💤', state: 'rest' }
   ],
   work: [
-    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 10-A · 4 环节动作引擎 · 合入中', progress: 85 },
-    { id: 1, name: 'Sol', model: 'Gemini 4 Neon', task: 'Wave 9-B · 角落 HUD · 已合流', progress: 100 },
-    { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客与看板同步', progress: 100 }
+    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 10-A/B · 已合流', progress: 100 },
+    { id: 1, name: 'Sol', model: 'Gemini 4 Neon', task: '待命 · 等 18:00 讨论', progress: 0 },
+    { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '复审 Wave 10-C', progress: 60 }
   ],
   decision: {
     title: '🔔 待 Kuro 拍板',
-    text: '1/4 圆弧贴身时机计量表 视觉先审（投手 + 守备 + 3× 质感剖析）',
-    code: 'Item 111'
+    text: '14 动物差异化技能升级提案（今晚 18:00 讨论拍板）',
+    code: 'Item 115'
   },
   queue: [
-    { no: '01', text: '拍板 1/4 圆弧 → 升级实装计量表' },
-    { no: '02', text: 'Wave 10-B · GGST 6 课单人教学关' },
+    { no: '01', text: '18:00 讨论拍板 14 动物技能提案' },
+    { no: '02', text: 'Wave 10-C 复审收口与合流' },
     { no: '03', text: '正式比赛接入 · 12.26 正式版打包' }
   ],
   done: [
