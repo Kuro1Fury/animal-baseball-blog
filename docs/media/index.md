@@ -8,6 +8,20 @@
 - 线上可玩版本见 [在线试玩](https://kuro1fury.github.io/animal-baseball-v2-preview/)。
 :::
 
+## Wave 9-A + 9-B（2026-12-15 · 本地整合）
+
+![Wave 9-B · Switch Pro 实机 HUD](/images/v2/87_w9_hud_switch.png)
+
+*1600×900 Switch Pro 实机：纯净圆形 X/A 按钮 + 高质感左下 / 右下融合 HUD。*
+
+![Wave 9-B · 键盘实机 HUD](/images/v2/88_w9_hud_keyboard.png)
+
+*1280×720 键盘实机：低信息密度角落 HUD。*
+
+![Wave 9-B · 半局结束缎带](/images/v2/89_w9_half_inning_ribbon.png)
+
+*居中砖红金边折尾缎带「攻守交换 · 半局结束」。*
+
 ## Step 1-v2 视觉设计稿 · 待拍板（2026-12-15）
 
 > v2 极简终审稿：视觉交互设计稿，未改游戏仓代码；待拍板后启动 Step 2 过渡动画层与 Step 3 实装。

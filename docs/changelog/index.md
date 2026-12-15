@@ -4,11 +4,30 @@
 
 状态标记：<span class="aba-pill done">已发布</span> 线上可玩 / <span class="aba-pill doing">本地整合</span> 已合流但未对外 / <span class="aba-pill todo">排期中</span> 独立分支或待开始 / <span class="aba-pill">基础设施</span> 非玩法改动。
 
+## 2026-12-15（上午）· Wave 9-A + 9-B 双线完工合流
+
+<span class="aba-pill doing">本地整合</span> **Wave 9-A + 9-B 合流**（`feat/w4-local-preview` @ `03dbd54`，12 帧冒烟 + **77/77 套件 / 107,735 断言**全绿，字库 1,398 码点 0 缺字，待实机验收）
+
+- **Wave 9-A · 经典模式 Step 2：全 14 动物过渡动画**：8 组经典/现代共用 3D 动作——登板合手套、引棒蓄力 / 黄金窗 / 过早乏力 / 急促撤棒、横棒触击、四向摆手套接球、强袭飞扑与起身、全力鞭甩 / 下手快抛、头朝前扑垒、夹杀爆发转身；现代模式自动调度同步受益；新增 1,161 项校验，14 动物 Idle 0.0px、126 点挥棒 0.0000m、猫头鹰投手 hover 0.0000m 零退化
+- **Wave 9-B · 角落 HUD 重做 + 纯净圆形 ABXY**：Switch Pro `A/B/X/Y` 图标去掉外侧三圆点、重构为纯净圆形实体按钮（55/55 SVG 可逐字节复现）；正式局 HUD 改为低信息密度主机风——左下深森绿暖金 3D 头像 + 体力 + `X` 技能卡，右下局数 / 比分 / 垒包 / B·S·O / 电子好球带融合卡；半局结算升级为砖红暖金双线折尾缎带「攻守交换 · 半局结束」
+
+![Wave 9-B · Switch Pro 实机 HUD](/images/v2/87_w9_hud_switch.png)
+
+*1600×900 Switch Pro 实机：纯净圆形 X/A 按钮 + 高质感左下 / 右下融合 HUD。*
+
+![Wave 9-B · 键盘实机 HUD](/images/v2/88_w9_hud_keyboard.png)
+
+*1280×720 键盘实机：低信息密度角落 HUD。*
+
+![Wave 9-B · 半局结束缎带](/images/v2/89_w9_half_inning_ribbon.png)
+
+*居中砖红金边折尾缎带「攻守交换 · 半局结束」。*
+
 ## 2026-12-15（上午）· Step 1-v2 极简终审稿（待拍板）
 
 <span class="aba-pill todo">待拍板</span> **经典模式 + GGST / 街霸 6 风格教学关：Step 1-v2 极简终审稿**
 
-> 说明：以下 4 张是**视觉交互设计稿的 v2 极简终审稿**，还没有改游戏仓代码；等 Kuro 拍板后启动 Step 2 与 Step 3 实装。同时 Wave 9-A（Step 2 全 14 动物过渡动画，Codex `gpt-6.3-astra`）与 Wave 9-B（高质感角落 HUD + 纯净 ABXY 图标，Antigravity Gemini 4 Neon）正在双线并行推进。
+> 说明：以下 4 张是**视觉交互设计稿的 v2 极简终审稿**，还没有改游戏仓代码；等 Kuro 拍板后启动 Step 2 与 Step 3 实装。随后的 Wave 9-A（Step 2 全 14 动物过渡动画，Codex `gpt-6.3-astra`）与 Wave 9-B（高质感角落 HUD + 纯净 ABXY 图标，Antigravity Gemini 4 Neon）已完成合流，见上一节。
 
 ![Step 1-v2 · 极简斜分 6 课列表](/images/v2/83_step1v2_lesson_list.png)
 

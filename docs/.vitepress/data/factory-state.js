@@ -3,29 +3,29 @@
 // 拉取失败或 404 时静默回退到这里的静态数据，零报错。
 // 每次博客同步更新时维护这里的基线（metrics、工位任务、排产、过审卡片）。
 export const factoryState = {
-  updatedAt: '2026-12-15 09:45',
+  updatedAt: '2026-12-15 11:20',
   day: '2026.12.14　周一',
   live: true,
   metrics: [
-    { label: '套件', value: '75', unit: '套' },
-    { label: '断言', value: '106,365', unit: '✓' },
+    { label: '套件', value: '77', unit: '套' },
+    { label: '断言', value: '107,735', unit: '✓' },
     { label: '动物', value: '14', unit: '只' },
-    { label: '版本', value: '952d09d', unit: '' },
-    { label: '状态', value: '双线开发中', unit: '' }
+    { label: '版本', value: '03dbd54', unit: '' },
+    { label: '状态', value: '等拍板', unit: '' }
   ],
   // Index order matches the canvas station locations in factory-scene.js.
   stations: [
-    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 9-A · Step 2 全 14 动物过渡动画', bubble: '做 14 动物动画', state: 'working' },
-    { id: 1, name: 'Sol', model: 'Gemini 4 Neon', task: 'Wave 9-B · 高质感角落 HUD + 纯净 ABXY 图标', bubble: '做角落 HUD', state: 'working' },
+    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 9-A 已过审合流 · 待命', bubble: '9-A 已过审 ✓', state: 'idle' },
+    { id: 1, name: 'Sol', model: 'Gemini 4 Neon', task: 'Wave 9-B 已过审合流 · 待命', bubble: '9-B 已过审 ✓', state: 'idle' },
     { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客与看板同步完成', bubble: '看板已更新', state: 'idle' },
-    { id: 3, name: 'Hoshi', model: 'Gemini Neon', task: '统筹双线 · 等 Kuro 终审 Step 1-v2', bubble: '等终审 Step 1-v2', state: 'dispatch' },
+    { id: 3, name: 'Hoshi', model: 'Gemini Neon', task: '待命监工 · 等 Kuro 拍板 Step 1-v2', bubble: '等拍板 Step 1-v2', state: 'dispatch' },
     { id: 4, name: '质检台', model: '红蓝互审', task: '跨模型复核（已全过）', bubble: '', state: 'review' },
     { id: 5, name: 'Akane', model: 'Claude Opus', task: '☕ 省额度待命', bubble: '☕ 省额度', state: 'rest' },
     { id: 6, name: 'Subaru', model: 'Gemini Carbon', task: '💤 省额度待命', bubble: '💤', state: 'rest' }
   ],
   work: [
-    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 9-A · Step 2 过渡动画', progress: 15 },
-    { id: 1, name: 'Sol', model: 'Gemini 4 Neon', task: 'Wave 9-B · 角落 HUD + ABXY', progress: 15 },
+    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 9-A · 过渡动画 · 已合流', progress: 100 },
+    { id: 1, name: 'Sol', model: 'Gemini 4 Neon', task: 'Wave 9-B · 角落 HUD · 已合流', progress: 100 },
     { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客与看板同步', progress: 100 }
   ],
   decision: {
@@ -51,6 +51,8 @@ export const factoryState = {
     { wave: '8-B', title: '冰面物理与夹杀修复' },
     { wave: '8-C', title: '局内 HUD 极简收纳' },
     { wave: '8 留档', title: 'archive/w8-playtest-20261215' },
-    { wave: '8.5', title: '6 项实机修复（75 套件全绿）' }
+    { wave: '8.5', title: '6 项实机修复（75 套件全绿）' },
+    { wave: '9-A', title: '14 动物过渡动画（Step 2）' },
+    { wave: '9-B', title: '角落 HUD + 纯净 ABXY' }
   ]
 }

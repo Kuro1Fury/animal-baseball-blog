@@ -466,7 +466,7 @@ const decisions = [
           <div class="ab-bento-card ab-bento-hero-metric">
             <div>
               <div class="ab-metric-kicker">1.0 MILESTONE OVERVIEW</div>
-              <div class="ab-metric-big">97<small>%</small></div>
+              <div class="ab-metric-big">98<small>%</small></div>
               <p class="ab-metric-sub">v2-m6 已是可玩稳定基线；本地整合正在跑多地图/天气与 14 只动物，之后是手柄验收与 1.0 打包。</p>
             </div>
             <div class="ab-metric-date-pill">
@@ -511,14 +511,14 @@ const decisions = [
 
               <div class="ab-track-item is-local">
                 <div>
-                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · Wave 8.5 待验收</span></div>
-                  <div class="ab-track-code">feat/w4-local-preview · 952d09d</div>
+                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · Wave 9 待验收</span></div>
+                  <div class="ab-track-code">feat/w4-local-preview · 03dbd54</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">Wave 8.5 · 6 项实机修复 + Step 1 视觉稿待审</div>
-                  <p class="ab-track-desc">在 Wave 8 留档之上合入半局结算大横幅、技能键 ZR→X、跑垒按键即停、漏接 AI 补位、老鹰 CF 防撞墙与 1B/3B 站位修正；经典模式 Step 1 视觉交互稿待拍板。</p>
+                  <div class="ab-track-label">Wave 9 · 14 动物过渡动画 + 角落 HUD 重做</div>
+                  <p class="ab-track-desc">8 组经典/现代共用 3D 过渡动画；角落 HUD 主机风重做与纯净圆形 ABXY 按钮；等 Kuro 拍板 Step 1-v2 后启动教学关与经典四环节实装。</p>
                 </div>
-                <div class="ab-track-tests">75 套件 + 12 帧冒烟，106,365 断言通过</div>
+                <div class="ab-track-tests">77 套件 + 12 帧冒烟，107,735 断言通过</div>
               </div>
             </div>
           </div>
