@@ -4,6 +4,28 @@
 
 状态标记：<span class="aba-pill done">已发布</span> 线上可玩 / <span class="aba-pill doing">本地整合</span> 已合流但未对外 / <span class="aba-pill todo">排期中</span> 独立分支或待开始 / <span class="aba-pill">基础设施</span> 非玩法改动。
 
+## 2026-12-15（上午）· Step 1-v2 极简终审稿（待拍板）
+
+<span class="aba-pill todo">待拍板</span> **经典模式 + GGST / 街霸 6 风格教学关：Step 1-v2 极简终审稿**
+
+> 说明：以下 4 张是**视觉交互设计稿的 v2 极简终审稿**，还没有改游戏仓代码；等 Kuro 拍板后启动 Step 2 与 Step 3 实装。同时 Wave 9-A（Step 2 全 14 动物过渡动画，Codex `gpt-6.3-astra`）与 Wave 9-B（高质感角落 HUD + 纯净 ABXY 图标，Antigravity Gemini 4 Neon）正在双线并行推进。
+
+![Step 1-v2 · 极简斜分 6 课列表](/images/v2/83_step1v2_lesson_list.png)
+
+*极简斜分 6 课列表 + 纯净圆形 A/B 图标。*
+
+![Step 1-v2 · 投球试炼的细长竖向时机条](/images/v2/84_step1v2_trial_pitch.png)
+
+*投球试炼：好球带旁细长竖向悬浮的红黄绿时机条 + 极简顶栏，去掉右侧大窗。*
+
+![Step 1-v2 · 守备子弹时间与横向传球时机条](/images/v2/85_step1v2_fielding_qte.png)
+
+*守备子弹时间：纯净圆形四垒 A/X/Y/B + 缩放锁定环 + 角色旁细长横向悬浮传球时机条。*
+
+![Step 1-v2 · 极简通关结算与缎带横幅](/images/v2/86_step1v2_clear_hud.png)
+
+*极简通关结算 + 缎带式攻守交换横幅 + 低信息密度、高质感的角落 HUD。*
+
 ## 2026-12-15（夜间）
 
 <span class="aba-pill doing">本地整合</span> **Wave 8.5 夜间完工合流**（`feat/w4-local-preview` @ `952d09d`，12 帧冒烟 + **75/75 套件 / 106,365 断言**全绿，字库 1,398 码点 0 缺字，待早间验收）

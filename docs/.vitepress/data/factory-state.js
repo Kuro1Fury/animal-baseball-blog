@@ -3,7 +3,7 @@
 // 拉取失败或 404 时静默回退到这里的静态数据，零报错。
 // 每次博客同步更新时维护这里的基线（metrics、工位任务、排产、过审卡片）。
 export const factoryState = {
-  updatedAt: '2026-12-15 07:40',
+  updatedAt: '2026-12-15 09:45',
   day: '2026.12.14　周一',
   live: true,
   metrics: [
@@ -11,32 +11,32 @@ export const factoryState = {
     { label: '断言', value: '106,365', unit: '✓' },
     { label: '动物', value: '14', unit: '只' },
     { label: '版本', value: '952d09d', unit: '' },
-    { label: '状态', value: '审图待拍板', unit: '' }
+    { label: '状态', value: '双线开发中', unit: '' }
   ],
   // Index order matches the canvas station locations in factory-scene.js.
   stations: [
-    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 8.5 已合流 · 待命（等 Kuro 早间审图）', bubble: '8.5 已合流 ✓', state: 'idle' },
-    { id: 1, name: 'Sol', model: 'GPT 6.1 Sol', task: '待命·等审图后开工', bubble: '待命中', state: 'idle' },
+    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 9-A · Step 2 全 14 动物过渡动画', bubble: '做 14 动物动画', state: 'working' },
+    { id: 1, name: 'Sol', model: 'Gemini 4 Neon', task: 'Wave 9-B · 高质感角落 HUD + 纯净 ABXY 图标', bubble: '做角落 HUD', state: 'working' },
     { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客与看板同步完成', bubble: '看板已更新', state: 'idle' },
-    { id: 3, name: 'Hoshi', model: 'Gemini Neon', task: '待命监工 · 等 Kuro 审图拍板', bubble: '待命监工', state: 'dispatch' },
+    { id: 3, name: 'Hoshi', model: 'Gemini Neon', task: '统筹双线 · 等 Kuro 终审 Step 1-v2', bubble: '等终审 Step 1-v2', state: 'dispatch' },
     { id: 4, name: '质检台', model: '红蓝互审', task: '跨模型复核（已全过）', bubble: '', state: 'review' },
     { id: 5, name: 'Akane', model: 'Claude Opus', task: '☕ 省额度待命', bubble: '☕ 省额度', state: 'rest' },
     { id: 6, name: 'Subaru', model: 'Gemini Carbon', task: '💤 省额度待命', bubble: '💤', state: 'rest' }
   ],
   work: [
-    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 8.5 修复 6 项 · 已合流', progress: 100 },
-    { id: 1, name: 'Sol', model: 'GPT 6.1 Sol', task: '待命 · 等审图后开工', progress: 0 },
+    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 9-A · Step 2 过渡动画', progress: 15 },
+    { id: 1, name: 'Sol', model: 'Gemini 4 Neon', task: 'Wave 9-B · 角落 HUD + ABXY', progress: 15 },
     { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客与看板同步', progress: 100 }
   ],
   decision: {
     title: '🔔 待 Kuro 拍板',
-    text: 'Step 1 视觉交互稿审图（GGST 教学关 + 经典计量表 / 子弹时间 / 角落 HUD）',
-    code: 'Item 102'
+    text: 'Step 1-v2 极简终审稿（纯净圆形 ABXY + 细长悬浮计量表）',
+    code: 'Step 1-v2'
   },
   queue: [
-    { no: '01', text: 'Step 1 视觉稿 → 经典模式与 GGST 教学关' },
-    { no: '02', text: 'Wave 8.5 待办 6 项 + 角落 HUD 重做' },
-    { no: '03', text: '2v2 切人打截转传 · 12.26 正式版打包' }
+    { no: '01', text: 'Step 2 过渡动画 → Step 3 教学关与手感实机打磨' },
+    { no: '02', text: 'Step 4 正式比赛接入 · 2v2 切人打截转传' },
+    { no: '03', text: '真机多手柄实战 · 12.26 正式版打包' }
   ],
   done: [
     { wave: '4.5', title: '立体高度与犀牛零遮挡' },
