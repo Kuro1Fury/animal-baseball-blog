@@ -3,39 +3,39 @@
 // 拉取失败或 404 时静默回退到这里的静态数据，零报错。
 // 每次博客同步更新时维护这里的基线（metrics、工位任务、排产、过审卡片）。
 export const factoryState = {
-  updatedAt: '2026-12-15 21:10',
+  updatedAt: '2026-12-15 23:20',
   day: '2026.12.14　周一',
   live: true,
   metrics: [
-    { label: '套件', value: '89', unit: '套' },
-    { label: '断言', value: '134,823', unit: '✓' },
+    { label: '套件', value: '90', unit: '套' },
+    { label: '断言', value: '134,973', unit: '✓' },
     { label: '动物', value: '14', unit: '只' },
-    { label: '版本', value: '9f9f0b6', unit: '' },
-    { label: '状态', value: '待 Kuro 试玩', unit: '' }
+    { label: '版本', value: '0d0fc8d', unit: '' },
+    { label: '状态', value: '凌晨推 12-B', unit: '' }
   ],
   // Index order matches the canvas station locations in factory-scene.js.
   stations: [
-    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 11 全量已合流 · 待命', bubble: 'Wave 11 已合流 ✓', state: 'idle' },
-    { id: 1, name: 'Sol', model: 'Gemini 4 Neon', task: '待命 · 等 Kuro 试玩反馈', bubble: '待命中', state: 'idle' },
+    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 12-A 已合流 · 待命', bubble: '12-A 已合流 ✓', state: 'idle' },
+    { id: 1, name: 'Sol', model: 'Gemini 4 Neon', task: '待命 · 等 Kuro 审阅 Item 141', bubble: '待命中', state: 'idle' },
     { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客、媒体库与看板同步完成', bubble: '看板已更新', state: 'idle' },
-    { id: 3, name: 'Hoshi', model: 'Gemini Neon', task: '统筹 · 等 Kuro 实机试玩 Wave 11', bubble: '等 Kuro 试玩', state: 'dispatch' },
+    { id: 3, name: 'Hoshi', model: 'Gemini Neon', task: '统筹 · 凌晨推进 Wave 12-B', bubble: '准备 12-B', state: 'dispatch' },
     { id: 4, name: '质检台', model: '红蓝互审', task: '跨模型复核（已全过）', bubble: '', state: 'review' },
     { id: 5, name: 'Akane', model: 'Claude Opus', task: '☕ 省额度待命', bubble: '☕ 省额度', state: 'rest' },
     { id: 6, name: 'Subaru', model: 'Gemini Carbon', task: '💤 省额度待命', bubble: '💤', state: 'rest' }
   ],
   work: [
-    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 11 全线 · 已合流', progress: 100 },
-    { id: 1, name: 'Sol', model: 'Gemini 4 Neon', task: '待命 · 等 Kuro 试玩', progress: 0 },
-    { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '同步博客 / 媒体库 / 看板', progress: 100 }
+    { id: 0, name: 'Gin', model: 'gpt-6.3-astra', task: 'Wave 12-A 6 项手感精修 · 已合流', progress: 100 },
+    { id: 1, name: 'Sol', model: 'Gemini 4 Neon', task: '待命 · 等 Item 141 审阅', progress: 0 },
+    { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '同步博客 / 看板', progress: 100 }
   ],
   decision: {
-    title: '🔔 待 Kuro 实机试玩',
-    text: 'Wave 11 全量本地整合版（多关节骨骼 + 14 动物技能 + 28 关挑战）',
-    code: '9f9f0b6'
+    title: '🔔 待 Kuro 拍板',
+    text: 'Item 141 · 14 动物技能方案确认（待 Kuro 审阅后开工 T2）',
+    code: 'Item 141'
   },
   queue: [
-    { no: '01', text: 'Kuro 实机试玩 Wave 11 反馈' },
-    { no: '02', text: '明天白天录一镜到底实机短片' },
+    { no: '01', text: '凌晨推 Wave 12-B（统一 L 技能 / 四垒 / 现代左摇杆 / 2D 范围高亮）' },
+    { no: '02', text: 'Kuro 审阅 Item 141 → 开工 T2' },
     { no: '03', text: '12.26 正式版打包与发布' }
   ],
   done: [
@@ -62,6 +62,7 @@ export const factoryState = {
     { wave: '11-A', title: '子弹时间运镜与平滑过渡' },
     { wave: '11-B', title: '14 动物多关节骨骼' },
     { wave: '11-C/D/E', title: '14 动物技能收官 + 单技能 HUD' },
-    { wave: '11-F', title: '街霸 6 风格 28 关技能挑战' }
+    { wave: '11-F', title: '街霸 6 风格 28 关技能挑战' },
+    { wave: '12-A', title: '常规经典与普通教学 6 项手感精修' }
   ]
 }

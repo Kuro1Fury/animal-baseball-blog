@@ -511,14 +511,14 @@ const decisions = [
 
               <div class="ab-track-item is-local">
                 <div>
-                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · Wave 11 待实机试玩</span></div>
-                  <div class="ab-track-code">feat/w4-local-preview · 9f9f0b6</div>
+                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · Wave 12-A 待验收</span></div>
+                  <div class="ab-track-code">feat/w4-local-preview · 0d0fc8d</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">Wave 11 · 14 动物技能 + 多关节骨骼 + 28 关挑战</div>
-                  <p class="ab-track-desc">全 14 动物多关节骨骼与技能收官、子弹时间靠近规则与平滑运镜、街霸 6 风格 14 动物 28 关技能挑战。</p>
+                  <div class="ab-track-label">Wave 12-A · 实机反馈 6 项手感精修</div>
+                  <p class="ab-track-desc">逐席切换经典/现代、普通教学复用实战好球带与左摇杆瞄准、分层音效补厚与红绿灯节拍音、近身 1.15m 核心圈稳接；承 Wave 11 多关节骨骼与 28 关挑战。</p>
                 </div>
-                <div class="ab-track-tests">89 套件 + main smoke，134,823 断言通过</div>
+                <div class="ab-track-tests">90 套件 + main smoke，134,973 断言通过</div>
               </div>
             </div>
           </div>

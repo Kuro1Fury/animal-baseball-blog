@@ -4,6 +4,19 @@
 
 状态标记：<span class="aba-pill done">已发布</span> 线上可玩 / <span class="aba-pill doing">本地整合</span> 已合流但未对外 / <span class="aba-pill todo">排期中</span> 独立分支或待开始 / <span class="aba-pill">基础设施</span> 非玩法改动。
 
+## 2026-12-15（晚间二更）· Wave 12-A 实机反馈快速收口
+
+<span class="aba-pill doing">本地整合</span> **Wave 12-A**（`feat/w4-local-preview` @ `0d0fc8d`，main smoke + **90/90 套件 / 134,973 断言**全绿，字库 1,421 码点 0 missing）
+
+- **选人 / 开赛确认页**：逐席可用 `C / L3 / 鼠标` 切换经典 / 现代模式
+- **普通教学 1–2 课**：复用实战的 3D 好球带 + 左摇杆瞄准 + 黄金引棒窗
+- **分层音效补厚**：投球 / 打击 / 扑垒 / 接球 / 传球的分层程序化音效，加上红绿灯 3-2-1 节拍音
+- **教学球远景修复**：修正教学球在远景下 3.1× 缩放的问题
+- **近身接球更宽容**：守备四向接球新增 1.15m 核心圈，圈内任一面键都能稳接
+- **演示翻页**：JRPG 式按 `A / Space` 翻页演示
+
+**今晚敲定的凌晨路线（Wave 12-B 方向）**：全游戏统一 `L` 技能键、四垒统一、现代模式左摇杆、守备 2D 范围高亮，以及 14 动物角色教学挂实战引擎。
+
 ## 2026-12-15（晚间）· Wave 11 全量合流收口
 
 <span class="aba-pill doing">本地整合</span> **Wave 11 一次性串行合入**（`feat/w4-local-preview` @ `9f9f0b6`，main smoke + **89/89 套件 / 134,823 断言**全绿，字库 1,421 码点 0 missing，待 Kuro 实机试玩）
