@@ -3,40 +3,41 @@
 // 拉取失败或 404 时静默回退到这里的静态数据，零报错。
 // 每次博客同步更新时维护这里的基线（metrics、工位任务、排产、过审卡片）。
 export const factoryState = {
-  updatedAt: '2026-12-16 18:10',
-  day: '2026.12.16　周三',
+  updatedAt: '2026-12-16 23:55',
+  day: '2026.12.16　周三　23:55',
   live: true,
   metrics: [
     { label: '套件', value: '97', unit: '套' },
     { label: '检查', value: '130,726', unit: '✓' },
     { label: '动物', value: '14', unit: '只' },
     { label: '版本', value: '7fa3b23', unit: '' },
-    { label: '状态', value: '待实机验收', unit: '' }
+    { label: '状态', value: '试玩基线', unit: '' }
   ],
   // Index order matches the canvas station locations in factory-scene.js.
   stations: [
-    { id: 0, name: 'Gin', model: 'GPT 6.3 Astra', task: 'Wave 12–14 组合回归 0 失败', bubble: '合流回归全绿 ✓', state: 'idle' },
-    { id: 1, name: 'Sol', model: 'GPT 6.3 Astra', task: '17:30 合流完成 · 交付 7fa3b23', bubble: '合流完成 ✓', state: 'idle' },
-    { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客 /changelog /progress /factory 同步', bubble: '看板已更新', state: 'idle' },
-    { id: 3, name: 'Shiro', model: 'GPT 统筹', task: '接管调度 · 交付本地验收版 7fa3b23', bubble: '待 Kuro 实机验收', state: 'dispatch' },
-    { id: 4, name: '质检台', model: '跨模型互审', task: 'Claude Opus / DeepSeek / Codex 独立复审 PASS', bubble: '', state: 'review' },
-    { id: 5, name: 'Akane', model: 'Claude Opus', task: '☕ 省额度待命（20:09 前不新开）', bubble: '☕ 省额度', state: 'rest' },
+    { id: 0, name: 'Gin', model: 'GPT 6.3 Astra', task: '新候选：投球/接球/菜单修复组合回归', bubble: '组合回归中', state: 'working' },
+    { id: 1, name: 'Sol', model: 'GPT 6.3 Astra', task: '接球判定与斜角双键候选', bubble: '两路独审', state: 'review' },
+    { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客同步 12-16 试玩反馈与下一轮计划', bubble: '博客已更新', state: 'idle' },
+    { id: 3, name: 'Shiro', model: 'GPT 统筹', task: '整理 27 条试玩反馈 · 冻结 7fa3b23 留档', bubble: '试玩基线冻结', state: 'dispatch' },
+    { id: 4, name: '质检台', model: '跨模型互审', task: '新候选两路独立复审中', bubble: '', state: 'review' },
+    { id: 5, name: 'Akane', model: 'Claude Opus', task: '☕ 省额度待命', bubble: '☕ 省额度', state: 'rest' },
     { id: 6, name: 'Subaru', model: 'Gemini Carbon', task: '💤 额度冻结静默（12-18 重置）', bubble: '💤', state: 'rest' }
   ],
   work: [
-    { id: 0, name: 'Codex', model: 'GPT 6.3 Astra', task: '组合回归 98 个 headless 子进程通过', progress: 100 },
-    { id: 1, name: 'Claude', model: 'Claude Opus', task: '动作精修与活球登板独立复审 PASS', progress: 100 },
-    { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客与看板同步 7fa3b23', progress: 100 }
+    { id: 0, name: 'Codex', model: 'GPT 6.3 Astra', task: '投球/接球/菜单新候选组合回归', progress: 75 },
+    { id: 1, name: 'Codex', model: 'GPT 6.3 Astra', task: '接球放宽 + 斜角双键 + 技能自动接', progress: 90 },
+    { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客同步 12-16 试玩反馈', progress: 100 }
   ],
   decision: {
-    title: '🎯 下一步',
-    text: '实机试玩验收 7fa3b23（GPU 画面 / Web / 听感 / Switch Pro），随后打磨 P3 与关键局面表现',
-    code: '7fa3b23'
+    title: '🎯 下一轮优先',
+    text: '先交「守备节奏」与「基础教学」可试玩阶段；7fa3b23 冻结留档作对照基线',
+    code: 'W16'
   },
   queue: [
-    { no: '01', text: '今晚实机验收 Wave 12–14 本地验收版（7fa3b23）' },
-    { no: '02', text: 'P3 持球/握棒、关键局面冲击力与 SS 回传偶发漏接收口' },
-    { no: '03', text: '4v4 验证与 12.26 1.0 打包发布（线上仍 v2-m6）' }
+    { no: '01', text: '收口新候选（投球连贯 / SS 回传 / 接球放宽 / 肩键与队旗）组合回归' },
+    { no: '02', text: '守备判定与可读性（双环联动 / 高低提示讨论 / 尘土 / 镜头 / AI 速度 / 球速 / 子弹时间-1/3）' },
+    { no: '03', text: '基础教学（遮挡 / 慢倒数 / 倒数期可动 / 对话避让）→ 角色教学逐关演示 → 正式比赛界面' },
+    { no: '04', text: '关键局面表现、4v4 验证与 12.26 1.0 打包发布（线上仍 v2-m6）' }
   ],
   done: [
     { wave: '4.5', title: '立体高度与犀牛零遮挡' },
