@@ -3,15 +3,15 @@
 // 拉取失败或 404 时静默回退到这里的静态数据，零报错。
 // 每次博客同步更新时维护这里的基线（metrics、工位任务、排产、过审卡片）。
 export const factoryState = {
-  updatedAt: '2026-12-16 23:55',
-  day: '2026.12.16　周三　23:55',
+  updatedAt: '2026-12-17 00:10',
+  day: '2026.12.16　周三（留档）',
   live: true,
   metrics: [
     { label: '套件', value: '97', unit: '套' },
     { label: '检查', value: '130,726', unit: '✓' },
     { label: '动物', value: '14', unit: '只' },
     { label: '版本', value: '7fa3b23', unit: '' },
-    { label: '状态', value: '试玩基线', unit: '' }
+    { label: '状态', value: '已留档', unit: '' }
   ],
   // Index order matches the canvas station locations in factory-scene.js.
   stations: [
@@ -30,7 +30,7 @@ export const factoryState = {
   ],
   decision: {
     title: '🎯 下一轮优先',
-    text: '先交「守备节奏」与「基础教学」可试玩阶段；7fa3b23 冻结留档作对照基线',
+    text: '7fa3b23 已归档 archive/w14-playtest-20261216；下一轮先交「守备节奏」与「基础教学」可试玩阶段',
     code: 'W16'
   },
   queue: [
@@ -73,6 +73,7 @@ export const factoryState = {
     { wave: '13-B', title: '2v2 经典防守接力转传' },
     { wave: '13-C', title: '14 动物动作精修' },
     { wave: '14-A', title: '双模式活球回传 / 登板 / 回滚' },
-    { wave: '12–14', title: '统一合流 7fa3b23（97 套件 / 130,726 检查）' }
+    { wave: '12–14', title: '统一合流 7fa3b23（97 套件 / 130,726 检查）' },
+    { wave: '12-16 留档', title: 'archive/w14-playtest-20261216（试玩基线）' }
   ]
 }

@@ -137,8 +137,16 @@ const decisions = [
   {
     date: '2026.12.16',
     datetime: '2026-12-16',
-    badge: '统一键位',
+    badge: '离垒与活球',
     latest: true,
+    title: '真实离垒与真假牵制、2v2 分工、活球回传与登板拉镜',
+    body: '牵制取方案 A：经典方向+R 假牵 / 方向+ZR 真牵，现代方向+R 直接真牵（ZR 永远优先投球避免误触）；垒上必须能离垒并配 AI 自动离垒。2v2 垒上有人时一人控打者、一人控领先跑者；球打出去后，外野长传由内野人类队友接力二次出手。守备不强制结算：野手未选垒按 R 轻抛回投手（不起圆弧表，仍是活球），投手携球走入投手丘小圈按 R（或静止 0.45 秒）登板平滑拉镜回下一打席；现代活球传球用两步（选垒 + 滚动 3D 抛物线虚线 → ZR 全力 / R 轻传），并保留 live_ball_mound_return 回滚开关。跑垒子弹时间暂缓，左摇杆选传球目标只放独立实验分支，新角色 / 地图 / 抽卡装备延后到手感调好。'
+  },
+  {
+    date: '2026.12.16',
+    datetime: '2026-12-16',
+    badge: '统一键位',
+    latest: false,
     title: '全游戏统一 L 技能，投打守跑各归其位',
     body: '投打守跑全部按 L 放主动技能；四垒统一为 Switch Pro 物理菱形：右 A=一垒 / 上 X=二垒 / 左 Y=三垒 / 下 B=本垒（Xbox 按印字对应）。投球双模式都先 A 合手套、A/B/X/Y 盲选球种；经典方向+R 假牵 / 方向+ZR 真牵、ZL 起 1/4 圆弧表 ZR 出手，现代方向+R 真牵、ZR 优先投球。打击 ZL 蓄力后 ZR 强打 / R 巧打、不蓄力直接 R 或 ZR 为触击。现代模式手柄左摇杆自由定位；守备 2D 双环高亮、单球居中结算与动画不半途刷新一并定稿。'
   },
@@ -251,8 +259,8 @@ const decisions = [
               <div class="ab-hero-fact-label">单屏静音盲选，沙发对战零割裂</div>
             </div>
             <div>
-              <div class="ab-hero-fact-num">5×5</div>
-              <div class="ab-hero-fact-label">好坏球矩阵与真实控球散布博弈</div>
+              <div class="ab-hero-fact-num">双模式</div>
+              <div class="ab-hero-fact-label">经典 1/4 圆弧时机表 × 现代一键直觉</div>
             </div>
           </div>
         </div>
@@ -337,7 +345,7 @@ const decisions = [
                     <span class="ab-specimen-name">鼹鼠</span>
                     <span class="ab-specimen-role">左外野 LF</span>
                   </div>
-                  <p class="ab-specimen-desc">钻地潜行以惊人机动性截断贴地滚地球，却天然接不到高飞球——弱点本身就是战术入口。</p>
+                  <p class="ab-specimen-desc">默认钻地潜行穿行巨石 / 灌木 / 积雪，按 L 破土而出瞬间稳接 2.2m 内来球——但出土前天然接不到高飞球，弱点本身就是战术入口。</p>
                 </div>
                 <div class="ab-specimen">
                   <div class="ab-specimen-head">
@@ -368,7 +376,7 @@ const decisions = [
               </div>
               <h3 class="ab-pillar-title">单屏多人的静音防窥哲学</h3>
               <p class="ab-pillar-copy">
-                同一块屏幕、朋友就坐在身旁，投手如何守住配球秘密？答案是极度克制的声画减法：盲选球路时<strong>全档位共用同一中性短音</strong>，光标顶到边缘则<strong>彻底静音</strong>，杜绝对手靠“声音停没停”听音辨位；再以<strong>「位置集」</strong>统一攻守归属与四色光环，2v2 / 4v4 攻防切换零割裂。
+                同一块屏幕、朋友就坐在身旁，投手如何守住配球秘密？答案是极度克制的声画减法：盲选球路时<strong>全档位共用同一中性短音</strong>，光标顶到边缘则<strong>彻底静音</strong>，杜绝对手靠“声音停没停”听音辨位；再以<strong>「位置集」</strong>统一攻守归属与四色光环，2v2 / 4v4 攻防切换零割裂；2v2 垒上有人时一人控打者、一人控领先跑者，守备时外野长传由内野人类队友接力二次出手。
               </p>
 
               <div class="ab-plate-box">
@@ -405,7 +413,7 @@ const decisions = [
               </div>
               <h3 class="ab-pillar-title">5×5 九宫格与好坏球心理战</h3>
               <p class="ab-pillar-copy">
-                棒球最窒息的乐趣，在于球离手那零点几秒里“赌他挥不挥”的心理悬停。我们构建了<strong>内 3×3 好球区 + 外圈 16 格引诱坏球</strong>的离散矩阵，叠加球数压力与投手控球散布，将真实棒球的配球博弈浓缩进极简两键直觉中。本地整合版又加入经典模式：`ZL` 起 1/4 圆弧贴身时机表、`ZR` 精准出手，现代模式手柄也可用左摇杆连续定位。
+                棒球最窒息的乐趣，在于球离手那零点几秒里“赌他挥不挥”的心理悬停。我们构建了<strong>内 3×3 好球区 + 外圈 16 格引诱坏球</strong>的离散矩阵，叠加球数压力与投手控球散布，将真实棒球的配球博弈浓缩进极简两键直觉中。本地整合版进一步统一键位：全阶段 `L` 放技能、四垒统一 Switch Pro 物理菱形（右 A 一垒 / 上 X 二垒 / 左 Y 三垒 / 下 B 本垒）；投球双模式都先 A 合手套、A/B/X/Y 盲选球种，经典按住 ZL 起 1/4 圆弧表 ZR 出手、现代选完直接 ZR；打击 ZL 蓄力后 ZR 强打 / R 巧打、不蓄力直接 R 或 ZR 触击；手柄用左摇杆连续定位，键盘保留 5×5 格点。
               </p>
 
               <div class="ab-plate-box">
@@ -450,6 +458,7 @@ const decisions = [
                   <div class="ab-compare-kicker">PLAN A · 现行重塑</div>
                   <div class="ab-compare-head">安全垒自动停 + 强迫保护</div>
                   <p class="ab-compare-text">到达安全垒自动停稳；按进垒时优先驱动当前玩家领跑者，并自带强迫进垒保护，只把风险留给有意识的豪赌。</p>
+                  <p class="ab-compare-text" style="margin-top:10px">本地验收版 7fa3b23 又加入主动离垒 / 回垒、经典假牵（方向 + R）与真牵（方向 + ZR）、现代真牵（方向 + R）、2v2 领先跑者分工，以及野手 <code>R</code> 回传投手与踩丘登板拉镜的活球回合流（带回滚开关）。</p>
                 </div>
               </div>
             </div>
@@ -521,8 +530,8 @@ const decisions = [
 
               <div class="ab-track-item is-local">
                 <div>
-                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · Wave 12–14 待实机验收</span></div>
-                  <div class="ab-track-code">feat/w4-local-preview · 7fa3b23</div>
+                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · 16 日试玩基线已留档</span></div>
+                  <div class="ab-track-code">archive/w14-playtest-20261216 · 7fa3b23</div>
                 </div>
                 <div>
                   <div class="ab-track-label">Wave 12–14 · 合流验收版（待实机验收）</div>
