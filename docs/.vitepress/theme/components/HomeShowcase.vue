@@ -91,15 +91,15 @@ const links = {
 const progressBars = [
   {
     name: '动物阵容、9 守位与专属技能（已扩到 14 只）',
-    pct: 96,
+    pct: 97,
     tone: 'pine',
-    note: '本地整合版 14 只齐全，多关节骨骼与 14/14 技能收官；鼹鼠/投手多球种与夸张动画的 T2 方案已通过、待实装。'
+    note: '本地验收版 7fa3b23 中 14 只齐全、多关节骨骼与 14/14 技能收官，鼹鼠钻地、投手多球种与动作精修均已合入；待实机观感验收与握棒细节打磨。'
   },
   {
     name: '核心棒球规则（投打守 / 封杀触杀 / Walk-off）',
-    pct: 97,
+    pct: 98,
     tone: 'pine',
-    note: '本地整合版补上活球终结审计、身高动态好球带、经典四环节与 1/4 圆弧表；单球结算提示与 2D 守备范围高亮在 T3。'
+    note: '本地验收版补上活球终结审计、身高动态好球带、经典四环节与 1/4 圆弧表、单球居中缎带、2D 守备双环、离垒与真假牵制、双模式活球回传 / 登板（带回滚开关）。'
   },
   {
     name: '赛前流程（模式/设备 → 场地与天气 → 选人排阵 → 开打）',
@@ -111,25 +111,25 @@ const progressBars = [
     name: '发布与分发（Web / 桌面离线包 / 国内镜像）',
     pct: 90,
     tone: 'pine',
-    note: '1.0 打包预演已完成（Web 38.88 MiB / macOS 通用 ZIP 62.39 MiB）；线上仍为 v2-m6，桌面离线 zip 仍 v2-m3，待 1.0 统一打包。'
+    note: '1.0 打包预演已完成（Web 38.88 MiB / macOS 通用 ZIP 62.39 MiB）；线上游戏仍为 v2-m6，桌面离线 zip 仍 v2-m3，待验收后统一打包发布。'
   },
   {
     name: '本地多人（2v2 保底，4v4 拉伸目标）',
-    pct: 78,
+    pct: 86,
     tone: 'gold',
-    note: 'Wave 5-MP 已做 2v2/4v4 端到端压测 1,038 项，热插拔与重连守位恢复修通；真机手柄验收待做。'
+    note: '本地验收版 7fa3b23 补上 2v2 进攻「打者 + 领先跑者」分工与经典防守接力转传（headless 通过）；实体手柄真机验收与 4v4 实测仍待做。'
   },
   {
     name: '打击手感与视听（挥棒轨迹 / 镜头 / 音效 / BGM）',
-    pct: 93,
+    pct: 95,
     tone: 'gold',
-    note: '多关节骨骼、1/4 圆弧时机表、分层程序化音效与震动、金绿粒子都已入本地整合版；动作连贯性深度打磨在后续队列。'
+    note: '多关节骨骼、1/4 圆弧时机表、分层程序化音效与震动均已入本地验收版；Wave 13-C 完成动作连贯性与轮廓分化精修；GPU 画面、步态与听感仍待实机验收。'
   },
   {
     name: '菜单与 UI 视觉重构打磨',
-    pct: 95,
+    pct: 96,
     tone: 'terra',
-    note: '三页主机级翻新、角落 HUD 重做与纯净圆形 ABXY 图标、28 关挑战界面已就位；旧教学关待 T4 挂实战引擎。'
+    note: '三页主机级翻新、角落 HUD 重做与纯净圆形 ABXY 图标、SF6 风格 28 关与基础 6 课均已挂真实引擎（Wave 12 T4 已入本地验收版）。'
   }
 ]
 
@@ -140,7 +140,7 @@ const decisions = [
     badge: '统一键位',
     latest: true,
     title: '全游戏统一 L 技能，投打守跑各归其位',
-    body: '投打守跑全部按 L 放主动技能，四垒统一 B 一 / Y 二 / X 三 / A 本；投球现代与经典都先 A 合手套、A/B/X/Y 盲选球种、方向+R 牵制，经典 ZL 起 1/4 圆弧表、ZR 出手，打击 ZL 蓄力后 ZR 强打 / R 巧打、不蓄力直接 R 或 ZR 为触击。现代模式手柄也改左摇杆自由定位。同时定下守备范围 2D 高亮、单球结算醒目提示，以及所有动画不半途刷新的铁律。'
+    body: '投打守跑全部按 L 放主动技能；四垒统一为 Switch Pro 物理菱形：右 A=一垒 / 上 X=二垒 / 左 Y=三垒 / 下 B=本垒（Xbox 按印字对应）。投球双模式都先 A 合手套、A/B/X/Y 盲选球种；经典方向+R 假牵 / 方向+ZR 真牵、ZL 起 1/4 圆弧表 ZR 出手，现代方向+R 真牵、ZR 优先投球。打击 ZL 蓄力后 ZR 强打 / R 巧打、不蓄力直接 R 或 ZR 为触击。现代模式手柄左摇杆自由定位；守备 2D 双环高亮、单球居中结算与动画不半途刷新一并定稿。'
   },
   {
     date: '2026.12.15',
@@ -477,7 +477,7 @@ const decisions = [
             <div>
               <div class="ab-metric-kicker">1.0 MILESTONE OVERVIEW</div>
               <div class="ab-metric-big">99<small>%</small></div>
-              <p class="ab-metric-sub">线上 v2-m6 是稳定基线；本地整合已到 Wave 12-A（经典模式 + GGST 教学关 + 14 动物技能），凌晨推进统一键位与守备可视化后冲刺 12.26 打包。</p>
+              <p class="ab-metric-sub">线上 v2-m6 是稳定基线；本地验收版已合流到 Wave 14（<code>7fa3b23</code>：统一键位、14 动物技能与 28 关真引擎教学、离垒与真假牵制、2v2 攻防分工与接力、动作精修、双模式活球登板），待实机验收后冲刺 12.26 打包。</p>
             </div>
             <div class="ab-metric-date-pill">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -521,14 +521,14 @@ const decisions = [
 
               <div class="ab-track-item is-local">
                 <div>
-                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · Wave 12-A 待验收</span></div>
-                  <div class="ab-track-code">feat/w4-local-preview · 0d0fc8d</div>
+                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · Wave 12–14 待实机验收</span></div>
+                  <div class="ab-track-code">feat/w4-local-preview · 7fa3b23</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">Wave 12-A · 实机反馈 6 项手感精修</div>
-                  <p class="ab-track-desc">逐席切换经典/现代、普通教学复用实战好球带与左摇杆瞄准、分层音效补厚与红绿灯节拍音、近身 1.15m 核心圈稳接；承 Wave 11 多关节骨骼与 28 关挑战。</p>
+                  <div class="ab-track-label">Wave 12–14 · 合流验收版（待实机验收）</div>
+                  <p class="ab-track-desc">统一键位与 SW 四垒物理菱形、14 动物技能与真引擎 28 关教学、2D 守备双环与单球缎带、离垒 + AI 自动离垒 + 真假牵制、2v2 攻防分工与防守接力、14 动物动作精修、双模式活球回传 / 登板（带回滚开关）。</p>
                 </div>
-                <div class="ab-track-tests">90 套件 + main smoke，134,973 断言通过</div>
+                <div class="ab-track-tests">97 套件 + main smoke，130,726 次检查 0 失败</div>
               </div>
             </div>
           </div>

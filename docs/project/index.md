@@ -45,8 +45,8 @@ Animal Baseball v2 是一款 3D 街机向棒球游戏。你选一支由动物组
 ## 技术选择 {#tech}
 
 - **引擎**：Godot 4.6.3 + GDScript；真 3D、米制球场，镜头有两段式（本垒后方 / 全场全景）。
-- **分发**：桌面 macOS zip（当前下载基线 `v2-m3`）+ Web（Godot 4.6.3 Web 导出，WASM 约 37 MB，gzip 后约 9.4 MB）。线上公开预览为 `v2-m6`，走 [GitHub Pages（HTTPS）](https://kuro1fury.github.io/animal-baseball-v2-preview/)；本地整合验收轨为 `feat/w4-local-preview` @ `0d0fc8d`（Wave 12-A）。国内 [2C2G 镜像](http://8.155.146.140:8080/) 提供博客与下载，试玩待域名配好 HTTPS 后启用。
-- **质量**：本地整合分支无头自动化测试已达 **90/90 套件 + main smoke、134,973 条断言全绿**（字库 1,421 码点 0 missing），覆盖规则、状态机、跑垒、经典四环节、教学关与批量对抗模拟；每次合流必跑全量。
+- **分发**：桌面 macOS zip（当前下载基线 `v2-m3`）+ Web（Godot 4.6.3 Web 导出，WASM 约 37 MB，gzip 后约 9.4 MB）。线上公开预览为 `v2-m6`，走 [GitHub Pages（HTTPS）](https://kuro1fury.github.io/animal-baseball-v2-preview/)；本地整合验收轨为 `feat/w4-local-preview` @ `7fa3b23`（Wave 12–14 合流验收版，待实机验收）。国内 [2C2G 镜像](http://8.155.146.140:8080/) 提供博客与下载，试玩待域名配好 HTTPS 后启用。
+- **质量**：本地验收版 `7fa3b23` 的无头组合回归达 **97 个唯一套件（11 单元 + 86 集成）+ 12 帧主场景烟测、130,726 次检查 0 失败**（标准断言 121,107 + 角色教学独立计数 9,619；字库 1,427 码点 0 missing），覆盖规则、状态机、跑垒、经典四环节、教学关、2v2 分工接力、活球登板与批量对抗模拟；每次合流必跑全量。
 - **视觉**：Low-Poly「Tunic 风」球场与动物，程序化生成音效。
 
 ## 我们是怎么做的 {#how-we-work}
@@ -54,7 +54,7 @@ Animal Baseball v2 是一款 3D 街机向棒球游戏。你选一支由动物组
 这个项目不是传统团队做的：
 
 - **人（Kuro）**：定方向、做关键决策、定验收标准、每轮实机试玩。不写代码。
-- **7 个 AI Agent**：一个负责人（Hoshi）负责需求拆解、接口契约与派发；其余按模块承担实现。
+- **AI Agent 团队**：负责人负责需求拆解、接口契约与派发（12-16 起由 Shiro 接管；此前 Hoshi 负责，Gemini 额度冻结后静默）；其余按模块承担实现。
 - **跨模型复审**：谁写的核心代码，就由另一个模型家族独立复审；作者不能给自己的实现签字。
 - **独立分支**：每个任务在单独分支与工作区开发，跑通全量测试并复审通过后才合入主分支。
 - **发布纪律**：只有主人在本机实机验收通过，才更新线上 Web 预览。
@@ -71,6 +71,6 @@ Animal Baseball v2 是一款 3D 街机向棒球游戏。你选一支由动物组
   <div class="aba-timeline-item"><div class="aba-timeline-date">2026-12-12 → 13</div><p>v2-m6 整体存档并发布（4,845 项全绿）；Wave 1.5 / 2.5 / 3 / 3.5 全部进主线，线上 Web 与双站同步。</p></div>
   <div class="aba-timeline-item"><div class="aba-timeline-date">2026-12-14</div><p>Wave 4（外野扩容 / 3 地图 × 3 天气 / 14 动物）→ Wave 4.5–6.5（身高好球带、独立场地页、主机级 UI 翻新、分层音效、多人手柄清雷、3D 动作精修、球场生机与 AI 博弈）；博客新增媒体库与研发车间看板。</p></div>
   <div class="aba-timeline-item"><div class="aba-timeline-date">2026-12-15</div><p>Wave 7–11：Switch Pro 适配与实体键帽、10 项实机反馈闭环、GGST 6 课单人教学关、经典模式四环节与 1/4 圆弧贴身计量表、14 动物多关节骨骼与 14/14 技能收官、街霸 6 风格 28 关挑战。</p></div>
-  <div class="aba-timeline-item"><div class="aba-timeline-date">2026-12-16 → 26</div><p>凌晨 Wave 12-B（统一键位 / 技能调整 / 2D 守备范围与单球结算 / 角色教学挂实战引擎）；随后正式比赛完备实装、1.0 打包发布。</p></div>
+  <div class="aba-timeline-item"><div class="aba-timeline-date">2026-12-16</div><p>Wave 12 T1–T4（统一键位 / 14 动物技能 / 2D 守备双环与单球缎带 / 28 关真引擎角色教学）、Wave 13-A/B/C（离垒与真假牵制、2v2 攻防分工与防守接力、14 动物动作精修）、Wave 14-A（双模式活球回传 / 登板 / 回滚）于 17:30 串行合入本地验收版 <code>7fa3b23</code>，97 套件 + 烟测 / 130,726 次检查通过，待实机验收；线上与 main 仍 v2-m6。</p></div><div class="aba-timeline-item"><div class="aba-timeline-date">2026-12-17 → 26</div><p>实机验收、细节打磨、4v4 验证与 1.0 打包发布。</p></div>
   <div class="aba-timeline-item"><div class="aba-timeline-date">2026-12-26（目标）</div><p>1.0 完整体验版：完整规则 + 赛前排阵 + 经典/现代双模式 + 本地多人 + 视听打磨 + 发布。</p></div>
 </div>

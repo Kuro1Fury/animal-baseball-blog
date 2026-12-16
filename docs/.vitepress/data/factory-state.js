@@ -3,40 +3,40 @@
 // 拉取失败或 404 时静默回退到这里的静态数据，零报错。
 // 每次博客同步更新时维护这里的基线（metrics、工位任务、排产、过审卡片）。
 export const factoryState = {
-  updatedAt: '2026-12-16 10:20',
+  updatedAt: '2026-12-16 18:10',
   day: '2026.12.16　周三',
   live: true,
   metrics: [
-    { label: '套件', value: '93', unit: '套' },
-    { label: '字库', value: '1,427', unit: '码点' },
+    { label: '套件', value: '97', unit: '套' },
+    { label: '检查', value: '130,726', unit: '✓' },
     { label: '动物', value: '14', unit: '只' },
-    { label: '版本', value: '8760f2b', unit: '' },
-    { label: '状态', value: '停泊待合流', unit: '' }
+    { label: '版本', value: '7fa3b23', unit: '' },
+    { label: '状态', value: '待实机验收', unit: '' }
   ],
   // Index order matches the canvas station locations in factory-scene.js.
   stations: [
-    { id: 0, name: 'Gin', model: 'GPT 6.3 Astra', task: 'Wave 12 T1–T4 已过审 · 停泊待合流', bubble: '12 T1–T4 已过审 ✓', state: 'idle' },
-    { id: 1, name: 'Sol', model: 'GPT 6.1 Sol', task: '待命 · 等 19:30 合流', bubble: '待命中', state: 'idle' },
-    { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '录屏 / 截图 / 博客与看板同步完成', bubble: '看板已更新', state: 'idle' },
-    { id: 3, name: 'Hoshi', model: 'Gemini Neon', task: '统筹 · 等今晚 19:30 统一合流', bubble: '等 19:30 合流', state: 'dispatch' },
-    { id: 4, name: '质检台', model: '红蓝互审', task: '跨模型复核（已全过）', bubble: '', state: 'review' },
-    { id: 5, name: 'Akane', model: 'Claude Opus', task: '☕ 省额度待命', bubble: '☕ 省额度', state: 'rest' },
-    { id: 6, name: 'Subaru', model: 'Gemini Carbon', task: '💤 省额度待命', bubble: '💤', state: 'rest' }
+    { id: 0, name: 'Gin', model: 'GPT 6.3 Astra', task: 'Wave 12–14 组合回归 0 失败', bubble: '合流回归全绿 ✓', state: 'idle' },
+    { id: 1, name: 'Sol', model: 'GPT 6.3 Astra', task: '17:30 合流完成 · 交付 7fa3b23', bubble: '合流完成 ✓', state: 'idle' },
+    { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客 /changelog /progress /factory 同步', bubble: '看板已更新', state: 'idle' },
+    { id: 3, name: 'Shiro', model: 'GPT 统筹', task: '接管调度 · 交付本地验收版 7fa3b23', bubble: '待 Kuro 实机验收', state: 'dispatch' },
+    { id: 4, name: '质检台', model: '跨模型互审', task: 'Claude Opus / DeepSeek / Codex 独立复审 PASS', bubble: '', state: 'review' },
+    { id: 5, name: 'Akane', model: 'Claude Opus', task: '☕ 省额度待命（20:09 前不新开）', bubble: '☕ 省额度', state: 'rest' },
+    { id: 6, name: 'Subaru', model: 'Gemini Carbon', task: '💤 额度冻结静默（12-18 重置）', bubble: '💤', state: 'rest' }
   ],
   work: [
-    { id: 0, name: 'Gin', model: 'GPT 6.3 Astra', task: 'Wave 12 T1–T4 · 已过审停泊', progress: 100 },
-    { id: 1, name: 'Sol', model: 'GPT 6.1 Sol', task: '待命 · 等 19:30 合流', progress: 0 },
-    { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '一镜到底录屏 + 截图 + 博客同步', progress: 100 }
+    { id: 0, name: 'Codex', model: 'GPT 6.3 Astra', task: '组合回归 98 个 headless 子进程通过', progress: 100 },
+    { id: 1, name: 'Claude', model: 'Claude Opus', task: '动作精修与活球登板独立复审 PASS', progress: 100 },
+    { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客与看板同步 7fa3b23', progress: 100 }
   ],
   decision: {
-    title: '⏰ 下一节点',
-    text: '今晚 19:30 统一合流 Wave 12 T1–T4（8760f2b）并实机试玩',
-    code: '19:30'
+    title: '🎯 下一步',
+    text: '实机试玩验收 7fa3b23（GPU 画面 / Web / 听感 / Switch Pro），随后打磨 P3 与关键局面表现',
+    code: '7fa3b23'
   },
   queue: [
-    { no: '01', text: '19:30 合流 Wave 12 T1–T4 到本地预览轨' },
-    { no: '02', text: '合流后同步刷新博客、媒体库与看板' },
-    { no: '03', text: '12.26 正式版打包与发布' }
+    { no: '01', text: '今晚实机验收 Wave 12–14 本地验收版（7fa3b23）' },
+    { no: '02', text: 'P3 持球/握棒、关键局面冲击力与 SS 回传偶发漏接收口' },
+    { no: '03', text: '4v4 验证与 12.26 1.0 打包发布（线上仍 v2-m6）' }
   ],
   done: [
     { wave: '4.5', title: '立体高度与犀牛零遮挡' },
@@ -67,6 +67,11 @@ export const factoryState = {
     { wave: '12-B1', title: '统一键位与全引擎输入层' },
     { wave: '12-B2', title: '14 动物技能调整与夸张动画' },
     { wave: '12-C', title: '2D 守备双环、单球结算与教学升级' },
-    { wave: '12-D', title: '28 关角色教学挂真实引擎' }
+    { wave: '12-D', title: '28 关角色教学挂真实引擎' },
+    { wave: '13-A', title: '离垒 + 真假牵制 + 2v2 进攻分工' },
+    { wave: '13-B', title: '2v2 经典防守接力转传' },
+    { wave: '13-C', title: '14 动物动作精修' },
+    { wave: '14-A', title: '双模式活球回传 / 登板 / 回滚' },
+    { wave: '12–14', title: '统一合流 7fa3b23（97 套件 / 130,726 检查）' }
   ]
 }

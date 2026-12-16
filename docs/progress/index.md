@@ -16,8 +16,8 @@
     <p>公开预览已同步 v2-m6，打开即玩：Squad Strike 选人、开屏 3D 实战、3D 球棒打击、5×5 九宫格、垒间夹杀与 9 局。<strong>4,845 项全绿</strong>。试玩必须走 HTTPS：<a href="https://kuro1fury.github.io/animal-baseball-v2-preview/" target="_blank" rel="noopener">GitHub Pages 入口</a>；国内 2C2G 镜像目前只提供博客与下载。</p>
   </div>
   <div class="aba-card">
-    <h4>本地整合 · Wave 12-A（待验收）</h4>
-    <p>在 Wave 11 之上按实机反馈快速收口 6 项手感精修：逐席切换经典/现代、普通教学复用实战好球带与左摇杆瞄准、分层音效补厚与红绿灯节拍音、教学球远景缩放修复、近身 1.15m 核心圈稳接、JRPG 翻页演示。<strong>90/90 套件 + main smoke，134,973/134,973 断言通过，字库 1,421 码点 0 missing</strong>；分支 <code>feat/w4-local-preview</code> @ <code>0d0fc8d</code>。</p>
+    <h4>本地验收版 · Wave 12–14 @ 7fa3b23（待实机验收）</h4>
+    <p>2026-12-16 17:30 串行合入 Wave 12 T1–T4（统一键位、14 动物技能、2D 守备双环与单球缎带、28 关真引擎角色教学）、Wave 13-A（离垒 + AI 自动离垒 + 真假牵制 + 2v2 进攻分工 + 选垒滚动 3D 抛物线虚线）、Wave 13-B（2v2 经典防守接力转传）、Wave 13-C（14 动物动作精修）、Wave 14-A（双模式活球回传 / 登板 / 回滚 + 连续打者入场 + 训练/Web 兼容修复）。<strong>97 个唯一套件（11 单元 + 86 集成）+ 12 帧主场景烟测全部通过，130,726 次检查 0 失败，字库 1,427 码点 0 missing</strong>；分支 <code>feat/w4-local-preview</code> @ <code>7fa3b23</code>。仅本地整合验收轨，线上与 main 仍 v2-m6。</p>
   </div>
   <div class="aba-card">
     <h4>桌面离线包 · v2-m3（待统一打包）</h4>
@@ -30,49 +30,49 @@
 <div class="aba-progress">
   <div class="aba-progress-head"><span>动物阵容、9 守位与专属技能（已扩到 14 只）</span><b>96%</b></div>
   <div class="aba-bar"><i style="width:96%"></i></div>
-  <div class="aba-progress-note">线上 v2-m6 为 10 只；本地整合版 14 只齐全、多关节骨骼与 14/14 技能收官，鼹鼠/投手多球种与夸张动画的 T2 方案已通过、待 Wave 12-B 实装。</div>
+  <div class="aba-progress-note">线上 v2-m6 为 10 只；本地验收版 7fa3b23 中 14 只齐全、多关节骨骼与 14/14 技能收官，鼹鼠钻地、投手多球种与夸张动画已入仓，动作精修（Wave 13-C）已过审合入；余下为实机观感验收与握棒/持球细节打磨。</div>
 </div>
 
 <div class="aba-progress">
   <div class="aba-progress-head"><span>核心棒球规则：投打守、好坏球、出局、得分、封杀触杀、回垒、Walk-off</span><b>97%</b></div>
   <div class="aba-bar"><i style="width:97%"></i></div>
-  <div class="aba-progress-note">线上已有垒间夹杀、9 局与延长赛；本地整合版补上活球终结审计、身高动态好球带、经典模式四环节与 1/4 圆弧表；T3 还会补单球上垒结算提示与 2D 守备范围高亮。</div>
+  <div class="aba-progress-note">线上已有垒间夹杀、9 局与延长赛；本地验收版补上活球终结审计、身高动态好球带、经典四环节与 1/4 圆弧表、14 类单球居中缎带、2D 守备双环、离垒 + 真假牵制与双模式活球回传/登板（带回滚开关）。</div>
 </div>
 
 <div class="aba-progress">
   <div class="aba-progress-head"><span>赛前流程：模式 / 设备 → 场地与天气 → 选人排阵 → 开打</span><b>95%</b></div>
   <div class="aba-bar"><i style="width:95%"></i></div>
-  <div class="aba-progress-note">Squad Strike 选人与独立场地天气页已就位，逐席可切换经典 / 现代；选人页主机级质感翻新与 14 动物头像已入本地整合版。</div>
+  <div class="aba-progress-note">Squad Strike 选人与独立场地天气页已就位，逐席可切换经典 / 现代；合并后新增赛前 / 暂停菜单「活球登板流程」开关，选人页与 14 动物头像已翻新。</div>
 </div>
 
 <div class="aba-progress">
   <div class="aba-progress-head"><span>发布与分发：Web、桌面包、国内镜像</span><b>90%</b></div>
   <div class="aba-bar"><i style="width:90%"></i></div>
-  <div class="aba-progress-note">1.0 打包预演已完成（Web 38.88 MiB / macOS 通用 ZIP 62.39 MiB，仅本地验证）；线上仍是 v2-m6，试玩走 HTTPS GitHub Pages，国内镜像提供博客与下载，桌面离线 zip 待 1.0 统一打包升级。</div>
+  <div class="aba-progress-note">1.0 打包预演已完成（Web 38.88 MiB / macOS 通用 ZIP 62.39 MiB，仅本地验证）；线上游戏仍是 v2-m6，试玩走 HTTPS GitHub Pages，国内镜像提供博客与下载；本地验收版 7fa3b23 尚未验收，不发布新 Web / zip。</div>
 </div>
 
 <div class="aba-progress">
   <div class="aba-progress-head"><span>本地多人：2v2 保底（4 手柄），4v4 拉伸目标</span><b>78%</b></div>
   <div class="aba-bar"><i style="width:78%"></i></div>
-  <div class="aba-progress-note">Wave 5-MP 已做 2v2/4v4 端到端压测 1,038 项，热插拔与重连守位恢复修通；真机手柄验收待做。</div>
+  <div class="aba-progress-note">Wave 5-MP 已做 2v2/4v4 端到端压测 1,038 项，热插拔与重连守位恢复修通；本地验收版 7fa3b23 补上 2v2 进攻「打者 + 领先跑者」分工与经典防守接力转传（headless 通过）；实体手柄真机验收仍待做。</div>
 </div>
 
 <div class="aba-progress">
   <div class="aba-progress-head"><span>打击手感与视听：挥棒轨迹、投手准备、镜头、音效、BGM</span><b>93%</b></div>
   <div class="aba-bar"><i style="width:93%"></i></div>
-  <div class="aba-progress-note">多关节骨骼与临界阻尼、1/4 圆弧时机表、分层程序化音效与震动、金绿粒子都已在本地整合版；动作连贯性（不半途刷新）与动作深度精修列入后续打磨。</div>
+  <div class="aba-progress-note">多关节骨骼与临界阻尼、1/4 圆弧时机表、分层程序化音效与震动、金绿粒子均已在本地验收版；Wave 13-C 完成一轮动作精修与连贯性修复；GPU 画面、步态与听感仍待实机验收，握棒/持球细节继续打磨。</div>
 </div>
 
 <div class="aba-progress">
   <div class="aba-progress-head"><span>菜单与 UI 打磨</span><b>95%</b></div>
   <div class="aba-bar"><i style="width:95%"></i></div>
-  <div class="aba-progress-note">主页、场地页、选人页主机级翻新，角落 HUD 低信息密度重做与纯净圆形 ABXY 图标，街霸 6 风格 28 关挑战界面；旧教学关待 T4 全部挂实战引擎。</div>
+  <div class="aba-progress-note">主页、场地页、选人页主机级翻新，角落 HUD 低信息密度重做与纯净圆形 ABXY 图标，街霸 6 风格 28 关角色教学与基础 6 课均已挂真实引擎（Wave 12 T4 已入本地验收版）。</div>
 </div>
 
 <div class="aba-progress">
   <div class="aba-progress-head"><span>1.0 整体完成度</span><b>约 99%</b></div>
   <div class="aba-bar"><i style="width:99%"></i></div>
-  <div class="aba-progress-note">本地整合版已到 Wave 12-A（90/90 套件 / 134,973 断言全绿）；接下来是凌晨 Wave 12-B（统一键位、动物技能、2D 守备范围与单球结算、角色教学挂实战引擎）与 12.26 打包发布。</div>
+  <div class="aba-progress-note">本地验收版已合流到 Wave 14（7fa3b23：97 套件 + 烟测 / 130,726 检查 0 失败）；下一步是实机试玩验收、剩余细节打磨与 12.26 打包发布。</div>
 </div>
 
 ## 里程碑状态 {#milestones}
@@ -123,15 +123,20 @@
 | Wave 11-C/D/E · 14 动物技能收官 | 🧪 本地整合（待验收） | 全 14/14 动物技能到位；蜘蛛常驻反触击被动；按阶段只显示当前单技能 HUD |
 | Wave 11-F · 街霸 6 风格 28 关挑战 | 🧪 本地整合（待验收） | 街霸 6 连招挑战风 14 动物 28 关技能教学 |
 | Wave 12-A · 实机反馈 6 项手感精修 | 🧪 本地整合（待验收） | 逐席 C/L3/鼠标切换经典/现代；普通教学 1–2 课复用实战 3D 好球带 + 左摇杆瞄准 + 黄金引棒窗；投/打/扑垒/接/传分层音效 + 红绿灯 3-2-1 节拍音；教学球 3.1× 远景缩放修复；四向接球 1.15m 核心圈稳接；JRPG 按 A/Space 翻页 |
-| Wave 12 T1–T4（`8760f2b`） | ⏸ 已过审 · 停泊待今晚 19:30 合流 | 统一键位（L 技能 / B-Y-X-A 四垒 / A 合手套盲选球种 / ZL-ZR-R 打击）、14 动物技能调整（鼹鼠钻地、多球种池、夸张动画）、2D 扁平双环守备范围高亮 + 单球居中结算缎带 + 普通教学合并升级与动画不中断、SF6 风格 14 动物 28 关角色教学挂真实引擎；93/93 套件全绿，1,427 码点 |
+| Wave 12 T1–T4（`8760f2b`） | ✅ 已合入本地验收版 `7fa3b23` | 统一键位与 Switch Pro 四垒物理菱形（右A/上X/左Y/下B）、14 动物技能（鼹鼠钻地、多球种池、夸张动画）、2D 扁平双环守备范围高亮 + 14 类单球居中缎带 + 普通教学合并、SF6 风格 28 关角色教学挂真实引擎；93/93 套件全绿，1,427 码点 |
+| Wave 13-A（`ba01af4`） | ✅ 已合入本地验收版 `7fa3b23` | 离垒 + AI 自动离垒 + 经典假牵/真牵与现代真牵（真实 3D 传球、触杀/安全/暴传进垒判定）+ 2v2 进攻「打者 + 领先跑者」分工 + 选垒滚动 3D 抛物线虚线；1,540 断言 + 3,317 边界探针通过 |
+| Wave 13-B（`114b28e`） | ✅ 已合入本地验收版 `7fa3b23` | 2v2 经典防守接力转传（外野长传 → 内野人类队友接力二次出手）；深外野传本垒直传 6.85s vs 接力 3.82s（提速 44.3%）；104 断言通过 |
+| Wave 13-C（`29a2523`） | ✅ 已合入本地验收版 `7fa3b23` | 14 动物多关节动作二次抛光（投球分节扭转 / 牵制急转、打击轮廓分化、离垒冲刺头扑起身与接传衔接）；480 项专项检查通过 |
+| Wave 14-A（`52c9434`） | ✅ 已合入本地验收版 `7fa3b23` | 双模式活球回合流：野手未选垒按 `R` 回传投手、投手踩丘按 `R`（或静止 0.45s）登板拉镜、`live_ball_mound_return` 回滚开关；连续打者入场、自由训练入口与 Web 兼容材质修复；3,211 断言通过 |
+| Wave 12–14 统一合流（`feat/w4-local-preview` @ `7fa3b23`） | 🧪 本地整合 · 待实机验收 | 17:30 串行 `--no-ff` 合入 `114b28e` / `29a2523` / `52c9434`；**97 个唯一套件 + 12 帧烟测 = 98 个 headless 子进程通过，130,726 次检查 0 失败**（121,107 标准断言 + 9,619 独立计数）；字库 1,427 码点 0 missing；默认三局两次一致 1:0；各模式整局 14 投 6 出局。冷缓存首遍 4 条已知字体 ERROR（后续两次导入 0 ERROR）；GPU / Web / 听感 / 实体手柄未验收；main 与线上 Web 仍 v2-m6 |
 | 手柄专项验收 | ⏳ 待做 | 键盘版实机验收稳定后再做 |
 | 1.0 发布 | 🎯 2026-12-26 | Web + 桌面包 + 国内镜像统一发布 |
 
 ## 短期目标（接下来几天）{#short-term}
 
-1. **今晚 19:30 合流 Wave 12 T1–T4**：`8760f2b` 已全量复审 PASS 停泊待合流（统一键位、14 动物技能、2D 守备双环高亮、单球结算缎带、SF6 28 关真引擎角色教学）；合流后同步博客、媒体库与看板。
-2. **一镜到底短片已补**：Wave 12 真机一镜到底实机短片与 4 张新版实机图已挂入 `/media/`。
-3. **正式比赛实装与 1.0 发布**：2v2 打截转传、关键局面 Polish、用预演过的打包管线出正式 Web 与 macOS 包替换 v2-m3 离线包。
+1. **今晚实机验收 `7fa3b23`**：在本地验收树用 Switch Pro 实机试玩统一键位、14 动物技能与 28 关教学、离垒 / 真假牵制、2v2 攻防、动作精修与活球登板；GPU 画面、Web 像素、听感与实体手柄体验待签收。
+2. **继续收口 1.0 核心细节**：P3 持球/握棒打磨（Item 152）、关键局面打击冲击力与特写 Polish、按住连续第 8 安 SS 回传偶发漏接问题、4v4 验证；Wave 13–14 新功能补录实机图 / 视频。
+3. **1.0 发布准备**：验收与回归完成后，用预演过的打包管线出正式 Web 与 macOS 包替换 v2-m3，并替换线上 v2-m6 预览（待实机签收后才发布，当前线上仍 v2-m6）。
 
 ## 长期目标（12.26 之后）{#long-term}
 
