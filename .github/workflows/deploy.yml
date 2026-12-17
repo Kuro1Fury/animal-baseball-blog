@@ -38,7 +38,10 @@ jobs:
         run: npm ci
 
       - name: Build VitePress
-        run: npm run docs:build
+        run: rm -rf docs/.vitepress/dist && npm run docs:build
+
+      - name: Stage project subpath and root placeholder
+        run: node scripts/stage_pages.mjs
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

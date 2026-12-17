@@ -10,7 +10,7 @@
 
 ::: tip 手机一点即开
 - **直接开玩**：[kuro1fury.github.io/animal-baseball-v2-preview](https://kuro1fury.github.io/animal-baseball-v2-preview/)
-- **本页固定地址**：`https://kuro1fury.com/guide/player-manual`
+- **本页固定地址**：`https://kuro1fury.com/animal-baseball/guide/player-manual`
 - **手机建议**：横屏 + 先点一下画面再按键；蓝牙手柄连上后，在第 0 步按 `L+R` 让游戏认领设备。
 :::
 
