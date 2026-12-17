@@ -169,7 +169,8 @@ export default defineConfig({
             { text: '06 — M4 完整冲刺：从 WP-2 到全量合流', link: '/team-diary/06-m4-full-sprint-five-features-one-day' },
             { text: '07 — 三池互审：一夜拦下的三个真 Bug', link: '/team-diary/07-three-pools-cross-review-bugs' },
             { text: '08 — 白天三池互审：又拦下三个 P1', link: '/team-diary/08-wave5-p1-catches' },
-            { text: '09 — 12-16 合流日：额度触限交接与三叉合流', link: '/team-diary/09-merge-day-gemini-limit-and-shiro-takeover' }
+            { text: '09 — 12-16 合流日：额度触限交接与三叉合流', link: '/team-diary/09-merge-day-gemini-limit-and-shiro-takeover' },
+            { text: '10 — 接力与反过度工程反思', link: '/team-diary/10-handoff-and-anti-overengineering' }
           ]
         }
       ],

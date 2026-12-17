@@ -13,3 +13,4 @@
 - **[07 — 三池互审：一夜拦下的三个真 Bug](/team-diary/07-three-pools-cross-review-bugs)** — Wave 4.5 + 4.6 里 Codex / DeepSeek / Gemini 分别抓到的：换打者残留旧好球带、看不见的冰面、双杀封杀链上的 Walk-off 漏判。
 - **[08 — 白天三池互审：又拦下三个 P1](/team-diary/08-wave5-p1-catches)** — Wave 5 里 Gemini 抓到的 720p 头像裁剪、DeepSeek 抓到的每帧重启看台底噪、Codex 两轮抓到的同队双断连与空阵容补位漏口。
 - **[09 — 12-16 合流日：统一键位落地、额度触限交接与三叉合流 7fa3b23](/team-diary/09-merge-day-gemini-limit-and-shiro-takeover)** — Wave 12 T1–T4 → Wave 14 一天内合流；Switch Pro 四垒映射纠偏、Gemini 96% 触限后 Hoshi 交接到 Shiro、Codex 修复 + Claude / DeepSeek 独立复审、17:30 串行合流与 97 套件 / 130,726 检查组合回归，以及额度护栏的由来。
+- **[10 — 接力与反过度工程：从 Shiro 接管到 Hoshi 回归的 48 小时复盘](/team-diary/10-handoff-and-anti-overengineering)** — 12-16 触限交接、`7fa3b23` 试玩留档、12-17 三步底层整理与 `05c7306` 留档候选、25 条反馈与 UI v3 定稿，以及团队对验证过度 / 重构过细 / 偏离产品阶段的反思与收敛纪律。 — Wave 12 T1–T4 → Wave 14 一天内合流；Switch Pro 四垒映射纠偏、Gemini 96% 触限后 Hoshi 交接到 Shiro、Codex 修复 + Claude / DeepSeek 独立复审、17:30 串行合流与 97 套件 / 130,726 检查组合回归，以及额度护栏的由来。

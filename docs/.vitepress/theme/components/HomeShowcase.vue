@@ -135,10 +135,18 @@ const progressBars = [
 
 const decisions = [
   {
+    date: '2026.12.17',
+    datetime: '2026-12-17',
+    badge: '留档与 UI 方向',
+    latest: true,
+    title: '保留类 Tunic 风格做 UI 减压精修，25 条反馈逐项核销，戒掉过度工程化',
+    body: '试玩复盘判定教学进步、正式比赛退步：25 条反馈逐条编号核销，优先设备接入防抢控、打者上一垒失控、漏接切人提示与普通地滚球必按键、暂停页去开赛、首次选球即合手。UI 放弃大跨度换皮，保留类《Tunic》风格，定稿 v3 减压精修（选人保留大乱斗交互并加动物 2D 头像/筹码虚线占位、投打删重复框并改红蓝队、守备贴身高对比键位与归属标识、教学沿用）。同时收敛开发纪律：按完整模块交付、常规单审、开发期定向测试、交付前一次整版回归，暂停额外架构重构；常规主力用 GPT，守住总控 15% 额度红线。'
+  },
+  {
     date: '2026.12.16',
     datetime: '2026-12-16',
     badge: '离垒与活球',
-    latest: true,
+    latest: false,
     title: '真实离垒与真假牵制、2v2 分工、活球回传与登板拉镜',
     body: '牵制取方案 A：经典方向+R 假牵 / 方向+ZR 真牵，现代方向+R 直接真牵（ZR 永远优先投球避免误触）；垒上必须能离垒并配 AI 自动离垒。2v2 垒上有人时一人控打者、一人控领先跑者；球打出去后，外野长传由内野人类队友接力二次出手。守备不强制结算：野手未选垒按 R 轻抛回投手（不起圆弧表，仍是活球），投手携球走入投手丘小圈按 R（或静止 0.45 秒）登板平滑拉镜回下一打席；现代活球传球用两步（选垒 + 滚动 3D 抛物线虚线 → ZR 全力 / R 轻传），并保留 live_ball_mound_return 回滚开关。跑垒子弹时间暂缓，左摇杆选传球目标只放独立实验分支，新角色 / 地图 / 抽卡装备延后到手感调好。'
   },
@@ -530,14 +538,14 @@ const decisions = [
 
               <div class="ab-track-item is-local">
                 <div>
-                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · 16 日试玩基线已留档</span></div>
-                  <div class="ab-track-code">archive/w14-playtest-20261216 · 7fa3b23</div>
+                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · 17 日留档候选（未签收）</span></div>
+                  <div class="ab-track-code">archive/w16-playtest-20261217 · 05c7306</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">Wave 12–14 · 合流验收版（待实机验收）</div>
-                  <p class="ab-track-desc">统一键位与 SW 四垒物理菱形、14 动物技能与真引擎 28 关教学、2D 守备双环与单球缎带、离垒 + AI 自动离垒 + 真假牵制、2v2 攻防分工与防守接力、14 动物动作精修、双模式活球回传 / 登板（带回滚开关）。</p>
+                  <div class="ab-track-label">Wave 15–16 · 留档候选（QA01 待修，UI v3 定稿待实装）</div>
+                  <p class="ab-track-desc">投球持球 / 握棒连贯性；接球放宽与斜角双键、技能自动接与受控标识、捕手遮挡；AI 与球速 / 子弹时间节奏、尘土与镜头；基础 6 课慢倒数与自由移动、28 关真实示范与按键提示；肩键切模式/队旗、去确认与试挥、菱形球种、曲球平滑；类 Tunic UI v3 减压精修已定稿。稳定预览仍为 archive/w14-playtest-20261216 · 7fa3b23。</p>
                 </div>
-                <div class="ab-track-tests">97 套件 + main smoke，130,726 次检查 0 失败</div>
+                <div class="ab-track-tests">112/113 套件通过（QA01 待修）· 未实机签收</div>
               </div>
             </div>
           </div>
