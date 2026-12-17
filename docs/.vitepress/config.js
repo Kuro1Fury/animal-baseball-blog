@@ -7,7 +7,7 @@ export default defineConfig({
   title: 'Animal Baseball v2',
   description: 'Godot 4.6.3 真 3D 动物棒球 v2：暖阳手办球场、10 只动物机制、5×5 九宫格博弈、1.0 进度看板与开发档案',
   lang: 'zh-CN',
-  base: '/animal-baseball-blog/',
+  base: '/',
   appearance: false,
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: diamondFavicon }],
