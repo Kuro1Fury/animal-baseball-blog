@@ -3,41 +3,40 @@
 // 拉取失败或 404 时静默回退到这里的静态数据，零报错。
 // 每次博客同步更新时维护这里的基线（metrics、工位任务、排产、过审卡片）。
 export const factoryState = {
-  updatedAt: '2026-12-18 00:40',
+  updatedAt: '2026-12-18 09:45',
   day: '2026.12.18　周五',
   live: true,
   metrics: [
-    { label: '套件', value: '112/113', unit: '套' },
-    { label: '字库', value: '1,427', unit: '码点' },
+    { label: '套件', value: '115/115', unit: '套' },
+    { label: '字库', value: '1,426', unit: '码点' },
     { label: '动物', value: '14', unit: '只' },
-    { label: '版本', value: '05c7306', unit: '' },
-    { label: '状态', value: '留档候选', unit: '' }
+    { label: '版本', value: '68ccc92', unit: '' },
+    { label: '状态', value: '待签收', unit: '' }
   ],
   // Index order matches the canvas station locations in factory-scene.js.
   stations: [
-    { id: 0, name: 'Codex', model: 'GPT 6.3 Astra', task: 'Wave 17 Batch 1 · 确定性修复 + 手感取证', bubble: 'Batch 1 进行中', state: 'working' },
-    { id: 1, name: 'Sol', model: 'GPT 6.3 Astra', task: '待命 · 明天 Batch 2', bubble: '待命中', state: 'idle' },
-    { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客同步 12-17 留档与 Wave 17 路线', bubble: '博客已更新', state: 'idle' },
-    { id: 3, name: 'Hoshi', model: 'Gemini Neon', task: '回归统筹 · 接回编排权', bubble: '回归统筹中', state: 'dispatch' },
-    { id: 4, name: '质检台', model: '跨模型独审', task: 'Batch 1 后 DeepSeek 独审', bubble: '', state: 'review' },
+    { id: 0, name: 'Codex', model: 'GPT 6.3 Astra', task: 'Wave 17-A/B 已完成 · 68ccc92 待签收', bubble: '候选完成', state: 'idle' },
+    { id: 1, name: 'Sol', model: 'GPT 6.3 Astra', task: '待命 · 试玩反馈', bubble: '待命中', state: 'idle' },
+    { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '真机 Metal 采图 + 博客同步完成', bubble: '图/片已上博客', state: 'idle' },
+    { id: 3, name: 'Hoshi', model: 'Gemini Neon', task: '回归统筹 · 今晚实机签收', bubble: '回归统筹中', state: 'dispatch' },
+    { id: 4, name: '质检台', model: 'DeepSeek 跨模型独审', task: 'Wave 17 整版复核 PASS', bubble: 'PASS', state: 'review' },
     { id: 5, name: 'Akane', model: 'Claude Opus', task: '☕ 省额度待命', bubble: '☕ 省额度', state: 'rest' },
     { id: 6, name: 'Shiro', model: 'GPT', task: '已交接并退出常驻编排', bubble: '已交接', state: 'rest' }
   ],
   work: [
-    { id: 0, name: 'Codex', model: 'GPT 6.3 Astra', task: 'Batch 1：正式比赛硬伤 + 教学/菜单确定性修复', progress: 30 },
-    { id: 1, name: 'Codex', model: 'GPT 6.3 Astra', task: 'M08/S04/M07 手感逐帧取证', progress: 15 },
-    { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '博客 12-17 留档与双站同步', progress: 100 }
+    { id: 0, name: 'Codex', model: 'GPT 6.3 Astra', task: 'Wave 17-A/B：25 条反馈 + QA01 + UI v3 实装', progress: 100 },
+    { id: 1, name: 'DeepSeek', model: 'DeepSeek max', task: '跨模型独立复核 + 真机 Metal 4 图 1 片 + 博客同步', progress: 100 },
+    { id: 2, name: 'Aoi', model: 'DeepSeek max', task: '主站 / 阿里云镜像双站同步 Wave 17', progress: 100 }
   ],
   decision: {
     title: '🎯 下一节点',
-    text: 'Batch 1 收口后，明天白天 Batch 2 实装 UI v3 与教学收口，并用真实 Metal 截图 / 短片远程验收',
+    text: '今晚 Switch Pro 实机试玩 feat/w17-match-rescue @ 68ccc92：重点核对击球仰角取舍、AI 扑垒修复后防守体感与 AI 三档节奏',
     code: '12.18'
   },
   queue: [
-    { no: '01', text: 'Batch 1 收口：M03/M11/M06/M01/M09 + QA01 + S03/S06/S07 + T01/T04/T05' },
-    { no: '02', text: 'Batch 2：按定稿 v3 实装 UI 减压精修 + 教学收口 + 真机 Metal 媒体' },
-    { no: '03', text: '手感数据调优、关键局面表现、4v4 验证' },
-    { no: '04', text: '12.26 1.0 整版回归与发布（线上仍 v2-m6，当前未发布）' }
+    { no: '01', text: '今晚实机签收 68ccc92（4 张真机图 + 8.2s 短片已上 /media/ 顶部）' },
+    { no: '02', text: '按实机反馈精准调 Perfect / 早挥仰角与关键局面 Polish（不盲调）' },
+    { no: '03', text: '最终一次整版回归与 12.26 1.0 打包发布（线上仍 v2-m6，当前未发布）' }
   ],
   done: [
     { wave: '4.5', title: '立体高度与犀牛零遮挡' },
@@ -78,6 +77,9 @@ export const factoryState = {
     { wave: '15', title: '投球持球 / 握棒连贯性' },
     { wave: '16', title: '接球宽容 / 教学 / 正式比赛流程 + UI v3 定稿' },
     { wave: '17-A', title: 'Batch 1 确定性修复 + 手感取证（进行中）' },
-    { wave: '12-17 留档', title: 'archive/w16-playtest-20261217（05c7306）' }
+    { wave: '12-17 留档', title: 'archive/w16-playtest-20261217（05c7306）' },
+    { wave: '17-A', title: 'Batch 1 确定性修复 + 手感取证' },
+    { wave: '17-B', title: 'UI v3 定稿实装 + 教学收口（115/115）' },
+    { wave: '12-18', title: '真机 Metal 4 图 + 短片并同步博客' }
   ]
 }

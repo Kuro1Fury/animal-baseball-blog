@@ -135,10 +135,18 @@ const progressBars = [
 
 const decisions = [
   {
+    date: '2026.12.18',
+    datetime: '2026-12-18',
+    badge: 'Wave 17 候选',
+    latest: true,
+    title: 'Wave 17 候选 68ccc92：UI v3 实装、25 条反馈与 QA01 入库；击球仰角取证待实机确认',
+    body: 'Wave 17-A/B 完成并经 DeepSeek 跨模型独审 PASS，整版回归 115/115 套 + 12 帧烟测 = 143,786 断言、0 FAIL/ERROR，字库 1,426 码点 0 missing；25 条反馈与 QA01 全部入库。真机 Metal 采出 4 张 1600×900 图 + 8.2 秒 720p 短片并挂上媒体库。手感取证显示玩家与 AI 击球初速同为 45.30 m/s，击球无力来自默认仰角偏低（Perfect 2.51°，首落 31.4m），不盲加力，等今晚 Switch Pro 实机确认再调；AI 提前打与 AI 扑垒慢是代码 Bug 已修复。线上 Web 仍 v2-m6。'
+  },
+  {
     date: '2026.12.17',
     datetime: '2026-12-17',
     badge: '留档与 UI 方向',
-    latest: true,
+    latest: false,
     title: '保留类 Tunic 风格做 UI 减压精修，25 条反馈逐项核销，戒掉过度工程化',
     body: '试玩复盘判定教学进步、正式比赛退步：25 条反馈逐条编号核销，优先设备接入防抢控、打者上一垒失控、漏接切人提示与普通地滚球必按键、暂停页去开赛、首次选球即合手。UI 放弃大跨度换皮，保留类《Tunic》风格，定稿 v3 减压精修（选人保留大乱斗交互并加动物 2D 头像/筹码虚线占位、投打删重复框并改红蓝队、守备贴身高对比键位与归属标识、教学沿用）。同时收敛开发纪律：按完整模块交付、常规单审、开发期定向测试、交付前一次整版回归，暂停额外架构重构；常规主力用 GPT，守住总控 15% 额度红线。'
   },
@@ -538,14 +546,14 @@ const decisions = [
 
               <div class="ab-track-item is-local">
                 <div>
-                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>本地整合 · 17 日留档候选（未签收）</span></div>
-                  <div class="ab-track-code">archive/w16-playtest-20261217 · 05c7306</div>
+                  <div class="ab-track-status"><span class="ab-status-dot terra" /><span>最新实机候选 · Wave 17（待签收）</span></div>
+                  <div class="ab-track-code">feat/w17-match-rescue · 68ccc92</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">Wave 15–16 · 留档候选（QA01 待修，UI v3 定稿待实装）</div>
-                  <p class="ab-track-desc">投球持球 / 握棒连贯性；接球放宽与斜角双键、技能自动接与受控标识、捕手遮挡；AI 与球速 / 子弹时间节奏、尘土与镜头；基础 6 课慢倒数与自由移动、28 关真实示范与按键提示；肩键切模式/队旗、去确认与试挥、菱形球种、曲球平滑；类 Tunic UI v3 减压精修已定稿。稳定预览仍为 archive/w14-playtest-20261216 · 7fa3b23。</p>
+                  <div class="ab-track-label">Wave 17-A/B · UI v3 定稿实装 + 25 条反馈与 QA01 入库</div>
+                  <p class="ab-track-desc">选人守备图 2D 动物头像 + 红蓝筹码虚线占位；投打去左上角、红蓝记分板与判区延长 0.8s；守备呼吸接球圈/球影高度箭头/放大高亮亮青贴身键/角落 P1·P2 席位；教学目标勾选 + 半透明避挡对白 + 实体键帽 + 28 关 0.5× 慢放。击球无力取证为默认仰角偏低（同初速 45.30 m/s，Perfect 仰角 2.51°），待实机确认再调不盲调；AI 早击与 AI 扑垒慢已修。稳定预览仍 7fa3b23，12-17 留档仍 05c7306。</p>
                 </div>
-                <div class="ab-track-tests">112/113 套件通过（QA01 待修）· 未实机签收</div>
+                <div class="ab-track-tests">115/115 套件 + 12 帧烟测 · 143,786 断言 0 FAIL/ERROR</div>
               </div>
             </div>
           </div>
