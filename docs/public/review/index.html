@@ -126,85 +126,121 @@
 
   <section class="head">
     <h1>临时验收专门页</h1>
-    <p>当前这一轮需要 Kuro 看图片 / 短片验收的内容置顶；上一轮已过检真机实装折叠在页尾归档。手机可直接点图全屏放大，再点「新标签打开原图」看 1600×900 原图。看完回群里说结论即可。</p>
-    <div class="meta">本轮更新：2026-12-19 00:36（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
+    <p><b>Wave 18 终版封板（d1f3b1a）真机 Metal 实装全套置顶</b>：7 张 1600×900 真机截图 + 1 段 6.47 秒动效短片；历史 G2 V1–V5 概念图与上一轮真机实装折叠在页尾归档。手机可直接点图全屏放大、再点「新标签打开原图」看 1600×900 原图，短片可直接播放。看完回群里说结论即可。</p>
+    <div class="meta">本轮更新：2026-12-19 04:12（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
   </section>
 
-  <!-- 板块 A：Wave 18 G2 V5 斜切棱面玻璃终稿 -->
-  <section class="round" id="round-w18-g2v5">
+  <!-- 板块 A：Wave 18 终版封板真机 Metal 实装全套 -->
+  <section class="round" id="round-w18-final">
     <div class="round-head">
-      <h2>板块 A · Wave 18 · G2 V5 斜切棱面玻璃（回归第一版锋利骨感 · 零模糊零肉感 · 54% 清透硬边折射）</h2>
-      <span class="badge">V5 静态概念图 · 未改代码 · 待最终定型</span>
+      <h2>板块 A · Wave 18 终版封板（d1f3b1a · 120/120 PASS · 29 项反馈全落地）真机 Metal 实装全套</h2>
+      <span class="badge">Wave 18 终版封板（d1f3b1a）· 120/120 PASS · 7/7 真机 Metal 已过检 · 待中午实机体验</span>
     </div>
     <div class="meta-line">
-      <span>来源：Wave 18 静态视觉评审包（Hoshi 已过检）</span>
-      <span>静态概念图 1600×900</span>
-      <span>更新：2026-12-19 00:36</span>
+      <span>来源：真实 Godot Metal / forward_plus 真机截图 7 张（Hoshi 亲眼过检 7/7）+ 重录动效短片 1 段</span>
+      <span>1600×900 PNG ×7 + 1280×720 / 30fps H.264 ×1</span>
+      <span>更新：2026-12-19 04:12</span>
     </div>
     <ul class="checks">
-      <li><b>回归锋利骨感</b>：彻底去掉 V4 导致发肉的高斯模糊、软发光与肥厚侧壁，100% 回归第一版 A 的锐利几何斜切字形 + 第一版 B 的清脆硬边透明玻璃。</li>
-      <li><b>54% 清透硬边折射</b>：<code>54%</code> 清透本体 + 干脆几何折光带 + 1px 硬白棱线 + 零裂纹；草坪条纹锐利直穿，前景球员与计时条逐像素零遮挡。</li>
-      <li><b>真实视角</b>：上排真实高机位俯视「一垒安打 / 接杀出局」，下排投打视角「好球 / 坏球」；所有球员、球、计时条、守备环、传球虚线保持在前景。</li>
-      <li>V5 为 <b>静态概念图、未改代码、未做动态验证</b>；G2 终版定型由 Kuro 最终确认。</li>
+      <li><b>封板状态</b>：<code>feat/w18-feel-and-bugs @ d1f3b1a</code>，120/120 自动化套件与主场景烟测 PASS、1436 码点 0 missing；29 项反馈（菜单 6 + 正式比赛 21）+ 现代模式 2 项 P0 全部落地；线上 Web 仍 <code>v2-m6</code>，未合 <code>main</code>。01–05 采自 <code>0fb7f8b</code>（仅 G2 材质与测试变更，像素等价于 d1f3b1a）。</li>
+      <li><b>01–02 · U1 主菜单 / 暂停</b>：主菜单恢复 W7.5 编辑风纸签（普通项无框平铺，仅焦点砖红 18px 切角旗签微浮起带柔影）；暂停页纸卡留白 + 新增 G6「打击后慢镜定位守备员：开」默认开启。</li>
+      <li><b>03 · U3 2v2 多人选人</b>：P3 红队经典 + P2 蓝队现代各 1 名活跃真人，席位卡内嵌 <code>[ZL] 经典 / [ZR] 现代</code> 胶囊可独立切换；顶栏误导单开关已移除，P1/P4 电脑补位 590 / 168 席位排版整齐；待选筹码 3/9（已落位 P/C/1B 空槽、2B 手持虚线槽）。</li>
+      <li><b>04 · B1 + G5 + G1 守备实况</b>：进圈弹出大号 A 键 + M2 磨砂玻璃金立环（零射线伪影）；G5 脚底加粗玩家光圈高亮；G1 右上暂停角标淡化至 alpha 0.18。</li>
+      <li><b>05 · P0 现代守备持球</b>：右下角完整展示 Switch Pro 物理菱形四垒按键提示 <code>A=一垒 / X=二垒 / Y=三垒 / B=本垒</code>，按垒键一键直传，无重叠截断；任意持球态 <code>R</code> 直接回传投手、<code>L</code> 放技能。</li>
+      <li><b>06–08 · G2 V5 R2 校准版（d1f3b1a）</b>：54% 清透硬边折射玻璃 + 1px 白棱线、零裂纹零模糊；俯视「一垒安打」草纹直穿、不压边线；投打「好球」避开一垒白线、不挡投手/打者/好球带；动效短片完整收录 好球 → 一垒安打 → 坏球 的斜切滑入 / 折光轻扫 / 稳停 / 淡出。</li>
     </ul>
-    <div class="media" style="grid-template-columns:1fr">
+
+    <div class="media">
       <figure class="shot-card">
         <button class="shot" type="button"
-          data-full="../images/review/w18_g2_v5_crisp_glass.png"
-          data-title="Wave 18 · G2 V5 斜切棱面玻璃终稿（54% 清透硬边折射）"
-          data-desc="回归第一版 A 锐利几何斜切字形 + 第一版 B 清脆硬边透明玻璃：54% 清透本体 + 干脆几何折光带 + 1px 硬白棱线 + 零裂纹；上排真实高机位俯视一垒安打/接杀出局，下排投打好球/坏球；草坪条纹锐利直穿，前景球员/球/计时条/守备环/传球虚线逐像素零遮挡。">
-          <img src="../images/review/preview-w18-g2v5-crisp.jpg" width="1600" height="900" alt="Wave 18 G2 V5 斜切棱面玻璃终稿：上排活球俯视一垒安打/接杀出局，下排投打好球/坏球" loading="eager" decoding="async">
+          data-full="../images/review/w18_01_u1_main_menu_0fb7f8b.png"
+          data-title="01 · Wave 18 U1 主菜单（W7.5 纸签风格）"
+          data-desc="主菜单恢复 W7.5 舒展排布：整页共用暖纸，普通入口无框平铺；仅当前焦点「开始对战」为砖红 18px 切角旗签，微浮起带柔和落地投影；标题右上切角 18px。">
+          <img src="../images/review/preview-w18-01-menu.jpg" width="1600" height="900" alt="Wave 18 主菜单真机截图：W7.5 纸签风格，焦点开始对战砖红切角旗签" loading="eager" decoding="async">
         </button>
-        <figcaption><b>G2 V5 · 斜切棱面玻璃（54% 清透本体）</b>：回归第一版 A 锋利斜切字形 + 第一版 B 清脆硬边透明玻璃；几何折光带 + 1px 硬白棱线，零模糊零肉感零裂纹；草坪条纹锐利直穿，前景球员与计时条逐像素零遮挡。</figcaption>
+        <figcaption><b>01 · U1 主菜单</b>：W7.5 纸面平铺，仅焦点「开始对战」砖红 18px 切角旗签微浮起 + 柔和落地投影。</figcaption>
       </figure>
-    </div>
-  </section>
 
-  <!-- 板块 B：Wave 18 U1 主菜单历史对比与 UI 调性规范（已确认编辑风实体纸签 UI） -->
-  <section class="round" id="round-w18-u1">
-    <div class="round-head">
-      <h2>板块 B · Wave 18 · U1 主菜单历史对比与 UI 调性规范（已确认恢复 W7.5 纸签风格 · 编辑风实体纸签 UI）</h2>
-      <span class="badge">已确认 · 恢复 W7.5 纸签风格 + 选中微浮起带柔影（编辑风实体纸签 UI）</span>
-    </div>
-    <div class="meta-line">
-      <span>来源：Wave 18 静态视觉评审包（Hoshi 已过检）</span>
-      <span>静态对比图 1600×900</span>
-      <span>更新：2026-12-18 23:10</span>
-    </div>
-    <ul class="checks">
-      <li><b>Kuro 已确认原则</b>：<b>日系编辑风实体纸签 UI（Editorial Tactile / Paper-Ribbon UI）</b>——「整页共用一个纸面，只有当前焦点像一枚能拿起的纸签」。此规则适用于主菜单、暂停页及后续设备连接、场地选择、棒次选择等全站页面；主菜单恢复 W7.5 舒展排布，暂停页加回留白。</li>
-      <li><b>对比图</b>：左 W7.5（<code>5250768</code>）早期实拍（键盘） vs 右 <code>cf43d00</code> 现版样式还原（同一帧底图 / 按源码绘制），下方为局部放大与恢复建议。</li>
-      <li><b>拥挤感根因</b>：两版五项入口的行高 58px / 行距 16px 未变，拥挤来自 <code>a488ceb</code> 给未选中项加了 <b>1px 金边 + 3px 底边 + 4px 阴影</b> 且四角统一 8px；暂停按钮最小高度 <code>44→40px</code>、间距 <code>8→6px</code>，外层纸卡另有 3px 框线和硬阴影。</li>
-      <li><b>焦点状态规则（已确认）</b>：
-        <br>· 普通未选中项：一律平铺，无框、无底板、无投影，仅靠留白、字重和排版区分；
-        <br>· 当前焦点：唯一的砖红切角旗签 + 浅色字，文字与旗签一起沿 Y 轴上抬 <code>2–3px</code>，纸面保留柔和落地投影；
-        <br>· 移出焦点：原项回基线、旗签与投影消失，相邻行位置 / 点击热区 / 列表高度不变；悬停未获焦点仅改字重；已设定值用文字或勾号识别，不产生第二枚浮起旗签；
-        <br>· 投影只给当前焦点（可先试森林绿、12% 不透明度、向下偏移 3px、模糊 6px），去掉硬底边、重复金框和整列阴影。</li>
-      <li><b>色板与排版参考</b>：纸底/反白 <code>#EEE7D4</code>、森林绿 <code>#213E32</code>、砖红 <code>#BC4D34</code> 仅当前焦点旗签、暖金 <code>#E4B94F</code> 少量品牌细节；主菜单左侧暖纸在屏宽 22% 开始淡出、48% 完全透明；标题 (64,62) 365×205，首项 y=364，行高 58 / 行距 16，主字 68px / 选项 25px / 页脚 18px；标题与焦点旗签仅右上切角 18px，其他直角，标题固定、只有焦点浮起。</li>
-      <li><b>暂停页与后续页面</b>：暂停页保留一张圆角 16px 纸面，内边距 28–32px，常用操作行高 48–52px、行距 12px、组间 24px，默认聚焦「继续比赛」；键位与规则按用途分组，低频设置可收二级页。设备 / 场地 / 棒次页沿用平铺普通项 + 单枚浮起焦点纸签，按 D4 待核心玩法稳定后先评原型再分页面落地（均尚未实装）。</li>
-      <li>评审顺序建议：G2 按 V2 待选定；U1 主菜单与暂停页按上述已确认纸签规则推进。当前文档未变更游戏，静态建议未做动态验证。</li>
-    </ul>
-    <div class="media" style="grid-template-columns:1fr">
       <figure class="shot-card">
         <button class="shot" type="button"
-          data-full="../images/review/w18_u1_main_menu_compare.png"
-          data-title="Wave 18 · U1 主菜单历史对比（W7.5 5250768 实拍 vs cf43d00 现版还原）"
-          data-desc="左 W7.5 5250768 早期实拍（键盘），右 cf43d00 按源码还原（同一帧底图）；下行局部放大：旧版仅焦点着色 vs 现版每行都有边框与投影；右侧标注方正感、拥挤感与恢复建议（普通项平铺，焦点用砖红旗签，右上切角 18px）；Kuro 已确认恢复 W7.5 纸签风格 + 选中微浮起带柔影。">
-          <img src="../images/review/preview-w18-u1.jpg" width="1600" height="900" alt="Wave 18 U1 主菜单历史对比：W7.5 舒展版 vs cf43d00 现版及局部放大与恢复建议" loading="lazy" decoding="async">
+          data-full="../images/review/w18_02_u1_pause_menu_0fb7f8b.png"
+          data-title="02 · Wave 18 U1 暂停菜单（纸卡留白 + G6 慢镜开关默认开）"
+          data-desc="暂停页保留一张圆角纸卡、留白呼吸感；继续比赛为默认焦点纸签；底部新增「打击后慢镜定位守备员：开」默认开启开关；其余设置纵向舒展不拥挤。">
+          <img src="../images/review/preview-w18-02-pause.jpg" width="1600" height="900" alt="Wave 18 暂停菜单真机截图：纸卡留白与打击后慢镜定位守备员默认开开关" loading="lazy" decoding="async">
         </button>
-        <figcaption><b>U1 · 主菜单历史对比（W7.5 舒展版 vs cf43d00 现版）</b>：已确认恢复 W7.5 纸签风格 + 选中微浮起带柔影（编辑风实体纸签 UI）；普通项平铺，仅当前焦点砖红切角旗签上抬 2–3px。</figcaption>
+        <figcaption><b>02 · U1 暂停菜单</b>：纸卡留白 + 新增 G6「打击后慢镜定位守备员」默认开（暂停/规则页可关）。</figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w18_03_u3_roster_2v2_0fb7f8b.png"
+          data-title="03 · Wave 18 U3 2v2 多人选人排阵页"
+          data-desc="P3 红队（经典）与 P2 蓝队（现代）各 1 名活跃真人，P1/P4 电脑补位；席位卡内嵌 [ZL] 经典 / [ZR] 现代胶囊可独立切换；顶栏已移除误导单开关；底部活跃/补位席位列宽 590/168 排版整齐；待选筹码条 3/9，已落位为空槽、2B 手持虚线槽。">
+          <img src="../images/review/preview-w18-03-roster.jpg" width="1600" height="900" alt="Wave 18 2v2 多人选人排阵页真机截图：P2/P3 席位内嵌经典现代胶囊" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>03 · U3 2v2 多人选人</b>：P2/P3 活跃席位内嵌 <code>[ZL] 经典 / [ZR] 现代</code> 胶囊；顶栏单开关移除；多人底部排版整齐；待选筹码 3/9。</figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w18_04_b1_m2_two_stage_0fb7f8b.png"
+          data-title="04 · Wave 18 B1 M2 进圈大按键 + G5 脚底粗光圈 + G1 淡化暂停"
+          data-desc="守备实况：球进可接圈后 M2 磨砂金立环弹出大号 A 键（进圈前只隐约预警），零射线伪影；G5 脚底加粗玩家光圈高亮；G1 右上暂停角标淡化至 alpha 0.18；前景 P1 P 标签清晰。">
+          <img src="../images/review/preview-w18-04-fielding.jpg" width="1600" height="900" alt="Wave 18 守备实况真机截图：M2 金立环进圈大按键、加粗脚底光圈与淡化暂停" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>04 · B1 + G5 + G1 守备</b>：进圈弹出大号 <code>A</code> 键 + M2 金立环；脚底加粗玩家光圈；右上暂停角标淡化。</figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w18_05_p0_modern_4base_0fb7f8b.png"
+          data-title="05 · Wave 18 P0 现代模式持球四垒按键提示"
+          data-desc="现代模式二垒手接球后持球态：右下角展示 Switch Pro 物理菱形四垒按键图标 A=一垒 / X=二垒 / Y=三垒 / B=本垒，按对应垒键直接出手；无重叠截断；底部 R 回传投手、L 技能。">
+          <img src="../images/review/preview-w18-05-modern.jpg" width="1600" height="900" alt="Wave 18 现代模式持球真机截图：右下 Switch Pro 四垒按键提示 A 一垒 X 二垒 Y 三垒 B 本垒" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>05 · P0 现代持球</b>：Switch Pro 物理菱形四垒提示 <code>A=一垒 / X=二垒 / Y=三垒 / B=本垒</code>，按垒键一键直传，无重叠截断。</figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w18_06_g2_v5_topdown_r2.png"
+          data-title="06 · Wave 18 G2 V5 R2 校准版 · 活球俯视一垒安打"
+          data-desc="R2 校准版（d1f3b1a）：54% 清透硬边折射玻璃 + 1px 白棱线、零裂纹零模糊；真实活球高机位俯视「一垒安打」，草坪条纹清透直穿，判定字不压边线，3D 球员/垒包/前景在文字之上。">
+          <img src="../images/review/preview-w18-06-topdown.jpg" width="1600" height="900" alt="Wave 18 G2 V5 R2 俯视一垒安打真机截图：清透硬边折射玻璃大字" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>06 · G2 V5 俯视「一垒安打」（R2 校准版）</b>：54% 清透硬边折射 + 1px 白棱线；草纹清透直穿、不压边线；旧 0fb7f8b 偏白版已拦截，采用 Hoshi 过检 R2。</figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w18_07_g2_v5_pitch_r2.png"
+          data-title="07 · Wave 18 G2 V5 R2 校准版 · 投打好球"
+          data-desc="R2 校准版（d1f3b1a）：投打视角「好球」落在投手右侧草坪空带，避开一垒白线，不遮挡投手、打者、好球带与操作区；54% 清透硬边玻璃 + 1px 白棱线。">
+          <img src="../images/review/preview-w18-07-pitch.jpg" width="1600" height="900" alt="Wave 18 G2 V5 R2 投打好球真机截图：透明玻璃大字落右侧草坪空带" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>07 · G2 V5 投打「好球」（R2 校准版）</b>：落投手右侧草坪空带、避开一垒白线；不挡投手 / 打者 / 好球带 / 计时条。</figcaption>
       </figure>
     </div>
+
+    <div class="video-box">
+      <video controls playsinline preload="metadata" poster="../images/review/preview-w18-08-poster.jpg">
+        <source src="../images/review/w18_08_g2_v5_motion_d1f3b1a.mp4" type="video/mp4">
+        你的浏览器不支持 HTML5 视频，请点下方链接直接打开 MP4 原片。
+      </video>
+    </div>
+    <p class="vcaption"><b>08 · G2 V5 动效短片（重录自 d1f3b1a）</b>：好球 → 一垒安打（俯视）→ 坏球；完整收录高速斜切滑入 0.12s + 折光轻扫 + 稳停 + 淡出 0.22s；1280×720 / 30fps / H.264 High / 6.47s（源片 1600×900，真机 Metal）。<a href="../images/review/w18_08_g2_v5_motion_d1f3b1a.mp4" target="_blank" rel="noopener">新标签打开 MP4 原片 ↗</a></p>
   </section>
 
-  <!-- 归档：G2 V1 与上一轮已过检真机实装（折叠） -->
+  <!-- 归档：G2 V1–V5 概念迭代与上一轮真机实装 -->
   <details class="round archive">
-    <summary>归档 · G2 V4 / V3 / V2 / V1 对照与上一轮已过检真机实装（Wave 17-C2 / Wave 17-D M2 终版）</summary>
+    <summary>归档 · G2 V1–V5 概念迭代与上一轮已过检真机实装（Wave 17-C2 / Wave 17-D M2 终版）</summary>
     <ul>
-      <li><b>Wave 18 · G2 V4 对照</b>：<a href="../images/review/w18_g2_v4_liquid_glass.png" target="_blank" rel="noopener">V4-01 冰晶清透厚玻璃 原图</a> ｜ <a href="../images/review/w18_g2_v4_frosted_sculpt.png" target="_blank" rel="noopener">V4-02 雾面浮雕厚玻璃 原图</a></li>
-      <li><b>Wave 18 · G2 V3 对照</b>：<a href="../images/review/w18_g2_v3_topdown_pure_glass.png" target="_blank" rel="noopener">V3 纯净雾面玻璃 40% 原图</a></li>
-      <li><b>Wave 18 · G2 V2 对照</b>：<a href="../images/review/w18_g2_v2_subtle_glass.png" target="_blank" rel="noopener">V2-01 轻蚀刻雾面 原图</a> ｜ <a href="../images/review/w18_g2_v2_stadium_blend.png" target="_blank" rel="noopener">V2-02 球场透视融合 原图</a></li>
-      <li><b>Wave 18 · G2 V1 对照</b>：<a href="../images/review/w18_g2_variant_a.png" target="_blank" rel="noopener">V1 方案 A 斜切金边·毛玻璃 原图</a> ｜ <a href="../images/review/w18_g2_variant_b.png" target="_blank" rel="noopener">V1 方案 B 无框雾面·浮雕字 原图</a>（V2 已在其基础上取斜体 A 字形 + 玻璃 B 质感并大幅降低存在感）</li>
+      <li><b>Wave 18 · G2 V5 概念图（00:36）</b>：<a href="../images/review/w18_g2_v5_crisp_glass.png" target="_blank" rel="noopener">斜切棱面玻璃 54% 概念图 原图</a></li>
+      <li><b>Wave 18 · G2 V4 概念图</b>：<a href="../images/review/w18_g2_v4_liquid_glass.png" target="_blank" rel="noopener">V4-01 冰晶清透厚玻璃 原图</a> ｜ <a href="../images/review/w18_g2_v4_frosted_sculpt.png" target="_blank" rel="noopener">V4-02 雾面浮雕厚玻璃 原图</a></li>
+      <li><b>Wave 18 · G2 V3 概念图</b>：<a href="../images/review/w18_g2_v3_topdown_pure_glass.png" target="_blank" rel="noopener">V3 纯净雾面玻璃 40% 原图</a></li>
+      <li><b>Wave 18 · G2 V2 概念图</b>：<a href="../images/review/w18_g2_v2_subtle_glass.png" target="_blank" rel="noopener">V2-01 轻蚀刻雾面 原图</a> ｜ <a href="../images/review/w18_g2_v2_stadium_blend.png" target="_blank" rel="noopener">V2-02 球场透视融合 原图</a></li>
+      <li><b>Wave 18 · G2 V1 概念图</b>：<a href="../images/review/w18_g2_variant_a.png" target="_blank" rel="noopener">V1 方案 A 斜切金边·毛玻璃 原图</a> ｜ <a href="../images/review/w18_g2_variant_b.png" target="_blank" rel="noopener">V1 方案 B 无框雾面·浮雕字 原图</a></li>
+      <li><b>Wave 18 · U1 主菜单历史对比</b>：<a href="../images/review/w18_u1_main_menu_compare.png" target="_blank" rel="noopener">W7.5 舒展版 vs cf43d00 现版对照 原图</a></li>
       <li><b>Wave 17-C2 选人排阵页 1:1（70a2356）</b>：<a href="../images/review/w17c2_01_roster_70a2356.png" target="_blank" rel="noopener">1600×900 原图</a>（已在 /media/ 同步为 115）</li>
       <li><b>Wave 17-D M2 终版（517a162）</b>：<a href="../images/review/w17d_m2_clean_motion.mp4" target="_blank" rel="noopener">8.8 秒零射线短片 MP4</a> ｜ <a href="../images/review/w17d_m2_02_peak_A_517a162.png" target="_blank" rel="noopener">单向右 A 峰值 110° 图</a> ｜ <a href="../images/review/w17d_m2_03_diag_XA_517a162.png" target="_blank" rel="noopener">斜向 X+A 峰值图</a>（已在 /media/ 同步为 117）</li>
     </ul>

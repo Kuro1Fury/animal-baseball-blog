@@ -171,7 +171,8 @@ export default defineConfig({
             { text: '08 — 白天三池互审：又拦下三个 P1', link: '/team-diary/08-wave5-p1-catches' },
             { text: '09 — 12-16 合流日：额度触限交接与三叉合流', link: '/team-diary/09-merge-day-gemini-limit-and-shiro-takeover' },
             { text: '10 — 接力与反过度工程反思', link: '/team-diary/10-handoff-and-anti-overengineering' },
-            { text: '11 — 12-18 验收日与真机 Metal 铁律', link: '/team-diary/11-review-page-metal-truth-and-env-fixes' }
+            { text: '11 — 12-18 验收日与真机 Metal 铁律', link: '/team-diary/11-review-page-metal-truth-and-env-fixes' },
+            { text: '12 — Wave 18 封板夜与 G2 Metal 校准', link: '/team-diary/12-wave18-final-seal-and-glass-metal-calibration' }
           ]
         }
       ],
