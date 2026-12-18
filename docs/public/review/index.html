@@ -83,6 +83,12 @@
   figcaption { margin-top: 7px; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
   figcaption b { color: var(--ink); font-weight: 600; }
   figcaption code { font: 600 11.5px/1.4 ui-monospace, Menlo, monospace; color: var(--gold-soft); }
+  details.archive { padding: 12px 14px; }
+  details.archive summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); outline: none; }
+  details.archive summary:hover { color: var(--gold-soft); }
+  details.archive ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+  details.archive li { color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+  details.archive li b { color: var(--ink); font-weight: 600; }
   .foot { color: #8ea99a; font-size: 12px; line-height: 1.75; margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--line); }
   .lightbox {
     position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 12px;
@@ -120,96 +126,92 @@
 
   <section class="head">
     <h1>临时验收专门页</h1>
-    <p>只保留当前这一轮需要 Kuro 看图片 / 短片验收的内容；下一轮会直接覆盖清空，不堆积历史。手机可直接播放短片、点图全屏放大，再点「新标签打开原图」看 1600×900 原图。看完回群里说结论即可。</p>
-    <div class="meta">本轮更新：2026-12-18 19:19（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
+    <p>当前这一轮需要 Kuro 看图片 / 短片验收的内容置顶；上一轮已过检真机实装折叠在页尾归档。手机可直接点图全屏放大，再点「新标签打开原图」看 1600×900 原图。看完回群里说结论即可。</p>
+    <div class="meta">本轮更新：2026-12-18 22:56（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
   </section>
 
-  <!-- 板块 A：Wave 17-C2 选人排阵页 1:1（70a2356） -->
-  <section class="round" id="round-wave17c2">
+  <!-- 板块 A：Wave 18 G2 GGST 风格半透明大背景字 A/B -->
+  <section class="round" id="round-w18-g2">
     <div class="round-head">
-      <h2>板块 A · Wave 17-C2（70a2356）· 选人排阵页 1:1 按交互稿 ui-preview-v3/01 重做（保留红蓝 Tag 筹码条）</h2>
-      <span class="badge">已过检 · 待确认实装效果</span>
+      <h2>板块 A · Wave 18 · G2 结算/好坏球 GGST 风格半透明大背景字（2 套方案待选 A / B）</h2>
+      <span class="badge">静态概念图 · 未改代码 · 待选型</span>
     </div>
     <div class="meta-line">
-      <span>提交 <code>70a2356</code>（feat/w17-match-rescue）</span>
-      <span>实机采集：2026-12-18 18:48</span>
-      <span>真实 Godot Metal 1600×900</span>
-      <span>1 活跃真人 + 空席 非对称席位</span>
+      <span>来源：Wave 18 静态视觉评审包（Hoshi 已过检）</span>
+      <span>静态概念图 1600×900</span>
+      <span>更新：2026-12-18 22:56</span>
     </div>
     <ul class="checks">
-      <li><b>1:1 对照 ui-preview-v3/01</b>：顶栏 60px 清爽单行；左主板 <code>1124×536</code> / 右守备与牛棚 <code>412×536</code>；下排 10 卡 <code>98×202</code> 消除瘦高卡；红蓝物理 Tag 筹码条 <code>46px</code>；非对称席位卡 <code>590 / 168 × 120</code> 去掉杂乱小按钮；底栏 <code>56px</code> WASD 图标。</li>
-      <li><b>真机演示状态</b>：红队 P1 活跃（<code>键盘</code>）+ P3 空席 AI；蓝队 P2 活跃（<code>Switch Pro</code>）+ P4 空席 AI；两队各 3/9（P / C / 1B），同时正在拿 2B 筹码显示金色虚线占位与白色手套光标（红悬停长臂猿、蓝悬停蜘蛛）；手柄与键盘状态均可一目了然。</li>
-      <li><b>同板块第二张</b>：保留 Wave 17-C（<code>ba6b625</code>）116 投球菱形对称图，选人页比例已按 v3/01 严格 1:1 还原。</li>
-      <li>上一轮 V3 静态草图（v3_01 / v3_02 与预览）已从本页与 review 资源中清理，/review/ 只保留最新真机实装。</li>
+      <li><b>共同点</b>：判定字退到场景景深层，球员、球、守备环、计时条始终在最前；四格按左上 → 右下依次演示 <code>安打 / 接杀出局 / 好球 / 坏球</code>（同一构图，局部取景并对球员、球、守备环与计量表做前景保护；判定词用于演示层次，不代表该回合真实结果）。</li>
+      <li><b>方案 A · 斜切金边 · 毛玻璃</b>：字身前倾斜切笔画 + 暖金细边和森林绿外缘；复杂看台上轮廓更强，但与金色守备环色调接近。</li>
+      <li><b>方案 B · 无框雾面 · 浮雕字</b>：直立雾面字，靠浅薄荷半透明雾面、顶部高光与柔影塑形；操作区更安静、与金色守备环零冲突；浅色看台上对比偏弱（评审包建议优先试 B，重点看右上格能否一眼找到球与 <code>X / A</code> 守备环；若浅色场景难读，可参考 A 的暗边）。</li>
+      <li>两套均为 <b>静态概念图、未改代码、未做动态验证</b>；选型由 Kuro 评审决定。</li>
     </ul>
     <div class="media">
       <figure class="shot-card">
         <button class="shot" type="button"
-          data-full="../images/review/w17c2_01_roster_70a2356.png"
-          data-title="Wave 17-C2 · 选人排阵页 1:1（70a2356）"
-          data-desc="红队 P1 键盘 + P3 空席、蓝队 P2 Switch Pro + P4 空席；两队各 3/9（P/C/1B），正在拿 2B 筹码显示虚线占位；顶栏 60px、左主板 1124×536、右守备 412×536、10 卡 98×202、Tag 筹码条 46px、非对称席位卡 590/168×120、底栏 56px。">
-          <img src="../images/review/preview-w17c2-roster.jpg" width="1600" height="900" alt="Wave 17-C2 选人排阵页 1:1：红蓝 Tag 筹码条与非对称席位卡" loading="eager" decoding="async">
+          data-full="../images/review/w18_g2_variant_a.png"
+          data-title="Wave 18 · G2 方案 A 斜切金边 · 毛玻璃（静态概念图）"
+          data-desc="字身前倾斜切笔画，暖金细边 + 森林绿外缘；四格依次安打/接杀出局/好球/坏球；球员、球、守备环与计时条在景深前层。复杂看台轮廓强，但色调与金色守备环接近。">
+          <img src="../images/review/preview-w18-g2-a.jpg" width="1600" height="900" alt="Wave 18 G2 方案 A：斜切金边毛玻璃大背景字，四格安打/接杀出局/好球/坏球" loading="eager" decoding="async">
         </button>
-        <figcaption><b>图 1 · Wave 17-C2 选人排阵页（70a2356）</b>：1:1 按 ui-preview-v3/01 重做比例与 UI，保留红蓝物理 Tag 筹码条与 1 活跃真人 + 空席非对称席位卡。</figcaption>
+        <figcaption><b>方案 A · 斜切金边 · 毛玻璃</b>：斜切字身 + 暖金细边 + 森林绿外缘；四格安打 / 接杀出局 / 好球 / 坏球。</figcaption>
       </figure>
       <figure class="shot-card">
         <button class="shot" type="button"
-          data-full="../images/v2/116_w17_match_pitch_v3.png"
-          data-title="Wave 17-C · 正式比赛投球菱形对称（ba6b625）"
-          data-desc="4 球种猫头鹰；右下菱形四键严格正交对称，静谧曲球四字与四键等距留白；右上角色卡下方 ESC 对齐带框；与 17-C2 选人页同属 v3/01 视觉体系。">
-          <img src="../images/review/preview-02-pitch.jpg" width="1600" height="900" alt="Wave 17-C 正式比赛投打：对称投球菱形与静谧曲球" loading="lazy" decoding="async">
+          data-full="../images/review/w18_g2_variant_b.png"
+          data-title="Wave 18 · G2 方案 B 无框雾面 · 浮雕字（静态概念图）"
+          data-desc="直立雾面字，浅薄荷半透明雾面 + 顶部高光 + 柔影塑形；操作区更安静，与金色守备环零冲突；浅色看台对比偏弱。四格依次安打/接杀出局/好球/坏球。">
+          <img src="../images/review/preview-w18-g2-b.jpg" width="1600" height="900" alt="Wave 18 G2 方案 B：无框雾面浮雕大背景字，四格安打/接杀出局/好球/坏球" loading="lazy" decoding="async">
         </button>
-        <figcaption><b>图 2 · 投球菱形对称（ba6b625，同板块保留）</b>：4 球种猫头鹰 + 正交对称四键 + 静谧曲球防挤压 + 右上 ESC 收纳。</figcaption>
+        <figcaption><b>方案 B · 无框雾面 · 浮雕字</b>：浅薄荷半透明雾面 + 顶部高光 + 柔影；操作区更安静、与金色守备环零冲突。</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- 板块 B：Wave 17-D M2 终版（517a162）零射线磨砂玻璃金立环 -->
-  <section class="round" id="round-m2">
+  <!-- 板块 B：Wave 18 U1 主菜单历史对比与 UI 调性规范草案 -->
+  <section class="round" id="round-w18-u1">
     <div class="round-head">
-      <h2>板块 B · Wave 17-D M2 终版（517a162）· 现代磨砂玻璃金守备立环（零黑边、零射线伪影、正圆内圈 + 单峰引力 + 远近涨落）</h2>
-      <span class="badge">已过检 · 待确认实装效果</span>
+      <h2>板块 B · Wave 18 · U1 主菜单历史对比与 UI 调性规范草案（W7.5 舒展版 vs cf43d00 现版）</h2>
+      <span class="badge">静态概念图 · 未改代码 · 待确认</span>
     </div>
     <div class="meta-line">
-      <span>提交 <code>517a162</code>（feat/w17-match-rescue）</span>
-      <span>实机采集：2026-12-18 19:16</span>
-      <span>真实 Godot Metal · 静图 1600×900</span>
-      <span>短片 8.8 秒 / 1280×720 / 30fps / H.264</span>
+      <span>来源：Wave 18 静态视觉评审包（Hoshi 已过检）</span>
+      <span>静态对比图 1600×900</span>
+      <span>更新：2026-12-18 22:56</span>
     </div>
     <ul class="checks">
-      <li><b>零射线终版</b>：M2 磨砂玻璃金（CanvasItem SDF 着色器 + 固定 1px 屏幕 AA），66px 基准正圆内圈 + 单峰水滴引力（峰值高度 +17px）+ 1px 暖白内高光 + 深森绿柔影；无黑边、零暗线射线（2× 放大逐端点与短片抽帧自查均无射线残留）。</li>
-      <li><b>远近涨落（8.8 秒短片）</b>：第 1 球单向右平飞 A：入场 <code>28.0°</code> → 峰值 <code>110.0°</code>（height 17.00px）→ 同侧回缩 <code>28.0°</code> 淡出；第 2 球斜向右上 X+A：<code>27.8° / 20.2°</code> 同步涨到 <code>71.1° / 32.9°</code>（实测断口 <code>6.0°</code>，height 17.00 / 11.56px）→ 同步回缩淡出。</li>
-      <li><b>峰值实测</b>：单向右 A 主弧 110.00°、outer_r 73.77px、apex edge r 96.27px；斜向 X 71.05° + A 32.95°（合计 104.00°）、outer_r 101.32px、apex edge r 123.82px。</li>
-      <li>上一版 M2 带射线草图/短片已由本终版替换，/review/ 不再保留旧版。</li>
+      <li><b>对比图</b>：左 W7.5（<code>5250768</code>）早期实拍（键盘） vs 右 <code>cf43d00</code> 现版样式还原（同一帧底图 / 按源码绘制）；下方为同一位置局部放大与恢复建议。</li>
+      <li><b>拥挤感根因</b>：两版五项入口的<b>行高 58px / 行距 16px 未变</b>，拥挤来自 <code>a488ceb</code> 给未选中项加了 <b>1px 金边 + 3px 底边 + 4px 阴影</b>，四角统一 8px 也让标题和按钮外形趋同；暂停按钮最小高度 <code>44→40px</code>、间距 <code>8→6px</code>，外层纸卡另有 3px 框线和硬阴影。</li>
+      <li><b>建议恢复方向</b>：主菜单恢复 W7.5 骨架——普通项平铺（去描边、去投影），仅焦点项使用砖红旗签（仅右上切角 18px，其他直角），左侧暖纸向右淡入实况球场；暂停页保留一张圆角 16px 纸卡、内边距 28–32px、最多一层柔影，常用操作行高 48–52px、间距 12px、组间 24px。</li>
+      <li><b>UI 调性规范草案要点</b>：
+        <br>① 色板：纸底/反白 <code>#EEE7D4</code>、森林绿 <code>#213E32</code>、砖红焦点 <code>#BC4D34</code>、暖金 <code>#E4B94F</code> 仅少量点缀，避免环绕每一行；
+        <br>② 层级：仅当前项有强色块，普通行无重复金框/厚底边/连续投影，标题/操作/说明字号分明，卡片内不再套同级卡片；
+        <br>③ 字体与形状：主字 68px / 选项 25px / 页脚 18px，标题与焦点旗签仅右上切角 18px，中文/数字/键位图标视觉中心对齐；
+        <br>④ 对局检查：判定字退到景深层，与关键操作竞争时优先移位/减淡/隐藏；在 1600×900 与 1280×720 分别检查键盘/手柄提示，焦点切换行宽稳定、底栏完整可读，并用明亮看台/雪地/暗色林地检查判定字与高速移镜可读性。</li>
+      <li>评审顺序建议：先评审 G2 并恢复主菜单与暂停页的留白；设备连接、场地选择和棒次选择待玩法稳定后先出原型再改。所有内容为 <b>静态建议、未改代码、未做动态验证</b>。</li>
     </ul>
-    <div class="video-box">
-      <video controls playsinline muted loop preload="metadata" poster="../images/review/preview-w17d-m2-peak.jpg" width="1280" height="720">
-        <source src="../images/review/w17d_m2_clean_motion.mp4" type="video/mp4">
-        您的浏览器不支持 HTML5 视频播放，请直接 <a href="../images/review/w17d_m2_clean_motion.mp4">打开短片文件</a>。
-      </video>
-    </div>
-    <p class="vcaption"><b>短片 · 8.8 秒（264 帧，1,280,420 字节 ≈ 1.2 MB）</b>：单次连续真机录屏（仅裁掉起录前 0.4s 过渡），近景守备干净单人视角；两球均由真实 <code>field.ball.position / velocity</code> 走引擎 <code>Halo.approach() / _lift</code> 驱动，无高频扭动；正圆内圈固定、仅外缘单峰引力随球抬升，无任何斜向暗线射线。手机可直接点播放。</p>
-    <div class="media">
+    <div class="media" style="grid-template-columns:1fr">
       <figure class="shot-card">
         <button class="shot" type="button"
-          data-full="../images/review/w17d_m2_02_peak_A_517a162.png"
-          data-title="Wave 17-D M2 终版 · 单向右平飞 A 峰值 110°（517a162）"
-          data-desc="峰值 110.00°；66px 基准正圆内圈 + 单峰水滴 +17px + 1px 暖白内高光 + 深森绿柔影；outer_r 73.77px、apex edge 96.27px；无黑边、零暗线射线。">
-          <img src="../images/review/preview-w17d-m2-peak.jpg" width="1600" height="900" alt="Wave 17-D M2 终版：单向右平飞 A 峰值 110 度磨砂玻璃金立环，零射线" loading="lazy" decoding="async">
+          data-full="../images/review/w18_u1_main_menu_compare.png"
+          data-title="Wave 18 · U1 主菜单历史对比（W7.5 5250768 实拍 vs cf43d00 现版还原）"
+          data-desc="左 W7.5 5250768 早期实拍（键盘），右 cf43d00 按源码还原（同一帧底图）；下行局部放大：旧版仅焦点着色 vs 现版每行都有边框与投影；右侧标注方正感、拥挤感与恢复建议（普通项平铺，焦点用砖红旗签，右上切角 18px）。">
+          <img src="../images/review/preview-w18-u1.jpg" width="1600" height="900" alt="Wave 18 U1 主菜单历史对比：W7.5 舒展版 vs cf43d00 现版及局部放大与恢复建议" loading="lazy" decoding="async">
         </button>
-        <figcaption><b>图 1 · 单向右平飞 A 峰值 110°</b>：66px 正圆内圈 + 单峰 <code>+17px</code> 水滴引力 + 1px 暖白内高光 + 深森绿柔影，零暗线射线。</figcaption>
-      </figure>
-      <figure class="shot-card">
-        <button class="shot" type="button"
-          data-full="../images/review/w17d_m2_03_diag_XA_517a162.png"
-          data-title="Wave 17-D M2 终版 · 斜向右上 X+A 同步峰值（517a162）"
-          data-desc="主 X 71.05° + 次 A 32.95°（合计 104.00°），断口 6.00°；height 17.00 / 11.56px，outer_r 101.32px；4 个端点外侧零暗线射线残留。">
-          <img src="../images/review/preview-w17d-m2-diag.jpg" width="1600" height="900" alt="Wave 17-D M2 终版：斜向右上 X+A 同步峰值与 6 度断口，零射线" loading="lazy" decoding="async">
-        </button>
-        <figcaption><b>图 2 · 斜向右上 X+A 同步峰值</b>：主 X <code>71.1°</code> + 次 A <code>32.9°</code>、断口 <code>6.0°</code>；4 个端点外侧零暗线射线。</figcaption>
+        <figcaption><b>U1 · 主菜单历史对比（W7.5 舒展版 vs cf43d00 现版）</b>：左 W7.5（<code>5250768</code>）实拍 vs 右 cf43d00 源码还原 + 局部放大；拥挤根因是未选中项加了 1px 金边 + 3px 底边 + 4px 阴影，建议普通项平铺、仅焦点砖红切角旗签。</figcaption>
       </figure>
     </div>
   </section>
+
+  <!-- 归档：上一轮已过检真机实装（折叠） -->
+  <details class="round archive">
+    <summary>归档 · 上一轮已过检真机实装（Wave 17-C2 选人页 1:1 / Wave 17-D M2 终版）</summary>
+    <ul>
+      <li><b>Wave 17-C2 选人排阵页 1:1（70a2356）</b>：<a href="../images/review/w17c2_01_roster_70a2356.png" target="_blank" rel="noopener">1600×900 原图</a>（已在 /media/ 同步为 115）</li>
+      <li><b>Wave 17-D M2 终版（517a162）</b>：<a href="../images/review/w17d_m2_clean_motion.mp4" target="_blank" rel="noopener">8.8 秒零射线短片 MP4</a> ｜ <a href="../images/review/w17d_m2_02_peak_A_517a162.png" target="_blank" rel="noopener">单向右 A 峰值 110° 图</a> ｜ <a href="../images/review/w17d_m2_03_diag_XA_517a162.png" target="_blank" rel="noopener">斜向 X+A 峰值图</a>（已在 /media/ 同步为 117）</li>
+    </ul>
+  </details>
 
   <footer class="foot">
     本页为临时验收页，不进入官网导航。历史素材与每日更新见 <a href="../media/">媒体库</a> / <a href="../changelog/">每日更新</a>；看完请回群反馈，下一轮会直接覆盖本页内容。
