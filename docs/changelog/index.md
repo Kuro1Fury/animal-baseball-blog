@@ -43,8 +43,8 @@
 
 ![07 · G2 V5 R2 校准版：投打「好球」落右侧草坪空带、避开一垒白线，不挡前景操作区（真机 Metal 1600×900）](/images/review/preview-w18-07-pitch.jpg)
 
-<video controls playsinline preload="metadata" poster="../images/review/preview-w18-08-poster.jpg" style="width:100%;border-radius:8px;">
-  <source src="../images/review/w18_08_g2_v5_motion_d1f3b1a.mp4" type="video/mp4">
+<video controls playsinline preload="metadata" poster="https://kuro1fury.com/animal-baseball/images/review/preview-w18-08-poster.jpg" style="width:100%;border-radius:8px;">
+  <source src="https://kuro1fury.com/animal-baseball/images/review/w18_08_g2_v5_motion_d1f3b1a.mp4" type="video/mp4">
   你的浏览器不支持 HTML5 视频，请在 /review/ 直接打开短片。
 </video>
 
