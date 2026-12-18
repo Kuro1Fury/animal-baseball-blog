@@ -59,8 +59,15 @@
     border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 18%, transparent);
   }
   .checks li b { color: var(--ink); }
+  .checks code { font: 600 12px/1.4 ui-monospace, Menlo, monospace; color: var(--gold-soft); }
+  .video-box {
+    margin: 4px 0 6px; border: 1px solid #3e6350; border-radius: 14px; overflow: hidden; background: #0b1712;
+    box-shadow: 0 10px 28px rgba(0,0,0,.22);
+  }
+  .video-box video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0b1712; }
+  .vcaption { margin: 0 0 12px; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
+  .vcaption b { color: var(--ink); }
   .media { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-  .media--single { grid-template-columns: 1fr; }
   figure.shot-card { margin: 0; }
   button.shot {
     display: block; width: 100%; padding: 0; border: 1px solid #3e6350; border-radius: 12px; overflow: hidden;
@@ -75,8 +82,8 @@
   button.shot:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   figcaption { margin-top: 7px; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
   figcaption b { color: var(--ink); font-weight: 600; }
+  figcaption code { font: 600 11.5px/1.4 ui-monospace, Menlo, monospace; color: var(--gold-soft); }
   .foot { color: #8ea99a; font-size: 12px; line-height: 1.75; margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--line); }
-  /* Lightweight lightbox (images). Video elements can also be placed directly inside .media. */
   .lightbox {
     position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 12px;
     background: rgba(4, 12, 9, .92); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
@@ -94,7 +101,6 @@
   .lb-scroll { overflow: auto; border-radius: 12px; background: #0a1511; border: 1px solid var(--line); display: grid; place-items: center; max-height: calc(100vh - 110px); max-height: calc(100svh - 110px); }
   .lb-scroll img { display: block; max-width: 100%; max-height: calc(100vh - 112px); max-height: calc(100svh - 112px); width: auto; height: auto; }
   .lb-desc { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
-  .video-box video { display: block; width: 100%; height: auto; border-radius: 12px; background: #0b1712; }
   @media (max-width: 560px) {
     .wrap { padding: 10px 10px 34px; }
     .round { padding: 12px; border-radius: 14px; }
@@ -114,15 +120,74 @@
 
   <section class="head">
     <h1>临时验收专门页</h1>
-    <p>只保留当前这一轮需要 Kuro 看图片 / 短片验收的内容；下一轮会直接覆盖清空，不堆积历史。手机点图可全屏放大，再点「新标签打开原图」看 1600×900 原图。看完回群里说结论即可。</p>
-    <div class="meta">本轮更新：2026-12-18 14:02（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
+    <p>只保留当前这一轮需要 Kuro 看图片 / 短片验收的内容；下一轮会直接覆盖清空，不堆积历史。手机可直接播放短片、点图全屏放大，再点「新标签打开原图」看 1600×900 原图。看完回群里说结论即可。</p>
+    <div class="meta">本轮更新：2026-12-18 14:47（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
   </section>
 
-  <!-- 板块 A：Wave 17-C 真机截图 -->
+  <!-- 板块 A：Wave 17-D V2-C 真机实装（置顶） -->
+  <section class="round" id="round-wave17d">
+    <div class="round-head">
+      <h2>板块 A · Wave 17-D 守备接球提示 V2-C 真机实装</h2>
+      <span class="badge">已过检 · 待确认实装效果</span>
+    </div>
+    <div class="meta-line">
+      <span>提交 <code>89c682a</code>（feat/w17-match-rescue）</span>
+      <span>实机采集：2026-12-18 14:42</span>
+      <span>真实 Godot Metal · 静图 1600×900</span>
+      <span>短片 6.2 秒 / 1280×720 / 30fps / H.264</span>
+    </div>
+    <ul class="checks">
+      <li><b>动态呼吸质感</b>：先看下方 6.2 秒短片——双轨立环入场展开 → 呼吸脉动与随球路动态伸缩比例 → 按 <code>A</code> / <code>B</code> 接球触发暖金闪光淡出（单次连续录帧，无剪辑拼接）。</li>
+      <li><b>配色同源</b>：双轨光环与 1/4 圆弧计量表共用翡翠绿 + 暖纸半透明边缘 + 暖金；无旧黑圈、0% 挡脸，保留多方向明暗层次。</li>
+      <li><b>三态静图</b>：斜向 <code>A+X</code> 主弧 106.7° + 次弧 59.3° + 7° 断口；高飞 12 点正上 <code>X</code>；地滚 6 点脚底 <code>B</code> 暖金调。</li>
+      <li>本页旧 V2-C 参考草图已撤下，由本轮真机实装替代；旧 117 守备四黑圈图也已从本页移除（博客历史归档仍保留原图）。</li>
+    </ul>
+
+    <div class="video-box">
+      <video controls playsinline muted loop preload="metadata" poster="../images/review/preview-17d-diag.jpg" width="1280" height="720">
+        <source src="../images/review/w17d_catch_halo_motion.mp4" type="video/mp4">
+        您的浏览器不支持 HTML5 视频播放，请直接 <a href="../images/review/w17d_catch_halo_motion.mp4">打开短片文件</a>。
+      </video>
+    </div>
+    <p class="vcaption"><b>短片 · 6.2 秒（186 帧，893 KB）</b>：第 1 球右上 A+X 斜向来球，球路角 80°→10° 使主 A 弧伸展、次 X 弧收缩，呼吸与急迫色随球路变化，按 A 接球触发暖金闪光淡出；第 2 球地滚 B 单弧 120° 呼吸，按 B 接球再次暖金闪光。脚本驱动的引擎状态 + 真实 Godot Metal 连续录帧；手机可直接点播放。</p>
+
+    <div class="media">
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w17d_03_diag_AX.png"
+          data-title="Wave 17-D · 斜向双键 A+X（89c682a）"
+          data-desc="主 A 弧 106.7° + 次 X 弧 59.3° + 7° 断口；与 1/4 圆弧计量表同源的翡翠绿 + 暖纸半透明配色。">
+          <img src="../images/review/preview-17d-diag.jpg" width="1600" height="900" alt="Wave 17-D V2-C 守备立环斜向 A+X" loading="eager" decoding="async">
+        </button>
+        <figcaption><b>图 1 · 斜向 A+X</b>：主 A 弧 <code>106.7°</code> + 次 X 弧 <code>59.3°</code> + <code>7°</code> 断口，重点看计量表同源翡翠绿 + 暖纸半透明配色。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w17d_01_high_X.png"
+          data-title="Wave 17-D · 高飞 12 点正上 X（89c682a）"
+          data-desc="高飞跳接：12 点正上 X 竖直双轨弧 + 磨砂嵌字窗；翡翠绿/薄荷清透发光边，不挡脸。">
+          <img src="../images/review/preview-17d-high.jpg" width="1600" height="900" alt="Wave 17-D V2-C 守备立环高飞 X" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>图 2 · 高飞 X</b>：12 点正上 X 竖直双轨弧 + 磨砂嵌字窗（翡翠 / 薄荷清透边）。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w17d_02_ground_B.png"
+          data-title="Wave 17-D · 地滚 6 点脚底 B（89c682a）"
+          data-desc="地滚抄球：6 点脚底 B 竖直双轨弧 + 磨砂嵌字窗；暖金调发光边。">
+          <img src="../images/review/preview-17d-ground.jpg" width="1600" height="900" alt="Wave 17-D V2-C 守备立环地滚 B" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>图 3 · 地滚 B</b>：6 点脚底 B 竖直双轨弧 + 磨砂嵌字窗（暖金调）。</figcaption>
+      </figure>
+    </div>
+    <!-- 后续轮次添加新视频：直接复制上面的 .video-box 结构，替换 source/poster 即可；样式与手机 playsinline 行为已内置。 -->
+  </section>
+
+  <!-- 板块 B：Wave 17-C 选人页与投球菱形真机图 -->
   <section class="round" id="round-wave17c">
     <div class="round-head">
-      <h2>板块 A · Wave 17-C 选人页 / 投打 / 守备实机图</h2>
-      <span class="badge">待确认 UI 实装</span>
+      <h2>板块 B · Wave 17-C 选人页与投球菱形真机图</h2>
+      <span class="badge badge--doing">已过检 · 待确认 UI 实装</span>
     </div>
     <div class="meta-line">
       <span>提交 <code>ba6b625</code>（feat/w17-match-rescue）</span>
@@ -132,68 +197,28 @@
     <ul class="checks">
       <li><b>图 1 选人页</b>：是否 1:1 落地 <code>ui-preview-v3/01</code>——深林绿顶栏、奶油纸卡片、红蓝双队全部实体圆形筹码与虚线槽、守备站位 2D 头像 + 牛棚圆槽、深林绿席位卡。</li>
       <li><b>图 2 投打</b>：4 球种猫头鹰右下投球菱形是否对称；<code>静谧曲球</code> 四字是否不再挤压 <code>[4] / [1]</code>；右上 ESC 是否已对齐带框、不再孤立。</li>
-      <li><b>图 3 守备</b>：右上 P3 跑者卡左上缘是否不再被暂停 <code>+</code> 压框。（守备接球 4 键提示按你的反馈暂不动，待下方 V2-C 样式实装后再替换。）</li>
+      <li>原 117 守备图（旧四黑圈）已从本页撤下，守备接球提示以板块 A 的 V2-C 真机实装为准。</li>
     </ul>
     <div class="media">
       <figure class="shot-card">
         <button class="shot" type="button"
           data-full="../images/v2/115_w17_roster_v3.png"
-          data-title="01 · 选人排阵（Wave 17-C ba6b625）"
+          data-title="Wave 17-C · 选人排阵（ba6b625）"
           data-desc="深林绿底板/单行顶栏；红蓝两队各 3/9 已落位，已放筹码与待放 2B 虚线圆槽同时可见；守备站位与牛棚为奶油纸面板。">
-          <img src="../images/review/preview-01-roster.jpg" width="1600" height="900" alt="Wave 17-C 选人排阵：红蓝双队实体筹码与虚线槽" decoding="async">
+          <img src="../images/review/preview-01-roster.jpg" width="1600" height="900" alt="Wave 17-C 选人排阵：红蓝双队实体筹码与虚线槽" loading="lazy" decoding="async">
         </button>
         <figcaption><b>图 1 · 选人排阵</b>：红蓝双队实体筹码 / 虚线槽 + 守备站位 2D 头像 + 牛棚圆槽。</figcaption>
       </figure>
       <figure class="shot-card">
         <button class="shot" type="button"
           data-full="../images/v2/116_w17_match_pitch_v3.png"
-          data-title="02 · 正式比赛投打（Wave 17-C ba6b625）"
+          data-title="Wave 17-C · 正式比赛投打（ba6b625）"
           data-desc="4 球种猫头鹰；右下菱形四键严格正交对称，静谧曲球四字与四键等距留白；右上角色卡下方 ESC 对齐带框。">
-          <img src="../images/review/preview-02-pitch.jpg" width="1600" height="900" alt="Wave 17-C 正式比赛投打：对称投球菱形与静谧曲球" decoding="async">
+          <img src="../images/review/preview-02-pitch.jpg" width="1600" height="900" alt="Wave 17-C 正式比赛投打：对称投球菱形与静谧曲球" loading="lazy" decoding="async">
         </button>
         <figcaption><b>图 2 · 投打</b>：对称投球菱形 + 静谧曲球防挤压 + 右上 ESC 收纳。</figcaption>
       </figure>
-      <figure class="shot-card">
-        <button class="shot" type="button"
-          data-full="../images/v2/117_w17_fielding_v3.png"
-          data-title="03 · 2v2 守备活球（Wave 17-C ba6b625）"
-          data-desc="脚本驱动的 2v2 守备演示局面；右上 P3 跑者卡左上缘完整，暂停 + 按钮收纳到其下方 flush-right；当前仍为旧接球提示，待 V2-C 定稿实装。">
-          <img src="../images/review/preview-03-fielding.jpg" width="1600" height="900" alt="Wave 17-C 2v2 守备活球：跑者卡无压框、贴身接球键" decoding="async">
-        </button>
-        <figcaption><b>图 3 · 守备</b>：右上 P3 跑者卡与 <code>+</code> 无压框；接球提示待 V2-C 实装。</figcaption>
-      </figure>
     </div>
-  </section>
-
-  <!-- 板块 B：守备接球提示 V2-C 定稿参考图 -->
-  <section class="round" id="round-catch-v2c">
-    <div class="round-head">
-      <h2>板块 B · 守备接球提示 V2-C 定稿参考图</h2>
-      <span class="badge badge--doing">已拍板样式 · 实装中</span>
-    </div>
-    <div class="meta-line">
-      <span>方案：V2-C（双轨弧窗 / 1/4 圆弧计量表）</span>
-      <span>更新：2026-12-18 12:50</span>
-      <span>状态：按定稿实装中，尚未替换真机图</span>
-    </div>
-    <ul class="checks">
-      <li><b>已拍板样式</b>：守备接球提示 V2-C，正按 <b>1/4 圆弧计量表 + 半透明配色 + 动态呼吸感</b> 实装。</li>
-      <li>完成后将把本页与博客媒体库中 117 守备图的贴身 4 键提示替换为真机 Metal 截图与短片；当前先确认定稿视觉方向。</li>
-    </ul>
-    <div class="media media--single">
-      <figure class="shot-card">
-        <button class="shot" type="button"
-          data-full="../images/review/v2-C-twin-rail-arc-window.png"
-          data-title="守备接球提示 V2-C 定稿参考图"
-          data-desc="已拍板样式：1/4 圆弧计量表 + 半透明配色 + 动态呼吸感；正在按此实装，完成后替换为真机 Metal 截图与短片。">
-          <img src="../images/review/preview-04-v2c.jpg" width="1100" height="618" alt="守备接球提示 V2-C 定稿参考图：1/4 圆弧计量表与双轨弧窗" decoding="async">
-        </button>
-        <figcaption><b>V2-C · 守备接球提示</b>：已拍板，按 1/4 圆弧计量表半透明配色 + 动态呼吸感实装中，完成后替换为真机 Metal 截图与短片。</figcaption>
-      </figure>
-    </div>
-    <!-- 视频播放器槽位：后续轮次可在任意 .media 里直接加入：
-    <div class="video-box"><video controls playsinline preload="metadata" poster="..."><source src="../media/xxx.mp4" type="video/mp4"></video></div>
-    -->
   </section>
 
   <footer class="foot">
