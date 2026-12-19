@@ -43,6 +43,16 @@ jobs:
       - name: Stage project subpath and root placeholder
         run: node scripts/stage_pages.mjs
 
+      - name: Stage reviewed PIVOT public guide
+        run: |
+          set -eu
+          src=pivot-public/index.html
+          dest=docs/.vitepress/dist/baseball-analysis
+          test ! -L pivot-public && test ! -L "$src" || exit 1
+          echo '3accf32f33c94f1167ec1b4674caace47c1d9305a65a83480a57044dde26b7d1  pivot-public/index.html' | sha256sum --check --strict
+          mkdir "$dest"
+          install -m 0644 "$src" "$dest/index.html"
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
