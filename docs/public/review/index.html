@@ -107,6 +107,9 @@
   .lb-scroll { overflow: auto; border-radius: 12px; background: #0a1511; border: 1px solid var(--line); display: grid; place-items: center; max-height: calc(100vh - 110px); max-height: calc(100svh - 110px); }
   .lb-scroll img { display: block; max-width: 100%; max-height: calc(100vh - 112px); max-height: calc(100svh - 112px); width: auto; height: auto; }
   .lb-desc { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+
+  button.shot.natural img { aspect-ratio: auto; height: auto; object-fit: contain; }
+  .badge--pending { border-color: var(--orange); color: var(--orange); background: color-mix(in srgb, var(--orange) 12%, transparent); }
   @media (max-width: 560px) {
     .wrap { padding: 10px 10px 34px; }
     .round { padding: 12px; border-radius: 14px; }
@@ -126,10 +129,307 @@
 
   <section class="head">
     <h1>临时验收专门页</h1>
-    <p><b>顶部为 Wave 19 两项 V2 重做待审预览</b>：板块 A · 赛前流程三页拉齐「03 选人排阵页」风格（替换旧版左纸签目录原型）；板块 B · G16「什么时候开始引棒？」重做三案（彻底去廉价光芒 / 星芒 · 纯哑光几何克制质感，替换旧版星芒原型）；原 <b>Wave 18 终版封板真机 Metal 全套保留在板块 C</b> 方便对照查看；旧版 V1 原型、G2 V1–V5 概念图与 W17 真机素材折叠在页尾归档。手机可直接点图全屏放大、再点「新标签打开原图」看 1600×900 原图，短片可直接播放。看完回群里说结论即可。</p>
-    <div class="meta">本轮更新：2026-12-19 21:37（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
+    <p><b>置顶为 Wave 22–27「晨间惊艳典藏版」</b>（真机 Apple M3 Max Metal R2 12 景实拍 + 典藏画册 + 2.0 四只新动物概念审图）。<b>板块 1</b>：真机 Metal R2 12 景实拍画廊——记录 R1 严审拦下 8 项视觉硬伤、Wave 27-A 逐项根除后在 R2 经 Hoshi 10/10 PASS 的完整闭环；<b>板块 2</b>：典藏画册视觉巡礼（14 动物海报 / 封面 Key Art / 红蓝 14 头像 / 6 球场明信片 / 30 枚珐琅徽章 / 14 张复古球星卡）；<b>板块 3</b>：2.0 四只新动物概念审图稿（待 Kuro 拍板，未改游戏代码）。旧 Wave 19 V2 原型与 Wave 18 终版封板真机已折叠到页尾归档。手机可直接点图全屏放大、再点「新标签打开原图」看原图。</p>
+    <div class="meta">本轮更新：2026-12-20 06:52（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
   </section>
 
+
+  <!-- 板块 1：Wave 22–27 晨间惊艳典藏版 · 真机 M3 Max Metal R2 12 景 -->
+  <section class="round" id="round-w22-metal-r2">
+    <div class="round-head">
+      <h2>板块 1 · Wave 22–27「晨间惊艳典藏版」真机 Apple M3 Max Metal R2 12 景实拍画廊</h2>
+      <span class="badge">晨间惊艳封板 721ab83 · 真机 Metal R2 12 景已过检</span>
+    </div>
+    <div class="meta-line">
+      <span>来源：真机 Apple M3 Max · Godot Metal / Forward+ 1600×900 实拍（R2）</span>
+      <span>总览 1920×810 + 实拍原图 ×12</span>
+      <span>版本：feat/w22-overnight-wow @ 721ab83（archive/w22-morning-wow-20261220）</span>
+      <span>更新：2026-12-20 06:52</span>
+    </div>
+    <ul class="checks">
+      <li><b>封板状态与独立性</b>：<code>feat/w22-overnight-wow @ 721ab83</code>，归档标签 <code>archive/w22-morning-wow-20261220</code>；从 Wave 19 封板 <code>089a581</code> 继续叠加 Wave 20–27，<b>与 Wave 19 封板 089a581 及其预览包完全独立共存</b>。171/171 自动化套件 + 主场景烟测 PASS（0 FAIL / 0 ERROR / 0 SCRIPT ERROR / 0 WARNING），字库 1,473 码点 0 missing；未触碰线上 Web 站与受保护分支。</li>
+      <li><b>真机 R1 严审闭环（8 项视觉硬伤全部根除）</b>：真机 Metal R1 12 景实拍被 Hoshi 严审拦下 8 项硬伤，Wave 27-A 逐项修复后复拍 R2 经 Hoshi <b>10/10 PASS</b>：① 球衣/手臂/取景穿帮（删浮空斜纹片、独立领圈与穿领毛簇，腰带与球衣共边界，04/09/12）；② 冠军金杯与冠军脸部重叠（杯落矮丝绒底座，14 物种 × 2 分辨率 × 51 帧投影分离，10）；③ 高光字幕宽度/残缺 K/空卡（统一深海蓝胶囊+1px 暖金线，仅真实三振画 K，06/07/08）；④ 围墙固定 98/115m 装饰牌（改按方位与当前场地深度取整，05/09/10）；⑤ 记分牌错位与彩带压比分（05/10）；⑥ 明信片主预览未联动（改读选中卡 640×360 原画，02）；⑦ 普通/强击/本垒打拖尾过粗与大赛靶位（半径 ×0.70、回退 0.15m、大赛靶牌留空，05/09）；⑧ 金杯图标实心绿底与声音默认值（改透明多级线性缩放，01）。</li>
+      <li><b>核心内容速览</b>：Wave 21-A 雕塑低模 14 动物重铸 + Tunic 角色着色器；21-B 临界阻尼弹簧跨态融合、投打守动力学链与耳/尾/帽檐次级物理；Wave 22–27 新增 6 座微缩生态球场（晴空公园/微风森林/雨林暮光/云海天际/樱岚山谷/星港湾）、本垒打大赛、冠军杯、绝境挑战、自由训练打靶、摄影模式与上一球回放、转播演出与名场面、42 条动物萌声 + 174 条对位解说、30 枚珐琅成就徽章、动态配乐与 0.16s 纸页转场。</li>
+      <li>全部 12 景均为 <b>真机 Apple M3 Max Metal R2 实拍</b>；点图全屏放大，再点「新标签打开原图」可看 1600×900 PNG 原件。</li>
+    </ul>
+    <div class="media" style="grid-template-columns:1fr; margin-bottom:12px">
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_r2_00_collage.png"
+          data-title="Wave 22–27 晨间惊艳典藏版 · Metal R2 12 景总览"
+          data-desc="12 景真机 Apple M3 Max Metal R2 实拍拼图（1920×810）：主菜单微缩沙盘、六球场明信片、4v4 镜像选人、14 动物雕塑图鉴、正式赛活球、星港湾落海全垒打、樱岚雪景、云海彩虹、本垒打大赛、冠军杯、暂停与徽章、摄影模式。">
+          <img src="../images/review/preview-w22-r2-00-collage.jpg" width="1920" height="810" alt="Wave 22–27 晨间惊艳典藏版 · Metal R2 12 景总览" loading="eager" decoding="async">
+        </button>
+        <figcaption><b>Metal R2 · 12 景总览（1920×810）</b>：真机 Apple M3 Max 实拍；R1 严审拦下的 8 项视觉硬伤已在 Wave 27-A 根除并完成 R2 复拍。</figcaption>
+      </figure>
+    </div>
+    <div class="media">
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_r2_01_title_diorama.png"
+          data-title="Wave 22–27 · 真机 Metal R2 · 01 主菜单微缩棒球沙盘"
+          data-desc="主菜单棒球沙盘：暖阳下的微缩球场、14 动物雕塑模型与纸签菜单；金杯图标去掉实心绿底改为透明多级线性缩放，声音/音乐默认开启；场景为真机 Apple M3 Max Metal R2 实拍。">
+          <img src="../images/review/preview-w22-r2-01-title.jpg" width="1600" height="900" alt="Wave 22–27 · 真机 Metal R2 · 01 主菜单微缩棒球沙盘" loading="eager" decoding="async">
+        </button>
+        <figcaption><b>01 · 主菜单微缩棒球沙盘</b>：纸签菜单叠加真机 3D 棒球沙盘；R1 修复金杯图标实心绿底与声音默认值。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_r2_02_stadium_postcards.png"
+          data-title="Wave 22–27 · 真机 Metal R2 · 02 「场地赛制」六球场明信片与主预览联动"
+          data-desc="场地赛制页：左列 3×2 六座球场明信片（晴空公园 / 微风森林 / 雨林暮光 / 云海天际球场 / 樱岚山谷球场 / 星港湾球场），右侧主预览实时读取当前选中的 640×360 原画，暖纸框 + 天气微滤镜；保留晴/雨/雪/随机与 3 局/9 局模块。">
+          <img src="../images/review/preview-w22-r2-02-postcards.jpg" width="1600" height="900" alt="Wave 22–27 · 真机 Metal R2 · 02 「场地赛制」六球场明信片与主预览联动" loading="eager" decoding="async">
+        </button>
+        <figcaption><b>02 · 六球场明信片与预览联动</b>：右侧主预览读取当前选中卡原画（R1 问题 6 修复），6 场地 × 2 分辨率已验证。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_r2_03_mirror_draft.png"
+          data-title="Wave 22–27 · 真机 Metal R2 · 03 红蓝镜像选人排阵与 4v4 席位"
+          data-desc="选人排阵页：14 只动物雕塑头像/球衣按红蓝队色呈现，守位席卡与迷你内野菱形齐全；红队（熊 3B / 长臂猿 / 企鹅）对蓝队（猎豹 / 犀牛等）4v4 镜像选秀与多席位经典/现代配置。">
+          <img src="../images/review/preview-w22-r2-03-draft.jpg" width="1600" height="900" alt="Wave 22–27 · 真机 Metal R2 · 03 红蓝镜像选人排阵与 4v4 席位" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>03 · 红蓝镜像选人排阵</b>：红蓝镜像队色、雕塑头像与 4v4 多席位；跨队选人复用同一 14 动物池。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_r2_04_sculpted_roster.png"
+          data-title="Wave 22–27 · 真机 Metal R2 · 04 「动物图鉴」14 只雕塑手办模型"
+          data-desc="动物图鉴 / 14：14 只动物采用重铸雕塑低模网格与 Tunic 角色着色器，球衣/腰带封闭无穿帮、手臂与球衣保持间隙；每格 212×300 留白完整，R1 球衣/手臂/取景问题修复。">
+          <img src="../images/review/preview-w22-r2-04-roster.jpg" width="1600" height="900" alt="Wave 22–27 · 真机 Metal R2 · 04 「动物图鉴」14 只雕塑手办模型" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>04 · 14 动物雕塑模型图鉴</b>：球衣/腰带逐三角形封闭、前臂不穿球衣；每格留白与完整投影通过 R2 验收。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_r2_05_live_ball.png"
+          data-title="Wave 22–27 · 真机 Metal R2 · 05 正式赛活球 · Statcast 与围墙动态距离"
+          data-desc="正式比赛活球画面（晴空公园晴天）：左上 Statcast 击球数据播报，右上记分牌/攻守菱形灯与 O 行对齐，五处 HR 围墙牌按当前场地实测深度动态显示（不再写死 98/115 m），彩带避开中间比分，拖尾半径 0.70 且从球心回退 0.15m。">
+          <img src="../images/review/preview-w22-r2-05-liveball.jpg" width="1600" height="900" alt="Wave 22–27 · 真机 Metal R2 · 05 正式赛活球 · Statcast 与围墙动态距离" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>05 · 正式赛活球</b>：Statcast 播报 + 动态围墙距离牌 + 记分牌对齐 + 彩带避让 + 细拖尾（R1 问题 4/5/7 修复）。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_r2_06_harbor_splash_hit.png"
+          data-title="Wave 22–27 · 真机 Metal R2 · 06 星港湾 · 落海全垒打高光演出"
+          data-desc="星港湾球场（Harbor Splash Park）：落海全垒打触发海面水花、帆船与夜景城市灯光；高光字幕按实际文字+徽章宽度居中的深海蓝半透明胶囊 + 1px 暖金线，真实三振才画 K，缺数据不再显示空卡，高光时收起 Statcast。">
+          <img src="../images/review/preview-w22-r2-06-harbor.jpg" width="1600" height="900" alt="Wave 22–27 · 真机 Metal R2 · 06 星港湾 · 落海全垒打高光演出" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>06 · 星港湾落海全垒打</b>：落海水花与高光字幕；字幕仅在真实三振显示 K（R1 问题 3 修复）。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_r2_07_sakura_blizzard.png"
+          data-title="Wave 22–27 · 真机 Metal R2 · 07 樱岚山谷 · 雪天全垒打高光"
+          data-desc="樱岚山谷球场（雪天）：粉色樱花树与飘雪中的全垒打；高光字幕使用统一胶囊样式、巨幕与看台动态牌联动，夜间/黄昏可选。">
+          <img src="../images/review/preview-w22-r2-07-sakura.jpg" width="1600" height="900" alt="Wave 22–27 · 真机 Metal R2 · 07 樱岚山谷 · 雪天全垒打高光" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>07 · 樱岚山谷雪天全垒打</b>：统一高光字幕胶囊 + 动态巨幕；雪天场地与黄昏光照可选。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_r2_08_cloudtop_rainbow.png"
+          data-title="Wave 22–27 · 真机 Metal R2 · 08 云海天际 · 彩虹与热气球全垒打"
+          data-desc="云海天际球场（Cloudtop Sunrise Park）：彩虹、热气球与灯塔下的全垒打高光；复用统一高光字幕样式并收起 Statcast，18 只同屏仍保持对象池稳定。">
+          <img src="../images/review/preview-w22-r2-08-cloudtop.jpg" width="1600" height="900" alt="Wave 22–27 · 真机 Metal R2 · 08 云海天际 · 彩虹与热气球全垒打" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>08 · 云海天际彩虹全垒打</b>：统一高光字幕与收起 Statcast；云海专属光照/灯塔/热气球生态。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_r2_09_homerun_derby.png"
+          data-title="Wave 22–27 · 真机 Metal R2 · 09 本垒打大赛 · 60 秒黄金球与三靶"
+          data-desc="本垒打大赛（Home Run Derby）：60 秒计时、黄金球 ×2、三连靶牌与连续命中距离；大赛专用场景为靶牌留空，避开灯塔/旗串/树冠；普通/强击/全垒打拖尾按 0.70 半径与 0.15m 回退重做。">
+          <img src="../images/review/preview-w22-r2-09-derby.jpg" width="1600" height="900" alt="Wave 22–27 · 真机 Metal R2 · 09 本垒打大赛 · 60 秒黄金球与三靶" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>09 · 本垒打大赛</b>：60s 计时 / 黄金球 ×2 / 三靶命中；专用靶位与细拖尾避免与场景装饰重叠（R1 问题 7 修复）。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_r2_10_championship_cup.png"
+          data-title="Wave 22–27 · 真机 Metal R2 · 10 冠军杯 · 颁奖台举杯与 MVP 战报"
+          data-desc="动物棒球冠军杯：颁奖台金杯落在前方矮丝绒底座，冠军动物举杯时头部与杯体网格投影完全分离（最小垂直间隙 19.89 px）；记分牌/彩带避让修复，底部可开启新一届杯赛或返回主菜单。">
+          <img src="../images/review/preview-w22-r2-10-cup.jpg" width="1600" height="900" alt="Wave 22–27 · 真机 Metal R2 · 10 冠军杯 · 颁奖台举杯与 MVP 战报" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>10 · 冠军杯颁奖</b>：金杯与冠军脸部无重叠（R1 问题 2 修复）、杯底贴合丝绒；20 次颁奖回收对象稳定。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_r2_11_pause_and_medals.png"
+          data-title="Wave 22–27 · 真机 Metal R2 · 11 暂停纸卡菜单与 30 枚珐琅成就徽章"
+          data-desc="暂停菜单（纸卡双栏 + 留白）与右侧动物图鉴 / 30 枚珐琅成就徽章墙：成就按永久存档 ID 读取 256×256 透明徽章，未解锁弱化；暂停中可控摄影模式 / 上一球回放、音乐音效与经典引棒提示等开关。">
+          <img src="../images/review/preview-w22-r2-11-medals.jpg" width="1600" height="900" alt="Wave 22–27 · 真机 Metal R2 · 11 暂停纸卡菜单与 30 枚珐琅成就徽章" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>11 · 暂停菜单与 30 枚成就徽章</b>：纸卡双栏暂停 + 成就墙；徽章 30 枚永久 ID 与解锁条件齐全。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_r2_12_photo_mode.png"
+          data-title="Wave 22–27 · 真机 Metal R2 · 12 摄影模式 · 38° 握棒侧近景"
+          data-desc="摄影模式：从握棒侧 38° 镜头近距离拍摄熊击球员；R1 删除浮在胸前的斜纹片、独立领圈与穿领毛簇，腰带与球衣共用边界无第二层，全身含球棒投影位于画面内、双臂可见。">
+          <img src="../images/review/preview-w22-r2-12-photo.jpg" width="1600" height="900" alt="Wave 22–27 · 真机 Metal R2 · 12 摄影模式 · 38° 握棒侧近景" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>12 · 摄影模式</b>：38° 握棒侧镜头；球衣/腰带/手臂无穿帮，全身含球棒完整入画（R1 问题 1 修复）。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 板块 2：典藏画册视觉巡礼 -->
+  <section class="round" id="round-w22-artbook">
+    <div class="round-head">
+      <h2>板块 2 · 晨间惊艳典藏版 · 典藏画册视觉巡礼</h2>
+      <span class="badge">典藏画册 · 已随预览包附赠 Collector-Artbook/</span>
+    </div>
+    <div class="meta-line">
+      <span>来源：artbook 已审定精品原图（海报 / Key Art / 红蓝头像 / 球场明信片 / 成就徽章 / 球星卡）</span>
+      <span>附赠文件夹：Collector-Artbook/（含 14 张球星卡单卡与 2.0 新动物概念）</span>
+      <span>更新：2026-12-20 06:52</span>
+    </div>
+    <ul class="checks">
+      <li><b>一套可收藏的视觉档案</b>：完整 14 动物全员 1920×1080 发售海报、1600×900 发售封面 Key Art、红/蓝两队各 14 张 640px 画册头像总览、6 座球场明信片总览、30 枚珐琅成就徽章总览，以及 14 张复古球星卡墙与单卡。</li>
+      <li><b>随包彩蛋</b>：这些原图随晨间预览包放在 <code>Collector-Artbook/</code> 文件夹，可直接用 Finder 翻阅；其中 <code>trading-cards/</code> 附 14 张单卡，<code>v2-new-animals-concept/</code> 附 2.0 四只新动物概念提案与设计书。</li>
+      <li>全部图片均为审定原图，点图放大后可新标签打开原图。</li>
+    </ul>
+    <div class="media">
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_art_poster.png"
+          data-title="典藏画册 · 全员 14 动物 1920×1080 发售海报"
+          data-desc="典藏画册 · 全员 14 动物 1920×1080 发售海报；晨间惊艳典藏画册素材。">
+          <img src="../images/review/preview-w22-art-poster.jpg" width="1920" height="1080" alt="典藏画册 · 全员 14 动物 1920×1080 发售海报" loading="eager" decoding="async">
+        </button>
+        <figcaption><b>发售海报（1920×1080）</b>：全员 14 动物集结；随包收入 Collector-Artbook/。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_art_key_art.png"
+          data-title="典藏画册 · 1600×900 发售封面 Key Art"
+          data-desc="典藏画册 · 1600×900 发售封面 Key Art；晨间惊艳典藏画册素材。">
+          <img src="../images/review/preview-w22-art-keyart.jpg" width="1600" height="900" alt="典藏画册 · 1600×900 发售封面 Key Art" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>发售封面 Key Art（1600×900）</b>：本版 Web 加载页与游戏开场主视觉。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_art_portraits_red.png"
+          data-title="典藏画册 · 红队 14 动物画册头像总览"
+          data-desc="典藏画册 · 红队 14 动物画册头像总览；晨间惊艳典藏画册素材。">
+          <img src="../images/review/preview-w22-art-red14.jpg" width="1280" height="1800" alt="典藏画册 · 红队 14 动物画册头像总览" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>红队 14 头像总览（1280×1800）</b>：主队红球衣；14 张 640×640 画册 PNG 与交付原件逐字节一致。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_art_portraits_away.png"
+          data-title="典藏画册 · 蓝队 14 动物客场头像总览"
+          data-desc="典藏画册 · 蓝队 14 动物客场头像总览；晨间惊艳典藏画册素材。">
+          <img src="../images/review/preview-w22-art-away14.jpg" width="1280" height="1800" alt="典藏画册 · 蓝队 14 动物客场头像总览" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>蓝队 14 头像总览（1280×1800）</b>：客场蓝球衣；选人/棒次/角色栏/MVP 均按队伍取图。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_art_stadium_cards.png"
+          data-title="典藏画册 · 6 座球场明信片总览"
+          data-desc="典藏画册 · 6 座球场明信片总览；晨间惊艳典藏画册素材。">
+          <img src="../images/review/preview-w22-art-stadiums.jpg" width="1280" height="860" alt="典藏画册 · 6 座球场明信片总览" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>6 球场明信片总览（1280×860）</b>：与游戏内场地赛制页同源，保留 3×2 卡片语言。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_art_achievements30.png"
+          data-title="典藏画册 · 30 枚珐琅成就徽章总览"
+          data-desc="典藏画册 · 30 枚珐琅成就徽章总览；晨间惊艳典藏画册素材。">
+          <img src="../images/review/preview-w22-art-badges30.jpg" width="1280" height="1560" alt="典藏画册 · 30 枚珐琅成就徽章总览" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>30 枚珐琅成就徽章（1280×1560）</b>：永久存档 ID + 256×256 透明单徽，已接入成就墙与解锁纸签。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_art_trading_cards_wall.png"
+          data-title="典藏画册 · 14 张复古球星卡墙"
+          data-desc="典藏画册 · 14 张复古球星卡墙；晨间惊艳典藏画册素材。">
+          <img src="../images/review/preview-w22-art-cards14.jpg" width="1400" height="1200" alt="典藏画册 · 14 张复古球星卡墙" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>14 张复古球星卡墙（1400×1200）</b>：01 熊 … 14 犀牛；单卡另存 Collector-Artbook/trading-cards/。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 板块 3：2.0 四只新动物概念审图 -->
+  <section class="round" id="round-w22-v2animals">
+    <div class="round-head">
+      <h2>板块 3（待审图拍板区）· 2.0 四只新动物概念设计稿（红熊猫 SS / 河马 1B / 变色龙 CF / 海獭 P）</h2>
+      <span class="badge badge--pending">2.0 概念审图稿 · 未改游戏代码 · 待 Kuro 审图拍板</span>
+    </div>
+    <div class="meta-line">
+      <span>来源：v2-new-animals-design-v1（Wave 25-C 第一轮视觉评审）</span>
+      <span>总览 1280×1440 + 单人设计稿 1600×900 ×4 + DESIGN_PROPOSAL.md</span>
+      <span>更新：2026-12-20 06:52</span>
+    </div>
+    <ul class="checks">
+      <li><b>性质声明</b>：本板块是 <b>2.0 概念审图稿</b>——仅提交静态角色造型与技能机制提案，<b>未改动游戏代码、未实装到本预览包、未进入 1.0 / Wave 22 分支</b>；四名候选需逐只审批，主客队红蓝球衣、奶白纸 #F4EFE3 / 松青 #203E42 / 暖金 #D5A250 为统一色板。</li>
+      <li><b>红熊猫 · SS 游击手</b>：三角耳、白眉、琥珀宽环尾；核心是<b>环尾翻转双杀快转</b>——一垒有人且少于两出局，二垒附近持球踩垒封杀后，下一次传一垒换手耗时 -0.14s（最低 0.08s），翻滚滑行最多 0.85m。<b>拍板点</b>：同意它专攻双杀第二传、放弃瞬移救球吗？</li>
+      <li><b>河马 · 1B 一垒手</b>：横向粉吻、两颗门牙、宽手套；核心是<b>大口稳接偏传</b>——一垒偏传/末跳时 0.55s 开窗，接球覆盖由 1.74m 扩至 2.35m，球停在唇前软垫再落袋，收球后再传多 0.16s。<b>拍板点</b>：接受球停在嘴边再落入手套的夸张演出吗？</li>
+      <li><b>变色龙 · CF 中外野</b>：尾心透空、双铜镜圈、后脑棘；核心是<b>弹舌瞬捞平飞球</b>——舌尖最大伸 3.60m、命中阈值 0.26m，扑空锁定 0.32s 回收，伸舌时移动降为四成且不能二次改向。<b>拍板点</b>：是否保留定向伸舌、扑空要回收的风险？</li>
+      <li><b>海獭 · P 技巧型左投</b>：低扁尾、奶色胡须、左腕小贝壳；核心是<b>同动作双节奏横滑魔球</b>——快滑 0.82s / 横偏峰值 1.55m（68% 处），慢漂 1.09s / 横偏峰值 1.18m（55% 处），打者须看缝线/旋转二次判断。<b>拍板点</b>：是否采用同动作双节奏、加入投手候选池？</li>
+      <li>完整造型尺寸、防穿模边界、0 像素好球带遮挡口径与首轮对照阵容见随包附赠的 <code>Collector-Artbook/v2-new-animals-concept/DESIGN_PROPOSAL.md</code>。</li>
+    </ul>
+    <div class="media" style="grid-template-columns:1fr; margin-bottom:12px">
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_v2_00_overview.png"
+          data-title="2.0 四只新动物概念设计稿 · 四人同框总览"
+          data-desc="2.0 新动物概念提案总览（1280×1440）：红熊猫 SS / 河马 1B / 变色龙 CF / 海獭 P 主场红与客场蓝造型、技能关键帧与色板。">
+          <img src="../images/review/preview-w22-v2-00-overview.jpg" width="1280" height="1440" alt="2.0 四只新动物概念设计稿 · 四人同框总览" loading="eager" decoding="async">
+        </button>
+        <figcaption><b>2.0 四只新动物概念总览（1280×1440）</b>：红熊猫 SS / 河马 1B / 变色龙 CF / 海獭 P；仅为静态设计提案，未改游戏代码。</figcaption>
+      </figure>
+    </div>
+    <div class="media">
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_v2_01_red_panda_ss.png"
+          data-title="2.0 新动物概念 · 红熊猫 SS 游击手"
+          data-desc="红熊猫（SS）设计稿：三角耳、白眉、琥珀宽环尾；专攻双杀第二传快转。">
+          <img src="../images/review/preview-w22-v2-01-redpanda.jpg" width="1600" height="900" alt="2.0 新动物概念 · 红熊猫 SS 游击手" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>红熊猫 · SS 游击手</b>：一垒有人少两出局时，二垒附近持球踩垒封杀后，下一次传一垒换手耗时缩短 0.14s（最低 0.08s），滑行最多 0.85m；拍板点：同意专攻双杀第二传、放弃瞬移救球吗？</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_v2_02_hippo_1b.png"
+          data-title="2.0 新动物概念 · 河马 1B 一垒手"
+          data-desc="河马（1B）设计稿：横向粉吻、两颗门牙、宽手套；大口稳接偏传。">
+          <img src="../images/review/preview-w22-v2-02-hippo.jpg" width="1600" height="900" alt="2.0 新动物概念 · 河马 1B 一垒手" loading="eager" decoding="async">
+        </button>
+        <figcaption><b>河马 · 1B 一垒手</b>：一垒偏传/末跳时 0.55s 开窗、水平覆盖 1.74m→2.35m，收球后再传多 0.16s 限制连杀；拍板点：接受球停在嘴边再落入手套的夸张演出吗？</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_v2_03_chameleon_cf.png"
+          data-title="2.0 新动物概念 · 变色龙 CF 中外野"
+          data-desc="变色龙（CF）设计稿：尾心留空、双铜镜圈、后脑棘；弹舌瞬捞平飞球。">
+          <img src="../images/review/preview-w22-v2-03-chameleon.jpg" width="1600" height="900" alt="2.0 新动物概念 · 变色龙 CF 中外野" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>变色龙 · CF 中外野</b>：舌尖最大伸 3.60m、命中阈值 0.26m，扑空锁定 0.32s 回收，伸舌时移动降为四成；拍板点：保留定向伸舌、扑空要回收的风险吗？</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w22_v2_04_sea_otter_p.png"
+          data-title="2.0 新动物概念 · 海獭 P 技巧型左投"
+          data-desc="海獭（P）设计稿：低扁尾、奶色胡须、左腕小贝壳；同动作双节奏横滑魔球。">
+          <img src="../images/review/preview-w22-v2-04-otter.jpg" width="1600" height="900" alt="2.0 新动物概念 · 海獭 P 技巧型左投" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>海獭 · P 技巧型左投</b>：快滑 0.82s / 峰值横偏 1.55m（68%处），慢漂 1.09s / 1.18m（55%处）；拍板点：采用同动作双节奏、加入投手候选池吗？</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <details class="round archive">
+    <summary>归档 · Wave 19 V2 预赛原型（三页拉齐 / G16 哑光几何）与 Wave 18 终版封板真机 Metal（089a581 / d1f3b1a）</summary>
   <!-- 板块 A：Wave 19 V2 赛前流程三页拉齐选人排阵页风格 -->
   <section class="round" id="round-w19v2-a">
     <div class="round-head">
@@ -348,6 +648,9 @@
     <p class="vcaption"><b>08 · G2 V5 动效短片（重录自 d1f3b1a）</b>：好球 → 一垒安打（俯视）→ 坏球；完整收录高速斜切滑入 0.12s + 折光轻扫 + 稳停 + 淡出 0.22s；1280×720 / 30fps / H.264 High / 6.47s（源片 1600×900，真机 Metal）。<a href="../images/review/w18_08_g2_v5_motion_d1f3b1a.mp4" target="_blank" rel="noopener">新标签打开 MP4 原片 ↗</a></p>
   </section>
 
+
+  </details>
+
   <!-- 归档：G2 V1–V5 概念迭代与上一轮真机实装 -->
   <details class="round archive">
     <summary>归档 · 旧版 Wave 19 V1 原型（三页纸签 / G16 星芒三案）与 G2 V1–V5 概念迭代、Wave 17 真机实装</summary>
@@ -366,7 +669,7 @@
   </details>
 
   <footer class="foot">
-    本页为临时验收页，不进入官网导航。历史素材与每日更新见 <a href="../media/">媒体库</a> / <a href="../changelog/">每日更新</a>；看完请回群反馈，下一轮会直接覆盖本页内容。
+    本页为临时验收页，不进入官网导航；顶部为 Wave 22–27 晨间惊艳典藏版，旧版已折叠归档。历史素材与每日更新见 <a href="../media/">媒体库</a> / <a href="../changelog/">每日更新</a>；看完请回群反馈，下一轮会直接覆盖本页内容。
   </footer>
 </div>
 

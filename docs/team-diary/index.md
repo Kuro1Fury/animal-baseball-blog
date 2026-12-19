@@ -16,3 +16,4 @@
 - **[10 — 接力与反过度工程：从 Shiro 接管到 Hoshi 回归的 48 小时复盘](/team-diary/10-handoff-and-anti-overengineering)**
 - **[11 — 12-18 验收日：`/review/` 专门页、真机 Metal 铁律与两次环境排障](/team-diary/11-review-page-metal-truth-and-env-fixes)** — 独立手机验收页的由来、M2 径向暗线射线伪影从真机截图发现到修净的过程，以及 Codex 路径卡死与 Clash 节点长流式排障。
 - **[12 — Wave 18 封板夜：29 项反馈落地、G2 V1→V5 与 Metal 线性白化拦截](/team-diary/12-wave18-final-seal-and-glass-metal-calibration)** — 12-18 实机反馈三批收口、跨模型复审两次拦截回归、G2 玻璃概念五版迭代与真机 Metal 偏白拦截、独立 macOS 预览包导出与烟测。 — 12-16 触限交接、`7fa3b23` 试玩留档、12-17 三步底层整理与 `05c7306` 留档候选、25 条反馈与 UI v3 定稿，以及团队对验证过度 / 重构过细 / 偏离产品阶段的反思与收敛纪律。 — Wave 12 T1–T4 → Wave 14 一天内合流；Switch Pro 四垒映射纠偏、Gemini 96% 触限后 Hoshi 交接到 Shiro、Codex 修复 + Claude / DeepSeek 独立复审、17:30 串行合流与 97 套件 / 130,726 检查组合回归，以及额度护栏的由来。
+- **[13 — 12-20 通宵晨间档：多路并进、Metal R1 八项拦截与 05:58 提前重置急停](/team-diary/13-morning-wow-and-early-reset-stop)** — Wave 19 封板后的 Wave 20–27 通宵集成、171/171 全绿、真机 Metal R1 拦下 8 项硬伤并在 R2 全部根除、05:58 Codex 提前重置的监控急停与零新耗收口。
