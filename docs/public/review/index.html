@@ -129,14 +129,135 @@
 
   <section class="head">
     <h1>临时验收专门页</h1>
-    <p><b>置顶为 Wave 29-B · 方案 T2.5 融合定稿确认</b>（T2 清爽粗线 × T3 角色设计与冷影复杂感 · 待 Kuro 最终拍板批量重绘）：严格按 Kuro 22:29 拍板方向，用 4 张真实 ImageGen 原图 + 零 GPT 抠图合成，同板给出 <b>T2 vs T2.5 vs T3 三列对照</b>、8 只动物贴纸 + 6 枚粗线道具图标 + 休息区主视觉与 App 图标，以及 <b>T2.5 选人卡双底色 / 成就墙 / 3D 真机球场同框实装预览</b>。<b>下方所有既有板块完整保留</b>：Wave 29-A《Tunic》粗线风 3 方案与实装预览、Wave 28-A 真机 6 球场卡、Wave 28-C 四选一、Wave 22–27 晨间惊艳典藏版与 2.0 新动物等。手机可直接点图全屏放大、再点「新标签打开原图」看原图。</p>
-    <div class="meta">本轮更新：2026-12-20 22:48（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
+    <p><b>置顶板块 1 为 Wave 29-D · App 图标去人物化 4 选 1</b>（清爽动物棒球 A/B/C/D + 深浅 macOS Dock 实尺寸对比）与 <b>T2.5 全套正式验收版资产质检总览</b>（14×2 红蓝双队头像 28/28、30 枚成就粗线图标 + 6 枚荣誉徽章 + 1600×900 无字封面）。<b>置顶板块 2 为官网高级简约改版预览</b>（<code>redesign/minimalist-t25</code> 分支整页截图，待 Kuro 确认后再合并上线）。<b>下方所有既有板块完整保留</b>：Wave 29-B T2.5 融合定稿确认板、Wave 29-A《Tunic》粗线风 3 方案、Wave 28-A 真机 6 球场卡、Wave 28-C 四选一、Wave 22–27 晨间惊艳典藏版与 2.0 新动物等；旧 Wave 28-B 与更早素材在页尾归档。手机可直接点图全屏放大、再点「新标签打开原图」看原图。</p>
+    <div class="meta">本轮更新：2026-12-20 23:58（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
   </section>
 
 
 
 
 
+
+
+  <!-- 置顶板块 1：Wave 29-D App 图标 4 选 1 与 T2.5 全套正式资产质检总览 -->
+  <section class="round" id="round-w29d-t25-pack-and-icon">
+    <div class="round-head">
+      <h2>Wave 29-D · App 图标去人物化 4 选 1（清爽动物棒球）+ 全套 T2.5 14×2 头像 / 30 成就 / 6 荣誉徽章质检总览</h2>
+      <span class="badge">全套正式验收版资产 · App 图标待 Kuro 4 选 1</span>
+    </div>
+    <div class="meta-line">
+      <span>来源：art-tunic-t25-full（Wave 29-D 全套生产资产包，零 GPT / 纯 Pillow 可复跑）</span>
+      <span>总览 1600×980 + 1600×1880 + 1600×1520</span>
+      <span>更新：2026-12-20 23:58</span>
+    </div>
+    <ul class="checks">
+      <li><b>App 图标去人物化 4 选 1（放最前）</b>：4 款无人物、纯棒球母题候选，均为 1024×1024 RGB 满版无白角、22.37% macOS 圆角安全区 0 裁切，并附深浅 macOS 毛玻璃 Dock 128/64/32px 实尺寸辨识对比。<b>A 熊耳棒球会徽</b>：深森林绿 + 暖金细框，最稳重、深色 Dock 与商店首屏最醒目；<b>B 爪印红缝棒球</b>：暖奶油 × 深绿斜带，清爽直白、浅色桌面更跳脱；<b>C 狐尾破风棒球</b>：晴空蓝 + 火焰狐尾 + 星芒，速度感最强、与球场晴空主视觉呼应；<b>D 小帽交叉木棒棒球</b>：暖红陶 + 奶油圆环，复古徽章感、元素最丰富、红蓝通用。请 Kuro 从 A / B / C / D 中 4 选 1 定稿（封面图标不强制四选一不变，若想要混合元素可直说）。</li>
+      <li><b>14×2 红蓝双队头像 28/28</b>：红队主场 14 + 蓝队客场 14（另含 croc.png 别名，共 30 张 640×640 RGBA）；主体长边 548px（85.625%）、留白 ≥46px、10px #FFFDF7 模切白边、单一连通、透明 RGB 清零（四角 Alpha=0）；12 只缺失队色动物做程序化红→蓝 / 蓝→红换色，受保护像素变化 0px、home/away Alpha 差 0px。</li>
+      <li><b>30 枚成就粗线图标 + 6 枚荣誉徽章（严格分目录）</b>：<code>badges/</code> 严格只放 30 枚成就图标（256×256 RGBA，主体长边 222px、4px 模切边、单一连通），<b>不再把奖牌/荣章混进 30 成就网格</b>；6 枚荣誉徽章单独放在 <code>emblems/</code>（trophy_gold / medal_gold / medal_silver / medal_bronze / crest_splash_hit / crest_wall_rob）；另含 1600×900 无字纯净发售封面与 4 张 1024 满版 App 图标母图；全套 74 张/份 PNG + MANIFEST，零 GPT、零重画、文字 0 缺字 0 越界。</li>
+      <li><b>基调与落盘</b>：T2.5 已锁定为全项目长期艺术基调；本包为正式验收版资产，供 Kuro 选定 App 图标后统一入库替换。</li>
+    </ul>
+    <div class="media" style="grid-template-columns:1fr; margin-bottom:12px">
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w29d_00_app_icon_4pick_preview.png"
+          data-title="Wave 29-D · App 图标去人物化 4 选 1（清爽动物棒球 A/B/C/D + 深浅 macOS Dock 实尺寸）"
+          data-desc="4 款无人物清爽棒球 App 图标候选（均 1024×1024 RGB 满版无白角，22.37% macOS 圆角安全区 0 裁切）：A 熊耳棒球会徽（深森林绿底 + 暖金细框 + 熊耳红缝棒球，最稳重、深色 Dock/商店首屏最醒目）；B 爪印红缝棒球（暖奶油底 × 深绿斜带，最直白清爽、浅色桌面/卡片更跳脱）；C 狐尾破风棒球（晴空蓝底 + 火焰狐尾 + 红缝棒球与星芒，速度感最强、与球场晴空主视觉天然呼应）；D 小帽交叉木棒棒球（暖红陶底 + 奶油圆环 + 小帽与交叉木棒，复古徽章感、元素最丰富、红蓝通用）。含深浅 macOS 毛玻璃 Dock 128/64/32px 实尺寸辨识对比。">
+          <img src="../images/review/preview-w29d-00-icon4.jpg" width="1600" height="980" alt="Wave 29-D · App 图标去人物化 4 选 1（清爽动物棒球 A/B/C/D + 深浅 macOS Dock 实尺寸）" loading="eager" decoding="async">
+        </button>
+        <figcaption><b>00 · App 图标 4 选 1（1600×980）</b>：4 款无人物清爽棒球图标 A/B/C/D + 深浅 macOS Dock 128/64/32px 实尺寸对比；待 Kuro 从 A/B/C/D 中 4 选 1 定稿。</figcaption>
+      </figure>
+    </div>
+    <div class="media">
+      <figure class="shot-card">
+        <div style="max-height:760px;overflow:auto;border-radius:12px;border:1px solid #3e6350;background:#0b1712">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w29d_01_t25_28_portraits_contact_sheet.png"
+          data-title="Wave 29-D · T2.5 14×2 红蓝双队头像 28/28 质检总览"
+          data-desc="T2.5 全身贴纸头像 28/28 质检总览（1600×1880）：红队主场 14 + 蓝队客场 14（含 croc.png 别名共 30 张 640×640 RGBA）。主体长边 548px（85.625%）、留白 ≥46px、10px #FFFDF7 模切白边、单一连通、透明 RGB 清零；12 只缺失队色动物程序化换色（红→蓝 / 蓝→红），受保护像素变化 0px、home/away Alpha 差 0px。">
+          <img src="../images/review/preview-w29d-01-portraits.jpg" width="1600" height="1880" alt="Wave 29-D · T2.5 14×2 红蓝双队头像 28/28 质检总览" loading="lazy" decoding="async">
+        </button>
+        </div>
+        <figcaption><b>01 · 14×2 红蓝双队头像 28/28（1600×1880）</b>：640×640 RGBA · 548px 主体 · 10px 模切白边 · 换色保护 0px；含 12 只换色动物逐只验收。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <div style="max-height:760px;overflow:auto;border-radius:12px;border:1px solid #3e6350;background:#0b1712">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w29d_02_t25_36_badges_emblems_contact_sheet.png"
+          data-title="Wave 29-D · 30 枚成就粗线图标 + 6 荣誉徽章 + 封面总览"
+          data-desc="T2.5 全套 30 枚成就粗线图标 + 6 枚荣誉徽章 + 封面总览（1600×1520）：30 枚成就图标严格独立在 badges/（256×256 RGBA，主体长边 222px、4px 模切边、单一连通）；6 枚荣誉徽章单独在 emblems/（trophy_gold / medal_gold / medal_silver / medal_bronze / crest_splash_hit / crest_wall_rob），不再混入 30 成就网格；另含 1600×900 无字纯净封面与 4 张 1024 满版 App 图标母图。">
+          <img src="../images/review/preview-w29d-02-badges.jpg" width="1600" height="1520" alt="Wave 29-D · 30 枚成就粗线图标 + 6 荣誉徽章 + 封面总览" loading="lazy" decoding="async">
+        </button>
+        </div>
+        <figcaption><b>02 · 30 成就 + 6 荣誉徽章 + 封面总览（1600×1520）</b>：30 枚成就图标与 6 枚荣誉徽章分目录独立管理，不混放；全套 74 张/份 PNG + 清单，零 GPT 可复跑，文字 0 缺字 0 越界。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+
+  <!-- 置顶板块 2：官网高级简约改版预览 -->
+  <section class="round" id="round-blog-redesign-preview">
+    <div class="round-head">
+      <h2>官网高级简约改版预览（redesign/minimalist-t25 · 待 Kuro 确认上线）</h2>
+      <span class="badge badge--doing">redesign/minimalist-t25 · 未合并 main · 待 Kuro 确认上线</span>
+    </div>
+    <div class="meta-line">
+      <span>来源：blog-redesign-v2-preview（无头 Chrome 整页截图，桌面 1440px / 移动 390px @2x）</span>
+      <span>分支 0022820 · 未合并 main / 未部署 Pages</span>
+      <span>更新：2026-12-20 23:58</span>
+    </div>
+    <ul class="checks">
+      <li><b>改版目标与边界</b>：严格只改博客仓 `animal-baseball-blog` 的独立分支 <code>redesign/minimalist-t25</code>（commit <code>0022820</code>，已推送 origin 同名分支），<b>未合并 main、未覆盖线上</b>；暖纸象牙白 <code>#F8F4EA</code> + 白卡 <code>#FFFFFF</code> + 深森林绿 <code>#173128</code> + 陶红 <code>#C4493C</code> / 钴蓝 <code>#2E5B8A</code> 克制点缀；1180px 编辑版心、充裕留白；新页面统一 T2.5 贴纸/锁定视觉与真机 Metal 球场，不再使用旧亮晶晶 AI 头像与旧 AI 球场图。</li>
+      <li><b>五大页面 + 附送进度页</b>：首页（T2.5 主视觉 + 一句话定位 + 试玩/进度直达）；玩法与醍醐味（投打博弈 / 经典现代对照 / 14 动物 / 6 模式 / 6 球场 / 醍醐味）；玩家手册（T2.5 贴纸图鉴 + 6 球场真机卡 + 键盘/Switch Pro 标签 + 30 徽章）；每日更新（Visual Changelog 卡片流）；关键决策（21 条极简时间轴）；另附项目进度仪表盘。</li>
+      <li><b>瘦身前后</b>：每日更新 798 行文字流水 → 6 张 Visual Changelog 视觉卡片（旧全文完整归档 <code>/changelog/legacy</code>）；玩家手册 652 行 → 贴纸图鉴 / 球场卡 / 双设备标签 / 30 徽章（旧全文 <code>/guide/player-manual-legacy</code>）；关键决策 131 行 → 21 条时间轴卡片（旧全文 <code>/decisions/legacy</code>）；玩法页与进度页旧版亦分别保留 <code>/project/legacy</code>、<code>/progress/legacy</code>。</li>
+      <li><b>预览说明</b>：以下 4 张为完整整页截图的代表页（桌面 1440px 视口 ×3 + 移动 390px 视口 @2x ×1），页面卡片内可滚动预览整页、点击打开 Lightbox 看原图；完整 12 张桌面/移动截图保存在 handoffs/blog-redesign-v2-preview/（含 README）。待 Hoshi / Kuro 目检确认后再随 Wave 29 合并上线；分支后续已按 Hoshi 目检反馈完成 3 项微调（去掉首页悬浮徽标、接入正式版 T2.5 全套资产、文案同步修正），微调后的最终截图可在合并前更新。</li>
+    </ul>
+    <div class="media">
+      <figure class="shot-card">
+        <div style="max-height:760px;overflow:auto;border-radius:12px;border:1px solid #3e6350;background:#0b1712">
+        <button class="shot natural" type="button"
+          data-full="../images/review/blog_redesign_home_desktop.png"
+          data-title="官网高级简约改版预览 · 首页（桌面 1440px 整页）"
+          data-desc="redesign/minimalist-t25 分支首页桌面整页截图（1440×3187）：T2.5 主视觉封面 + 一句话定位 + 试玩/手册/更新 CTA + 4 项数据条 + 核心玩法/醍醐味 2 张真机图卡 + 6 只动物贴纸速览 + 6 座真机 Metal 球场 + 进度卡与三个入口卡。">
+          <img src="../images/review/preview-blog-redesign-home.jpg" width="1440" height="3187" alt="官网高级简约改版预览 · 首页（桌面 1440px 整页）" loading="lazy" decoding="async">
+        </button>
+        </div>
+        <figcaption><b>首页 · 桌面 1440px 整页</b>：暖纸底 + 白卡 + 深森林绿墨 + 陶红/钴蓝点缀；T2.5 主视觉与真机 Metal 球场统一，一屏一重点。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <div style="max-height:760px;overflow:auto;border-radius:12px;border:1px solid #3e6350;background:#0b1712">
+        <button class="shot natural" type="button"
+          data-full="../images/review/blog_redesign_changelog_desktop.png"
+          data-title="官网高级简约改版预览 · 每日更新 Visual Changelog（桌面 1440px 整页）"
+          data-desc="redesign/minimalist-t25 分支每日更新页桌面整页截图（1440×4149）：Visual Changelog 卡片流——每条日期 + 一句话核心成果 + 1–3 张当天最直观实拍/对比图（Lightbox）+ 3–5 条玩家可见短要点 + 默认折叠技术明细；旧版完整长流水保留在 /changelog/legacy。">
+          <img src="../images/review/preview-blog-redesign-changelog.jpg" width="1440" height="4149" alt="官网高级简约改版预览 · 每日更新 Visual Changelog（桌面 1440px 整页）" loading="lazy" decoding="async">
+        </button>
+        </div>
+        <figcaption><b>每日更新 · 桌面 1440px 整页</b>：Visual Changelog 卡片流，先图后要点、技术明细默认折叠；旧版 798 行全文归档保留。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <div style="max-height:760px;overflow:auto;border-radius:12px;border:1px solid #3e6350;background:#0b1712">
+        <button class="shot natural" type="button"
+          data-full="../images/review/blog_redesign_manual_desktop.png"
+          data-title="官网高级简约改版预览 · 玩家手册（桌面 1440px 整页）"
+          data-desc="redesign/minimalist-t25 分支玩家手册桌面整页截图（1440×4878）：T2.5 14 动物贴纸图鉴 + 6 球场真机 Metal 卡片 + 键盘 / Switch Pro 纯净切换标签（单设备不混写）+ 6 道具图标与 30 枚成就徽章网格；旧版完整数值表保留在 /guide/player-manual-legacy。">
+          <img src="../images/review/preview-blog-redesign-manual.jpg" width="1440" height="4878" alt="官网高级简约改版预览 · 玩家手册（桌面 1440px 整页）" loading="lazy" decoding="async">
+        </button>
+        </div>
+        <figcaption><b>玩家手册 · 桌面 1440px 整页</b>：像《Tunic》电子说明书；T2.5 贴纸图鉴 + 真机球场卡 + 键盘/手柄标签 + 30 徽章；旧版完整数值表归档。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <div style="max-height:760px;overflow:auto;border-radius:12px;border:1px solid #3e6350;background:#0b1712">
+        <button class="shot natural" type="button"
+          data-full="../images/review/blog_redesign_home_mobile.png"
+          data-title="官网高级简约改版预览 · 首页移动端（390px 视口 @2x 整页）"
+          data-desc="redesign/minimalist-t25 分支首页移动端整页截图（390×844 视口 @2x 输出 780×9368）：移动端单列堆叠、6 动物 3 列贴纸、6 球场 2 列真机卡、进度与入口卡单列阅读，触控/手机阅读节奏保持宽松。">
+          <img src="../images/review/preview-blog-redesign-home-mobile.jpg" width="780" height="9368" alt="官网高级简约改版预览 · 首页移动端（390px 视口 @2x 整页）" loading="lazy" decoding="async">
+        </button>
+        </div>
+        <figcaption><b>首页 · 移动端 390px 视口整页</b>（@2x 输出 780×9368）：单列卡片流、标签换行整齐，真机图与贴纸在手机上仍一眼可读。</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <!-- 置顶板块：Wave 29-B · 方案 T2.5 融合定稿确认 -->
   <section class="round" id="round-w29b-t25-fusion">
