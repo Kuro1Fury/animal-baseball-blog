@@ -1,17 +1,17 @@
 <script setup>
 import { withBase } from 'vitepress'
 const bars = [
-  { name: '14 动物阵容、9 守位与专属技能', pct: 99, note: '14/14 技能收官，雕塑手办模型 + 弹簧动作 + T2.5 贴纸统一中。' },
+  { name: '14 动物阵容、9 守位与专属技能', pct: 99, note: '14/14 技能收官，雕塑手办模型 + 弹簧动作；T2.5 已锁定为全项目长期艺术基调。' },
   { name: '核心棒球规则与双模式操作', pct: 99, note: '球缘好球带、离垒/真假牵制、活球登板与经典四阶段全闭环。' },
   { name: '赛前流程与纸签 UI', pct: 98, note: '设备/场地/选人/棒次四步拉齐，经典/现代逐席混编。' },
   { name: '6 座真机球场与 4 大模式', pct: 98, note: '真机 Metal 球场卡已入库；本垒打大赛 / 冠军杯 / 绝境挑战 / 打靶全开。' },
   { name: '视听演出与街机手感', pct: 98, note: 'Metal R2 12 景过检；动态 BGM、42 动物萌声、174 条解说与 30 徽章。' },
   { name: '本地多人 1–8 人（1v1 / 2v2 / 4v4）', pct: 92, note: '4v4 8 席与逐席混编已实装，实体多手柄现场验收持续收口。' },
-  { name: '发布与打包（Web / macOS / 镜像）', pct: 92, note: 'Wave 22 独立预览包已导出；视觉定稿后统一打正式 1.0 包。' }
+  { name: '发布与打包（Web / macOS / 镜像）', pct: 92, note: 'Wave 22 独立预览包已导出；T2.5 视觉已锁定，正在收口正式 1.0 包。' }
 ]
 const tracks = [
   { tag: '当前封板', title: '晨间惊艳典藏版', ver: '721ab83', desc: '171/171 套件 + 主烟测 0 警告；真机 Metal R2 12 景过检；独立预览包已导出。', tone: 'terra' },
-  { tag: '视觉定稿中', title: 'T2.5 融合风格', ver: 'Wave 29-B', desc: 'T2 清爽粗线 × T3 角色与冷紫冷影；确认后批量重绘 14×2 头像与 30 徽章。', tone: 'gold' },
+  { tag: '视觉已锁定', title: 'T2.5 艺术基调', ver: 'Wave 29-D', desc: 'T2 清爽粗线 × T3 角色与冷紫冷影；14×2 头像、30 枚成就与 6 枚荣誉徽章已正式验收。', tone: 'gold' },
   { tag: '上一封板', title: 'Wave 19 封板', ver: '089a581', desc: '纸签 UI 拉齐、球缘好球带、现代自动接球与 PVP 双环；预览包原样共存。', tone: 'cobalt' },
   { tag: '线上稳定基线', title: 'v2-m6 Web 预览', ver: 'c443344', desc: '10 动物九守位、Rules V2、三步赛前与 5×5 九宫格；线上试玩走 HTTPS。', tone: '' }
 ]
@@ -22,7 +22,7 @@ const milestones = [
   ['Wave 4–14', '6 球场/3 天气、14 动物、统一键位、经典模式与 28 关教学'],
   ['Wave 15–19', '金属/纸签 UI、G2 V5、现代自动接球、Wave 19 封板 089a581'],
   ['Wave 22–27', '晨间惊艳典藏版 721ab83：雕塑模型、6 球场、4 模式、Metal R2'],
-  ['Wave 28–29', '真机球场卡入库、T2.5 融合定稿小样与全站极简改版预览']
+  ['Wave 28–29', '真机球场卡入库、T2.5 已锁定为全项目长期艺术基调、全站极简改版预览']
 ]
 </script>
 
@@ -31,7 +31,7 @@ const milestones = [
     <header class="t25-page-head">
       <span class="t25-kicker">Progress · 项目进度</span>
       <h1 class="t25-h1">1.0 已经走到<em>最后一段。</em></h1>
-      <p class="t25-lead">目标 2026-12-26 交付完整体验版：规则、赛前排阵、经典/现代双模式、本地多人、视听打磨与发布。当前封板 721ab83，正在收口 T2.5 视觉与正式发布包。</p>
+      <p class="t25-lead">目标 2026-12-26 交付完整体验版：规则、赛前排阵、经典/现代双模式、本地多人、视听打磨与发布。当前封板 721ab83，T2.5 已锁定为全项目长期艺术基调，正在收口正式发布包。</p>
       <div class="t25-chips" style="margin-top:18px">
         <span class="t25-chip t25-chip--terra">1.0 整体约 99%</span>
         <span class="t25-chip">封板 721ab83</span>

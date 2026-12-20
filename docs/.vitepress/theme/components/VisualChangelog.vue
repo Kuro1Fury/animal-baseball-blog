@@ -4,24 +4,24 @@ import { withBase } from 'vitepress'
 const entries = [
   {
     date: '2026-12-20',
-    badge: 'Wave 29-B · 视觉定稿小样',
+    badge: 'Wave 29-B/D · T2.5 已锁定',
     tone: 'terra',
-    title: 'T2.5 融合定稿：T2 清爽粗线 × T3 角色与冷影层次',
+    title: 'T2.5 已锁定为全项目长期艺术基调：T2 清爽粗线 × T3 角色与冷影',
     points: [
-      '<b>T2.5 融合风格</b>：保留 T2 粗黑利落外轮廓与纯净高亮受光面，叠上 T3 生动动态、球衣滚边/手套缝线与克制的冷紫网点阴影。',
-      '<b>8 只动物贴纸 + 6 枚道具图标 + 休息区主视觉 + App 图标</b>：T2 vs T2.5 vs T3 三列一眼锁版。',
+      '<b>T2.5 已锁定为全项目长期艺术基调</b>：保留 T2 粗黑利落外轮廓与纯净高亮受光面，叠上 T3 生动动态、球衣滚边/手套缝线与克制的冷紫网点阴影。',
+      '<b>全套正式版 T2.5 资产</b>：14×2 红蓝双队头像 28/28、30 枚成就徽章、6 枚荣誉徽章与 1600×900 正式封面完成质检；App 图标去人物化 A/B/C/D 四选一待 Kuro 定稿。',
       '<b>真实界面实装预览</b>：选人卡奶油/深绿双底色、CLUB RECORDS 真实进度成就墙、两幅 3D 真机球场同框叠打者卡 / Toast / MVP 卡。',
-      '<b>待 Kuro 最终拍板</b>：确认后批量重绘 14×2 主客场头像与 30 枚成就徽章，未改游戏代码。'
+      '<b>基调锁定</b>：T2.5 已锁定为全项目长期艺术基调；/review/ 已置顶 App 图标 4 选 1 与全套资产质检总览，未改游戏代码。'
     ],
     shots: [
-      { src: '/images/review/preview-w29b-01-fusion.jpg', full: '/images/review/w29b_01_fusion_T25_vs_T2_T3.png', title: 'Wave 29-B · T2 vs T2.5 vs T3 对照 + 8 动物 + 6 道具图标', desc: 'T2.5 融合定稿确认板（1600×1420）。', caption: 'T2 vs T2.5 vs T3 三列对照 + 8 动物贴纸 + 6 道具图标' },
+      { src: '/images/review/preview-w29b-01-fusion.jpg', full: '/images/review/w29b_01_fusion_T25_vs_T2_T3.png', title: 'Wave 29-B · T2 vs T2.5 vs T3 对照 + 8 动物 + 6 道具图标', desc: 'T2.5 融合方向确认板（1600×1420）；正式版全套资产现已验收。', caption: 'T2 vs T2.5 vs T3 三列对照 + 8 动物贴纸 + 6 道具图标' },
       { src: '/images/review/preview-w29b-02-ingame.jpg', full: '/images/review/w29b_02_fusion_T25_ingame_ui.png', title: 'Wave 29-B · T2.5 真实游戏界面实装预览', desc: '选人卡双底色 + 成就墙 + 3D 真机球场同框（1600×900）。', caption: '选人卡双底色 + 成就墙 + 3D 真机球场同框' }
     ],
     details: [
       '4 张真实 ImageGen 原图 + 零 GPT 抠图合成；2/2 成品 PNG 重新解码校验通过。',
       '34 个抠图精灵四角 alpha=0；44 个贴纸缓存；181 个文本块 0 缺字 0 越界。',
       '3D 真机裁切与旧 HUD / 旧 AI 头像 / 金圈禁区零交集；未改代码、未开 Godot。',
-      '审图板：/review/#round-w29b-t25-fusion'
+      '审图板：/review/#round-w29b-t25-fusion · /review/#round-w29d-t25-pack-and-icon'
     ]
   },
   {
@@ -144,7 +144,7 @@ const shotFull = (s) => withBase(s.full)
       <h1 class="t25-h1">每天做了什么，<em>10 秒看懂。</em></h1>
       <p class="t25-lead">按日期卡片流：先看当天最直观的实机画面 / 前后对比，再读 3–5 条玩家看得见的变化；Commits、测试全表与复审流水账收进「技术明细」。</p>
       <div class="t25-chips" style="margin-top:18px">
-        <span class="t25-chip t25-chip--terra">最新：2026-12-20 · T2.5 融合定稿小样</span>
+        <span class="t25-chip t25-chip--terra">最新：2026-12-20 · T2.5 已锁定为全项目长期艺术基调</span>
         <span class="t25-chip">真机 Metal 实拍</span>
         <span class="t25-chip">点图可放大</span>
         <a class="t25-chip" :href="withBase('/changelog/legacy')">完整历史流水（旧版归档）↗</a>

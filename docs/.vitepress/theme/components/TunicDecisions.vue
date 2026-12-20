@@ -2,7 +2,7 @@
 import { withBase } from 'vitepress'
 
 const items = [
-  { date: '2026-12-20', title: '全站与 2D 视觉锁定 T2.5 融合定稿', text: '在 T2 清爽粗线 × T3 角色与冷影之间取融合方案：粗黑外轮廓 + 高亮受光面 + 球衣滚边/手套缝线与克制冷紫网点；确认后批量重绘全套。', thumb: '/images/review/preview-w29b-01-fusion.jpg', tag: '视觉' },
+  { date: '2026-12-20', title: 'T2.5 已锁定为全项目长期艺术基调', text: 'T2 清爽粗线 × T3 角色与冷影融合为 T2.5：粗黑外轮廓 + 高亮受光面 + 球衣滚边/手套缝线与克制冷紫网点；已锁定为全项目长期艺术基调，28 头像 / 30 成就 / 6 荣誉徽章完成质检。', thumb: '/images/review/preview-w29b-01-fusion.jpg', tag: '视觉' },
   { date: '2026-12-16', title: '离垒 / 真假牵制 / 2v2 分工 / 活球登板', text: '垒上可离垒并配 AI 自动离垒；经典 方向+R 假牵 / 方向+ZR 真牵，现代 方向+R 真牵；活球不强制结算，按 R 轻抛回传 / 走回投手丘登板，并留回滚开关。', thumb: '/images/review/preview-w22-r2-03-draft.jpg', tag: '玩法' },
   { date: '2026-12-16', title: '全游戏统一键位与双模式操作', text: '投 / 打 / 守 / 跑统一 L 放技能；四垒按 Switch Pro 物理菱形 A 一垒 / X 二垒 / Y 三垒 / B 本垒；投球先 A 合手套再 A/B/X/Y 盲选；经典 ZL 准备 → ZR 出手。', thumb: '/images/review/preview-w22-r2-05-liveball.jpg', tag: '操作' },
   { date: '2026-12-15', title: '守备 2D 范围、单球结算与教学连贯性', text: '守备范围改偏 2D 平面可视化；每次单球结果都有居中醒目提示；教学带传球收尾，所有动画完整演完不半途刷新。', thumb: '/images/review/preview-w18-04-fielding.jpg', tag: '手感' },
@@ -18,7 +18,7 @@ const items = [
   { date: '2026-12-11', title: 'DeepSeek 扩权试水与多池分工', text: 'Gemini 做通用开发主力，Claude / Codex 收进稀缺复审池，DeepSeek 扩权实现与运维；一律跨模型复审 + 全量测试兜底。', tag: '协作' },
   { date: '2026-12-11', title: '菜单与 UI 后置重构', text: '选人抖动、菜单层次、开屏单调先记录，等核心手感稳定后统一重构；先出高保真设计预览，确认后再写代码。', thumb: '/images/review/preview-v2-a1-device.jpg', tag: '界面' },
   { date: '2026-12-10', title: '12.26 范围裁剪', text: '1.0 只做完整基础规则 + 赛前排阵 + 本地多人 + 视听打磨 + 发布；本地 2v2 保底、4v4 拉伸，装备 / Boss / 联机后置。', tag: '范围' },
-  { date: '2026-12-10', title: 'Tunic 美术风格定调', text: '暖阳手办微缩质感：低多边形清晰轮廓、草坪红土对比、明快队服与干净投影；T2.5 继续沿用这套美学语言。', thumb: '/images/t25/key_art_1600x900.jpg', tag: '视觉' },
+  { date: '2026-12-10', title: 'Tunic 美术风格定调', text: '暖阳手办微缩质感：低多边形清晰轮廓、草坪红土对比、明快队服与干净投影；T2.5 继续沿用这套美学语言。', thumb: '/images/t25/key_art_1600x900.png', tag: '视觉' },
   { date: '2026-12-10', title: '规则从零重写 Rules V2', text: '引入独立跑者状态机、动态 Force/Tag 判定与第三出局计时，不沿用 v1 的简化单垒线逻辑。', tag: '规则' },
   { date: '2026-12-10', title: '全中文 UI + 默认键盘优先', text: '界面、提示与技能说明全部中文；先保证键盘可玩，手柄之后专项验收。', tag: '界面' },
   { date: '2026-12-09', title: '推倒重做 v2：真 3D', text: '放弃 v1 的 2D 假高度原型，基于 Godot 4.6.3 真 3D 从零重做；v1 归档只作参考。', tag: '技术' },

@@ -2,10 +2,10 @@
 import { withBase } from 'vitepress'
 const playUrl = 'https://kuro1fury.github.io/animal-baseball-v2-preview/'
 const hero = {
-  src: withBase('/images/t25/key_art_1600x900.jpg'),
-  full: withBase('/images/t25/key_art_1600x900.jpg'),
-  title: 'T2.5 融合定稿主视觉 · 熊 3B 与猫头鹰 P 的灯塔海港休息区',
-  desc: 'T2 清爽粗黑外轮廓与高亮受光面 × T3 活泼角色动态、球衣滚边、手套缝线与克制冷紫网点阴影。'
+  src: withBase('/images/t25/key_art_1600x900.png'),
+  full: withBase('/images/t25/key_art_1600x900.png'),
+  title: 'T2.5 正式版主视觉 · 熊 3B 与猫头鹰 P 的灯塔海港休息区',
+  desc: 'T2.5 已锁定为全项目长期艺术基调：T2 清爽粗黑外轮廓与高亮受光面 × T3 活泼角色动态、球衣滚边、手套缝线与克制冷紫网点阴影。'
 }
 const featuredAnimals = [
   { id: 'bear', name: '熊', pos: '3B', skill: '蓄力重炮：力量 ×1.35，三垒激光直传 ×1.7。' },
@@ -46,17 +46,14 @@ const quickLinks = [
           <span class="t25-chip">真 3D · Godot 4.6.3</span>
           <span class="t25-chip">14 只动物 · 9 守位</span>
           <span class="t25-chip">6 座球场 · 3 种天气</span>
-          <span class="t25-chip t25-chip--terra">T2.5 融合定稿视觉</span>
+          <span class="t25-chip t25-chip--terra">T2.5 已锁定为全项目长期艺术基调</span>
         </div>
       </div>
       <div class="t25-hero-art">
         <TunicShot :src="hero.src" :full="hero.full" :title="hero.title" :desc="hero.desc" eager>
-          <span>主视觉 · T2.5 融合定稿（T2 清爽粗线 × T3 冷影层次）</span>
+          <span>主视觉 · T2.5 正式版（已锁定为全项目长期艺术基调）</span>
         </TunicShot>
-        <div class="t25-hero-badge">
-          <img :src="withBase('/images/t25/animals/bear.png')" alt="T2.5 熊贴纸">
-          <div><b>T2.5 融合定稿</b><br><span class="t25-small">粗黑粗线 × 冷紫网点</span></div>
-        </div>
+        
       </div>
     </section>
 
@@ -131,7 +128,7 @@ const quickLinks = [
       </div>
       <div class="t25-grid cols-6">
         <article v-for="a in featuredAnimals" :key="a.id" class="t25-animal">
-          <div class="t25-animal-art"><img :src="withBase('/images/t25/animals/' + a.id + '.png')" :alt="'T2.5 ' + a.name + '贴纸'" loading="lazy"></div>
+          <div class="t25-animal-art"><img :src="withBase('/images/t25/portraits/home/' + a.id + '.png')" :alt="'T2.5 ' + a.name + '贴纸'" loading="lazy"></div>
           <div class="t25-animal-top"><span class="t25-animal-name">{{ a.name }}</span><span class="t25-tag">{{ a.pos }}</span></div>
           <p class="t25-animal-skill">{{ a.skill }}</p>
         </article>
@@ -168,7 +165,7 @@ const quickLinks = [
         <article class="t25-card t25-card-pad" style="padding:24px 26px">
           <span class="t25-kicker">当前项目进度</span>
           <h2 class="t25-h2" style="font-size:26px;margin-top:10px">1.0 进入最后打磨与视觉统一。</h2>
-          <p class="t25-p" style="margin-top:8px">Wave 22–27「晨间惊艳典藏版」已封板 <b>721ab83</b>，171/171 自动化套件全绿；当前正在把全站与角色 2D 视觉统一到 T2.5 融合风格。</p>
+          <p class="t25-p" style="margin-top:8px">Wave 22–27「晨间惊艳典藏版」已封板 <b>721ab83</b>，171/171 自动化套件全绿；T2.5 已锁定为全项目长期艺术基调；全套 28 张头像、30 枚成就徽章与 6 枚荣誉徽章已完成质检。</p>
           <div class="t25-progress-card" style="margin-top:16px;background:#FBF8F0">
             <div class="t25-progress-row"><span>1.0 整体完成度</span><b>约 99%</b></div>
             <div class="t25-bar"><i style="width:99%"></i></div>

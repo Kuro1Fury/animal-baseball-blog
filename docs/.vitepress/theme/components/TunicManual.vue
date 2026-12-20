@@ -4,9 +4,9 @@ import { withBase } from 'vitepress'
 import { animals, stadiums } from './tunicData.js'
 
 const device = ref('keyboard')
-const icons = [
-  { id: 'first_hit', name: '开张' }, { id: 'hot_streak', name: '火热手感' }, { id: 'homer', name: '一棒飞天' },
-  { id: 'relay_catch', name: '空中接力' }, { id: 'wall_star', name: '墙上摘星' }, { id: 'champion_cup', name: '总冠军杯' }
+const emblems = [
+  { id: 'trophy_gold', name: '总冠军杯' }, { id: 'medal_gold', name: '金牌' }, { id: 'medal_silver', name: '银牌' },
+  { id: 'medal_bronze', name: '铜牌' }, { id: 'crest_splash_hit', name: '落海水花' }, { id: 'crest_wall_rob', name: '墙上摘星' }
 ]
 const controls = {
   keyboard: [
@@ -87,7 +87,7 @@ const controls = {
 }
 const activeGroups = computed(() => controls[device.value])
 const keyTokens = (keys) => String(keys).split(/\s+\/\s+/)
-const badges = Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(2, '0'))
+const badges = ['first_hit','ten_hits','double','triple','homer','moon','strikeout','streak','thirty_k','pitches','rotation','shutout','fly','great','dive','twin','caught','wall','five','zoo','skill','skills','power','trial','extra','games','slam','steal','walkoff','win']
 </script>
 
 <template>
@@ -115,7 +115,7 @@ const badges = Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(2, '0
       </div>
       <div class="t25-grid cols-4">
         <article v-for="a in animals" :key="a.id" class="t25-animal">
-          <div class="t25-animal-art" style="height:170px"><img :src="withBase('/images/t25/animals/' + a.id + '.png')" :alt="'T2.5 ' + a.name + '贴纸'" loading="lazy" style="max-height:154px"></div>
+          <div class="t25-animal-art" style="height:170px"><img :src="withBase('/images/t25/portraits/home/' + a.id + '.png')" :alt="'T2.5 ' + a.name + '贴纸'" loading="lazy" style="max-height:154px"></div>
           <div class="t25-animal-top"><span class="t25-animal-name">{{ a.name }} <span class="t25-small">{{ a.en }}</span></span><span class="t25-tag">{{ a.pos }}</span></div>
           <div class="t25-chips"><span class="t25-chip">{{ a.role }}</span></div>
           <p class="t25-animal-skill"><b>{{ a.skill }}</b> — {{ a.desc }}</p>
@@ -181,20 +181,20 @@ const badges = Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(2, '0
     <section class="t25-section" id="manual-badges">
       <div class="t25-section-head">
         <div class="t25-left">
-          <span class="t25-kicker">成就与道具 · T2.5 粗线图标</span>
-          <h2 class="t25-h2" style="margin-top:10px">30 枚珐琅徽章，统一粗线与冷紫网点。</h2>
-          <p class="t25-p" style="margin-top:8px">6 枚核心道具图标 + 30 枚成就徽章已按 T2.5 风格锁定；解锁提示、成就墙与结算卡同步换装。</p>
+          <span class="t25-kicker">成就与荣誉 · T2.5 粗线徽章</span>
+          <h2 class="t25-h2" style="margin-top:10px">30 枚粗线道具徽章 + 6 枚荣誉徽章，分目录验收。</h2>
+          <p class="t25-p" style="margin-top:8px">T2.5 已锁定为全项目长期艺术基调：30 枚成就徽章与 6 枚荣誉徽章独立管理、不再混放；解锁提示、成就墙与结算卡同步换装。</p>
         </div>
       </div>
-      <div class="t25-icon-row" style="margin-bottom:16px">
-        <div v-for="ic in icons" :key="ic.id" class="t25-icon-tile">
-          <img :src="withBase('/images/t25/icons/' + ic.id + '.png')" :alt="'T2.5 道具图标 ' + ic.name" loading="lazy">
+      <div class="t25-icon-row" style="margin-bottom:18px">
+        <div v-for="ic in emblems" :key="ic.id" class="t25-icon-tile">
+          <img :src="withBase('/images/t25/emblems/' + ic.id + '.png')" :alt="'T2.5 荣誉徽章 ' + ic.name" loading="lazy">
           <span>{{ ic.name }}</span>
         </div>
       </div>
       <div class="t25-badges-grid">
         <div v-for="b in badges" :key="b" class="t25-badge-tile">
-          <img :src="withBase('/images/t25/badges/badge_' + b + '.png')" :alt="'T2.5 成就徽章 ' + b" loading="lazy">
+          <img :src="withBase('/images/t25/badges/' + b + '.png')" :alt="'T2.5 成就徽章 ' + b" loading="lazy">
         </div>
       </div>
       <p class="t25-small" style="margin-top:10px">完整旧版手册（含旧数值表与历史版本说明）已保留在 <a class="t25-link" :href="withBase('/guide/player-manual-legacy')">玩家手册 · 旧版完整归档</a>。</p>

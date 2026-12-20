@@ -96,7 +96,7 @@ import { animals, stadiums, modes } from './tunicData.js'
       </div>
       <div class="t25-grid auto-220">
         <article v-for="a in animals" :key="a.id" class="t25-animal">
-          <div class="t25-animal-art"><img :src="withBase('/images/t25/animals/' + a.id + '.png')" :alt="'T2.5 ' + a.name + '贴纸'" loading="lazy"></div>
+          <div class="t25-animal-art"><img :src="withBase('/images/t25/portraits/home/' + a.id + '.png')" :alt="'T2.5 ' + a.name + '贴纸'" loading="lazy"></div>
           <div class="t25-animal-top"><span class="t25-animal-name">{{ a.name }}</span><span class="t25-tag">{{ a.pos }} · {{ a.role }}</span></div>
           <p class="t25-animal-skill"><b>{{ a.skill }}</b> — {{ a.desc }}</p>
         </article>
