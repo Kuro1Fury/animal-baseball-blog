@@ -129,12 +129,172 @@
 
   <section class="head">
     <h1>临时验收专门页</h1>
-    <p><b>置顶为 Wave 28-C · 2D 视觉方向四选一「Indie Game × 任天堂（去低龄、去美式严肃）」横评板</b>（未改代码 · 待 Kuro 拍板选型）：<b>2×2 四方案同屏总览</b> + 四张 1600×900 单板——A 日系绘本水彩墨线（Ink &amp; Gouache）、B 现代日系运动赛璐璐（Japanese Cel Art）、C 微缩陶土与彩绘木玩（Clay &amp; Painted Wood）、D 东京独立杂志孔版印刷（Risograph Print）。旧 Wave 28-B「美式平面编辑风」已被否决并折叠到页尾归档；<b>Wave 22–27「晨间惊艳典藏版」</b>（真机 Metal R2 12 景 + 典藏画册 + 2.0 四只新动物概念审图）完整保留在下方。手机可直接点图全屏放大、再点「新标签打开原图」看原图。</p>
-    <div class="meta">本轮更新：2026-12-20 18:12（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
+    <p><b>置顶板块 1 为 Wave 29-A · 《Tunic》纸质说明书粗线小人风 2D 视觉 3 方案 + 真实游戏界面实装预览</b>（未改代码 · 待 Kuro 拍板）：严格对标《Tunic》官方说明书参考图（粗墨手绘轮廓、极简黑豆眼、哑光平涂/纸纹、圆钝粗线道具图标、模切贴纸白边），同组展示 T1 暖墨马克笔 / T2 脆爽贴纸书 / T3 网点冷影漫画，以及 14 只现役动物全员替换的 03 选人排阵页、成就墙 + 3D 真机球场同框实装预览。<b>置顶板块 2 为 Wave 28-A · 雪地冰川 / 林间巨石还原 + Apple M3 Max 真机 Metal 实拍 6 球场卡与 4 模式横幅</b>（已入库 feat/w28a-stage-restore @ 6c0e61d）。<b>下方所有既有板块完整保留</b>：Wave 28-C 四套 Indie × 任天堂横评板（方向 D 东京里索版画留作未来宣发）、Wave 22–27 晨间惊艳典藏版（真机 Metal R2 12 景 + 典藏画册 + 2.0 四只新动物审图）及更早归档。手机可直接点图全屏放大、再点「新标签打开原图」看原图。</p>
+    <div class="meta">本轮更新：2026-12-20 22:15（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
   </section>
 
 
 
+
+
+  <!-- 置顶板块 1：Wave 29-A · 《Tunic》纸质说明书粗线小人风 3 方案 + 真机界面实装预览 -->
+  <section class="round" id="round-w29a-tunic-manual">
+    <div class="round-head">
+      <h2>Wave 29-A · 《Tunic》纸质说明书粗线小人风 2D 视觉 3 方案 + 真实游戏界面实装预览（未改代码 · 待 Kuro 拍板）</h2>
+      <span class="badge badge--pending">未改代码 · 真实 ImageGen · 含真机 UI 实装预览</span>
+    </div>
+    <div class="meta-line">
+      <span>来源：art-tunic-manual-3styles（纯静态审图 + Pillow 实装预览）</span>
+      <span>总览 1600×1800 + 单板/实装 1600×900 ×5</span>
+      <span>更新：2026-12-20 22:15</span>
+    </div>
+    <ul class="checks">
+      <li><b>定位与边界</b>：严格对标 Kuro 提供的 6 张《Tunic》官方纸质说明书参考图（<b>粗墨手绘轮廓、极简黑豆眼、哑光平涂/纸纹、圆钝粗线道具图标、模切贴纸白边</b>），彻底去除高光塑料感与凶狠眉眼；同组展示 <b>T1 暖墨马克笔 / T2 脆爽贴纸书 / T3 网点冷影漫画</b> 三套完整风格，以及 03 选人排阵页（14 只现役动物全员替换为新贴纸、零旧头像混入）、成就墙与 3D 真机球场同框实装预览。纯静态审图——<b>未改代码、未开 Godot、未触碰 Wave 22–27 封板素材</b>；此前 Wave 28-C 方向 D 东京里索版画已保留在下方归档，用于未来宣发参考。</li>
+      <li><b>真实 ImageGen 素材与工艺</b>：全部角色 / 道具图标 / 小剧场插画直接取自 <code>raw/</code> 下 12 张真实 ImageGen 原图，零重画、零全局按色抠图；外围 Flood-Fill 抠图保留角色内部所有白色（棒球、老鹰白羽、雪鼬白毛、企鹅白肚皮等），圆核膨胀生成模切贴纸白边 + 1px 淡灰蓝外沿 + 柔和微投影；42 个抠图精灵四角 alpha=0，117 个贴纸缓存；617 个文本块逐字符校验 0 缺字、0 越界；6/6 成品 PNG 重新解码校验通过。</li>
+      <li><b>T1 · 经典纸质手册「暖墨马克笔」</b>：暖棕粗墨线 + 极简黑豆眼 + 米纸低饱和红蓝 + 复古印刷；马克笔叠色与柔和排线、圆钝木柄道具图标；沉稳厚实，像一本可收藏的《Tunic》精装说明书与收藏图鉴。</li>
+      <li><b>T2 · 脆爽贴纸书「厚线明快平涂」</b>：近黑粗圆头描边 + 高饱和平涂色块 + 零纸纹脆爽贴纸感；红蓝黄高饱和对比、几乎无阴影；轻快活泼，最像会收藏的贴纸册，也最适配选人界面。</li>
+      <li><b>T3 · 复古漫画手册「网点冷影撞色」</b>：粗黑线 + 低饱和紫调网点与半调冷色剪影 + 暖橙撞色；像 90 年代少年漫画附录的潮酷有趣；道具图标同样带网点冷影。</li>
+      <li><b>实装预览 04 · 03 选人排阵页</b>：界面骨架用 Pillow 重绘；14 只现役动物（猫头鹰 / 长臂猿 / 企鹅 / 蜘蛛 / 鳄鱼 / 犀牛 / 猴子 / 熊 / 走蜥 / 鼹鼠 / 老鹰 / 袋鼠 / 雪鼬 / 猎豹）全员替换为 T2 粗线模切贴纸，零旧版发光圆框 AI 头像；右侧守备站位 9 节点与牛棚同样使用迷你贴纸；底部含 T1/T2/T3 单卡同面对比。</li>
+      <li><b>实装预览 05 · 成就墙 + 3D 真机球场同框</b>：左半屏奶油纸成就墙（6 张 T1 粗线道具成就卡 + 5 页签 + 说明条 + T1/T2/T3 图标 1:1 对比横带）；右半屏两幅 3D 真机画面精确裁切避开旧 HUD（速度条 / 雷达 / P1 条 / 右下气泡 / 旧横幅），叠加全新 T1 打者纸卡、T1「一棒飞天」解锁 Toast 与 T3 猫头鹰 MVP 奖卡，同框检验粗线 UI 与真机 3D 球场的统一度。</li>
+      <li>三套方向供 Kuro 拍板；按优先顺位先看 <b>00 三方案盲选总览 → 04 选人实装 → 05 成就墙+3D 同框 → T1/T2/T3 单板</b>。</li>
+    </ul>
+    <div class="media" style="grid-template-columns:1fr; margin-bottom:12px">
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w29a_00_tunic_3styles_overview.png"
+          data-title="Wave 29-A · 《Tunic》纸质说明书粗线风 3 方案盲选总览（1600×1800）"
+          data-desc="三方案盲选总览（1600×1800）：T1 经典纸质手册「暖墨马克笔」/ T2 脆爽贴纸书「厚线明快平涂」/ T3 复古漫画手册「网点冷影撞色」三排完整风格——每套含 4 角色（熊 3B / 猫头鹰 P / 猎豹 RF / 蜘蛛 C）+ 6 枚粗线道具成就图标（开张 / 火热手感 / 一棒飞天 / 空中接力 / 墙上摘星 / 总冠军杯）+ App 图标 1:1 + 休息区小剧场原图；底部为 04 选人排阵页与 05 成就墙+3D 真机导览。全部角色/图标/小剧场取自真实 ImageGen 原图，外围 Flood-Fill 抠图 + 模切贴纸白边，零重画。">
+          <img src="../images/review/preview-w29a-00-overview.jpg" width="1600" height="1800" alt="Wave 29-A · 《Tunic》纸质说明书粗线风 3 方案盲选总览（1600×1800）" loading="eager" decoding="async">
+        </button>
+        <figcaption><b>00 · 三方案盲选总览（1600×1800）</b>：T1 暖墨马克笔 / T2 脆爽贴纸书 / T3 网点冷影漫画；每套含角色 + 6 道具图标 + App 图标 + 小剧场，先看整体气质再点单板与实装预览。</figcaption>
+      </figure>
+    </div>
+    <div class="media">
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w29a_04_ingame_ui_roster_select.png"
+          data-title="Wave 29-A · 真实 03 选人排阵页实装预览（14 动物全员替换 · 1600×900）"
+          data-desc="真实 03 选人排阵页实装预览（1600×900）：界面骨架用 Pillow 重绘，14 只现役动物（猫头鹰 / 长臂猿 / 企鹅 / 蜘蛛 / 鳄鱼 / 犀牛 / 猴子 / 熊 / 走蜥 / 鼹鼠 / 老鹰 / 袋鼠 / 雪鼬 / 猎豹）全员替换为 T2《Tunic》粗线模切贴纸，零旧版发光圆框 AI 头像混入；右侧守备站位 9 节点与牛棚同样使用迷你贴纸；底部含 T1/T2/T3 单卡同面对比（双底微对比）。">
+          <img src="../images/review/preview-w29a-04-roster.jpg" width="1600" height="900" alt="Wave 29-A · 真实 03 选人排阵页实装预览（14 动物全员替换 · 1600×900）" loading="eager" decoding="async">
+        </button>
+        <figcaption><b>04 · 03 选人排阵页实装预览（1600×900）</b>：14 只现役动物全员 T2 粗线贴纸、零旧头像；守备 9 节点 + 牛棚迷你贴纸；底部 T1/T2/T3 同卡面对比。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w29a_05_ingame_ui_achievements_and_match.png"
+          data-title="Wave 29-A · 成就墙粗线道具图标 + 3D 真机球场同框预览（1600×900）"
+          data-desc="成就墙 + 3D 真机球场同框预览（1600×900）：左半屏奶油纸成就墙（6 张 T1 粗线道具成就卡 + 5 页签 + 说明条 + T1/T2/T3 图标 1:1 对比横带）；右半屏两幅 3D 真机画面精确裁切避开旧 HUD，再叠加全新 T1 打者纸卡、T1「一棒飞天」解锁 Toast 与 T3 猫头鹰 MVP 奖卡；真机球场与粗线 UI 同框检验风格统一度。">
+          <img src="../images/review/preview-w29a-05-achievements.jpg" width="1600" height="900" alt="Wave 29-A · 成就墙粗线道具图标 + 3D 真机球场同框预览（1600×900）" loading="eager" decoding="async">
+        </button>
+        <figcaption><b>05 · 成就墙 + 3D 真机球场同框（1600×900）</b>：左 6 张 T1 粗线道具成就卡 + T1/T2/T3 图标 1:1 对比；右两幅 3D 真机画面叠 T1 打者纸卡 / T1 Toast / T3 MVP 奖卡。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w29a_01_style_T1_classic_manual.png"
+          data-title="Wave 29-A · 方案 T1 经典纸质手册「暖墨马克笔」（1600×900）"
+          data-desc="方案 T1 · 经典纸质手册「暖墨马克笔」（1600×900）：暖棕粗墨线 + 极简黑豆眼 + 米纸低饱和红蓝 + 复古印刷；马克笔叠色与柔和排线、圆钝木柄道具图标；一句话气质——像一本可以收藏的《Tunic》精装说明书与收藏图鉴。">
+          <img src="../images/review/preview-w29a-01-t1.jpg" width="1600" height="900" alt="Wave 29-A · 方案 T1 经典纸质手册「暖墨马克笔」（1600×900）" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>T1 · 经典纸质手册「暖墨马克笔」</b>：暖棕粗墨线 + 极简黑豆眼 + 米纸低饱和红蓝；马克笔叠色与柔和排线，温润典藏说明书质感。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w29a_02_style_T2_sticker_pop.png"
+          data-title="Wave 29-A · 方案 T2 脆爽贴纸书「厚线明快平涂」（1600×900）"
+          data-desc="方案 T2 · 脆爽贴纸书「厚线明快平涂」（1600×900，与 T1 同几何框架）：近黑粗圆头描边 + 高饱和平涂色块，零纸纹的脆爽贴纸感；红蓝黄高饱和对比、几乎无阴影；一句话气质——最像会收藏的贴纸册，也最适配选人界面。">
+          <img src="../images/review/preview-w29a-02-t2.jpg" width="1600" height="900" alt="Wave 29-A · 方案 T2 脆爽贴纸书「厚线明快平涂」（1600×900）" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>T2 · 脆爽贴纸书「厚线明快平涂」</b>：粗黑圆头描边 + 高饱和平涂 + 几乎无阴影；模切白边贴纸感，最像会收藏的贴纸册。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w29a_03_style_T3_halftone_zine.png"
+          data-title="Wave 29-A · 方案 T3 复古漫画手册「网点冷影撞色」（1600×900）"
+          data-desc="方案 T3 · 复古漫画手册「网点冷影撞色」（1600×900，与 T1 同几何框架）：粗黑线 + 低饱和紫调网点与半调冷色剪影，暖橙撞色；一句话气质——像 90 年代少年漫画附录的潮酷有趣。道具图标同样带网点冷影。">
+          <img src="../images/review/preview-w29a-03-t3.jpg" width="1600" height="900" alt="Wave 29-A · 方案 T3 复古漫画手册「网点冷影撞色」（1600×900）" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>T3 · 复古漫画手册「网点冷影撞色」</b>：粗黑线 + 紫调网点冷影 + 暖橙撞色；90 年代少年漫画附录的潮酷趣味。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+
+  <!-- 置顶板块 2：Wave 28-A · 雪地冰川/林间巨石还原 + 真机 Metal 6 球场卡与 4 模式横幅 -->
+  <section class="round" id="round-w28a-real-cards-metal">
+    <div class="round-head">
+      <h2>Wave 28-A · 雪地冰川 / 林间巨石还原 + Apple M3 Max 真机 Metal 实拍 6 球场卡与 4 模式横幅（171/171 PASS）</h2>
+      <span class="badge">真机 Metal 实拍 · 已入库 feat/w28a-stage-restore @ 6c0e61d</span>
+    </div>
+    <div class="meta-line">
+      <span>来源：w28a-real-cards-metal（本机 Apple M3 Max · Metal 真机实拍）</span>
+      <span>总览 1316×1632 + 单卡原图 640×360 ×5</span>
+      <span>更新：2026-12-20 22:15</span>
+    </div>
+    <ul class="checks">
+      <li><b>真机实拍替换旧 AI 图</b>：经 Kuro 许可于本机 Apple M3 Max 完成约 10 秒 Metal 真机实拍，用真实 3D 球场画面替换旧版 AI 球场卡与 4 模式横幅（本垒打大赛 / 冠军杯 / 绝境挑战 / 自由训练·打靶）；全部 10 张实拍图已入库独立分支 <code>feat/w28a-stage-restore @ 6c0e61d</code>，两次无头导入 0 ERROR、全量 <b>171/171 PASS</b>；冻结版 <code>721ab83</code> 与 Wave 19 封板 <code>089a581</code> 均未动。</li>
+      <li><b>雪地冰川还原</b>：彻底清除误配棕榈树，还原正经《Tunic》微缩雪地冰川场——淡青冰层、雪松、木梁雪棚与灯塔；保留 ≥58% 滑冰物理与企鹅免疫。</li>
+      <li><b>林间巨石还原</b>：巨石、古树、灌木丛与折纸松林，恢复森林林间植被密度与场地辨识度。</li>
+      <li><b>真机 6 球场卡</b>：晴空公园 / 林间巨石 / 雪地冰川 / 星港湾 / 樱岚山谷 / 云海天际（总览左上至右下含全部 6 张）；<b>4 模式横幅</b>：本垒打大赛 / 冠军杯 / 绝境挑战 / 自由训练·打靶。以下单卡展示本次要求的雪地冰川、林间巨石、星港湾、樱岚山谷、云海天际 5 张真机原图（640×360），点图可 Lightbox 并新标签打开 PNG 原图。</li>
+    </ul>
+    <div class="media" style="grid-template-columns:1fr; margin-bottom:12px">
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w28a_00_real_cards_preview.png"
+          data-title="Wave 28-A · Apple M3 Max 真机 Metal 实拍 6 球场卡 + 4 模式横幅总览（1316×1632）"
+          data-desc="真实 3D 球场与模式横幅真机 Metal 实拍总览（1316×1632）：6 张球场卡 640×360（晴空公园 / 林间巨石 / 雪地冰川 / 星港湾 / 樱岚山谷 / 云海天际）+ 4 张模式横幅 640×240（本垒打大赛 / 冠军杯 / 绝境挑战 / 自由训练·打靶）；全部来自本机 Apple M3 Max 真机 Metal 实拍，替换旧版 AI 生成球场卡与模式横幅。">
+          <img src="../images/review/preview-w28a-00-overview.jpg" width="1316" height="1632" alt="Wave 28-A · Apple M3 Max 真机 Metal 实拍 6 球场卡 + 4 模式横幅总览（1316×1632）" loading="eager" decoding="async">
+        </button>
+        <figcaption><b>00 · 真机 Metal 6 球场卡 + 4 模式横幅总览（1316×1632）</b>：6 球场 640×360 + 4 模式 640×240；真机实拍替换旧 AI 图，含还原后的雪地冰川与林间巨石。</figcaption>
+      </figure>
+    </div>
+    <div class="media">
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w28a_snow_glacier.png"
+          data-title="Wave 28-A · 雪地冰川球场 真机 Metal 实拍（640×360）"
+          data-desc="雪地冰川球场真机 Metal 实拍（640×360）：还原正经《Tunic》微缩雪地冰川——淡青冰层、雪松、木梁雪棚与灯塔，清除误配棕榈树；保留 ≥58% 滑冰与企鹅免疫。">
+          <img src="../images/review/preview-w28a-snow-glacier.jpg" width="640" height="360" alt="Wave 28-A · 雪地冰川球场 真机 Metal 实拍（640×360）" loading="eager" decoding="async">
+        </button>
+        <figcaption><b>雪地冰川 · 真机 Metal 实拍（640×360）</b>：淡青冰层 / 雪松 / 木梁雪棚 / 灯塔；清除棕榈树错配，保留 ≥58% 滑冰与企鹅免疫。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w28a_forest_boulder.png"
+          data-title="Wave 28-A · 林间巨石球场 真机 Metal 实拍（640×360）"
+          data-desc="林间巨石球场真机 Metal 实拍（640×360）：还原林间巨石场——巨石、古树、灌木丛与折纸松林，林间植被密度充足。">
+          <img src="../images/review/preview-w28a-forest-boulder.jpg" width="640" height="360" alt="Wave 28-A · 林间巨石球场 真机 Metal 实拍（640×360）" loading="eager" decoding="async">
+        </button>
+        <figcaption><b>林间巨石 · 真机 Metal 实拍（640×360）</b>：巨石 / 古树 / 灌木 / 折纸松林；还原森林林间场地。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w28a_harbor.png"
+          data-title="Wave 28-A · 星港湾球场 真机 Metal 实拍（640×360）"
+          data-desc="星港湾球场真机 Metal 实拍（640×360）：夜赛海港灯光、帆船、海湾看台与落海水花主题真机画面。">
+          <img src="../images/review/preview-w28a-harbor.jpg" width="640" height="360" alt="Wave 28-A · 星港湾球场 真机 Metal 实拍（640×360）" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>星港湾 · 真机 Metal 实拍（640×360）</b>：夜赛海港 / 帆船 / 海湾城市灯光；落海本垒打主题球场。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w28a_sakura.png"
+          data-title="Wave 28-A · 樱岚山谷球场 真机 Metal 实拍（640×360）"
+          data-desc="樱岚山谷球场真机 Metal 实拍（640×360）：粉色樱花、鸟居、雪山与山谷球场真机画面。">
+          <img src="../images/review/preview-w28a-sakura.jpg" width="640" height="360" alt="Wave 28-A · 樱岚山谷球场 真机 Metal 实拍（640×360）" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>樱岚山谷 · 真机 Metal 实拍（640×360）</b>：粉色樱花 / 鸟居 / 远山；全垒打樱吹雪主题球场。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w28a_cloudtop.png"
+          data-title="Wave 28-A · 云海天际球场 真机 Metal 实拍（640×360）"
+          data-desc="云海天际球场真机 Metal 实拍（640×360）：高天云海、热气球、彩虹与浮空球场真机画面。">
+          <img src="../images/review/preview-w28a-cloudtop.jpg" width="640" height="360" alt="Wave 28-A · 云海天际球场 真机 Metal 实拍（640×360）" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>云海天际 · 真机 Metal 实拍（640×360）</b>：热气球 / 彩虹 / 云海；Cloudtop Sunrise Park 主题球场。</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <!-- Wave 28-C：2D 视觉方向四选一「Indie Game × 任天堂」横评板（待拍板） -->
   <section class="round" id="round-w28c-indie-nintendo">
