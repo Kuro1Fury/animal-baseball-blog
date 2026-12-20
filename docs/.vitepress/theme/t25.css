@@ -305,3 +305,13 @@ body:has(.t25-page) .VPDoc .content-container { max-width: none !important; widt
   .t25-hero-badge img { width: 26px; height: 26px; }
   .t25-hero-badge .t25-small { display: none; }
 }
+/* Craft cards */
+.t25-craft-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.t25-craft-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.t25-craft { display: flex; align-items: flex-start; gap: 14px; background: var(--t25-card); border: 1px solid var(--t25-line); border-radius: 16px; padding: 16px 18px; box-shadow: var(--t25-shadow-soft); }
+.t25-craft-visual { flex: none; width: 62px; height: 62px; border-radius: 14px; background: radial-gradient(circle at 50% 45%, #FFFDF8 0%, #F3EDE0 78%); display: grid; place-items: center; padding: 6px; }
+.t25-craft-visual img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 3px 5px rgba(23,49,40,.12)); }
+.t25-craft-meta { margin-bottom: 2px; }
+.t25-craft-num { display: inline-flex; padding: 3px 8px; border-radius: 999px; background: var(--t25-terra-soft); color: var(--t25-terra); font: 600 10px/1.3 var(--t25-mono); letter-spacing: .04em; }
+@media (max-width: 980px) { .t25-craft-grid, .t25-craft-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .t25-craft-grid, .t25-craft-grid.cols-2 { grid-template-columns: 1fr; gap: 10px; } .t25-craft { padding: 14px; gap: 12px; } .t25-craft-visual { width: 52px; height: 52px; border-radius: 12px; } }

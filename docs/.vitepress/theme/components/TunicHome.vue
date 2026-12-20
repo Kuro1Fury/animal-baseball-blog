@@ -1,5 +1,6 @@
 <script setup>
 import { withBase } from 'vitepress'
+import { crafts } from './tunicData.js'
 const playUrl = 'https://kuro1fury.github.io/animal-baseball-v2-preview/'
 const hero = {
   src: withBase('/images/t25/key_art_1600x900.png'),
@@ -47,6 +48,7 @@ const quickLinks = [
           <span class="t25-chip">14 只动物 · 9 守位</span>
           <span class="t25-chip">6 座球场 · 3 种天气</span>
           <span class="t25-chip t25-chip--terra">T2.5 已锁定为全项目长期艺术基调</span>
+          <span class="t25-chip">171/171 全绿 · 独立预览包已导出</span>
         </div>
       </div>
       <div class="t25-hero-art">
@@ -160,16 +162,37 @@ const quickLinks = [
       </div>
     </section>
 
+    <section class="t25-section" id="craft">
+      <div class="t25-section-head">
+        <div class="t25-left">
+          <span class="t25-kicker">设计小巧思 · 藏在细节里的讲究</span>
+          <h2 class="t25-h2" style="margin-top:10px">不堆数值，只把真正影响手感的细节做透。</h2>
+          <p class="t25-p" style="margin-top:8px">每一条都是能改变对局体验或信任感的小设计，读 2–3 行就懂。</p>
+        </div>
+        <a class="t25-more" :href="withBase('/project/#craft')">看全部 8 条巧思</a>
+      </div>
+      <div class="t25-craft-grid">
+        <article v-for="c in crafts.slice(0, 6)" :key="c.id" class="t25-craft">
+          <div class="t25-craft-visual"><img :src="withBase(c.img)" :alt="c.title + ' 图标'" loading="lazy"></div>
+          <div>
+            <div class="t25-craft-meta"><span class="t25-craft-num">{{ c.tag }}</span></div>
+            <h3 class="t25-h3" style="margin:2px 0 5px">{{ c.title }}</h3>
+            <p class="t25-p" style="font-size:13px;line-height:1.68">{{ c.text }}</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="t25-section">
       <div class="t25-grid cols-2">
         <article class="t25-card t25-card-pad" style="padding:24px 26px">
           <span class="t25-kicker">当前项目进度</span>
-          <h2 class="t25-h2" style="font-size:26px;margin-top:10px">1.0 进入最后打磨与视觉统一。</h2>
-          <p class="t25-p" style="margin-top:8px">Wave 22–27「晨间惊艳典藏版」已封板 <b>721ab83</b>，171/171 自动化套件全绿；T2.5 已锁定为全项目长期艺术基调；全套 28 张头像、30 枚成就徽章与 6 枚荣誉徽章已完成质检。</p>
+          <h2 class="t25-h2" style="font-size:26px;margin-top:10px">1.0 进入最后验收与发布收口。</h2>
+          <p class="t25-p" style="margin-top:8px">最新 <b>Wave 29-E/F（d94a371）</b>已收口：T2.5 全套 2D 资产与候选 C 狐尾破风棒球图标入库，<b>171/171</b> 全量回归全绿，独立 macOS 预览包已导出；Wave 22 晨间封板 <b>721ab83</b> 与 Wave 19 封板 <b>089a581</b> 原样共存。</p>
           <div class="t25-progress-card" style="margin-top:16px;background:#FBF8F0">
             <div class="t25-progress-row"><span>1.0 整体完成度</span><b>约 99%</b></div>
             <div class="t25-bar"><i style="width:99%"></i></div>
-            <div class="t25-progress-row" style="margin-bottom:0"><span class="t25-small">已封板 721ab83 · 171 套件 · 14 动物 · 6 球场</span><a class="t25-more" :href="withBase('/progress/')">完整进度</a></div>
+            <div class="t25-progress-row" style="margin-bottom:0"><span class="t25-small">最新 d94a371 · 171/171 · 14 动物 · 6 球场</span><a class="t25-more" :href="withBase('/progress/')">完整进度</a></div>
           </div>
         </article>
         <article class="t25-card t25-card-pad" style="padding:24px 26px">

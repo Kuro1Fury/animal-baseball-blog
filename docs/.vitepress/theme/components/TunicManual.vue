@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { withBase } from 'vitepress'
-import { animals, stadiums } from './tunicData.js'
+import { animals, stadiums, crafts } from './tunicData.js'
 
 const device = ref('keyboard')
 const emblems = [
@@ -99,6 +99,7 @@ const badges = ['first_hit','ten_hits','double','triple','homer','moon','strikeo
       <div class="t25-chips" style="margin-top:18px">
         <a class="t25-chip" href="#manual-animals">14 动物图鉴</a>
         <a class="t25-chip" href="#manual-stadiums">6 座球场</a>
+        <a class="t25-chip" href="#manual-craft">操作巧思</a>
         <a class="t25-chip" href="#manual-controls">键位速查</a>
         <a class="t25-chip" href="#manual-badges">成就徽章</a>
         <a class="t25-chip t25-chip--terra" :href="withBase('/guide/player-manual-legacy')">完整旧版手册（含数值表）↗</a>
@@ -144,6 +145,25 @@ const badges = ['first_hit','ten_hits','double','triple','homer','moon','strikeo
             <div class="t25-stadium-name"><span>{{ s.name }}</span><span class="t25-tag">{{ s.tag }}</span></div>
             <p class="t25-stadium-feature">{{ s.theme }}</p>
             <p class="t25-small">{{ s.tip }}</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="t25-section" id="manual-craft">
+      <div class="t25-section-head">
+        <div class="t25-left">
+          <span class="t25-kicker">操作小巧思 · 上手前先懂这四件事</span>
+          <h2 class="t25-h2" style="margin-top:10px">为什么手感对得上？四个小设计。</h2>
+        </div>
+      </div>
+      <div class="t25-craft-grid cols-2">
+        <article v-for="c in crafts.filter(x => ['blind','arc','diamond','mixed'].includes(x.id))" :key="c.id" class="t25-craft">
+          <div class="t25-craft-visual"><img :src="withBase(c.img)" :alt="c.title + ' 图标'" loading="lazy"></div>
+          <div>
+            <div class="t25-craft-meta"><span class="t25-craft-num">{{ c.tag }}</span></div>
+            <h3 class="t25-h3" style="margin:2px 0 5px">{{ c.title }}</h3>
+            <p class="t25-p" style="font-size:13px;line-height:1.68">{{ c.text }}</p>
           </div>
         </article>
       </div>

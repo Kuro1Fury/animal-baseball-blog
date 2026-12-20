@@ -2,7 +2,7 @@
 import { withBase } from 'vitepress'
 
 const items = [
-  { date: '2026-12-20', title: 'T2.5 已锁定为全项目长期艺术基调', text: 'T2 清爽粗线 × T3 角色与冷影融合为 T2.5：粗黑外轮廓 + 高亮受光面 + 球衣滚边/手套缝线与克制冷紫网点；已锁定为全项目长期艺术基调，28 头像 / 30 成就 / 6 荣誉徽章完成质检。', thumb: '/images/review/preview-w29b-01-fusion.jpg', tag: '视觉' },
+  { date: '2026-12-20', title: 'T2.5 已锁定为全项目长期艺术基调', text: 'T2 清爽粗线 × T3 角色与冷影融合为 T2.5：粗黑外轮廓 + 高亮受光面 + 球衣滚边/手套缝线与克制冷紫网点；已锁定为全项目长期艺术基调，28 头像 / 30 成就 / 6 荣誉徽章与候选 C 狐尾破风棒球 App 图标全部入库 d94a371，171/171 全绿、独立预览包已导出。', thumb: '/images/review/preview-w29b-01-fusion.jpg', tag: '视觉' },
   { date: '2026-12-16', title: '离垒 / 真假牵制 / 2v2 分工 / 活球登板', text: '垒上可离垒并配 AI 自动离垒；经典 方向+R 假牵 / 方向+ZR 真牵，现代 方向+R 真牵；活球不强制结算，按 R 轻抛回传 / 走回投手丘登板，并留回滚开关。', thumb: '/images/review/preview-w22-r2-03-draft.jpg', tag: '玩法' },
   { date: '2026-12-16', title: '全游戏统一键位与双模式操作', text: '投 / 打 / 守 / 跑统一 L 放技能；四垒按 Switch Pro 物理菱形 A 一垒 / X 二垒 / Y 三垒 / B 本垒；投球先 A 合手套再 A/B/X/Y 盲选；经典 ZL 准备 → ZR 出手。', thumb: '/images/review/preview-w22-r2-05-liveball.jpg', tag: '操作' },
   { date: '2026-12-15', title: '守备 2D 范围、单球结算与教学连贯性', text: '守备范围改偏 2D 平面可视化；每次单球结果都有居中醒目提示；教学带传球收尾，所有动画完整演完不半途刷新。', thumb: '/images/review/preview-w18-04-fielding.jpg', tag: '手感' },

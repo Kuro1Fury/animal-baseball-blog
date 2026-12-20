@@ -30,3 +30,13 @@ export const modes = [
   { id: 'homerun_derby', name: '本垒打大赛', en: 'Home Run Derby', img: '/images/metal/modes/homerun_derby.png', full: '/images/metal/modes/homerun_derby.png', desc: '60 秒计时、黄金球 ×2、三靶命中，适合刷最远距离与最高初速。' },
   { id: 'clutch_scenarios', name: '绝境挑战', en: 'Clutch Scenarios', img: '/images/metal/modes/clutch_scenarios.png', full: '/images/metal/modes/clutch_scenarios.png', desc: '10 关高压名局，120ms 原地重试，把关键球打成名场面。' }
 ]
+export const crafts = [
+  { id: 'blind', tag: '单屏防窥', title: '单屏盲选，防听音辨位', text: '盲选球种全档位共用同一中性短音，光标到顶到底则彻底静音——不靠震动、不靠声音停没停泄密；2v2 / 4v4 用「位置集」统一攻守归属与四色光环，空位 AI 补位。', img: '/images/t25/portraits/home/owl.png' },
+  { id: 'edge', tag: '公平判定', title: '真实球缘好球带 + 缩半径补偿', text: '好坏球按球的边缘判定，擦到边也算好球；好球带四边各内缩 1 个球半径作为补偿，视觉框与判定框严丝合缝，手感公平直观。', img: '/images/t25/portraits/home/spider.png' },
+  { id: 'squad', tag: '大乱斗选人', title: 'Squad Strike 同步发筹码', text: '同队玩家逐位自由落点抢筹码，守备与打席按位置集归属统一；空位由 AI 补位，2v2 垒上有人时一人控打者、一人控领先跑者。', img: '/images/t25/portraits/home/monkey.png' },
+  { id: 'arc', tag: '经典手感', title: '贴身 1/4 圆弧 + 待击区真人热身', text: '经典四阶段蓄力表贴身跟随角色、不挡投打视野；2v2 下一棒真人站在待击区可实时试挥热身，把等待也变成节奏。', img: '/images/t25/portraits/home/bear.png' },
+  { id: 'diamond', tag: '操作统一', title: '四垒物理菱形 + 3D 抛物线选垒', text: 'Switch Pro 四垒按物理方位映射：A 一垒 / X 二垒 / Y 三垒 / B 本垒；现代活球选垒出 3D 滚动抛物线虚线；活球自主跑垒、R 回传 / 踩丘登板，保留回滚开关。', img: '/images/t25/portraits/home/cheetah.png' },
+  { id: 'mixed', tag: '双模式混编', title: '经典 × 现代，同场无痛混编', text: '选人与棒次页按席位独立切换经典 / 现代；同一局两种操作并行，经典 ZL→ZR 拿上限，现代一键直觉低门槛，朋友怎么顺手怎么来。', img: '/images/t25/emblems/medal_gold.png' },
+  { id: 'world', tag: '身体即机制', title: '14 动物差异 × 隐藏球场互动', text: '企鹅冰面免滑、雪鼬雪地不减速；星港湾落海触发 Splash Hit 水柱与港湾烟花、樱岚卷起樱吹雪、袋鼠墙顶抢接、鼹鼠钻地接球、老鹰高空俯冲。', img: '/images/t25/portraits/home/penguin.png' },
+  { id: 'show', tag: '视听演绎', title: 'G2 V5 玻璃大字 + 动物声景', text: 'G2 V5 斜切透明玻璃大字配三段斜滑入场；42 条动物萌声、174 条动态解说与任天堂风自适应 BGM 随局势切换，本垒打还有探照灯与彩带。', img: '/images/t25/emblems/crest_wall_rob.png' }
+]

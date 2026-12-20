@@ -1,6 +1,6 @@
 <script setup>
 import { withBase } from 'vitepress'
-import { animals, stadiums, modes } from './tunicData.js'
+import { animals, stadiums, modes, crafts } from './tunicData.js'
 </script>
 
 <template>
@@ -14,6 +14,7 @@ import { animals, stadiums, modes } from './tunicData.js'
         <span class="t25-chip">经典 / 现代双模式</span>
         <span class="t25-chip">14 动物 · 6 球场</span>
         <span class="t25-chip">1–8 人本地同屏</span>
+        <a class="t25-chip t25-chip--terra" href="#craft">设计巧思 ×8</a>
       </div>
     </header>
 
@@ -154,6 +155,26 @@ import { animals, stadiums, modes } from './tunicData.js'
             <div class="t25-stadium-name"><span>{{ s.name }}</span><span class="t25-tag">{{ s.tag }}</span></div>
             <p class="t25-stadium-feature">{{ s.theme }}</p>
             <p class="t25-small">{{ s.tip }}</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="t25-section" id="craft">
+      <div class="t25-section-head">
+        <div class="t25-left">
+          <span class="t25-kicker">设计小巧思 · 藏在球场里的讲究</span>
+          <h2 class="t25-h2" style="margin-top:10px">让懂游戏的人会心一笑的 8 个细节。</h2>
+          <p class="t25-p" style="margin-top:8px">不是换皮与堆数值：每一条巧思都对应真实的球场体验、信息公平或操作手感。</p>
+        </div>
+      </div>
+      <div class="t25-craft-grid">
+        <article v-for="c in crafts" :key="c.id" class="t25-craft">
+          <div class="t25-craft-visual"><img :src="withBase(c.img)" :alt="c.title + ' 图标'" loading="lazy"></div>
+          <div>
+            <div class="t25-craft-meta"><span class="t25-craft-num">{{ c.tag }}</span></div>
+            <h3 class="t25-h3" style="margin:2px 0 5px">{{ c.title }}</h3>
+            <p class="t25-p" style="font-size:13px;line-height:1.68">{{ c.text }}</p>
           </div>
         </article>
       </div>

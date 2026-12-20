@@ -3,13 +3,33 @@ import { withBase } from 'vitepress'
 
 const entries = [
   {
+    date: '2026-12-21',
+    badge: 'Wave 29-E/F · d94a371',
+    tone: 'terra',
+    title: 'T2.5 全套 2D 资产与候选 C 图标入库，独立预览包已导出',
+    points: [
+      '<b>T2.5 视觉统一</b>：14×2 红蓝双队头像、30 枚成就粗线徽章、6 枚荣誉徽章、1600×900 正式封面与正式 App 图标全部入库；T2.5 已锁定为全项目长期艺术基调。',
+      '<b>候选 C · 狐尾破风棒球</b>：Kuro 拍板为正式应用与网站图标；AppIcon.icns、站点 favicon（32/64/180）与导航栏圆角图标同步换装。',
+      '<b>171/171 全绿</b>：0 FAIL / 0 ERROR / 0 WARNING；独立 macOS 预览包 Wave29-T25-VisualUnify-Preview-d94a371 已导出（81M zip，无头冒烟 rc=0）。',
+      '<b>独立共存</b>：Wave 22 晨间包 721ab83 与 Wave 19 封板 089a581 原样冻结；线上 Web 未更新，等待实机验收。'
+    ],
+    shots: [
+      { src: '/images/t25/key_art_1600x900.png', full: '/images/t25/key_art_1600x900.png', title: 'T2.5 正式版 1600×900 主视觉', desc: 'T2.5 已锁定为全项目长期艺术基调。', caption: 'T2.5 正式版 1600×900 无字主视觉' }
+    ],
+    details: [
+      'feat/w29-t25-visual-unify @ d94a371（archive/w29-t25-preview-20261221）；基线 feat/w28a-stage-restore @ 6c0e61d。',
+      '65 张 T2.5 2D 资产与源件逐字节一致；候选 C icon_C_fox_tail.png → assets/icons/app_icon.png / AppIcon.icns。',
+      '171/171 全量回归 PASS；预览包 zip SHA-256 f09b73d9…0fdb；Wave 22/19 预览包与受保护分支零变动。'
+    ]
+  },
+  {
     date: '2026-12-20',
     badge: 'Wave 29-B/D · T2.5 已锁定',
     tone: 'terra',
     title: 'T2.5 已锁定为全项目长期艺术基调：T2 清爽粗线 × T3 角色与冷影',
     points: [
       '<b>T2.5 已锁定为全项目长期艺术基调</b>：保留 T2 粗黑利落外轮廓与纯净高亮受光面，叠上 T3 生动动态、球衣滚边/手套缝线与克制的冷紫网点阴影。',
-      '<b>全套正式版 T2.5 资产</b>：14×2 红蓝双队头像 28/28、30 枚成就徽章、6 枚荣誉徽章与 1600×900 正式封面完成质检；App 图标去人物化 A/B/C/D 四选一待 Kuro 定稿。',
+      '<b>全套正式版 T2.5 资产</b>：14×2 红蓝双队头像 28/28、30 枚成就徽章、6 枚荣誉徽章与 1600×900 正式封面完成质检；App 图标去人物化 A/B/C/D 四选一完成，Kuro 选定候选 C 狐尾破风棒球（次日入库 d94a371）。',
       '<b>真实界面实装预览</b>：选人卡奶油/深绿双底色、CLUB RECORDS 真实进度成就墙、两幅 3D 真机球场同框叠打者卡 / Toast / MVP 卡。',
       '<b>基调锁定</b>：T2.5 已锁定为全项目长期艺术基调；/review/ 已置顶 App 图标 4 选 1 与全套资产质检总览，未改游戏代码。'
     ],
@@ -144,7 +164,7 @@ const shotFull = (s) => withBase(s.full)
       <h1 class="t25-h1">每天做了什么，<em>10 秒看懂。</em></h1>
       <p class="t25-lead">按日期卡片流：先看当天最直观的实机画面 / 前后对比，再读 3–5 条玩家看得见的变化；Commits、测试全表与复审流水账收进「技术明细」。</p>
       <div class="t25-chips" style="margin-top:18px">
-        <span class="t25-chip t25-chip--terra">最新：2026-12-20 · T2.5 已锁定为全项目长期艺术基调</span>
+        <span class="t25-chip t25-chip--terra">最新：2026-12-21 · Wave 29-E/F d94a371 独立预览包已导出</span>
         <span class="t25-chip">真机 Metal 实拍</span>
         <span class="t25-chip">点图可放大</span>
         <a class="t25-chip" :href="withBase('/changelog/legacy')">完整历史流水（旧版归档）↗</a>
@@ -166,7 +186,7 @@ const shotFull = (s) => withBase(s.full)
           :title="s.title"
           :desc="s.desc"
           :alt="s.title"
-          :eager="i === 0 && e.date === '2026-12-20'">
+          :eager="i === 0 && (e.date === '2026-12-21' || e.date === '2026-12-20')">
           <span>{{ s.caption }}</span>
         </TunicShot>
       </div>
