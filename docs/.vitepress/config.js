@@ -5,7 +5,7 @@ const diamondFavicon =
 
 export default defineConfig({
   title: 'Animal Baseball v2',
-  description: 'Godot 4.6.3 真 3D 动物棒球 v2：暖阳手办球场、10 只动物机制、5×5 九宫格博弈、1.0 进度看板与开发档案',
+  description: 'Animal Baseball v2：暖阳手办球场里的 14 动物 3D 棒球。6 座真机球场、经典/现代双模式、1–8 人本地派对与清晰的每日更新。',
   lang: 'zh-CN',
   base: process.env.BLOG_BASE || '/animal-baseball/',
   appearance: false,
@@ -35,24 +35,24 @@ export default defineConfig({
     sidebarMenuLabel: '目录',
     nav: [
       { text: '首页', link: '/' },
-      { text: '项目', link: '/project/', activeMatch: '^/project/' },
-      { text: '进度', link: '/progress/', activeMatch: '^/progress/' },
-      { text: '每日更新', link: '/changelog/', activeMatch: '^/changelog/' },
-      { text: '媒体库', link: '/media/', activeMatch: '^/media/' },
-      { text: '研发车间', link: '/factory/', activeMatch: '^/factory/' },
-      { text: '决策记录', link: '/decisions/', activeMatch: '^/decisions/' },
+      { text: '玩法与醍醐味', link: '/project/', activeMatch: '^/project/' },
       { text: '玩家手册', link: '/guide/player-manual', activeMatch: '^/guide/' },
+      { text: '每日更新', link: '/changelog/', activeMatch: '^/changelog/' },
+      { text: '进度', link: '/progress/', activeMatch: '^/progress/' },
+      { text: '决策记录', link: '/decisions/', activeMatch: '^/decisions/' },
       {
-        text: '开发日志',
-        activeMatch: '^/(devlog|team-diary|v1-archive|timeline|code-reading|godot-notes|godot-basics|glossary)/',
+        text: '更多',
+        activeMatch: '^/(media|factory|team-diary|devlog|v1-archive|timeline|code-reading|godot-notes|godot-basics|glossary)/',
         items: [
-          { text: 'v2 开发日志（最新）', link: '/devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone' },
+          { text: '媒体库（历史图片 / 视频）', link: '/media/' },
+          { text: '审图与素材现场', link: '/review/' },
+          { text: '研发车间看板', link: '/factory/' },
           { text: 'Agent 团队协作日记', link: '/team-diary/' },
+          { text: 'v2 开发日志（最新）', link: '/devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone' },
           { text: 'v1 历史归档（2D 原型）', link: '/v1-archive/' },
-          { text: 'Godot 基础笔记', link: '/godot-basics/scene-and-node' }
+          { text: '在线试玩 ↗', link: 'https://kuro1fury.github.io/animal-baseball-v2-preview/' }
         ]
-      },
-      { text: '在线试玩', link: 'https://kuro1fury.github.io/animal-baseball-v2-preview/' }
+      }
     ],
     sidebar: {
       '/project/': [

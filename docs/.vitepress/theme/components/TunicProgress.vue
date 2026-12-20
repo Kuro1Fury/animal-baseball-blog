@@ -1,0 +1,93 @@
+<script setup>
+import { withBase } from 'vitepress'
+const bars = [
+  { name: '14 动物阵容、9 守位与专属技能', pct: 99, note: '14/14 技能收官，雕塑手办模型 + 弹簧动作 + T2.5 贴纸统一中。' },
+  { name: '核心棒球规则与双模式操作', pct: 99, note: '球缘好球带、离垒/真假牵制、活球登板与经典四阶段全闭环。' },
+  { name: '赛前流程与纸签 UI', pct: 98, note: '设备/场地/选人/棒次四步拉齐，经典/现代逐席混编。' },
+  { name: '6 座真机球场与 4 大模式', pct: 98, note: '真机 Metal 球场卡已入库；本垒打大赛 / 冠军杯 / 绝境挑战 / 打靶全开。' },
+  { name: '视听演出与街机手感', pct: 98, note: 'Metal R2 12 景过检；动态 BGM、42 动物萌声、174 条解说与 30 徽章。' },
+  { name: '本地多人 1–8 人（1v1 / 2v2 / 4v4）', pct: 92, note: '4v4 8 席与逐席混编已实装，实体多手柄现场验收持续收口。' },
+  { name: '发布与打包（Web / macOS / 镜像）', pct: 92, note: 'Wave 22 独立预览包已导出；视觉定稿后统一打正式 1.0 包。' }
+]
+const tracks = [
+  { tag: '当前封板', title: '晨间惊艳典藏版', ver: '721ab83', desc: '171/171 套件 + 主烟测 0 警告；真机 Metal R2 12 景过检；独立预览包已导出。', tone: 'terra' },
+  { tag: '视觉定稿中', title: 'T2.5 融合风格', ver: 'Wave 29-B', desc: 'T2 清爽粗线 × T3 角色与冷紫冷影；确认后批量重绘 14×2 头像与 30 徽章。', tone: 'gold' },
+  { tag: '上一封板', title: 'Wave 19 封板', ver: '089a581', desc: '纸签 UI 拉齐、球缘好球带、现代自动接球与 PVP 双环；预览包原样共存。', tone: 'cobalt' },
+  { tag: '线上稳定基线', title: 'v2-m6 Web 预览', ver: 'c443344', desc: '10 动物九守位、Rules V2、三步赛前与 5×5 九宫格；线上试玩走 HTTPS。', tone: '' }
+]
+const milestones = [
+  ['M1–M3', '训练场 → 三局人机 → 10 动物 + Rules V2，首版 Web/zip 发布'],
+  ['M4–M5', '本地多人三步菜单、5×5 九宫格、视听与三项规则补强'],
+  ['v2-m6', '50 套件 4,845/4,845 全绿，线上 Web 与双站同步'],
+  ['Wave 4–14', '6 球场/3 天气、14 动物、统一键位、经典模式与 28 关教学'],
+  ['Wave 15–19', '金属/纸签 UI、G2 V5、现代自动接球、Wave 19 封板 089a581'],
+  ['Wave 22–27', '晨间惊艳典藏版 721ab83：雕塑模型、6 球场、4 模式、Metal R2'],
+  ['Wave 28–29', '真机球场卡入库、T2.5 融合定稿小样与全站极简改版预览']
+]
+</script>
+
+<template>
+  <div class="t25-page">
+    <header class="t25-page-head">
+      <span class="t25-kicker">Progress · 项目进度</span>
+      <h1 class="t25-h1">1.0 已经走到<em>最后一段。</em></h1>
+      <p class="t25-lead">目标 2026-12-26 交付完整体验版：规则、赛前排阵、经典/现代双模式、本地多人、视听打磨与发布。当前封板 721ab83，正在收口 T2.5 视觉与正式发布包。</p>
+      <div class="t25-chips" style="margin-top:18px">
+        <span class="t25-chip t25-chip--terra">1.0 整体约 99%</span>
+        <span class="t25-chip">封板 721ab83</span>
+        <span class="t25-chip">171/171 套件</span>
+        <span class="t25-chip">14 动物 · 6 球场</span>
+      </div>
+    </header>
+
+    <section class="t25-section">
+      <div class="t25-grid cols-2">
+        <article v-for="t in tracks" :key="t.ver" class="t25-card t25-card-pad">
+          <div class="t25-chips"><span class="t25-tag" :class="t.tone === 'terra' ? 't25-tag--terra' : (t.tone === 'cobalt' ? 't25-tag--cobalt' : (t.tone === 'gold' ? 't25-tag--gold' : ''))">{{ t.tag }}</span><span class="t25-mono">{{ t.ver }}</span></div>
+          <h3 class="t25-h3" style="margin-top:10px;font-size:18px">{{ t.title }}</h3>
+          <p class="t25-p" style="margin-top:6px">{{ t.desc }}</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="t25-section">
+      <div class="t25-section-head">
+        <div class="t25-left">
+          <span class="t25-kicker">1.0 目标拆解</span>
+          <h2 class="t25-h2" style="margin-top:10px">哪些已经落地，哪些还在收口。</h2>
+        </div>
+      </div>
+      <div class="t25-grid cols-2">
+        <div v-for="(b, i) in bars" :key="b.name" class="t25-progress-card">
+          <div class="t25-progress-row"><span>{{ b.name }}</span><b>{{ b.pct }}%</b></div>
+          <div class="t25-bar" :class="{ 't25-bar--terra': i >= 4 }"><i :style="{ width: b.pct + '%' }"></i></div>
+          <p class="t25-small">{{ b.note }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="t25-section">
+      <div class="t25-section-head">
+        <div class="t25-left">
+          <span class="t25-kicker">里程碑</span>
+          <h2 class="t25-h2" style="margin-top:10px">从 2D 原型到 1.0 封板。</h2>
+        </div>
+      </div>
+      <div class="t25-card">
+        <div v-for="m in milestones" :key="m[0]" style="padding:14px 18px;border-top:1px solid var(--t25-line);display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:baseline" class="t25-ms-row">
+          <span class="t25-mono" style="color:var(--t25-terra)">{{ m[0] }}</span>
+          <span style="font-size:13.5px;color:var(--t25-ink-2)">{{ m[1] }}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="t25-section">
+      <div class="t25-card t25-card-pad" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center">
+        <div><b style="font-size:15px">想看最近每天具体做了什么？</b><div class="t25-small">每日更新已改成 Visual Changelog 卡片流，10 秒看懂当天成果与实际画面。</div></div>
+        <a class="t25-btn" :href="withBase('/changelog/')">看每日更新 →</a>
+      </div>
+    </section>
+
+    <TunicFooter />
+  </div>
+</template>
