@@ -1,17 +1,19 @@
 import { defineConfig } from 'vitepress'
 
-const diamondFavicon =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A2F'/%3E%3Crect x='16' y='5.5' width='14.8' height='14.8' rx='2' transform='rotate(45 16 5.5)' fill='none' stroke='%23F8F5EE' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.1' fill='%23D99B26'/%3E%3C/svg%3E"
+const siteBase = (process.env.BLOG_BASE || '/animal-baseball/').replace(/\/?$/, '/')
 
 export default defineConfig({
   title: 'Animal Baseball v2',
   description: 'Animal Baseball v2：暖阳手办球场里的 14 动物 3D 棒球。6 座真机球场、经典/现代双模式、1–8 人本地派对与清晰的每日更新。',
   lang: 'zh-CN',
-  base: process.env.BLOG_BASE || '/animal-baseball/',
+  base: siteBase,
   appearance: false,
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: diamondFavicon }],
-    ['meta', { name: 'theme-color', content: '#1E3A2F' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: `${siteBase}favicon-32.png` }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '64x64', href: `${siteBase}favicon-64.png` }],
+    ['link', { rel: 'shortcut icon', href: `${siteBase}favicon.ico` }],
+    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: `${siteBase}apple-touch-icon.png` }],
+    ['meta', { name: 'theme-color', content: '#246EB8' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
     [
