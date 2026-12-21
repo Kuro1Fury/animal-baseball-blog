@@ -4,6 +4,28 @@ import { withBase } from 'vitepress'
 const entries = [
   {
     date: '2026-12-21',
+    badge: 'Wave 30-A & 30-D · 2a5469d',
+    tone: 'terra',
+    title: 'Wave 30-A & 30-D · 2a5469d：9 项局内手感与 2v2 混编底盘修复 + 大场面冲击/再见击杀/本垒板侧面挥棒慢镜',
+    points: [
+      '<b>守备与局内手感 9 项根治</b>：进圈前指向球小箭头 + 地面队伍色虚线范围圈 + 经典进圈子弹时间（默认开）；修蜘蛛抢切、鼹鼠常态接球、棒次残留 P1、强打 HR 收紧、冰雪场出局 G2 高对比与心跳恢复；',
+      '<b>12.26 2v2 混编底盘护航</b>：新增 <b>706 项</b> 1v1/2v2 经典+现代混编复杂局面自动化压测全过；',
+      '<b>大场面 5 项演出落地</b>：5 档打击冲击分层、大乱斗式再见长打/HR 击杀特效、本垒打完整 4 垒绕垒得分、压线踩垒特写与单机位慢放回放、以及打者挥棒后本垒板对面侧面慢镜运镜；',
+      '<b>工程收口</b>：22 个历史目录归档、私有远端仓全量同步、WebGL2 导出 0 报错排雷，<b>174/174 全绿</b>并导出 Wave30-ClutchAndFeel-Preview-2a5469d。'
+    ],
+    shots: [
+      { src: '/images/review/preview-w22-r2-05-liveball.jpg', full: '/images/review/w22_r2_05_live_ball.png', title: '真机 Metal · 活球与打击瞬间', desc: 'Wave 30-A/D 守备三层提示、打击冲击分层与挥棒慢镜基于真机活球画面迭代。', caption: '真机 Metal 活球 · 打击 / 守备手感' },
+      { src: '/images/review/preview-w22-r2-06-harbor.jpg', full: '/images/review/w22_r2_06_harbor_splash_hit.png', title: '星港湾 · 全垒打高光与再见演出', desc: '大场面 5 项演出：再见长打/HR 击杀特效、本垒打完整绕垒与压线回放。', caption: '星港湾 · 全垒打高光与再见演出' }
+    ],
+    details: [
+      '提交：Wave 30-A @ a92a302、Wave 30-D @ 2a5469d；标签 archive/w30-clutch-preview-20261221。',
+      '174/174 全量回归 PASS（0 FAIL / 0 ERROR）；新增 706 项 1v1/2v2 经典+现代混编复杂局面自动化压测全过。',
+      'W19K 三局 P95 ≤ 1.016ms；20 次慢放回放 0 泄漏；Wave 30-Ops WebGL2 导出 0 报错、22 个历史目录归档、私有远端仓全量同步。',
+      '独立预览包 Wave30-ClutchAndFeel-Preview-2a5469d 已导出；线上 Web 未更新，等待实机验收。'
+    ]
+  },
+  {
+    date: '2026-12-21',
     badge: 'Wave 29-E/F · d94a371',
     tone: 'terra',
     title: 'T2.5 全套 2D 资产与候选 C 图标入库，独立预览包已导出',
@@ -164,7 +186,7 @@ const shotFull = (s) => withBase(s.full)
       <h1 class="t25-h1">每天做了什么，<em>10 秒看懂。</em></h1>
       <p class="t25-lead">按日期卡片流：先看当天最直观的实机画面 / 前后对比，再读 3–5 条玩家看得见的变化；Commits、测试全表与复审流水账收进「技术明细」。</p>
       <div class="t25-chips" style="margin-top:18px">
-        <span class="t25-chip t25-chip--terra">最新：2026-12-21 · Wave 29-E/F d94a371 独立预览包已导出</span>
+        <span class="t25-chip t25-chip--terra">最新：2026-12-21 · Wave 30-D 2a5469d 174/174 独立预览包已导出</span>
         <span class="t25-chip">真机 Metal 实拍</span>
         <span class="t25-chip">点图可放大</span>
         <a class="t25-chip" :href="withBase('/changelog/legacy')">完整历史流水（旧版归档）↗</a>
