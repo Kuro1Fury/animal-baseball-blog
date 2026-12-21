@@ -4,24 +4,24 @@ import { withBase } from 'vitepress'
 const entries = [
   {
     date: '2026-12-21',
-    badge: 'Wave 31 · 06c869e',
+    badge: 'Wave 31 · 7f7f75e · 21/21 齐活',
     tone: 'terra',
-    title: 'Wave 31 · 06c869e：20 只动物满编 + 界面与模式全线焕新（176/176 全绿）',
+    title: 'Wave 31 · 7f7f75e：21/21 全功能完整版（20 动物满编 + 棒球 101 + 177/177 全绿）',
     points: [
-      '<b>6 只新动物正式入队（14 → 20 只满编）</b>：考拉（C 捕手 · 双段 −10% 慢悠悠气场 + 本垒抱树稳接）、章鱼（P 投手 · 八爪藏球幻影出手 + 投手丘拦截）、红熊猫（SS 游击 · 环尾翻转极速双杀）、河马（1B 一垒 · 重炮 + 大口稳接偏传）、变色龙（CF 中外野 · 弹舌瞬捞）、海獭（P 左投 · 仰泳快滑/慢漂双节奏）；全员 T2.5 贴纸 + ≤2,518 面雕塑 3D 模型 + 真实双侧 0 px 好球带遮挡；',
-      '<b>界面与模式全线焕新（Wave 30-B）</b>：主菜单二级纸签收拢、暂停 3 Tab（含经典接球子弹时间开关）、设备页四步顶栏、猫头鹰教练女神异闻录风对话框、绝境 10 关开场白、练习模式自定义局面、街机 20 贴纸网格 + 左摇杆、神投复用真实投球、外野激光肩提前蓄力修复；',
-      '<b>跨模型复审护航</b>：Wave 30-B（Gemini 4 Neon 二轮 PASS，拦出 3 个退回主菜单失焦软锁）、Wave 31-A（Gemini 4 Neon 二轮 PASS，拦出 2v2 偶数局接球技能劫持、变色龙切人卡死与章鱼 0.14s 隐藏期提前泄密），无冲突合流后 <b>176/176 全量回归 PASS（0 FAIL / 0 ERROR / 0 WARNING）</b>，独立 macOS 预览包 Wave31-20Animals-FullUI-Preview-06c869e 已就绪（真机 Metal 画面与实体手柄待 Kuro 实机验收）；',
-      '<b>在途</b>：#17 零基础「棒球 101」正在收二轮复审修复，另有「守备思维实验室（Thinking Baseball 内置版）」已纳入 12.26 后首位新模式规划。'
+      '<b>全部 21/21 实机优化 + 5 项大场面演出正式齐活</b>：最后一块拼图 #17 零基础「棒球 101」7 课实机互动教学（怎么得分 / 好球带保送三振 / 击球与全垒打 / 跑垒强迫进垒 / 接杀封杀双杀 / 投球配球与技能 / Tag-up 与 1 局迷你毕业实战，全程真实引擎 + 猫头鹰教练对话框）经 Codex 三轮独立只读复审 PASS（f1952a7）后正式合流；',
+      '<b>20 只动物满编 + 全部界面与手感焕新</b>：考拉(C)/章鱼(P)/红熊猫(SS)/河马(1B)/变色龙(CF)/海獭(P) 全员 T2.5 贴纸与雕塑 3D 模型（真实双侧 0 px 好球带遮挡）+ Wave 30-A/B/D 全线合体；',
+      '<b>177/177 全量门禁全绿</b>：字库并集重建 1,528 码点 0 missing、W30-B 477 / W31-A 4,066 / W31-B 3,442 三大专项与全量 177/177 唯一 PASS（0 FAIL / 0 ERROR / 0 WARNING），独立预览包 Wave31-All21-Complete-Preview-7f7f75e 已就绪（真机 Metal 画面与实体手柄待 Kuro 实机验收）；',
+      '<b>新规划入库</b>：「守备思维实验室（Thinking Baseball 内置 3D 版 + 官网 ~300 KB 秒开轻量网页版）」已写入计划，排在 12.26 1.0 后首位。'
     ],
     shots: [
       { src: '/images/review/preview-w31-6new-animals.jpg', full: '/images/review/w31_6new_animals_12portraits_contact_sheet.png', title: 'Wave 31 · 6 只新动物 12 张 T2.5 红蓝双队头像质检总览', desc: '3 行 × 2 列：考拉 C / 章鱼 P / 红熊猫 SS / 河马 1B / 变色龙 CF / 海獭 P；每只红队主场 + 蓝队客场双头像，12/12 全通过。', caption: '6 只新动物 T2.5 红蓝双队头像总览（12/12 通过）' },
-      { src: '/images/review/preview-w30-fullscreen-01-main-menu.jpg', full: '/images/review/w30_fullscreen_01_main_menu_2level.png', title: 'Wave 30-B · 主菜单二级纸签收拢（已批准 16:9 界面预览）', desc: '主菜单 5 项二级收拢、不挡右侧 3D 沙盘、解绑 Y 键；同批暂停 3 Tab / 设备顶栏 / 教练对话框 / 街机与绝境 UI 全线实装。', caption: '主菜单二级纸签收拢 · 已批准 16:9 界面预览' }
+      { src: '/images/review/preview-w30-01-persona-coach.jpg', full: '/images/review/w30_01_persona_coach_dialogue_ui.png', title: 'Wave 31 · 统一猫头鹰教练对话框（棒球 101 全程复用）', desc: '已获 Kuro 拍板认可的女神异闻录风底部纸签对话框：底高 ≤24%，好球带 0 遮挡；#17 棒球 101 7 课、教学与绝境开场白全程共用。', caption: '统一猫头鹰教练对话框 · 棒球 101 全程复用' }
     ],
     details: [
-      '版本锚点：feat/w31-20animals-preview @ 06c869e0b84b0019541884c082fe4fd85f417938；归档标签 archive/w31-20animals-preview-20261221；私有远端 Kuro1Fury/animal-baseball-v2 四项 SHA 一致；公开 Web 站未动。',
-      '合流：以 41ba18f 为共同基线，W30-B 7ae6ab8 / W31-A f058f69 无冲突 --no-ff 合并；Wave 19/22/29/30 四个旧预览目录 70 个文件 SHA-256 全一致。',
-      '门禁：176/176 全量回归 PASS（0 FAIL / 0 ERROR / 0 WARNING）；W30-B 477 passed、W31-A 4,066 passed；1,499 必需码点 0 missing；macOS 导出 0 ERROR / 0 WARNING，App 213MB，zip 89,851,615 B（SHA-256 462b4e4f…64f9）。',
-      '跨模型复审：Wave 30-B / Wave 31-A 均 Gemini 4 Neon 二轮 PASS；独立预览包 Wave31-20Animals-FullUI-Preview-06c869e 已就绪（ad-hoc 签名未公证，真机 Metal / 实体手柄待实机验收）；#17 棒球 101 未合入、在途二轮修复。'
+      '版本锚点：feat/w31-all21-release-rc1 @ 7f7f75eab354ca29d5fb5ee34c9a6f1270450fc4；归档标签 archive/w31-all21-preview-20261221；已同步私有远端 Kuro1Fury/animal-baseball-v2；公开 Web 站未动。',
+      '棒球 101：#17 经 Codex 三轮独立只读复审 PASS（提交 f1952a7）；7 课全程真实引擎 + 猫头鹰教练对话框；覆盖原 20/21 大合集全部内容（Wave 30-A/B/D + Wave 31-A 6 只新动物）。',
+      '门禁：字库并集重建 1,528 码点 0 missing；W30-B 477 passed / W31-A 4,066 passed / W31-B 3,442 passed；全量 177/177 唯一 PASS（0 FAIL / 0 ERROR / 0 WARNING）。',
+      '独立预览包 Wave31-All21-Complete-Preview-7f7f75e 已就绪（ad-hoc 签名，真机 Metal / 实体手柄待实机验收）；守备思维实验室已排入 12.26 1.0 后首位。'
     ]
   },
   {
@@ -208,7 +208,7 @@ const shotFull = (s) => withBase(s.full)
       <h1 class="t25-h1">每天做了什么，<em>10 秒看懂。</em></h1>
       <p class="t25-lead">按日期卡片流：先看当天最直观的实机画面 / 前后对比，再读 3–5 条玩家看得见的变化；Commits、测试全表与复审流水账收进「技术明细」。</p>
       <div class="t25-chips" style="margin-top:18px">
-        <span class="t25-chip t25-chip--terra">最新：2026-12-21 · Wave 31 06c869e 20 动物满编 + 176/176 全绿</span>
+        <span class="t25-chip t25-chip--terra">最新：2026-12-21 · Wave 31 7f7f75e 21/21 齐活 + 177/177 全绿</span>
         <span class="t25-chip">真机 Metal 实拍</span>
         <span class="t25-chip">点图可放大</span>
         <a class="t25-chip" :href="withBase('/changelog/legacy')">完整历史流水（旧版归档）↗</a>
