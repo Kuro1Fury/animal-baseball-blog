@@ -129,8 +129,8 @@
 
   <section class="head">
     <h1>临时验收专门页</h1>
-    <p><b>置顶板块为 Wave 30 · 新队员 T2.5 设计审图稿：考拉（C 捕手）与章鱼（3B 三垒手）</b>（未改代码 · 晴天全天候高泛用 · T2.5 正式画风，待 Kuro 拍板）。<b>下方既有板块完整保留</b>：Wave 30 界面重构先审图、Wave 29-D App 图标去人物化 4 选 1 与 T2.5 全套资产质检总览、官网高级简约改版预览、Wave 29-B T2.5 融合定稿确认板、Wave 29-A《Tunic》粗线风 3 方案、Wave 28-A 真机 6 球场卡、Wave 28-C 四选一、Wave 22–27 晨间惊艳典藏版与 2.0 新动物等；旧 Wave 28-B 与更早素材在页尾归档。手机可直接点图全屏放大、再点「新标签打开原图」看原图。</p>
-    <div class="meta">本轮更新：2026-12-21 10:10（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
+    <p><b>置顶板块为 Wave 30 · 新队员 T2.5 设计审图稿：考拉（C 捕手）与章鱼（3B 三垒手）</b>（未改代码 · 晴天全天候高泛用 · T2.5 正式画风，待 Kuro 拍板）。<b>紧接其下为 Wave 30 · 界面重构先审图（已升级为 6 张真正 1600×900 / 16:9 全幅实装预览）</b>：保留已获 Kuro 拍板认可的猫头鹰教练对话框，并新增主菜单二级收拢、暂停 3 Tab、设备连接页、街机挑战、绝境挑战共 5 张一屏一图全幅图。<b>下方既有板块完整保留</b>：Wave 29-D App 图标去人物化 4 选 1 与 T2.5 全套资产质检总览、官网高级简约改版预览、Wave 29-B T2.5 融合定稿确认板、Wave 29-A《Tunic》粗线风 3 方案、Wave 28-A 真机 6 球场卡、Wave 28-C 四选一、Wave 22–27 晨间惊艳典藏版与 2.0 新动物等；旧 Wave 28-B 与更早素材在页尾归档。手机可直接点图全屏放大、再点「新标签打开原图」看原图。</p>
+    <div class="meta">本轮更新：2026-12-21 11:27（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
   </section>
 
 
@@ -171,56 +171,82 @@
     </div>
   </section>
 
-  <!-- 置顶板块：Wave 30 UI 审图 -->
+  <!-- 置顶板块：Wave 30 UI 审图（已升级为 6 张 1600×900 全幅实装预览） -->
   <section class="round" id="round-w30-ui-preview">
     <div class="round-head">
       <h2>Wave 30 · 界面重构先审图（#12 女神异闻录风统一教练对话框 / #1 菜单合并与暂停分 Tab / #2 设备页顶栏精修 / #16 街机与绝境 UI）</h2>
       <span class="badge">未改代码 · 待 Kuro 审图拍板再编码</span>
     </div>
     <div class="meta-line">
-      <span>来源：w30-ui-preview-v1（按 Kuro 12-21 01:20 实机反馈制作的静态提案，3 张 1600×900 PNG）</span>
-      <span>零游戏仓改动 / 零 Godot · 仅 1 次 ImageGen 生成猫头鹰教练立绘</span>
-      <span>更新：2026-12-21 09:47</span>
+      <span>来源：w30-ui-preview-v1（已获批 01 教练对话框）+ w30-ui-fullscreen-v2（5 张一屏一图 1600×900 全幅实装预览）</span>
+      <span>共 6 张真正 16:9 全幅图 · 零竖条拼图 · 零游戏仓改动 / 零 Godot</span>
+      <span>更新：2026-12-21 11:27</span>
     </div>
     <ul class="checks">
-      <li><b>统一基调</b>：100% 沿用已锁定的 T2.5 粗线艺术基调与编辑风实体纸签；头像 / 图标取自同版 T2.5 资产，实机底图取自 morning-wow-metal-r2 与 w28a-real-metal 模式横幅；本次为纯静态审图，<b>未实现游戏功能、未启动 Godot、未改游戏仓库</b>。</li>
-      <li><b>#12 / #11 / #17 统一教练对话框</b>：教学、棒球 101 与绝境开场白共用同一套女神异闻录风底部纸签 Ui（猫头鹰教练立绘 + 头像名牌 + 正文 + 继续提示）；底栏高度 ≤24%（y=684–899，216 行），y=154–683 完整球场与好球带逐像素一致、0 遮挡；请先确认猫头鹰教练造型、正文字号与遮挡范围，再进入开发。右上角为绝境开场白替换示意，实机同一时间只显示一套；A / Space 为两种输入示意，落地按当前设备显示其一。</li>
-      <li><b>#1 / #2 菜单与设备页</b>：主菜单 5 项二级收拢（战绩馆从俱乐部记录进入，解绑 Y 键误触），左栏展开挑战分组并另列教学分组示例；暂停菜单分 3 个 Tab（中栏演示手感与镜头页、进圈慢动作默认开启）；右栏保留红方主队 / 滑轨 / 蓝方客队三栏席位布局，仅精修顶部步骤与状态徽章，设备连接页保留原布局只精修顶栏。</li>
-      <li><b>#14 / #16 街机挑战与绝境挑战</b>：街机挑战选人左侧 14 人头像格按左摇杆 + 十字键浏览（不再只能用十字键），使用 T2.5 粗线动物贴纸替代纯文字；神投复用真实投球 UI 与操作，不再另起一套；外野激光肩模式入口与绝境挑战 10 关选关重做（名称、局数、目标参照 W29 工作树 <code>scripts/game/clutch_scenarios_catalog.gd</code>；第 9 关鳄鱼打击，九局下两出局满垒，主队 4 比 7 落后、至少拿 3 分才可追平；星级/最佳纪录/席位/设置值均为演示数据）。</li>
-      <li><b>实装口径注记</b>：预览板中出现的 <code>LB / RB</code>、<code>A / Space</code>、<code>白鼬 / 蜥蜴</code> 字样为排版示意，实装时会严格按规范统一为单设备按键图标、Switch Pro <code>L / R</code> 与正式名 <code>雪鼬 / 走蜥</code>；三张均已目视复核，RGB，0 缺字 0 重叠 0 越界。</li>
+      <li><b>本轮升级</b>：应 Kuro 审图反馈「一屏一图 1600×900 全屏实装，不要竖条拼图」，已移除旧 `02_menu_tabs_and_device_polish.png` 与 `03_arcade_and_clutch_ui_redesign.png` 两张竖条拼图，替换为 <b>5 张独立 1600×900（16:9）全幅实装预览</b>；原已获 Kuro 拍板认可的 <code>01_persona_coach_dialogue_ui.png</code> 保留并置顶标注。</li>
+      <li><b>统一基调与边界</b>：100% 沿用已锁定的 T2.5 粗线艺术基调与编辑风实体纸签；全部 14 只动物使用正式 T2.5 贴纸与正式名（走蜥 / 雪鼬），图标来自同版 badges / emblems，真实 3D 底图取自 morning-wow-metal-r2 与 w28a-real-metal 模式横幅；全套按键统一 Switch Pro 单设备实体键位（A/B/X 圆钮、L/R 肩键、左摇杆），无 LB/RB、A/Space 旧字样；<b>纯静态审图，未实现游戏功能、未启动 Godot、未改游戏仓库</b>。</li>
+      <li><b>#12/#11/#17 教练对话框（已获批）</b>：教学、棒球 101 与绝境开场白共用同一套女神异闻录风底部纸签 UI；底高 ≤24%（y=684–899，216 行），完整球场与好球带 0 遮挡、逐像素一致。</li>
+      <li><b>#1/#2 菜单、暂停与设备</b>：主菜单收拢为 5 项二级菜单，战队馆/成就/图鉴收进「俱乐部记录」并解绑 Y 键，不挡右侧 3D 沙盘；暂停菜单 3 Tab + 守备进圈子弹时间开关（仅经典默认开）；设备连接页保留原横屏三栏布局，重做顶栏步骤条与席位状态。</li>
+      <li><b>#14/#16 街机与绝境</b>：街机挑战=真机双模式卡（神投九宫格 / 外野激光肩）+ 左摇杆 7×2 的 14 动物 T2.5 贴纸网格；绝境挑战=左 10 关同屏目录（18/30 星，无滚动）+ 右第 09 关局面菱形 / 指定选手鳄鱼 / 三星目标大卡；星级、最佳纪录、席位与设置值为演示数据。</li>
     </ul>
-    <div class="media" style="grid-template-columns:1fr; margin-bottom:12px">
+    <div class="media" style="grid-template-columns:1fr">
       <figure class="shot-card">
         <button class="shot natural" type="button"
           data-full="../images/review/w30_01_persona_coach_dialogue_ui.png"
-          data-title="Wave 30 · #12/#11/#17 统一女神异闻录风猫头鹰教练对话框 + 绝境开场白复用"
-          data-desc="教学与棒球 101 共用的底部实体纸签对话框：猫头鹰教练立绘 + 头像名牌 + 对话正文 + 继续提示；底栏高度严格 ≤24%（y=684–899，共 216 行），y=154–683 完整球场与好球带 0 遮挡、逐像素一致；右上角演示绝境开场白的替换效果（实机同一时间只显示一套，A / Space 为两种输入示意，落地按当前设备显示其一）。">
-          <img src="../images/review/preview-w30-01-persona-coach.jpg" width="1600" height="900" alt="Wave 30 · #12/#11/#17 统一女神异闻录风猫头鹰教练对话框 + 绝境开场白复用" loading="eager" decoding="async">
+          data-title="Wave 30 · 已获 Kuro 拍板认可 · 统一猫头鹰教练对话框（#12/#11/#17）"
+          data-desc="已获 Kuro 拍板认可的统一女神异闻录风猫头鹰教练对话框：教学与棒球 101 共用的底部实体纸签（猫头鹰教练立绘 + 头像名牌 + 正文 + 继续提示）；底栏高度 ≤24%（y=684–899，216 行），y=154–683 完整球场与好球带 0 遮挡、逐像素一致；右上角为绝境开场白替换示意（实机同一时间只显示一套，按当前设备显示输入提示）。">
+          <img src="../images/review/preview-w30-01-persona-coach.jpg" width="1600" height="900" alt="Wave 30 · 已获 Kuro 拍板认可 · 统一猫头鹰教练对话框（#12/#11/#17）" loading="eager" decoding="async">
         </button>
-        <figcaption><b>01 · 猫头鹰教练对话框（1600×900）</b>：女神异闻录风统一教学 / 棒球 101 / 绝境开场白 UI；底高 ≤24%，好球带 0 遮挡；先确认造型、正文字号与遮挡范围。</figcaption>
-      </figure>
-    </div>
-    <div class="media">
-      <figure class="shot-card">
-        <button class="shot natural" type="button"
-          data-full="../images/review/w30_02_menu_tabs_and_device_polish.png"
-          data-title="Wave 30 · #1 主菜单二级收拢 + 暂停 3 Tab + #2 设备连接页顶栏精修"
-          data-desc="主菜单 5 项二级收拢（战绩馆从俱乐部记录进入、取消 Y 快捷键 / 解绑 Y 键误触；左栏展开挑战分组，下方另列教学分组示例）；中栏演示手感与镜头页、进圈慢动作默认开启；暂停菜单分为 3 个 Tab；右栏保留红方主队 / 滑轨 / 蓝方客队三栏席位布局，仅精修顶部步骤与状态徽章（设备页保留原布局）。">
-          <img src="../images/review/preview-w30-02-menu-device.jpg" width="1600" height="900" alt="Wave 30 · #1 主菜单二级收拢 + 暂停 3 Tab + #2 设备连接页顶栏精修" loading="lazy" decoding="async">
-        </button>
-        <figcaption><b>02 · 主菜单 / 暂停 / 设备页（1600×900）</b>：主菜单 5 项二级收拢 + 解绑 Y 误触；暂停 3 Tab；设备页保留原布局精修顶栏。</figcaption>
+        <figcaption><b>00 · 猫头鹰教练对话框（1600×900 · 已获 Kuro 拍板认可）</b>：统一教学 / 棒球 101 / 绝境开场白 UI；底高 ≤24%，好球带 0 遮挡。</figcaption>
       </figure>
       <figure class="shot-card">
         <button class="shot natural" type="button"
-          data-full="../images/review/w30_03_arcade_and_clutch_ui_redesign.png"
-          data-title="Wave 30 · #14/#16 街机挑战 T2.5 贴纸选人 + 绝境挑战 10 关目标预览"
-          data-desc="街机挑战选人页：左侧 14 人头像格按左摇杆 + 十字键浏览、使用 T2.5 粗线动物贴纸替代纯文字，神投复用真实投球 UI 与操作；右侧绝境挑战 10 关名称/局数/目标预览（参照 W29 工作树 scripts/game/clutch_scenarios_catalog.gd；第 9 关鳄鱼打击，九局下两出局满垒，主队 4 比 7 落后至少拿 3 分追平；星级/最佳纪录/席位/设置值均为演示数据）。预览板中的 LB/RB、A/Space、白鼬/蜥蜴实装时统一为单设备按键图标、Switch Pro L/R 与正式名雪鼬/走蜥。">
-          <img src="../images/review/preview-w30-03-arcade-clutch.jpg" width="1600" height="900" alt="Wave 30 · #14/#16 街机挑战 T2.5 贴纸选人 + 绝境挑战 10 关目标预览" loading="lazy" decoding="async">
+          data-full="../images/review/w30_fullscreen_01_main_menu_2level.png"
+          data-title="Wave 30 · 16:9 主菜单 5 项二级收拢（不挡 3D 沙盘 · 解绑 Y 键）"
+          data-desc="一屏一图 1600×900 全幅实装预览：右侧真实 3D 微缩棒球沙盘原样保留无遮挡；左侧暖奶油纸页覆盖旧长列表，一级主菜单严格收拢为 5 项（开始对战 / 挑战与街机 / 教学与练习 / 俱乐部记录 / 设置与退出），战绩馆、成就墙、图鉴统一收纳进「俱乐部记录」，彻底解除 Y 键误触；二级面板列冠军杯 / 本垒打大赛 / 绝境挑战 / 街机靶场，每项配 T2.5 粗线图标；底栏仅 Switch Pro 单设备 A 确认 · B 返回。">
+          <img src="../images/review/preview-w30-fullscreen-01-main-menu.jpg" width="1600" height="900" alt="Wave 30 · 16:9 主菜单 5 项二级收拢（不挡 3D 沙盘 · 解绑 Y 键）" loading="lazy" decoding="async">
         </button>
-        <figcaption><b>03 · 街机挑战与绝境 10 关（1600×900）</b>：14 动物 T2.5 贴纸选人 + 左摇杆浏览；绝境挑战 10 关目标预览；神投复用真实投球 UI。</figcaption>
+        <figcaption><b>01 · 主菜单 5 项二级收拢（1600×900 · 16:9 全幅）</b>：左纸页右 3D 沙盘互不遮挡；解绑 Y 键；底栏单设备按键指引。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w30_fullscreen_02_pause_3tabs.png"
+          data-title="Wave 30 · 16:9 暂停菜单 3 Tab 分页 + 守备进圈子弹时间开关"
+          data-desc="一屏一图 1600×900 全幅实装预览：真实 3D 球场底图 + 深森林绿压暗遮罩；居中 960×660 宽屏弹窗；顶部 3 个 Tab（比赛 / 手感与镜头 / 声音与辅助），双栏各 5 行舒朗排版；「守备进圈子弹时间」高亮开关（仅经典默认开 · 进圈瞬间放慢时间）；操作模式分段开关、镜头/速度/辅助开关；底部继续比赛、摄影模式、回放上一球、返回主菜单。">
+          <img src="../images/review/preview-w30-fullscreen-02-pause.jpg" width="1600" height="900" alt="Wave 30 · 16:9 暂停菜单 3 Tab 分页 + 守备进圈子弹时间开关" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>02 · 暂停菜单 3 Tab（1600×900 · 16:9 全幅）</b>：双栏各 5 行告别超长列表；守备进圈子弹时间开关默认开启。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w30_fullscreen_03_device_connect.png"
+          data-title="Wave 30 · 16:9 设备连接页（保留横屏三栏布局 · 精修顶栏步骤条与席位状态）"
+          data-desc="一屏一图 1600×900 全幅实装预览：严格保留原横屏三栏席位布局（红方主队 / 未分配滑轨 / 蓝方客队）；顶部重做 01 设备 → 02 场地 → 03 选人 → 04 棒次 实体纸签步骤条与红队 1/4、蓝队 1/4、电脑补位状态胶囊；席位卡展示手柄/键盘设备、经典/现代操作与 T2.5 贴纸；底部单设备提示左摇杆选队 · A 准备 · X 切经典/现代 · B 返回主菜单。">
+          <img src="../images/review/preview-w30-fullscreen-03-device.jpg" width="1600" height="900" alt="Wave 30 · 16:9 设备连接页（保留横屏三栏布局 · 精修顶栏步骤条与席位状态）" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>03 · 设备连接页（1600×900 · 16:9 全幅）</b>：原三栏布局不动，精修顶栏步骤条与席位状态徽章。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w30_fullscreen_04_arcade_challenge.png"
+          data-title="Wave 30 · 16:9 街机挑战重做（真机双模式卡 + 左摇杆 14 动物 T2.5 贴纸网格）"
+          data-desc="一屏一图 1600×900 全幅实装预览：上半区 2 张真机宽幅模式卡——神投九宫格（100% 复用正式比赛投球 UI 与操作 + T2.5 图标）与外野激光肩（真机活球裁切 + 精准狙击积分）；下半区 7×2 全宽 14 只现役动物 T2.5 粗线贴纸网格（正式中文名含走蜥、雪鼬），当前焦点猫头鹰 P1 作战；底栏左摇杆选人 · L/R 切换项目 · A 开始挑战 · B 返回。">
+          <img src="../images/review/preview-w30-fullscreen-04-arcade.jpg" width="1600" height="900" alt="Wave 30 · 16:9 街机挑战重做（真机双模式卡 + 左摇杆 14 动物 T2.5 贴纸网格）" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>04 · 街机挑战（1600×900 · 16:9 全幅）</b>：真机双模式卡 + 7×2 T2.5 贴纸网格；左摇杆选人，神投复用真实投球 UI。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w30_fullscreen_05_clutch_scenarios.png"
+          data-title="Wave 30 · 16:9 绝境挑战重做（左 10 关同屏目录 + 右局面菱形/指定选手/三星目标大卡）"
+          data-desc="一屏一图 1600×900 全幅实装预览：左侧 10 关目录一屏看完无滚动条（含 01 一棒翻盘…09 超级满贯炮…10 突破平局终极加赛，星级合计 18/30）；右侧当前选中第 09 关大卡——真机预览、九局下 2 出局、主队 4 - 7 客队、3 坏 2 好、满垒发光菱形、T2.5 鳄鱼指定出场选手卡、三星过关目标与陶红进入第 09 关大按钮；底栏左摇杆选关 · A 进入挑战 · B 返回主菜单。">
+          <img src="../images/review/preview-w30-fullscreen-05-clutch.jpg" width="1600" height="900" alt="Wave 30 · 16:9 绝境挑战重做（左 10 关同屏目录 + 右局面菱形/指定选手/三星目标大卡）" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>05 · 绝境挑战 10 关（1600×900 · 16:9 全幅）</b>：左 10 关同屏目录 + 右第 09 关局面菱形/鳄鱼指定选手/三星目标大卡。</figcaption>
       </figure>
     </div>
   </section>
+
 
   <!-- 置顶板块 1：Wave 29-D App 图标 4 选 1 与 T2.5 全套正式资产质检总览 -->
   <section class="round" id="round-w29d-t25-pack-and-icon">
