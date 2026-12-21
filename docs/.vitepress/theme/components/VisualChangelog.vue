@@ -3,6 +3,29 @@ import { withBase } from 'vitepress'
 
 const entries = [
   {
+    date: '2026-12-22',
+    badge: 'Wave 34 RC2 · d57cbee',
+    tone: 'terra',
+    title: 'Wave 34 RC2 · d57cbee：41/41 实机反馈清零 + 21 动物满编（185/185 全绿）',
+    points: [
+      '<b>21 只动物满编 + 8 球种深化</b>：章鱼重塑为真八爪动态 3D 并装齐 8 球种（含指叉/伸卡/切球/蝴蝶，R/Q 翻页），新队员长颈鹿（OF/1B · 天生长颈 + 云端长捞）正式入队，全游戏「慢球」统一更名「变速球」；',
+      '<b>投打守与球场策略拉满</b>：球种多槽独立 CD、动态隧道收缩进垒圈、左摇杆预瞄蓄势与上下偏移仰角、经典引棒聚拢判定、75–150% 守备范围联动子弹时间、双可用键倒手差异与 3D 高度箭头、经典暴传左右投镜像、星港湾海风、6 座 MLB 差异本垒打墙与分差提前扣倒；',
+      '<b>15 项体验清零 + 选人/记分板/杯赛焕新</b>：雨天性能 CPU 降 73.4%、教学翻页冻结与全图形键帽、42 关全动物试炼、选人守位标与默认 P2/P3 栏、排棒次选多投手与先攻/骰子切换、玩家 MVP 颁奖页、冠军杯 5 槽自定义队伍与手柄虚拟键盘、暂停认输及 4 组合多席位 PVP 高压压测；',
+      '<b>两大模式整体重做</b>：外野激光肩（开阔肩后视野 + 真实手套扫掠触杀三拍）与棒球 101（10 集 × 4 步单点慢节奏微课）；',
+      '<b>跨模型全过审与 RC2 就绪</b>：全部 6 路合流分支与总合流均过跨模型独立复审 PASS，字库 1,546 码点 0 missing，<b>185/185</b> 全绿，独立 macOS 预览包 Wave34-All41-RC2-Preview-d57cbee 已就绪（真机 Metal 与实体手柄待 Kuro 实机验收）。'
+    ],
+    shots: [
+      { src: '/images/review/preview-w32c-01-giraffe.jpg', full: '/images/review/w32c_01_giraffe_t25_design_board.png', title: 'Wave 34 RC2 · 新队员长颈鹿 OF/1B T2.5 档案（已入队）', desc: '长颈鹿（外野 OF / 一垒 1B）T2.5 正式入队：天生长颈常驻 + 云端长捞主动技；21 只动物满编。', caption: '长颈鹿 OF/1B · T2.5 档案（已正式入队）' },
+      { src: '/images/review/preview-w32c-02-mvp.jpg', full: '/images/review/w32c_02_scoreboard_player_mvp_page.png', title: 'Wave 34 RC2 · 记分板玩家维度结算与 MVP 颁奖页', desc: '玩家维度统计 + 预设头衔颁奖 + MVP 金框皇冠；2v2 主卡+三同级卡 / 1v1 左右双大卡已实装。', caption: '玩家 MVP 颁奖页 · 已实装' }
+    ],
+    details: [
+      '版本锚点：feat/w34-all41-rc2 @ d57cbee63ebc5f21dc3d831d8694db573935717e；归档标签 archive/w34-all41-rc2-20261222；8 条过审分支 + 标签已原子同步私有远端 Kuro1Fury/animal-baseball-v2；7f7f75e 80%+ 封存版保留、公开 Web 站未动。',
+      '8 分支来源（均过跨模型复审 PASS）：w32a bff4d3f / w32b 19602fa / w33a1 7ea1ddc / w33a2 b91ff0b / w34a 54ae66f / w34b e2ab804 / w34c 021d85c / 总合流 d57cbee；六源按序 --no-ff 串行合流。',
+      '门禁：字库 1,546 必需码点 0 missing；两次 --import 0 ERROR / 0 WARNING；185/185 唯一 PASS（0 FAIL / 0 ERROR / 0 WARNING）；专项含棒球 101 11,221 + 1/2 FPS、激光肩 45,552、长颈鹿 44,977 等。',
+      '预览包 Wave34-All41-RC2-Preview-d57cbee：zip 90,914,879 B，SHA-256 57ccafb45c0f21fb898b9ac7262a3bb52291b4146c386f2c3530d4b88023c21f；App universal x86_64+arm64、ad-hoc 签名未公证；真机 Metal / 实体手柄待实机验收。'
+    ]
+  },
+  {
     date: '2026-12-21',
     badge: 'Wave 31 · 7f7f75e · 21/21 齐活',
     tone: 'terra',
@@ -208,7 +231,7 @@ const shotFull = (s) => withBase(s.full)
       <h1 class="t25-h1">每天做了什么，<em>10 秒看懂。</em></h1>
       <p class="t25-lead">按日期卡片流：先看当天最直观的实机画面 / 前后对比，再读 3–5 条玩家看得见的变化；Commits、测试全表与复审流水账收进「技术明细」。</p>
       <div class="t25-chips" style="margin-top:18px">
-        <span class="t25-chip t25-chip--terra">最新：2026-12-21 · Wave 31 7f7f75e 21/21 齐活 + 177/177 全绿</span>
+        <span class="t25-chip t25-chip--terra">最新：2026-12-22 · Wave 34 RC2 d57cbee 41/41 清零 + 185/185 全绿</span>
         <span class="t25-chip">真机 Metal 实拍</span>
         <span class="t25-chip">点图可放大</span>
         <a class="t25-chip" :href="withBase('/changelog/legacy')">完整历史流水（旧版归档）↗</a>

@@ -48,7 +48,7 @@ const quickLinks = [
           <span class="t25-chip">14 只动物 · 9 守位</span>
           <span class="t25-chip">6 座球场 · 3 种天气</span>
           <span class="t25-chip t25-chip--terra">T2.5 已锁定为全项目长期艺术基调</span>
-          <span class="t25-chip">177/177 全绿 · 21/21 齐活</span>
+          <span class="t25-chip">185/185 全绿 · 41/41 清零</span>
         </div>
       </div>
       <div class="t25-hero-art">
@@ -188,11 +188,11 @@ const quickLinks = [
         <article class="t25-card t25-card-pad" style="padding:24px 26px">
           <span class="t25-kicker">当前项目进度</span>
           <h2 class="t25-h2" style="font-size:26px;margin-top:10px">1.0 进入最后验收与发布收口。</h2>
-          <p class="t25-p" style="margin-top:8px">最新 <b>Wave 31 完整版（7f7f75e）</b>已出：<b>21/21</b> 实机优化 + 5 项大场面演出齐活（含 #17 棒球 101 7 课实机教学），20 只动物满编 + 全 UI 焕新，<b>177/177</b> 全绿，独立预览包已就绪；Wave 30-D <b>2a5469d</b>、Wave 29 <b>d94a371</b>、晨间 <b>721ab83</b> 与 Wave 19 <b>089a581</b> 原样共存。</p>
+          <p class="t25-p" style="margin-top:8px">最新 <b>Wave 34 RC2（d57cbee）</b>已出：<b>41/41</b> 实机反馈清零 + <b>21 只动物满编</b>（真八爪章鱼 8 球种 + 长颈鹿），<b>185/185</b> 全绿，RC2 独立预览包已就绪；7f7f75e 80%+ 封存版、Wave 30-D <b>2a5469d</b>、Wave 29 <b>d94a371</b> 与晨间 <b>721ab83</b> 原样保留。</p>
           <div class="t25-progress-card" style="margin-top:16px;background:#FBF8F0">
             <div class="t25-progress-row"><span>1.0 整体完成度</span><b>约 99%</b></div>
             <div class="t25-bar"><i style="width:99%"></i></div>
-            <div class="t25-progress-row" style="margin-bottom:0"><span class="t25-small">最新 7f7f75e · 177/177 · 20 动物 · 21/21 齐活</span><a class="t25-more" :href="withBase('/progress/')">完整进度</a></div>
+            <div class="t25-progress-row" style="margin-bottom:0"><span class="t25-small">最新 d57cbee · 185/185 · 21 动物 · 41/41 清零 · RC2 就绪</span><a class="t25-more" :href="withBase('/progress/')">完整进度</a></div>
           </div>
         </article>
         <article class="t25-card t25-card-pad" style="padding:24px 26px">
