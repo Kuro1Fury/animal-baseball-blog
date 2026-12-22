@@ -25,6 +25,7 @@ const stadiums = [
   { id: 'cloudtop', name: '云海天际', tag: '彩虹云海', feature: '漂浮热气球与彩虹弧，专属灯塔光照。' }
 ]
 const quickLinks = [
+  { title: '守备思维实验室 · 648+24 题在线秒玩', desc: 'Thinking Baseball 网页版：经典 24 题 + 648 局面自由全矩阵（5,832 解），打开即玩', href: '/defense-iq/', tag: 'DEFENSE IQ' },
   { title: '玩家手册', desc: '14 动物贴纸图鉴、6 球场真机卡、键位速查', href: '/guide/player-manual', tag: 'MANUAL' },
   { title: '每日更新', desc: 'Visual Changelog：每天做了什么、效果长什么样', href: '/changelog/', tag: 'CHANGELOG' },
   { title: '关键决策', desc: '每个方向拍板的理由与落地视觉，时间轴速览', href: '/decisions/', tag: 'DECISIONS' }
@@ -40,6 +41,7 @@ const quickLinks = [
         <p class="t25-lead">14 只动物、6 座微缩球场、经典 / 现代双模式。一个人能打 AI，也能和朋友同屏开派对。</p>
         <div class="t25-hero-actions">
           <a class="t25-btn" :href="playUrl" target="_blank" rel="noopener">在线试玩 ↗</a>
+          <a class="t25-btn t25-btn--ghost" :href="withBase('/defense-iq/')">守备思维实验室 · 648+24 题在线秒玩</a>
           <a class="t25-btn t25-btn--ghost" :href="withBase('/guide/player-manual')">玩家手册</a>
           <a class="t25-btn t25-btn--ghost" :href="withBase('/changelog/')">看每日更新</a>
         </div>

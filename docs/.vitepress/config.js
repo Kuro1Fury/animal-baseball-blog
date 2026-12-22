@@ -39,6 +39,7 @@ export default defineConfig({
       { text: '首页', link: '/' },
       { text: '玩法与醍醐味', link: '/project/', activeMatch: '^/project/' },
       { text: '玩家手册', link: '/guide/player-manual', activeMatch: '^/guide/' },
+      { text: '守备实验室', link: '/defense-iq/' },
       { text: '每日更新', link: '/changelog/', activeMatch: '^/changelog/' },
       { text: '进度', link: '/progress/', activeMatch: '^/progress/' },
       { text: '决策记录', link: '/decisions/', activeMatch: '^/decisions/' },

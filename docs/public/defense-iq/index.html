@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#10392f" />
+    <meta
+      name="description"
+      content="用动物棒球练守备思维。挑战经典 24 题或自由组合 648 个棒球局面，切换九个守位，练补位、双杀、中继与护球。"
+    />
+    <title>守备思维实验室 · 动物棒球</title>
+    <link rel="icon" href="img/caught.webp" />
+    <link rel="preload" href="rules.json" as="fetch" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preload" as="image" href="img/penguin.webp" />
+    <link rel="preload" as="image" href="img/spider.webp" />
+    <link rel="preload" as="image" href="img/croc.webp" />
+    <link rel="preload" as="image" href="img/monkey.webp" />
+    <link rel="preload" as="image" href="img/bear.webp" />
+    <link rel="preload" as="image" href="img/lizard.webp" />
+    <link rel="preload" as="image" href="img/mole.webp" />
+    <link rel="preload" as="image" href="img/eagle.webp" />
+    <link rel="preload" as="image" href="img/stoat.webp" />
+    <script src="app.js" type="module"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1><img src="img/caught.webp" alt="" />守备思维实验室</h1>
+        <nav><button id="classic">每日 ／ 经典 24 题</button><button id="matrix">自由全矩阵</button></nav>
+        <a href="../">动物棒球　/　在线练习</a>
+      </header>
+      <div class="layout">
+        <section class="left">
+          <div id="field">
+            <canvas
+              aria-label="棒球场。点头像换守位，自由模式点扇区换球路。开球后点跑位，再按提示选垒。"
+            ></canvas>
+            <div id="player"></div>
+            <div id="situation"></div>
+            <div id="legend"></div>
+          </div>
+          <div class="modes">
+            <div><button id="mouse">点选</button><button id="keys">WASD / 1–4</button></div>
+            <div><button id="guide">引导模式</button><button id="exam">考场模式</button></div>
+          </div>
+          <div id="action"></div>
+        </section>
+        <section class="panel" id="panel">正在铺设球场…</section>
+      </div>
+    </main>
+    <footer>
+      <img src="img/bear.webp" alt="" /><span>《动物棒球》　去 3D 球场亲自跑一次补位。</span
+      ><a href="../">查看项目进展　→</a>
+    </footer>
+    <div role="status" id="toast"></div>
+  </body>
+</html>
