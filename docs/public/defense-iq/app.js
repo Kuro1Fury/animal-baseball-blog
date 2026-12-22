@@ -85,6 +85,86 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     }
     return tactics
   }
+  // Draw without replacement. Check the seam between bags and equivalent
+  // matrix/classic situations as well as the immediately preceding selection.
+  function bag(items) {
+    const source = [...items]
+    let deck = []
+    return function draw(avoid) {
+      if (!deck.length) {
+        deck = [...source]
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1))
+          ;[deck[i], deck[j]] = [deck[j], deck[i]]
+        }
+      }
+      if (avoid?.(deck.at(-1))) {
+        const i = deck.findIndex((x) => !avoid(x))
+        if (i < 0) {
+          // A corresponding play may have just appeared in the other pool.
+          deck = []
+          return draw(avoid)
+        }
+        ;[deck[i], deck[deck.length - 1]] = [deck.at(-1), deck[i]]
+      }
+      return deck.pop()
+    }
+  }
+  let session = null
+  function begin(full) {
+    session = {
+      full,
+      correct: 0,
+      pos: me,
+      origin: { free, idx, me, out, mask, zone, type, guide },
+      classic: bag(questions.keys()),
+      matrix: bag(Object.keys(matrix)),
+      source: bag([true, true, true, false]),
+      position: bag(positions.keys()),
+    }
+    advance()
+  }
+  function leave() {
+    if (!session) return
+    ;({ free, idx, me, out, mask, zone, type, guide } = session.origin)
+    session = null
+    needsIntro = free
+  }
+  function advance() {
+    if (session) {
+      const lastPlay = q()
+      const same = (t) =>
+        t.outs === lastPlay.outs &&
+        String(t.bases) === String(lastPlay.bases) &&
+        t.ball_zone === lastPlay.ball_zone &&
+        kind(t.ball_type) === kind(lastPlay.ball_type)
+      free = session.full ? session.source() : session.origin.free
+      if (free) {
+        const next = session.matrix((k) => same(matrix[k]))
+        ;[out, mask, zone, type] = next.split(':').map(Number)
+      } else idx = session.classic((i) => same(questions[i]))
+      if (session.full) {
+        session.pos = session.position((i) => i === session.pos)
+        guide = false
+      }
+      me = session.pos
+    } else if (free) {
+      const j = legal_pairs.findIndex((p) => p.zone === zone && p.type === type)
+      ;({ zone, type } = legal_pairs[(j + 1) % legal_pairs.length])
+    } else idx = (idx + 1) % questions.length
+    serve()
+  }
+  function serve() {
+    cancelIntro()
+    if (innerWidth <= 930) scrollTo(0, 0)
+    sound.stop()
+    needsIntro = all = false
+    result = attempt = null
+    down.clear()
+    stage = 'intro'
+    render()
+    announce(() => start())
+  }
   function cancelIntro() {
     if (sequence) {
       sequence.cancel()
@@ -101,7 +181,10 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
       return
     }
     const overlay = $('intro')
-    overlay.innerHTML = `<div class="plate"><span>${trajectory(q().ball_type)}${ballText()}</span><div style="width:100%;display:grid;justify-items:center">${scorebug(q())}</div><strong>${situation()}</strong></div>`
+    const assignment = session?.full
+      ? `<b class="assignment"><img src="img/${animals[me]}.webp" alt="">本球守位：${positions[me]} ${names[me]}</b>`
+      : ''
+    overlay.innerHTML = `<div class="plate">${assignment}<span>${trajectory(q().ball_type)}${ballText()}</span><div style="width:100%;display:grid;justify-items:center">${scorebug(q())}</div><strong>${situation()}</strong></div>`
     overlay.hidden = false
     const src = overlay.querySelector('.scorebug'),
       dest = $('situation').querySelector('.scorebug')
@@ -128,11 +211,11 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
         { opacity: 1, transform: 'scale(1)' },
         { opacity: 0, transform: 'scale(.84)' },
       ],
-      { delay: 450, duration: 170, fill: 'forwards' },
+      { delay: 1000, duration: 280, fill: 'forwards' },
     )
     const animation = flight.animate(
       [{ transform: 'none' }, { transform: `translate(${x}px,${y}px) scale(${a.width / b.width})` }],
-      { delay: 450, duration: 400, easing: 'cubic-bezier(.18,.72,.23,1)', fill: 'both' },
+      { delay: 1000, duration: 650, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' },
     )
     sequence = animation
     animation.onfinish = () => {
@@ -194,10 +277,13 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
   const demoButton = () => btn('demo', '▶ AI 完整演示', false, false, 'primary')
   const summary = () =>
     `<div class="summary">${scorebug(q())}<span>${trajectory(q().ball_type)}${ballText()}</span></div>`
+  function quick(today = false) {
+    return `<div class="quick">${today ? btn('daily', '★ 今日一题', false, false, 'today') : ''}${btn('random', '🔀 持续随机')}${btn('challenge', '🎲 全随机挑战')}</div>`
+  }
   function list() {
     const category = q().category
     const progress = `<div class="progress">${questions.map((t) => `<i class="${done.has(t.id) ? 'done' : ''}"></i>`).join('')}</div>`
-    const shortcuts = `<div class="quick">${btn('daily', '★ 今日一题', false, false, 'today')}${btn('random', '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 6H6Q8 6 10 9M14 15Q16 18 18 18H22M18 14L22 18L18 22M2 18H6C10 18 14 6 18 6H22M18 2L22 6L18 10"/></svg>随机一题')}</div>`
+    const shortcuts = quick(true)
     const filters = `<div class="filters">${themes.map((t, i) => btn('f' + i, t, categories[i] === category)).join('')}</div>`
     const cards = questions
       .map((t, i) =>
@@ -243,7 +329,7 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
       (zone > 4 ? '外野无法触击。' : '平飞安打和深远长打的首次控球点在外野。') +
       '</small><hr>' +
       row('<small>648 局面 × 9 守位</small>', '<small>点头像或用 Q / E 换守位</small>') +
-      switcher()
+      quick()
     )
   }
   function review() {
@@ -300,7 +386,8 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     )
   }
   function render() {
-    const setup = stage === 'setup',
+    const intro = stage === 'intro',
+      setup = stage === 'setup',
       reviewing = stage === 'review',
       demo = stage === 'demo',
       throwing = stage === 'throw'
@@ -343,24 +430,26 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
               : kb
                 ? 'WASD 移动<br>Enter 交卷'
                 : '点击跑位点'
-    $('legend').hidden = stage === 'flight'
-    action.innerHTML = setup
-      ? btn('play', '▶　开球练习', false, false, 'primary') +
-        btn('demo', '看 AI 演示') +
-        btn('next', '换守位 →')
-      : reviewing
-        ? btn('play', '再练一次', false, false, 'primary') +
-          btn('advance', '下一题 →') +
-          btn('reset', '返回选题')
-        : demo
-          ? btn('review', '结束演示 · 看复盘', false, false, 'primary') + btn('reset', '返回选题')
-          : throwing
-            ? bases.map((b, i) => btn('a' + i, i + 1 + ' ' + labels[i])).join('') + btn('reset', '返回')
-            : '<span>' +
-              (stage === 'flight' ? '观察球路…' : kb ? 'WASD / 方向键跑位' : '点击球场，选择跑位点') +
-              '</span>' +
-              (kb ? btn('submit', '交卷', false, stage === 'flight') : '') +
-              btn('reset', '返回选题')
+    $('legend').hidden = intro || stage === 'flight'
+    action.innerHTML = intro
+      ? btn('skip', '▶　立即开球', false, false, 'primary') + btn('reset', '返回选题')
+      : setup
+        ? btn('play', '▶　开球练习', false, false, 'primary') +
+          btn('demo', '看 AI 演示') +
+          btn('next', '换守位 →')
+        : reviewing
+          ? btn('advance', '下一题 →', false, false, 'primary') +
+            (session ? '' : btn('play', '再练一次')) +
+            btn('reset', '返回选题')
+          : demo
+            ? btn('review', '结束演示 · 看复盘', false, false, 'primary') + btn('reset', '返回选题')
+            : throwing
+              ? bases.map((b, i) => btn('a' + i, i + 1 + ' ' + labels[i])).join('') + btn('reset', '返回')
+              : '<span>' +
+                (stage === 'flight' ? '观察球路…' : kb ? 'WASD / 方向键跑位' : '点击球场，选择跑位点') +
+                '</span>' +
+                (kb ? btn('submit', '交卷', false, stage === 'flight') : '') +
+                btn('reset', '返回选题')
     panel.className =
       'panel ' + (setup ? (free ? 'config' : 'classic') : reviewing ? 'review' : demo ? 'demo' : 'question')
     panel.dataset.stage = stage
@@ -380,20 +469,29 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
         '<p id="playback"></p>' +
         switcher()
     else {
-      const prompt = throwing
-        ? '球已到位，传向哪一垒？'
-        : stage === 'flight'
-          ? q().ball_type === '双盗'
-            ? '跑者起跑，你去哪里？'
-            : '球已打出，你去哪里？'
-          : kb
-            ? '移动到你的守备位置'
-            : '点击你的目标跑位点'
+      const prompt = intro
+        ? '看清局面，准备开球'
+        : throwing
+          ? '球已到位，传向哪一垒？'
+          : stage === 'flight'
+            ? q().ball_type === '双盗'
+              ? '跑者起跑，你去哪里？'
+              : '球已打出，你去哪里？'
+            : kb
+              ? '移动到你的守备位置'
+              : '点击你的目标跑位点'
       const portrait = `<div class="identity"><div><img src="img/${animals[me]}.webp" alt="${names[me]}"></div><b>${positions[me]}　${names[me]}</b></div>`
       panel.innerHTML =
         summary() +
         `<div class="quiz">${portrait}<h2>${prompt}</h2></div>` +
         (guide ? coach(role().why_lines.join('')) : '')
+    }
+    if (session) {
+      const status = session.full ? '全随机 · 随机守位' : '持续随机 · 固定 ' + positions[session.pos]
+      panel.insertAdjacentHTML(
+        'afterbegin',
+        `<div id="streak" data-play="${free ? key() : q().id}" data-pos="${positions[session.pos]}"><strong>${status} · <b>连对 ${session.correct}</b></strong>${btn('exit', '退出随机')}</div>`,
+      )
     }
     draw()
   }
@@ -412,6 +510,7 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     render()
   }
   function reset() {
+    leave()
     cancelIntro()
     sound.stop()
     all = false
@@ -421,6 +520,7 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     render()
   }
   function change(i) {
+    if (session && stage !== 'review' && stage !== 'demo') return
     me = (i + 9) % 9
     if (stage === 'review') {
       sound.stop()
@@ -432,9 +532,7 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     if (innerWidth <= 930) scrollTo(0, 0)
     cancelIntro()
     if (free && stage === 'setup' && needsIntro && !demo) {
-      needsIntro = false
-      announce(() => start(false))
-      return
+      return serve()
     }
     if (!demo) {
       result = attempt = null
@@ -467,6 +565,7 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
       : 'miss'
     if (base) sound.play('throw')
     sound.play(grade, base ? 0.11 : 0)
+    if (session) session.correct = grade === 'miss' ? 0 : session.correct + 1
     result = { grade, base, move, pos: me }
     attempt = runner.slice()
     if (!free && grade !== 'miss') {
@@ -520,16 +619,21 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
       render()
       return
     }
+    if (a === 'random' || a === 'challenge') return begin(a === 'challenge')
+    if (a === 'advance') return advance()
+    if (a === 'skip') return start()
+    if (a === 'exit') return reset()
     if (['matrix', 'classic'].includes(a)) {
+      leave()
       free = a === 'matrix'
       needsIntro = free
     } else if (['guide', 'exam'].includes(a)) {
-      cancelIntro()
+      if (stage !== 'intro') cancelIntro()
       guide = a === 'guide'
       render()
       return
     } else if (['keys', 'mouse'].includes(a)) {
-      cancelIntro()
+      if (stage !== 'intro') cancelIntro()
       kb = a === 'keys'
       down.clear()
       render()
@@ -538,7 +642,6 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
     else if (a === 'play' || a === 'demo') return start(a === 'demo')
     else if (a === 'share') return share()
     else if (a === 'daily') idx = daily
-    else if (a === 'random') idx = (idx + 1 + Math.floor(Math.random() * 23)) % 24
     else if (a === 'review' || a === 'replay') {
       sound.stop()
       reveal()
@@ -546,11 +649,6 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
     } else if (a === 'submit') {
       if (stage === 'run') answer()
       return
-    } else if (a === 'advance') {
-      if (free) {
-        let j = legal_pairs.findIndex((p) => p.zone === zone && p.type === type)
-        ;({ zone, type } = legal_pairs[(j + 1) % legal_pairs.length])
-      } else idx = (idx + 1) % 24
     } else if (a !== 'reset')
       switch (a[0]) {
         case 'f':
@@ -576,7 +674,7 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
       }
     reset()
     if (free && /^[obt]\d$/.test(a)) needsIntro = true
-    if (['daily', 'random', 'advance'].includes(a) || /^[fc]\d+$/.test(a)) {
+    if (a === 'daily' || /^[fc]\d+$/.test(a)) {
       needsIntro = false
       if (innerWidth <= 930) scrollTo(0, 0)
       announce()
@@ -598,6 +696,7 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
     }
   })
   field.canvas.addEventListener('click', (e) => {
+    if (stage === 'intro') return start()
     let p = field.point(e)
     if (stage === 'setup') {
       cancelIntro()
@@ -627,6 +726,7 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
     if (k === ' ' || k === 'enter') {
       e.preventDefault()
       if (e.repeat) return
+      if (stage === 'intro') return start()
       if (e.target.matches('button:focus-visible') && e.target.dataset.a && !kb && e.key === 'Enter') {
         e.target.click()
         return
@@ -675,7 +775,7 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
       roles: q().roles.map((i) => pool[i]),
       zone: free ? zone : -1,
       me,
-      stage,
+      stage: stage === 'intro' ? 'setup' : stage,
       guide,
       runner,
       attempt: result?.pos === me ? attempt : null,

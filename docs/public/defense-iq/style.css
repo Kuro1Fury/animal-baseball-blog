@@ -1125,3 +1125,85 @@ textarea {
     bottom: calc(2% + 33px);
   }
 }
+#intro .assignment {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 18px 4px 6px;
+  border-radius: 32px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 21px;
+  white-space: nowrap;
+}
+.assignment img {
+  object-fit: contain;
+  width: 46px;
+  height: 46px;
+}
+#streak {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 8px 16px;
+  gap: 6px;
+  background: var(--green);
+  color: var(--white);
+  border-radius: 13px;
+  font-size: 18px;
+}
+#streak b {
+  color: var(--gold);
+}
+#streak button {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid #fff8;
+  padding: 3px 10px;
+  min-height: 32px;
+  font-size: 14px;
+}
+.quick button {
+  white-space: nowrap;
+  padding-inline: 4px;
+  font-size: clamp(14px, 1.15vw, 18px);
+}
+.quick button:last-child {
+  background: var(--green);
+  color: var(--white);
+  flex: 1.15;
+}
+.config .quick button {
+  min-height: 42px;
+}
+.review:has(#streak) {
+  gap: 7px;
+}
+@media (max-width: 930px) {
+  #intro .assignment {
+    font-size: 15px;
+    gap: 5px;
+    padding: 2px 12px 2px 4px;
+  }
+  .assignment img {
+    width: 32px;
+    height: 32px;
+  }
+  #streak {
+    font-size: 14px;
+    border-radius: 10px;
+    padding: 5px 7px 5px 10px;
+  }
+  #streak button {
+    font-size: 12px;
+    min-height: 28px;
+    padding-inline: 7px;
+  }
+  .quick {
+    gap: 5px;
+  }
+  .quick button {
+    font-size: clamp(11px, 3.35vw, 15px);
+    padding: 3px;
+  }
+}
