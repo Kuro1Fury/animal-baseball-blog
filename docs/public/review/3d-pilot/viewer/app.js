@@ -1,7 +1,7 @@
 import * as T from './vendor/three.js'
 const q=new URLSearchParams(location.search), $=s=>document.getElementById(s)
 const styles={R:'rc2_baseline',A:'style_A_plush',B:'style_B_diorama_gloss',C:'style_C_felt_clay',D:'style_D_sports_figure'}
-const state={style:styles[q.get('style')]?q.get('style'):'A',subject:q.get('subject')||'all',cam:q.get('cam')||'hero',wire:q.get('wire')==='1',spin:q.get('spin')==='1',pose:q.get("pose")==="1",base:q.get('base')!=='0'}
+const state={ruler:q.get('ruler')==='1',style:styles[q.get('style')]?q.get('style'):'A',subject:q.get('subject')||'all',cam:q.get('cam')||'hero',wire:q.get('wire')==='1',spin:q.get('spin')==='1',pose:q.get("pose")==="1",base:q.get('base')!=='0'}
 if(q.has('clean'))document.body.className='clean'
 const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true})
 document.body.append(renderer.domElement)
@@ -38,10 +38,10 @@ function fur(mesh){
  m.onBeforeCompile=s=>{
  s.vertexShader='varying float coat; varying vec2 hairs;\n'+s.vertexShader.replace('#include <begin_vertex>',`
  coat=(float(gl_InstanceID)+1.)/12.;
- hairs=uv*vec2(618.,328.);
- vec3 transformed=position+normal*coat* ${mesh.material.name.endsWith('fff0cd')?'.01':'.041'};
- transformed.y-=.007*coat*coat;
- transformed.x+=.004*coat*sin(position.y*32.);
+ hairs=(position.xy+position.z*vec2(.54,.87))*370.;
+ vec3 transformed=position+normal*coat* ${mesh.material.name.endsWith('fff0cd')?'.005':'.009'};
+ transformed.y-=.0015*coat*coat;
+ transformed.x+=.001*coat*sin(position.y*32.);
  `)
  s.fragmentShader='varying float coat; varying vec2 hairs;\n'+s.fragmentShader.replace('#include <color_fragment>',`
  vec2 g=floor(hairs);
@@ -114,9 +114,9 @@ function show(){
 }
 function frame(){
  const all=state.subject==='all',game=state.cam==='game',sport=state.style==='D'
- const y=+(q.get('y')??(game?.72:sport?1.31:1.13))
- const a=+(q.get('angle')??(game?-.52:0)),e=+(q.get('el')??(game?.45:all?.198:.098))
- const d=+(q.get('d')??(game?Math.max(11,9/camera.aspect):all?Math.max(sport?8.92:8.47,16.64/camera.aspect):Math.max(sport?7.1:6.16,6.53/camera.aspect)))
+ const y=+(q.get('y')??(game?.72:all?1.15:state.subject==='bear'?1.15:.74))
+ const a=+(q.get('angle')??(game?-.52:0)),e=+(q.get('el')??(game?.45:all?.106:.085))
+ const d=+(q.get('d')??(game?Math.max(11,9/camera.aspect):all?Math.max(6.5,13.24/camera.aspect):Math.max(state.subject==='bear'?5.85:3.98,(state.subject==='bear'?5.4:4.36)/camera.aspect)))
  controls.target.set(+(q.get('x')||0),y,0)
  camera.position.set(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)).multiplyScalar(d).add(controls.target)
  controls.update()
@@ -134,7 +134,7 @@ async function load(){
  const id=++generation
  window.ready=false
  $('loading').hidden=false
- const all=state.subject==='all',names=all?['bear','octopus','fox']:[state.subject]
+ const all=state.subject==='all',names=all?['bear','octopus','red_panda']:[state.subject]
  const models=await Promise.all(names.map(n=>asset(styles[state.style]+'_'+n)))
  const field=state.base?await asset('stadium_pedestal'):null
  if(id!==generation)return
@@ -142,21 +142,21 @@ async function load(){
  contacts.clear()
  key.intensity=state.style==='D'?2.08:1.67
  key.position.x=state.style==='D'?-6:-4
- floor.position.y=field?-.3:0
+ floor.position.y=field?-.21:0
  if(field){
- field.traverse(o=>{if(o.isMesh){o.material.clearcoat=state.style==='B'?.9:0;o.material.clearcoatRoughness=.08;o.material.needsUpdate=true}})
+ field.traverse(o=>{if(o.isMesh){o.material.clearcoat=state.style==='B'?.55:0;o.material.clearcoatRoughness=.18;o.material.needsUpdate=true}})
  group.add(field)
  }
  models.forEach((o,i)=>{
- o.position.set(all?(i-1)*2.24:0,field?(names[i]==='octopus'?.004:.012):0,all&&i===1?.31:0)
- o.rotation.y=all?(1-i)*.105:0
+ o.position.set(all?(i-1)*2.035:0,field?.003:0,all&&i!==0?.42:0)
+ o.rotation.y=all?(1-i)*.10:0
  group.add(o)
  const patch=new T.Mesh(new T.PlaneGeometry(names[i]==='octopus'?2.74:2.36,1.75),shade)
  patch.position.copy(o.position)
  patch.position.y=field?.011:.002
  patch.rotation.x=-Math.PI/2
  contacts.add(patch)
- o.userData.shadow=patch
+ o.userData.shadow=patch;o.userData.species=names[i]
  })
  show()
  frame()
@@ -180,9 +180,9 @@ function buttons(id,opts){
  $(id).append(b)
  }
 }
-buttons('style',{R:'现行 RC2',A:'A 毛绒潮玩',B:'B 烤漆手办',C:'C 毛毡黏土',D:'D 竞技潮玩'})
-buttons('subject',{all:'三只同台',bear:'棕熊',octopus:'章鱼',fox:'狐狸',base:'球场',pose:'摆拍'})
-buttons('cam',{hero:'英雄近景',game:'比赛远景',spin:'360° 转台',wire:'线框'})
+buttons('style',{R:'RC2 真实比例',A:'A 微绒',B:'B 烤漆手办',C:'C 毡陶',D:'D 竞技'})
+buttons('subject',{all:'三只同台',bear:'棕熊',octopus:'章鱼',red_panda:'红熊猫',base:'球场',pose:'摆拍'})
+buttons('cam',{hero:'英雄近景',game:'比赛远景',spin:'360° 转台',wire:'线框',ruler:'显示比例标尺线'})
 const ray=new T.Raycaster(),plane=new T.Plane(new T.Vector3(0,1,0),0),pointer=new T.Vector2(),delta=new T.Vector3()
 let drag=null
 function pick(e){
@@ -214,6 +214,7 @@ for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEve
 let start=performance.now(),frames=0
 function tick(now){
  controls.update()
+ drawScale()
  renderer.render(scene,camera)
  frames++
  if(now-start>=500){
@@ -224,3 +225,24 @@ function tick(now){
 }
 load()
 requestAnimationFrame(tick)
+
+const levels={bear:[2.1982,1.356,.648,0],octopus:[1.36181,.528,.479,0],red_panda:[1.4281,.8888,.485,0]}
+const marks=Array.from({length:12},()=>document.body.appendChild(document.createElement('div')))
+function drawScale(){
+ let j=0
+ if(state.ruler){
+ camera.updateMatrixWorld()
+ for(const o of group.children){
+ const a=o.userData.species
+ if(!a)continue
+ const w=state.subject==='all'?Math.min(innerWidth*.295,innerHeight*.493):Math.min(innerWidth*.89,innerHeight*1.04)
+ levels[a].forEach((y,i)=>{
+ const p=new T.Vector3(0,y,0).add(o.position).project(camera)
+ const m=marks[j++]
+ m.style.cssText='position:fixed;pointer-events:none;font:600 clamp(8px,1.13vw,18px) system-ui;color:#13383d;border-top:1px dashed #13383da3;text-shadow:0 0 3px white,0 0 4px white;left:'+((p.x+1)*innerWidth/2-w/2)+'px;top:'+((1-p.y)*innerHeight/2)+'px;width:'+w+'px'
+ if(i===1){m.style.lineHeight="0";m.style.textAlign="right"}  m.textContent=['颅顶','下巴','腰线','脚底'][i]+(w>240?' '+y.toFixed(3):'')
+ })
+ }
+ }
+ for(;j<12;j++)marks[j].style.display='none'
+}
