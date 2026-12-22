@@ -39,9 +39,7 @@ footer,
 .modes,
 .modes div,
 #action,
-.group,
 .coach,
-.today,
 .step {
   display: flex;
   align-items: center;
@@ -50,8 +48,7 @@ footer,
 header,
 footer,
 .row,
-.modes,
-.today {
+.modes {
   justify-content: space-between;
 }
 header {
@@ -274,15 +271,6 @@ h2 {
 h3 {
   font-size: 18px;
 }
-.today {
-  width: 100%;
-  background: #ffedb9;
-  padding: 9px 14px;
-  text-align: left;
-}
-.today strong {
-  color: #895411;
-}
 .progress {
   display: flex;
   gap: 4px;
@@ -296,39 +284,9 @@ h3 {
 .progress i.done {
   background: #338460;
 }
-.group {
-  flex: 1;
-  border-top: 1px solid var(--line);
-  padding-top: 8px;
-}
-.group > span {
-  flex: 0 0 19%;
-  font-size: 15px;
-}
-.pairs,
 .grid {
   display: grid;
   gap: 5px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  flex: auto;
-}
-.pairs button {
-  text-align: left;
-  padding: 4px 7px;
-  min-height: 31px;
-  font-size: clamp(13px, 1vw, 16px);
-  line-height: 1.3;
-}
-.pairs button em {
-  font-size: 12px;
-  font-style: normal;
-  color: #667c69;
-  margin-right: 6px;
-}
-.pairs .on em {
-  color: var(--gold);
-}
-.grid {
   grid-template-columns: repeat(var(--n), minmax(0, 1fr));
 }
 .grid button {
@@ -437,7 +395,6 @@ textarea {
     font-size: 16px;
   }
   .grid button,
-  .group > span,
   .coach,
   #action button {
     font-size: 14px;
@@ -544,7 +501,6 @@ textarea {
   .step button {
     font-size: 15px;
   }
-  .today,
   .row {
     font-size: 14px;
     gap: 4px;
@@ -552,18 +508,6 @@ textarea {
   .panel {
     padding: 12px;
     gap: 12px;
-  }
-  .group {
-    align-items: start;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .pairs {
-    width: 100%;
-  }
-  .pairs button {
-    min-height: 38px;
-    font-size: 13px;
   }
   .grid button {
     font-size: 13px;
@@ -615,17 +559,6 @@ textarea {
     gap: 7px;
     padding: 15px 22px;
   }
-  .group {
-    padding-top: 6px;
-  }
-  .pairs {
-    gap: 4px;
-  }
-  .pairs button {
-    min-height: 27px;
-    padding: 3px 8px;
-    font-size: clamp(13px, 0.95vw, 16px);
-  }
 }
 .grid button:not(.on) b {
   color: #778577;
@@ -639,5 +572,409 @@ textarea {
 @media (max-width: 930px) {
   .left {
     position: static;
+  }
+}
+
+.scorebug {
+  width: 108px;
+  display: block;
+  flex: none;
+}
+.trajectory {
+  width: 49px;
+  display: block;
+  flex: none;
+}
+#situation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  top: 0;
+}
+#situation strong,
+.summary span,
+.glyphs,
+.glyphs span,
+.quick,
+.filters,
+.title,
+.identity,
+.quiz {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#situation strong {
+  padding: 6px 12px;
+  margin: 0;
+  font-size: 15px;
+  gap: 6px;
+}
+#situation .trajectory {
+  width: 34px;
+  color: var(--gold);
+}
+#situation .scorebug {
+  width: 99px;
+}
+.modes div:last-child .on {
+  background: var(--green);
+  color: var(--white);
+}
+.modes div:last-child button {
+  padding-inline: 22px;
+}
+.summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.summary .scorebug {
+  width: 126px;
+}
+.summary span {
+  font-size: 18px;
+}
+.summary .trajectory,
+.config .trajectory,
+.glyphs .trajectory {
+  color: #227354;
+}
+.config button:disabled .trajectory {
+  color: inherit;
+  filter: grayscale(1);
+}
+.config button.on .trajectory,
+.on .glyphs .trajectory {
+  color: var(--gold);
+}
+.config .trajectory {
+  margin: 0 auto 4px;
+  width: 42px;
+}
+.classic.panel {
+  justify-content: flex-start;
+  padding: clamp(18px, 2vw, 32px);
+  gap: 26px;
+}
+.classic .row {
+  gap: 20px;
+}
+.progress {
+  flex: 1;
+}
+.quick button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  background: var(--paper);
+  font-size: 18px;
+  min-height: 54px;
+}
+.quick .today {
+  color: #6c460e;
+  background: #ffde8d;
+}
+.filters {
+  gap: 5px;
+  border-top: 1px solid var(--line);
+  padding-top: 23px;
+}
+.filters button {
+  border-radius: 28px;
+  font-size: 16px;
+  flex: auto;
+  padding-inline: 5px;
+  white-space: nowrap;
+}
+.cards {
+  display: grid;
+  gap: 14px;
+  grid-auto-rows: 1fr;
+  flex: 1;
+}
+.cards button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1.5px solid var(--line);
+  border-radius: 15px;
+  text-align: left;
+  background: var(--white);
+  padding: 12px 20px;
+}
+.cards .on {
+  background: var(--green);
+  border-color: var(--green);
+  box-shadow: 0 4px 0 #0c302723;
+}
+.title {
+  font-size: clamp(16px, 1.3vw, 21px);
+  gap: 15px;
+}
+.title em {
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 750;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  background: var(--paper);
+  color: var(--muted);
+}
+.on .title em {
+  color: var(--ink);
+  background: var(--gold);
+}
+.glyphs {
+  gap: 18px;
+}
+.glyphs span {
+  border-left: 1px solid #acaf985c;
+  padding-left: 16px;
+  justify-content: center;
+  flex-direction: column;
+  gap: 3px;
+}
+.on .glyphs small {
+  color: var(--paper);
+}
+.question.panel {
+  padding: 30px;
+  gap: 24px;
+}
+.quiz {
+  flex: 1;
+  justify-content: center;
+  flex-direction: column;
+  gap: 34px;
+}
+.quiz h2 {
+  font-size: clamp(21px, 2vw, 32px);
+  text-align: center;
+}
+.identity {
+  flex-direction: column;
+  gap: 0;
+}
+.identity div {
+  width: 165px;
+  height: 165px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  outline: 1px dashed #caaa61;
+  outline-offset: 8px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.identity img {
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+}
+.identity b {
+  position: relative;
+  background: var(--gold);
+  border: 3px solid var(--white);
+  padding: 7px 20px;
+  margin-top: -12px;
+  border-radius: 24px;
+  font-size: 18px;
+}
+@media (max-width: 1280px) {
+  .classic.panel {
+    padding: 16px;
+    gap: 16px;
+  }
+  .filters {
+    gap: 3px;
+    padding-top: 15px;
+  }
+  .filters button {
+    font-size: 14px;
+    padding-inline: 3px;
+  }
+  .glyphs {
+    gap: 8px;
+  }
+  .glyphs span {
+    padding-left: 8px;
+  }
+  .glyphs .scorebug {
+    width: 82px;
+  }
+  .glyphs .trajectory {
+    width: 38px;
+  }
+  .title {
+    gap: 7px;
+  }
+  .title em {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+  .cards button {
+    padding: 10px;
+  }
+  #situation .scorebug {
+    width: 80px;
+  }
+  #situation strong {
+    font-size: 13px;
+  }
+}
+@media (max-width: 930px) {
+  #situation {
+    gap: 1px;
+    right: 0;
+  }
+  #situation strong {
+    font-size: 11px;
+    padding: 3px 7px;
+    gap: 4px;
+  }
+  #situation .trajectory {
+    width: 23px;
+  }
+  #situation .scorebug {
+    width: 70px;
+    background: var(--paper);
+    border-radius: 6px;
+  }
+  .modes div:last-child button {
+    padding-inline: 12px;
+  }
+  .classic.panel,
+  .question.panel {
+    padding: 11px;
+    gap: 10px;
+  }
+  .classic .row {
+    font-size: 13px;
+    gap: 10px;
+  }
+  .progress {
+    gap: 2px;
+  }
+  .progress i {
+    height: 6px;
+  }
+  .quick svg {
+    width: 16px;
+  }
+  .quick button {
+    font-size: 14px;
+    min-height: 36px;
+    padding: 4px;
+  }
+  .filters {
+    padding: 0;
+    border: 0;
+    gap: 3px;
+  }
+  .filters button {
+    font-size: 12px;
+    min-height: 32px;
+    padding: 2px;
+  }
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .cards button {
+    padding: 6px;
+    flex-direction: column;
+    gap: 5px;
+    border-radius: 10px;
+    align-items: stretch;
+  }
+  .title {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .title em {
+    font-size: 10px;
+    width: 19px;
+    height: 19px;
+    flex: none;
+  }
+  .glyphs {
+    justify-content: space-around;
+    gap: 3px;
+  }
+  .glyphs span {
+    flex-direction: row;
+    gap: 2px;
+    padding-left: 5px;
+  }
+  .glyphs .trajectory {
+    width: 28px;
+  }
+  .glyphs small {
+    font-size: 10px;
+  }
+  .glyphs .scorebug {
+    width: 67px;
+  }
+  .config .trajectory {
+    width: 32px;
+  }
+  .summary {
+    padding-bottom: 8px;
+  }
+  .summary span {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .summary .scorebug,
+  .config .scorebug {
+    width: 88px;
+  }
+  .summary .trajectory {
+    width: 32px;
+  }
+  .quiz {
+    gap: 10px;
+    padding: 10px 0;
+  }
+  .identity div {
+    width: 83px;
+    height: 83px;
+    outline-offset: 4px;
+  }
+  .identity b {
+    font-size: 13px;
+    padding: 4px 12px;
+  }
+  .quiz h2 {
+    font-size: 18px;
+  }
+  .review .step button {
+    font-size: 13px;
+    padding: 4px;
+  }
+}
+@media (max-width: 360px) {
+  .glyphs small {
+    display: none;
+  }
+  .title {
+    font-size: 11px;
+  }
+  .filters button {
+    font-size: 11px;
+  }
+  .modes div:last-child button {
+    padding-inline: 7px;
   }
 }

@@ -1,4 +1,26 @@
-import { court, startPos, dist } from './court.js'
+import { court, startPos, dist, animals, kind, revealMs } from './court.js'
+// Icons share the same six trajectory families as the canvas renderer.
+const tracks = {
+  ground: ['滚地', 'M3 24Q11 -8 20 24Q27 3 33 24Q38 12 42 24', 42, 24],
+  fly: ['高飞', 'M3 25Q20 -19 43 24', 43, 24],
+  liner: ['平飞', 'M3 22L43 8M14 23L32 17M5 15L24 9', 43, 8],
+  deep: ['长打', 'M2 24Q18 -9 42 15L32 24M45 5V26', 32, 24],
+  bunt: ['触击', 'M4 24Q10 7 17 24L28 24M21 5L19 11M28 10L24 14', 28, 24],
+  steal: ['双盗', 'M4 14L21 4L18 13M21 4L11 3M22 26L40 15L37 24M40 15L30 14', null, null],
+}
+function trajectory(type) {
+  const family = kind(type),
+    [label, path, x, y] = tracks[family]
+  return `<svg class="trajectory" data-kind="${family}" viewBox="0 0 49 31" role="img" aria-label="${label}" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><title>${label}</title><path d="${path}"/>${x ? `<circle cx="${x}" cy="${y}" r="4.1" fill="var(--gold)" stroke-width="1.9"/>` : ''}</svg>`
+}
+function scorebug(q) {
+  const runners = q.bases.map((b, i) => (b ? ['一', '二', '三'][i] : '')).join('')
+  const label = q.outs + ' 出局，' + (runners ? runners + '垒有人' : '空垒')
+  return `<svg class="scorebug" role="img" aria-label="${label}" viewBox="0 0 99 42" fill="none" stroke="currentColor" stroke-width="1.8"><title>${label}</title>
+ ${q.bases.map((b, i) => `<path data-base="${i + 1}" transform="translate(${44 - 16 * i} ${i === 1 ? 12 : 28})" d="M0 -10 L10 0 0 10 -10 0Z" fill="${b ? '#ffcc4d' : 'none'}"/>`).join('')}
+ <text x="78" y="16" fill="currentColor" text-anchor="middle" stroke="none" font-size="12" font-weight="850" letter-spacing="1">OUT</text>
+ ${[0, 1].map((i) => `<circle cx="${70 + i * 16}" cy="29" r="5.8" fill="${q.outs > i ? '#ff694a' : 'none'}"/>`).join('')}</svg>`
+}
 const $ = (id) => document.getElementById(id),
   panel = $('panel'),
   action = $('action')
@@ -11,15 +33,8 @@ if (book) init(book)
 function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, types }) {
   const questions = Object.values(classic),
     names = ['投手', '捕手', '一垒手', '二垒手', '三垒手', '游击手', '左外野手', '中外野手', '右外野手']
-  const themes = [
-    'PFP 投手补位',
-    '双杀',
-    '安打中继',
-    '长打双中继',
-    '短打轮转',
-    '高飞回传',
-    '双盗与封杀决策',
-  ]
+  const themes = ['补位', '双杀', '中继', '双中继', '短打', '高飞', '双盗']
+  const categories = [...new Set(questions.map((t) => t.category))]
   const duties = { FIELD: '接球', HOLD_BASE: '守垒', BACKUP: '护球', COVER_BASE: '补位', CUTOFF: '中继' }
   const bases = ['1B', '2B', '3B', 'HOME'],
     labels = ['一垒', '二垒', '三垒', '本垒']
@@ -38,7 +53,7 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
   let [out, mask, zone, type] = (free ? params.get('m') : '1:1:2:0').split(':').map(Number)
   let me = Math.max(0, positions.indexOf(params.get('p'))),
     kb = false,
-    guide = true,
+    guide = false,
     stage = 'setup',
     result,
     attempt,
@@ -76,38 +91,35 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     `<div class="coach"><img src="img/owl.webp" alt="猫头鹰教练"><div>${text}</div></div>`
   const switcher = () =>
     `<div class="step">${btn('prev', '← 上一位')}<span>${me + 1} / 9</span>${btn('next', '下一位 →')}</div>`
-  const demoButton = () => btn('demo', '<b>▶</b>　看 AI 演示', false, false, 'primary')
+  const demoButton = () => btn('demo', '▶ AI 完整演示', false, false, 'primary')
+  const summary = () =>
+    `<div class="summary">${scorebug(q())}<span>${trajectory(q().ball_type)}${ballText()}</span></div>`
   function list() {
-    let html =
-      row('<h2>经典训练</h2>', `<span>已完成　${done.size} / 24</span>`) +
-      '<div class="progress">' +
-      questions.map((t) => `<i class="${done.has(t.id) ? 'done' : ''}"></i>`).join('') +
-      '</div>' +
-      btn(
-        'c' + daily,
-        `<strong>★ 今日一题</strong> ${questions[daily].title} <span>→</span>`,
-        false,
-        false,
-        'today',
+    const category = q().category
+    const progress = `<div class="progress">${questions.map((t) => `<i class="${done.has(t.id) ? 'done' : ''}"></i>`).join('')}</div>`
+    const shortcuts = `<div class="quick">${btn('daily', '★ 今日一题', false, false, 'today')}${btn('random', '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 6H6Q8 6 10 9M14 15Q16 18 18 18H22M18 14L22 18L18 22M2 18H6C10 18 14 6 18 6H22M18 2L22 6L18 10"/></svg>随机一题')}</div>`
+    const filters = `<div class="filters">${themes.map((t, i) => btn('f' + i, t, categories[i] === category)).join('')}</div>`
+    const cards = questions
+      .map((t, i) =>
+        t.category === category
+          ? btn(
+              'c' + i,
+              `<span class="title"><em>${done.has(t.id) ? '✓' : t.id.slice(-2)}</em>${t.title}</span><span class="glyphs">${scorebug(t)}<span>${trajectory(t.ball_type)}<small>${tracks[kind(t.ball_type)][0]}</small></span></span>`,
+              i === idx,
+            )
+          : '',
       )
-    Object.entries(
-      questions.reduce((o, t) => {
-        ;(o[t.category] ??= []).push(t)
-        return o
-      }, {}),
-    ).forEach(([, group], i) => {
-      html += `<div class="group"><span>${themes[i]}</span><div class="pairs">${group
-        .map((t) => {
-          let j = questions.indexOf(t)
-          return btn('c' + j, `<em>${done.has(t.id) ? '✓' : t.id.slice(-2)}</em>${t.title}`, idx === j)
-        })
-        .join('')}</div></div>`
-    })
-    return html
+      .join('')
+    return (
+      row(`<strong>已完成 ${done.size} / 24</strong>`, progress) +
+      shortcuts +
+      filters +
+      `<div class="cards">${cards}</div>`
+    )
   }
   function matrixControls() {
     return (
-      row('<h2>自由练习</h2>', '<small>648 局面 × 9 守位</small>') +
+      row('<h2>自由练习</h2>', scorebug(q())) +
       grid('o', ['0 出局', '1 出局', '2 出局'], out) +
       grid(
         'b',
@@ -120,11 +132,17 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
       row('<h3>击球方向</h3>', '<small>也可直接点球场扇区</small>') +
       grid('z', zones, zone, 4) +
       '<h3>球态</h3>' +
-      grid('t', types, type, 5, (i) => !matrix[[out, mask, zone, i].join(':')]) +
+      grid(
+        't',
+        types.map((t) => trajectory(t) + t),
+        type,
+        5,
+        (i) => !matrix[[out, mask, zone, i].join(':')],
+      ) +
       '<small>' +
       (zone > 4 ? '外野无法触击。' : '平飞安打和深远长打的首次控球点在外野。') +
       '</small><hr>' +
-      coach(`${situation()}<br>${ballText()}，你是${names[me]}。开球后往哪里跑？`) +
+      row('<small>648 局面 × 9 守位</small>', '<small>点头像或用 Q / E 换守位</small>') +
       switcher()
     )
   }
@@ -150,7 +168,7 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
           (choices.length ? '首选目标是' + baseName(r.optimal_throw) + '。' : '这次无需主动传球。'))
     }
     return (
-      row('<h3>' + (free ? '自由全矩阵' : q().title) + '</h3>', '<small>' + situation() + '</small>') +
+      summary() +
       '<div class="badge ' +
       (tried ? result.grade : '') +
       '">' +
@@ -175,6 +193,7 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
       row('<h3>同球换 9 守位</h3>', '<small>Q / E</small>') +
       switcher() +
       '<div class="step">' +
+      btn('replay', '↻ 重播动画') +
       demoButton() +
       (tried ? btn('share', '分享本题战绩') : '') +
       '</div>'
@@ -198,17 +217,26 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     }
     $('player').innerHTML =
       `<b>${positions[me]}　${names[me]}</b><br><small>${setup ? '点头像换守位' : throwing ? '✓ 跑位到位' : demo ? 'AI 联动演示' : reviewing ? '战术复盘' : '跑位练习'}</small>`
-    $('situation').innerHTML = `<strong>${ballText()}</strong><br><small>${situation()}</small>`
+    $('situation').innerHTML = `<strong>${trajectory(q().ball_type)}${ballText()}</strong>${scorebug(q())}`
     $('legend').innerHTML =
       reviewing || demo
-        ? '金色 · 击球<br>青色 · 传球<br>虚线 · 跑位<br>橙色 · 护球' + (demo ? '<br>红点 · 跑者' : '')
+        ? '金色 · 击球<br>青色 · 传球<br>虚线 · 跑位<br>橙色 · 护球' +
+          (demo
+            ? '<br>红点 · 跑者'
+            : result?.pos === me
+              ? (result.move ? '<br>圆点 · 作答' : '<br>红叉 · 作答') +
+                (result.base ? '<br>菱形 · 选垒' : '')
+              : '')
         : setup
           ? (free ? '点扇区改球路' : '经典 ' + q().id.slice(-2) + ' / 24') + '<br>Q / E 换守位'
-          : throwing
-            ? '点目标垒包<br>或按 1–4'
-            : kb
-              ? 'WASD 移动<br>Enter 交卷'
-              : '点击跑位点'
+          : stage === 'flight'
+            ? '观察球路'
+            : throwing
+              ? '点目标垒包<br>或按 1–4'
+              : kb
+                ? 'WASD 移动<br>Enter 交卷'
+                : '点击跑位点'
+    $('legend').hidden = stage === 'flight'
     action.innerHTML = setup
       ? btn('play', '▶　开球练习', false, false, 'primary') +
         btn('demo', '看 AI 演示') +
@@ -226,45 +254,46 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
               '</span>' +
               (kb ? btn('submit', '交卷', false, stage === 'flight') : '') +
               btn('reset', '返回选题')
+    panel.className =
+      'panel ' + (setup ? (free ? 'config' : 'classic') : reviewing ? 'review' : demo ? 'demo' : 'question')
+    panel.dataset.stage = stage
     if (setup) panel.innerHTML = free ? matrixControls() : list()
     else if (reviewing) panel.innerHTML = review()
-    else
+    else if (demo)
       panel.innerHTML =
-        row(
-          '<h2>' +
-            (demo ? '九人联动演示' : throwing ? '✓ 到位！传向哪一垒？' : guide ? '引导模式' : '考场模式') +
-            '</h2>',
-          btn('reset', '退出'),
-        ) +
-        '<h3>' +
-        ballText() +
-        '　' +
-        situation() +
-        '</h3>' +
+        summary() +
+        row('<h2>九人联动演示</h2>', btn('reset', '退出')) +
         coach(
-          demo
-            ? q()
-                .primary_chain.map((p) => names[positions.indexOf(p)])
-                .join(' → ') +
-                '<br>' +
-                role().why_lines.join('')
-            : throwing
-              ? '选择最终目标垒。中继可以截传，也可以放行。'
-              : guide
-                ? role().why_lines[0]
-                : '先判断谁接球，再决定你去哪里。',
+          q()
+            .primary_chain.map((p) => names[positions.indexOf(p)])
+            .join(' → ') +
+            '<br>' +
+            role().why_lines.join(''),
         ) +
-        (demo
-          ? '<p id="playback"></p>'
-          : '<p>' +
-            (kb
-              ? '用 WASD 或方向键移动，进入到位范围自动确认。按 Enter 也可原地交卷。'
-              : '先点跑位点。如有传球任务，再点球场上的垒包。') +
-            '</p>') +
-        '<hr>' +
-        switcher() +
-        '<small>Q / E 换守位　·　Esc 返回选题</small>'
+        '<p id="playback"></p>' +
+        switcher()
+    else {
+      const prompt = throwing
+        ? '球已到位，传向哪一垒？'
+        : stage === 'flight'
+          ? q().ball_type === '双盗'
+            ? '跑者起跑，你去哪里？'
+            : '球已打出，你去哪里？'
+          : kb
+            ? '移动到你的守备位置'
+            : '点击你的目标跑位点'
+      const portrait = `<div class="identity"><div><img src="img/${animals[me]}.webp" alt="${names[me]}"></div><b>${positions[me]}　${names[me]}</b></div>`
+      panel.innerHTML =
+        summary() +
+        `<div class="quiz">${portrait}<h2>${prompt}</h2></div>` +
+        (guide ? coach(role().why_lines.join('')) : '')
+    }
     draw()
+  }
+  function reveal() {
+    stage = 'review'
+    last = phaseTime = performance.now()
+    render()
   }
   function reset() {
     stage = 'setup'
@@ -274,7 +303,7 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
   }
   function change(i) {
     me = (i + 9) % 9
-    if (stage === 'review') render()
+    if (stage === 'review') reveal()
     else if (stage === 'demo') start(true)
     else reset()
   }
@@ -287,7 +316,9 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     down.clear()
     stage = demo ? 'demo' : 'flight'
     phaseTime = last = performance.now()
-    flight = q().ball_type === '双盗' ? 300 : /高飞|长打/.test(q().ball_type) ? 1350 : 850
+    flight = { steal: 1000, ground: 1050, fly: 1850, liner: 790, bunt: 1150, deep: 1780 }[
+      kind(q().ball_type)
+    ]
     render()
   }
   function answer(base) {
@@ -314,8 +345,7 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
         toast('浏览器未允许保存，进度仅本次有效')
       }
     }
-    stage = 'review'
-    render()
+    reveal()
   }
   async function share() {
     const link = new URL(location.pathname, location.origin)
@@ -364,9 +394,10 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
     } else if (a === 'next' || a === 'prev') return change(me + (a === 'next' ? 1 : -1))
     else if (a === 'play' || a === 'demo') return start(a === 'demo')
     else if (a === 'share') return share()
-    else if (a === 'review') {
-      stage = 'review'
-      render()
+    else if (a === 'daily') idx = daily
+    else if (a === 'random') idx = (idx + 1 + Math.floor(Math.random() * 23)) % 24
+    else if (a === 'review' || a === 'replay') {
+      reveal()
       return
     } else if (a === 'submit') {
       if (stage === 'run') answer()
@@ -378,6 +409,9 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
       } else idx = (idx + 1) % 24
     } else if (a !== 'reset')
       switch (a[0]) {
+        case 'f':
+          if (q().category !== categories[i]) idx = questions.findIndex((t) => t.category === categories[i])
+          break
         case 'c':
           idx = i
           if (innerWidth <= 930) scrollTo(0, 0)
@@ -473,6 +507,7 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
       guide,
       runner,
       attempt: result?.pos === me ? attempt : null,
+      chosen: result?.pos === me ? result.base : null,
       elapsed,
       flight,
       now,
@@ -485,7 +520,9 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
       }
       if ($('playback').textContent !== status) $('playback').textContent = status
     }
-    if (!['setup', 'review'].includes(stage)) raf = requestAnimationFrame(draw)
+    const revealing = stage === 'review' && elapsed < revealMs
+    if (panel.dataset.revealing !== String(revealing)) panel.dataset.revealing = String(revealing)
+    if (revealing || !['setup', 'review'].includes(stage)) raf = requestAnimationFrame(draw)
   }
   render()
 }
