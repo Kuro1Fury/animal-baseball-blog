@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>钻石球社 · 球员雕塑室</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:#163c39;font:15px "PingFang SC",sans-serif;display:flex;flex-direction:column;height:100dvh;min-height:540px}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 4vw}header b{font-size:20px;letter-spacing:1px}small{font-size:11px;letter-spacing:2px;font-weight:650}header div{display:grid;gap:4px}
+button{cursor:pointer;font:inherit;font-weight:600;color:inherit;border:1px solid #18454033;background:transparent;border-radius:28px;padding:11px 24px}button[aria-pressed=true]{background:#153d3b;color:#fff7e5}
+main{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 42%,#fffdf6 6%,#eceadd 65%,#d9dfd1);margin:0 3vw;border-radius:26px;overflow:hidden}
+main:before{content:"";position:absolute;width:42%;height:8%;bottom:var(--foot,6%);left:29%;background:radial-gradient(ellipse,#53422538,transparent 67%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}
+aside,article{position:absolute;top:6%;left:4%;pointer-events:none}h1{font-size:clamp(26px,3.2vw,58px);margin:7px 0 4px;letter-spacing:-1px}
+article{top:auto;bottom:5%;display:grid;gap:8px;font-size:14px}#badge{font-size:13px;background:#f9db86;color:#533d20;padding:6px 12px;border-radius:8px;justify-self:start}
+nav,section{display:flex;gap:8px}footer{justify-content:center;gap:28px}section{position:absolute;bottom:5%;right:4%}section button{background:#fffffbad;font-size:14px;padding:9px 15px}
+#tip{color:#49625e}body.clean{background:none}body.clean main{margin:0;background:none}body.clean main:before,.clean header,.clean footer,.clean main>:not(canvas){display:none}
+@media(max-width:850px){header{padding:15px 0;flex-direction:column;gap:12px}header div{display:flex;align-items:center;gap:10px}header b{font-size:17px}small{font-size:10px}button{padding:8px 18px;font-size:14px}footer{padding:14px 8px 22px;display:block;text-align:center}#styles{justify-content:center;gap:5px;margin-bottom:10px}#styles button{font-size:13px;padding:10px 0;flex:1}#tip,#desc{font-size:12px}section{top:4%;bottom:auto;gap:4px}section button{font-size:12px;padding:6px 10px}aside{top:4%}article{font-size:13px;bottom:3%}#badge{font-size:12px}h1{font-size:24px}}
+@media(max-height:670px){#desc,#tip{display:none}header,footer{padding:9px}article{gap:3px}}
+</style></head>
+<body><header><div><small>DIAMOND CLUB &nbsp; / &nbsp; 03</small><b>钻石球社 · 球员雕塑室</b></div><nav id="animals"></nav></header>
+<main><canvas aria-label="拖动旋转球员，滚轮或双指缩放"></canvas><aside><small id="num"></small><h1>加载中</h1><span id="desc"></span></aside>
+<article aria-live="polite"><strong id="stats"></strong><b id="badge"></b></article><section><button id="spin">自动旋转</button><button id="reset">复位</button></section></main>
+<footer><nav id="styles"></nav><div id="tip">拖动旋转　·　滚轮或双指缩放</div></footer><script type="module" src="./app.js"></script></body></html>
