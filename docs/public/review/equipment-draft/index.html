@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>动物棒球 Post-1.0 · 21 件标配装备与选秀故事线审阅稿</title>
-<meta name="description" content="动物棒球 Post-1.0 装备体系与选秀故事线手机审阅页：21 动物一对一标配装备、四套九人跨搭流派、AB2 v1 分享码与选秀大纲。">
+<title>动物棒球 Post-1.0｜装备与晴空公园保卫战（v2 直观热血版）</title>
+<meta name="description" content="动物棒球 Post-1.0 v2 直观热血版：21 件装备 3 秒读懂、4 套九人实战队、晴空公园保卫战反派主线、1 模 6 色见习球童、AB2 v1 分享码。">
 <link rel="icon" href="data:,">
 <style>
-:root{--paper:#F8F4EA;--paper2:#FFFDF6;--ink:#173128;--muted:#5B6B62;--terra:#C4493C;--terra-soft:#F8E4DE;--cobalt:#2E66A8;--cobalt-soft:#E6EEF8;--forest:#1F4D3A;--green-soft:#E5F0E4;--line:#DDD4C0;--gold:#A9792C;--shadow:0 10px 30px rgba(23,49,40,.08)}
+:root{--paper:#F8F4EA;--paper2:#FFFDF6;--ink:#173128;--muted:#5B6B62;--terra:#C4493C;--terra-soft:#F8E4DE;--cobalt:#2E66A8;--cobalt-soft:#E6EEF8;--forest:#1F4D3A;--green-soft:#E5F0E4;--line:#DDD4C0;--gold:#A9792C;--gold-soft:#F5EAD2;--shadow:0 10px 30px rgba(23,49,40,.08)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);background:radial-gradient(1200px 600px at 85% -10%,#EDE6D2 0%,transparent 60%),var(--paper);font:15.5px/1.72 -apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -17,10 +17,10 @@ a{color:var(--cobalt);text-decoration:none} a:hover{text-decoration:underline}
 .back{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink);background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px}
 .back:hover{text-decoration:none;border-color:var(--ink)}
 .topmeta{font-size:12px;color:var(--muted)}
-.hero{background:linear-gradient(160deg,#173128 0%,#1F4D3A 62%,#2C5E63 100%);color:#FFFCF2;border-radius:24px;padding:26px 22px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero{background:linear-gradient(160deg,#173128 0%,#1F4D3A 58%,#2C5E63 100%);color:#FFFCF2;border-radius:24px;padding:26px 22px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-60px;top:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,220,.18),transparent 68%)}
 .eyebrow{font:600 11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:#E8C986;text-transform:uppercase}
-h1{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-weight:800;font-size:clamp(25px,5.4vw,38px);line-height:1.28;margin:10px 0 10px;letter-spacing:.01em}
+h1{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-weight:800;font-size:clamp(24px,5.1vw,36px);line-height:1.3;margin:10px 0 10px;letter-spacing:.01em}
 .hero p{margin:0;color:#E8EFE8;font-size:14px;max-width:780px}
 .hero .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
 .hero .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 11px;font-size:12px;color:#FFF9E8}
@@ -31,19 +31,19 @@ section{margin-top:26px}
 .sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
 .sec-num{font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--terra);letter-spacing:.1em}
 h2{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:clamp(21px,4.4vw,28px);line-height:1.32;margin:0}
-.sub{color:var(--muted);font-size:13.5px;margin:4px 0 0;max-width:860px}
+.sub{color:var(--muted);font-size:13.5px;margin:4px 0 0;max-width:880px}
 .panel{background:var(--paper2);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
 .play-grid{display:grid;gap:12px}
 @media(min-width:760px){.play-grid{grid-template-columns:1.15fr .85fr}}
 .quote{background:linear-gradient(140deg,#FFFBF0,#F4EEDC);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
 .quote .qmark{font-family:Georgia,serif;font-size:32px;line-height:1;color:var(--terra);display:block;margin-bottom:2px}
-.quote p{margin:0 0 8px;font-size:15.5px;line-height:1.8}
+.quote p{margin:0 0 9px;font-size:15px;line-height:1.8}
 .quote p:last-child{margin-bottom:0}
 .quote b{color:var(--forest)}
 .pending h3{margin:0 0 10px;font-size:16px}
 .decisions{display:grid;gap:9px}
 .decision{display:flex;gap:11px;align-items:flex-start;background:#FBF7EA;border:1px solid #EDE3CD;border-radius:14px;padding:11px 12px}
-.dnum{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--terra);color:#FFF8EE;font:700 11px/26px ui-monospace,SFMono-Regular,Menlo,monospace;text-align:center}
+.dnum{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--forest);color:#FFF8EE;font:700 11px/26px ui-monospace,SFMono-Regular,Menlo,monospace;text-align:center}
 .decision b{display:block;font-size:14px;margin-bottom:1px}
 .decision span{font-size:12.5px;color:var(--muted);line-height:1.55}
 .rulebox{display:grid;gap:8px;margin-top:12px;font-size:13px;color:#34473D}
@@ -56,24 +56,17 @@ h2{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:clamp(21px,4.
 .eq-grid{display:grid;gap:11px}
 @media(min-width:640px){.eq-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:980px){.eq-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.eq-card{background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 4px 14px rgba(23,49,40,.05);display:flex;flex-direction:column;gap:8px}
+.eq-card{background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:13px;box-shadow:0 4px 14px rgba(23,49,40,.05);display:flex;flex-direction:column;gap:7px}
 .eq-head{display:flex;align-items:center;gap:11px}
-.avatar{width:60px;height:60px;border-radius:16px;object-fit:contain;background:radial-gradient(circle at 50% 42%,#FFF7E6,#E9DEC5);border:1px solid #D9CDB3;flex:0 0 auto}
+.avatar{width:58px;height:58px;border-radius:16px;object-fit:contain;background:radial-gradient(circle at 50% 42%,#FFF7E6,#E9DEC5);border:1px solid #D9CDB3;flex:0 0 auto}
 .eq-name{font-size:16px;font-weight:800;line-height:1.35;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .pos{display:inline-block;font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--ink);color:#FFF8EA;border-radius:6px;padding:4px 6px;letter-spacing:.04em}
-.eq-gear{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:17px;font-weight:800;color:var(--forest);line-height:1.45;margin-top:1px}
-.pillrow{display:flex;gap:6px;flex-wrap:wrap}
-.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;line-height:1.5}
-.tag-role{background:var(--cobalt-soft);color:#234E80}
-.tag-owner{background:#F1EBDD;color:#665B45}
-.eff{display:flex;gap:7px;align-items:flex-start;font-size:12.8px;line-height:1.62;border-radius:11px;padding:7px 9px}
+.eq-gear{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:17.5px;font-weight:800;color:var(--forest);line-height:1.45;margin-top:1px}
+.eff{display:flex;gap:7px;align-items:flex-start;font-size:12.9px;line-height:1.62;border-radius:11px;padding:7px 9px}
 .eff b{font-weight:800}
 .eff-mark{font:800 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;flex:0 0 auto}
 .eff-good{background:var(--green-soft);color:#1E442F}
 .eff-bad{background:var(--terra-soft);color:#7C2E25}
-.rec{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:12.5px;padding-top:6px;border-top:1px dashed var(--line);margin-top:auto}
-.rec span{color:var(--muted);font-size:11.5px;flex:0 0 auto}
-.rec b{color:#825A16}
 details{background:var(--paper2);border:1px solid var(--line);border-radius:16px;padding:0;margin-top:12px;overflow:hidden}
 details summary{cursor:pointer;padding:12px 15px;font-weight:700;font-size:13.5px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#F6F1E4}
 details summary::-webkit-details-marker{display:none}
@@ -83,11 +76,6 @@ details[open] summary:after{content:"－"}
 .details-body p{margin:0 0 8px}
 .details-body ul{margin:0;padding-left:18px}
 .details-body li{margin:5px 0}
-.combo-list{display:grid;gap:9px;margin-top:12px}
-.combo{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:11px 13px;box-shadow:0 3px 10px rgba(23,49,40,.04)}
-.combo h4{margin:0 0 4px;font-size:14px;color:var(--forest)}
-.combo p{margin:0;font-size:12.7px;line-height:1.68;color:#3A4C42}
-.unified{background:#F4EFE1;border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:12.8px;line-height:1.7;margin-top:10px}
 .team-grid{display:grid;gap:13px}
 @media(min-width:820px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .team-card{background:var(--paper2);border:1px solid var(--line);border-radius:19px;padding:14px;box-shadow:var(--shadow);border-top:4px solid var(--cobalt)}
@@ -104,6 +92,72 @@ details[open] summary:after{content:"－"}
 .rname{font-weight:700;font-size:13px}
 .rgear{font-size:12px;color:#4C6154;text-align:right}
 .team-note{margin:9px 0 0;font-size:12.5px;line-height:1.65;color:#43564B;border-top:1px dashed var(--line);padding-top:8px}
+.story-hero{background:linear-gradient(155deg,#1C1A17 0%,#2B231A 58%,#4A371D 100%);color:#FFF8E8;border-radius:22px;padding:20px;box-shadow:var(--shadow);border:1px solid #5E4925}
+.story-hero .goldtag{display:inline-block;font:700 10.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;color:#1F1A12;background:linear-gradient(90deg,#F4D48A,#D9A94D);border-radius:999px;padding:3px 10px}
+.story-hero h3{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:clamp(20px,4.4vw,27px);margin:10px 0 8px;line-height:1.35;color:#FFF3D6}
+.story-hero p{margin:0 0 8px;font-size:13.5px;line-height:1.8;color:#EADFC8}
+.story-hero p:last-child{margin-bottom:0}
+.story-hero b{color:#F4D48A}
+.dialog{margin-top:12px;padding-top:10px;border-top:1px solid rgba(244,212,138,.25);font-size:13px;line-height:1.75}
+.dialog div{margin:4px 0}
+.dialog b{color:#F4D48A}
+.trio{display:grid;gap:9px;margin-top:12px}
+@media(min-width:700px){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.trio-card{display:flex;gap:10px;align-items:center;background:var(--paper2);border:1px solid var(--line);border-radius:15px;padding:10px 11px}
+.trio-card img{width:48px;height:48px;object-fit:contain;flex:0 0 auto}
+.trio-card b{display:block;font-size:14px}
+.trio-card span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
+.trio-card p{margin:2px 0 0;font-size:12px;color:#3D5045;line-height:1.55}
+.rookie-box{margin-top:12px;background:linear-gradient(150deg,#FFFBF0,#F5ECD7);border:1px solid var(--line);border-radius:20px;padding:15px;box-shadow:var(--shadow)}
+.rookie-top{display:flex;gap:12px;align-items:center}
+.rookie-avatar{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#FFF7E6,#E9DEC5);border:1px solid #D9CDB3;flex:0 0 auto;font:800 20px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--forest)}
+.rookie-top h3{margin:0 0 3px;font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:19px;line-height:1.4}
+.rookie-top p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.big85{display:inline-block;background:var(--terra);color:#FFF8EE;font-weight:800;border-radius:8px;padding:2px 9px;font-size:12.5px;white-space:nowrap}
+.jersey-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}
+@media(min-width:640px){.jersey-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.jersey{background:var(--paper2);border:1px solid var(--line);border-radius:13px;padding:8px 9px;display:flex;align-items:center;gap:8px}
+.jersey .cap{width:26px;height:26px;border-radius:50% 50% 46% 46%;border:2px solid rgba(23,49,40,.18);flex:0 0 auto;position:relative}
+.jersey .cap:after{content:"";position:absolute;left:4px;right:4px;bottom:-4px;height:5px;border-radius:0 0 8px 8px;background:inherit;border:2px solid rgba(23,49,40,.12);border-top:none}
+.jersey b{font:800 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.jersey span{display:block;font-size:11px;color:var(--muted);line-height:1.45}
+.note-small{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.65}
+.act-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
+.act-head h3{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:19px}
+.act-head span{font-size:12px;color:var(--muted)}
+.stage{margin-top:12px;background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:13px;box-shadow:0 4px 14px rgba(23,49,40,.05)}
+.stage-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+.stage-tag{background:inline;background:var(--ink);color:#FFF8EA;border-radius:7px;padding:3px 8px;font:700 11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.stage-top h4{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:17px}
+.stage-top .who{font-size:12px;color:var(--muted)}
+.boss-line{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.boss-chip{display:inline-flex;align-items:center;gap:4px;background:#F3ECDC;border-radius:999px;padding:3px 9px 3px 4px;font-size:12px;font-weight:700}
+.boss-chip img{width:24px;height:24px;object-fit:contain}
+.game-card{background:#FBF7EC;border:1px solid #ECE1CB;border-radius:14px;padding:11px 12px;margin-top:8px}
+.game-head{display:flex;gap:8px;align-items:center;margin-bottom:5px;flex-wrap:wrap}
+.game-head img{width:36px;height:36px;object-fit:contain;background:#F3ECDC;border-radius:10px;border:1px solid #E4D8BF}
+.game-title{font-weight:800;font-size:13.5px;line-height:1.45}
+.game-recruit{display:inline-block;font-size:11px;font-weight:800;color:#6A2E23;background:var(--terra-soft);border-radius:999px;padding:2px 8px;margin-left:auto;white-space:nowrap}
+.game-text{font-size:12.8px;line-height:1.75;color:#3C4F44}
+.game-text b{color:var(--forest)}
+.blackgold{margin-top:10px;background:linear-gradient(150deg,#231F19,#3B2E1B);color:#F9ECCD;border-radius:16px;padding:13px;border:1px solid #5B4621}
+.blackgold h4{margin:0 0 7px;font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:16px;color:#F4D48A}
+.blackgold .bg-roster{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.blackgold .bg-chip{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.08);border:1px solid rgba(244,212,138,.25);border-radius:999px;padding:3px 8px 3px 4px;font-size:11.5px;font-weight:700;color:#FFF5DC}
+.blackgold .bg-chip img{width:23px;height:23px;object-fit:contain}
+.blackgold ul{margin:0;padding-left:18px;font-size:12.6px;line-height:1.72;color:#EADFC8}
+.blackgold li{margin:4px 0}
+.final-quotes{margin-top:10px;padding-top:9px;border-top:1px dashed rgba(244,212,138,.3);font-size:12.8px;line-height:1.75;color:#F4E5C4}
+.final-quotes b{color:#F4D48A}
+.win-note{margin-top:10px;background:#EEF4E8;border:1px solid #CDDFC9;border-radius:13px;padding:10px 12px;font-size:12.7px;line-height:1.72;color:#2C4937}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.challenger{display:inline-flex;align-items:center;gap:5px;background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 5px;font-size:12.5px;font-weight:700}
+.challenger img{width:25px;height:25px;object-fit:contain}
+.draft-list{margin:10px 0 0;padding-left:18px;font-size:13px;line-height:1.75;color:#34473D}
+.draft-list li{margin:5px 0}
+.rival-say{margin-top:9px;display:grid;gap:6px}
+.rival-say div{background:#F7F2E5;border-radius:11px;padding:8px 10px;font-size:12.5px;line-height:1.65;color:#3D4E43}
+.rival-say b{color:var(--forest)}
 .codebox{background:linear-gradient(150deg,#173128,#214D43);color:#FFF9E8;border-radius:20px;padding:17px;box-shadow:var(--shadow)}
 .codebox .label{font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:#E8C986;text-transform:uppercase}
 .code-sample{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 8px}
@@ -124,41 +178,17 @@ th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #E8DFCC;font-size:
 th{background:#F3EDDF;color:#3C4D43;font-weight:700;white-space:nowrap}
 .bits table{min-width:520px}
 td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}
+.table-wrap{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:12px}
+.table-wrap table{min-width:520px}
+.settle table{min-width:480px}
 .proto-grid{display:grid;gap:9px;margin-top:6px}
 .proto{background:#F7F2E5;border-radius:12px;padding:10px 12px;font-size:12.6px;line-height:1.68}
 .proto b{display:block;margin-bottom:2px;color:var(--forest)}
-.draft-open{display:grid;gap:12px}
-@media(min-width:760px){.draft-open{grid-template-columns:1.1fr .9fr}}
-.protag{display:grid;gap:8px}
-.protag-card{display:flex;align-items:center;gap:11px;background:var(--paper2);border:1px solid var(--line);border-radius:15px;padding:10px 11px}
-.protag-card img{width:48px;height:48px;object-fit:contain;flex:0 0 auto}
-.protag-card b{display:block;font-size:14px}
-.protag-card span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
-.protag-card p{margin:2px 0 0;font-size:12px;color:#3D5045;line-height:1.55}
-.vol-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media(min-width:560px){.vol-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.vol{background:var(--paper2);border:1px solid var(--line);border-radius:13px;padding:9px 10px}
-.vol .vnum{font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#FFF8EA;background:#9D7B43;border-radius:5px;padding:3px 5px;display:inline-block}
-.vol b{display:block;font-size:13.5px;margin-top:4px}
-.vol .vpos{font-size:11px;color:var(--muted);font-weight:700}
-.vol .vstats{font:600 10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#486053;margin-top:3px}
-.act-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
-.act-head h3{margin:0;font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:18.5px}
-.act-head span{font-size:12px;color:var(--muted)}
-.act1{display:grid;gap:9px}
-@media(min-width:760px){.act1{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.act-item{background:var(--paper2);border:1px solid var(--line);border-radius:15px;padding:11px 12px;display:grid;grid-template-columns:34px 46px minmax(0,1fr);gap:9px;align-items:start}
-.game-no{width:30px;height:30px;border-radius:10px;background:var(--terra);color:#FFF8EE;font:800 13px/30px ui-monospace,SFMono-Regular,Menlo,monospace;text-align:center}
-.act-item img{width:44px;height:44px;object-fit:contain;background:#F6F0E1;border-radius:12px;border:1px solid #E5DBC6}
-.act-title{font-size:13.5px;font-weight:800;line-height:1.45}
-.act-title em{font-style:normal;font-weight:700;color:var(--forest)}
-.owl-say{margin:6px 0 0;background:#EEF4E8;border-left:3px solid #7C9E7B;border-radius:0 10px 10px 0;padding:6px 9px;font-size:12.2px;line-height:1.6;color:#2D4A38}
-.owl-say b{color:#42684B;font-size:11px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.challenger{display:inline-flex;align-items:center;gap:5px;background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 5px;font-size:12.5px;font-weight:700}
-.challenger img{width:25px;height:25px;object-fit:contain}
-.draft-list{margin:10px 0 0;padding-left:18px;font-size:13px;line-height:1.75;color:#34473D}
-.draft-list li{margin:5px 0}
+.combo-list{display:grid;gap:9px;margin-top:10px}
+.combo{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.combo h4{margin:0 0 4px;font-size:13.5px;color:var(--forest)}
+.combo p{margin:0;font-size:12.6px;line-height:1.68;color:#3A4C42}
+.unified{background:#F4EFE1;border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:12.8px;line-height:1.72;margin-top:10px}
 .rc2-wrap{overflow-x:auto;margin-top:8px;border:1px solid var(--line);border-radius:12px}
 .rc2-wrap table{min-width:820px}
 .rc2-wrap td{font-size:11.8px}
@@ -166,237 +196,266 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-spa
 .rc2-wrap img{width:26px;height:26px;vertical-align:middle;object-fit:contain}
 .foot{margin-top:28px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 .foot .back{font-size:12.5px;padding:7px 13px}
-.note-small{font-size:12px;color:var(--muted);margin-top:6px}
-@media(max-width:480px){.wrap{padding:12px 12px 40px} .hero{border-radius:20px;padding:20px 16px 18px} .panel{padding:13px} .roster-row{grid-template-columns:34px 28px 46px minmax(0,1fr);gap:6px} .rname{font-size:12.5px} .rgear{font-size:11.5px} .eff{font-size:12.2px}}
+@media(max-width:480px){.wrap{padding:12px 12px 40px} .hero{border-radius:20px;padding:20px 16px 18px} .panel{padding:13px} .roster-row{grid-template-columns:34px 28px 46px minmax(0,1fr);gap:6px} .rname{font-size:12.5px} .rgear{font-size:11.5px} .eff{font-size:12.2px} .story-hero{padding:16px} .rookie-box{padding:13px} .game-head .game-recruit{margin-left:0} .stage-top .boss-line{margin-left:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar"><a class="back" href="../">← 返回审图目录</a><span class="topmeta">Kuro 手机审阅稿 · 2026-12-22 · 提案数值为首轮试玩起点</span></div>
+  <div class="topbar"><a class="back" href="../">← 返回审图目录</a><span class="topmeta">Item 235 · v2 设计提案 · 2026-12-22 · 装备数值供首轮试玩，剧情和分享功能待实现</span></div>
   <header class="hero">
-    <div class="eyebrow">POST-1.0 · EQUIPMENT &amp; DRAFT · REVIEW DRAFT</div>
-    <h1>21 只，21 件：把长颈鹿的领圈借给熊</h1>
-    <p>把正常线性故事里的招募、装备和跨搭做成选人期的策略醍醐味：<b>招到原主就得到装备</b>，任何正式动物都能借穿别人的标配；正面效果补短板，趣味副作用留出取舍。另附 4 套九人跨搭流派、AB2 v1 分享码与选秀故事大纲。</p>
-    <div class="chips"><span class="chip">RC2 d57cbee 基线</span><span class="chip">21 只动物 · 21 件装备</span><span class="chip">4 套九人流派</span><span class="chip">AB2 v1 · 25 字节</span><span class="chip">3 主角 + 6 街区志愿者</span></div>
-    <nav class="nav" aria-label="页面导航"><a href="#play">一眼看玩法</a><a href="#equip">21 件装备</a><a href="#teams">4 套流派</a><a href="#share">分享码</a><a href="#draft">选秀故事</a><a href="#check">RC2 核对卡</a></nav>
+    <div class="eyebrow">POST-1.0 · EQUIPMENT &amp; DRAFT · V2 直观热血版</div>
+    <h1>动物棒球 Post-1.0｜装备与晴空公园保卫战</h1>
+    <p>v2 直观热血版：<b>3 秒看懂 21 件装备</b>（只问赚在哪、赔在哪），故事改为王道热血的反派主线——<b>黑金巨兽联盟</b>要拆掉晴空公园，草根铁三角带着 <b>1 模 6 色见习球童小柴犬</b>一路打穿四关；另含 4 套全跨搭九人实战队、AB2 v1 分享码与物理隔离红线。</p>
+    <div class="chips"><span class="chip">RC2 d57cbee 基线</span><span class="chip">21 只 · 21 件 · 3 秒读懂</span><span class="chip">4 套九人实战队</span><span class="chip">黑金反派主线</span><span class="chip">1 模 6 色小柴犬</span><span class="chip">AB2 v1 · 25 字节</span></div>
+    <nav class="nav" aria-label="页面导航"><a href="#equip">21 件装备</a><a href="#teams">4 套实战队</a><a href="#story">晴空公园保卫战</a><a href="#share">分享码</a><a href="#check">RC2 核对卡</a></nav>
   </header>
+
   <section id="play">
-    <div class="sec-head"><span class="sec-num">01 / PLAY</span><h2>一眼看玩法 + 需要你拍板的 3 件事</h2></div>
     <div class="play-grid">
-      <div class="quote"><span class="qmark">“</span><p><b>熊戴长颈鹿的领圈</b>，三垒头顶的平飞球能多捞一截，脚边的滚球却更易漏。</p><p><b>袋鼠戴蜘蛛的腕扣</b>，落地就能甩传本垒，押错垒包就来不及改。</p></div>
-      <div class="panel pending"><h3>待 Kuro 拍板 3 件事</h3><div class="decisions">
-        <div class="decision"><span class="dnum">1</span><div><b>同队每件装备限一份</b><span>牛棚也占用，同队不能重复穿同一件装备。</span></div></div>
-        <div class="decision"><span class="dnum">2</span><div><b>导入码整场只试玩</b><span>借来的队伍仅本场有效，绝不永久解锁本机动物/装备。</span></div></div>
-        <div class="decision"><span class="dnum">3</span><div><b>故事六场打完送齐首发</b><span>输球也能推进，第 6 场后首发九人齐活（9/21 件装备）。</span></div></div>
+      <div class="quote"><span class="qmark">“</span>
+        <p><b>补短板</b>　熊穿猎豹的疾风钉鞋。以前一棒砸到墙根，自己还在找一垒；现在敢冲二垒了，代价是出棒轻了些。</p>
+        <p><b>把长处推到底</b>　犀牛扛熊的暴力重锤，瞄着全场最远本垒打去。甜区小得像枚硬币，球没出墙，就等着看他一步一步挪去一垒。</p>
+      </div>
+      <div class="panel pending"><h3>一眼懂规则</h3><div class="decisions">
+        <div class="decision"><span class="dnum">1</span><div><b>每人一槽 · 同队唯一</b><span>招到明星就拿到标配，可空槽；同队每件只有一份（含牛棚），换人装备跟人走，两队各算各的。</span></div></div>
+        <div class="decision"><span class="dnum">2</span><div><b>只借装备，不借招牌</b><span>借穿只拿装备效果；原主的招牌动作和球种留在原主身上。</span></div></div>
+        <div class="decision"><span class="dnum">3</span><div><b>投手件登丘才生效</b><span>前 17 件所有明星都能用；最后 4 件投手件在野手槽显示「本场未登丘，无效果」。</span></div></div>
       </div></div>
     </div>
-    <div class="panel" style="margin-top:12px"><div class="rulebox">
-      <div><b>每人一槽</b>：招到原主就得到装备。任何正式动物都能借穿，也能空槽；换人时装备跟人走。借到的是下表效果，原主的主动、被动和球种留在原主身上。</div>
-      <div><b>触发条件</b>：场上动作决定触发；投球件穿在野手身上要登丘才有效，编队时会提示；两队各有独立装备池。</div>
-      <div><b>读表约定</b>：百分比相对同情境空槽；前摇指选垒到出手；击速指击出初速；除明确写出条件外，代价全程生效。表按图鉴 ID 排列。</div>
+    <div class="panel" style="margin-top:12px"><div class="rulebox" style="margin-top:0">
+      <div><b>换装对照</b>　换装时用虚线留下空槽的甜区、接球圈或跑者影子，随手就能比出差别；投手预览同时画出球路和落点圈。</div>
+      <div><b>结算只乘一次</b>　同一穿戴者、同一情境先算完技能、天气、气场，再乘一次表中系数；只截越界的装备增量，原生越界值不削。精准百分比与 5 组封顶见下方折叠。</div>
     </div></div>
   </section>
+
   <section id="equip">
-    <div class="sec-head"><span class="sec-num">02 / 21 EQUIPMENT</span><h2>21 动物一对一标配装备表</h2></div>
-    <p class="sub">按「9 位故事首发 / 速度与重击 / 怪球与守备」三组展示；<span style="color:#3D6A48;font-weight:700">绿标＝正面效果</span>，<span style="color:#9A3E32;font-weight:700">暖红标＝趣味副作用</span>，底部金标＝推荐跨搭。图片为正式 T2.5 动物贴纸。</p>
-    <div class="eq-group"><div class="group-head"><h3>先看九位故事首发</h3><span>熊、猫头鹰、蜘蛛三主角 + 六位街区交棒首发 · 9/9 特色首发，9/21 件装备</span></div><div class="eq-grid"><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/bear.png" alt="熊 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
-    <div><div class="eq-name">熊<span class="pos">3B</span></div><div class="eq-gear">翘头重棒</div></div>
+    <div class="sec-head"><span class="sec-num">01 / 21 EQUIPMENT</span><h2>21 只，21 件：借给谁都行</h2></div>
+    <p class="sub">按 4 组直观分类：<b>打击 5 / 跑动 4 / 守备与技能 8 / 投手登丘生效 4</b>。每张卡只留 3 秒可读的 <span style="color:#3D6A48;font-weight:700">绿标「赚在哪」</span> 与 <span style="color:#9A3E32;font-weight:700">暖红标「赔在哪」</span> + 正式 T2.5 头像；精确百分比结算表（附录 A）与 5 组限幅收进下方折叠块。</p>
+    <div class="eq-group"><div class="group-head"><h3>打击｜要一棒出墙，还是棒棒打中？</h3><span>5 件 · 力量、击速、甜区与挥棒窗口的艺术</span></div><div class="eq-grid"><article class="eq-card">
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/bear.png" alt="熊 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
+    <div><div class="eq-name">熊<span class="pos">3B</span></div><div class="eq-gear">暴力重锤</div></div>
   </div>
-  <div class="pillrow"><span class="tag tag-role">机制·拉高</span><span class="tag tag-owner">原主 熊</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　强打仰角 +7°，击速 +5%</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　强打时机窗 −12%</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>犀牛打越墙球</b></div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　一棒能把球轰得更远。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　甜区变小，跑垒也更慢。</div></div>
 </article><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/lizard.png" alt="走蜥 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
-    <div><div class="eq-name">走蜥<span class="pos">SS</span></div><div class="eq-gear">折尾短棒</div></div>
-  </div>
-  <div class="pillrow"><span class="tag tag-role">补短·造安打</span><span class="tag tag-owner">原主 走蜥</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　触击落地方向误差 −25%</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　普通挥棒击速 −8%</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>猎豹点三垒线</b></div>
-</article><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/monkey.png" alt="猴子 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
-    <div><div class="eq-name">猴子<span class="pos">2B</span></div><div class="eq-gear">活轴握把</div></div>
-  </div>
-  <div class="pillrow"><span class="tag tag-role">机制·追迟球</span><span class="tag tag-owner">原主 猴子</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　Good 晚侧多 15 ms</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　早侧少 20 ms</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>熊等变速球</b></div>
-</article><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/croc.png" alt="鳄鱼 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
-    <div><div class="eq-name">鳄鱼<span class="pos">1B</span></div><div class="eq-gear">贴地尾套</div></div>
-  </div>
-  <div class="pillrow"><span class="tag tag-role">机制·扫地</span><span class="tag tag-owner">原主 鳄鱼</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　球高 ≤0.95 m 横接 +12%</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　接高上限 −10%</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>老鹰救低平飞</b></div>
-</article><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/eagle.png" alt="老鹰 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
-    <div><div class="eq-name">老鹰<span class="pos">CF</span></div><div class="eq-gear">羽轴背带</div></div>
-  </div>
-  <div class="pillrow"><span class="tag tag-role">补短·远传</span><span class="tag tag-owner">原主 老鹰</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　≥20 m 回传球速 +10%</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　短传前摇 +45 ms</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>鼹鼠从深处回本</b></div>
-</article><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/spider.png" alt="蜘蛛 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
-    <div><div class="eq-name">蜘蛛<span class="pos">C</span></div><div class="eq-gear">蛛丝腕扣</div></div>
-  </div>
-  <div class="pillrow"><span class="tag tag-role">机制·抢传</span><span class="tag tag-owner">原主 蜘蛛</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　接前选垒，首传前摇 −50 ms</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　接后改垒失去加速，再等 90 ms</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>袋鼠落地阻杀</b></div>
-</article><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/mole.png" alt="鼹鼠 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
-    <div><div class="eq-name">鼹鼠<span class="pos">LF</span></div><div class="eq-gear">钻地棒帽</div></div>
-  </div>
-  <div class="pillrow"><span class="tag tag-role">机制·压线</span><span class="tag tag-owner">原主 鼹鼠</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　普通挥棒仰角 −8°，滚动初速 +10%</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　空中击速 −6%</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>猴子穿内野缝</b></div>
-</article><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/owl.png" alt="猫头鹰 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
-    <div><div class="eq-name">猫头鹰<span class="pos">P</span></div><div class="eq-gear">静羽指套</div></div>
-  </div>
-  <div class="pillrow"><span class="tag tag-role">机制·瞄边</span><span class="tag tag-owner">原主 猫头鹰</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　瞄准好球区外沿一格，散布半径 −15%</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　中心格散布 +15%</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>长臂猿压边角</b></div>
-</article><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/stoat.png" alt="雪鼬 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
-    <div><div class="eq-name">雪鼬<span class="pos">RF</span></div><div class="eq-gear">弯刃滑垫</div></div>
-  </div>
-  <div class="pillrow"><span class="tag tag-role">机制·绕触</span><span class="tag tag-owner">原主 雪鼬</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　滑垒可横移 0.35 m</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　滑行末段前速 −10%</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>红熊猫绕手套</b></div>
-</article></div></div>
-    <div class="eq-group"><div class="group-head"><h3>挑战者 · 速度与重击</h3><span>长臂猿 / 企鹅 / 袋鼠 / 猎豹 / 犀牛 · 5 件（Act 2 挑战者随机解锁）</span></div><div class="eq-grid"><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/gibbon.png" alt="长臂猿 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
-    <div><div class="eq-name">长臂猿<span class="pos">P</span></div><div class="eq-gear">鞭梢护肘</div></div>
-  </div>
-  <div class="pillrow"><span class="tag tag-role">机制·抢拍</span><span class="tag tag-owner">原主 长臂猿</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　直球飞行时间 −7%</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　直球散布 +18%</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>企鹅先快后变</b></div>
-</article><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/penguin.png" alt="企鹅 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
-    <div><div class="eq-name">企鹅<span class="pos">P</span></div><div class="eq-gear">冰纹计数环</div></div>
-  </div>
-  <div class="pillrow"><span class="tag tag-role">机制·回转</span><span class="tag tag-owner">原主 企鹅</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　普通球诱挥空，投技冷却额外减 1 球</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　下次投技散布 +18%</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>章鱼再藏一球</b></div>
-</article><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/kangaroo.png" alt="袋鼠 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
-    <div><div class="eq-name">袋鼠<span class="pos">CF</span></div><div class="eq-gear">袋簧护膝</div></div>
-  </div>
-  <div class="pillrow"><span class="tag tag-role">机制·守墙</span><span class="tag tag-owner">原主 袋鼠</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　距墙 ≤4 m 接高上限 +12%</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　离墙更远时横接 −8%</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>长颈鹿守深区</b></div>
-</article><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/cheetah.png" alt="猎豹 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
-    <div><div class="eq-name">猎豹<span class="pos">RF</span></div><div class="eq-gear">起爆钉鞋</div></div>
-  </div>
-  <div class="pillrow"><span class="tag tag-role">机制·偷跑</span><span class="tag tag-owner">原主 猎豹</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　盗垒前 0.35 s 跑速 +12%</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　回垒首步延迟 90 ms</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>雪鼬抢二垒</b></div>
-</article><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/rhino.png" alt="犀牛 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/rhino.png" alt="犀牛 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
     <div><div class="eq-name">犀牛<span class="pos">1B</span></div><div class="eq-gear">铁角棒芯</div></div>
   </div>
-  <div class="pillrow"><span class="tag tag-role">机制·平射</span><span class="tag tag-owner">原主 犀牛</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　强打击速 +9%，仰角 −5°</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　强打甜区半径 −12%</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>熊轰穿中线</b></div>
-</article></div></div>
-    <div class="eq-group"><div class="group-head"><h3>挑战者 · 怪球与守备</h3><span>考拉 / 章鱼 / 红熊猫 / 河马 / 变色龙 / 海獭 / 长颈鹿 · 7 件（Act 2 挑战者随机解锁）</span></div><div class="eq-grid"><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/koala.png" alt="考拉 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
-    <div><div class="eq-name">考拉<span class="pos">C</span></div><div class="eq-gear">树抱鞋底</div></div>
-  </div>
-  <div class="pillrow"><span class="tag tag-role">补短·守点</span><span class="tag tag-owner">原主 考拉</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　站定 0.3 s 后横接 +10%</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　重新启动前 0.3 s 移速 −12%</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>走蜥蹲守二垒口</b></div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　打出去的球更有劲。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　手套像小了一号。</div></div>
 </article><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/octopus.png" alt="章鱼 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
-    <div><div class="eq-name">章鱼<span class="pos">P</span></div><div class="eq-gear">墨囊缝线</div></div>
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/mole.png" alt="鼹鼠 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
+    <div><div class="eq-name">鼹鼠<span class="pos">LF</span></div><div class="eq-gear">钻头棒</div></div>
   </div>
-  <div class="pillrow"><span class="tag tag-role">机制·晚拐</span><span class="tag tag-owner">原主 章鱼</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　有横变的球把变向起点后移全程 8%，落点不变</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　该球飞行时间 +6%</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>猫头鹰骗早挥</b></div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　滚球能更快钻穿内野。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　飞起来的球没了劲。</div></div>
 </article><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/red_panda.png" alt="红熊猫 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/monkey.png" alt="猴子 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
+    <div><div class="eq-name">猴子<span class="pos">2B</span></div><div class="eq-gear">香蕉宽棒</div></div>
+  </div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　棒头甜区大了一圈。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　球飞不远了。</div></div>
+</article><article class="eq-card">
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/lizard.png" alt="走蜥 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
+    <div><div class="eq-name">走蜥<span class="pos">SS</span></div><div class="eq-gear">轻羽短棒</div></div>
+  </div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　早挥晚挥都更容易打中。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　打中了也少些力气。</div></div>
+</article></div></div><div class="eq-group"><div class="group-head"><h3>跑动｜抢一垒，还是抢一分？</h3><span>4 件 · 盗垒、滑垒与追球速度</span></div><div class="eq-grid"><article class="eq-card">
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/cheetah.png" alt="猎豹 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
+    <div><div class="eq-name">猎豹<span class="pos">RF</span></div><div class="eq-gear">疾风钉鞋</div></div>
+  </div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　跑垒像脚底装了轮子。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　挥棒轻了。</div></div>
+</article><article class="eq-card">
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/stoat.png" alt="雪鼬 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
+    <div><div class="eq-name">雪鼬<span class="pos">RF</span></div><div class="eq-gear">飞鱼滑垫</div></div>
+  </div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　离垒包更远就能滑到。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　滑完爬起来更慢。</div></div>
+</article><article class="eq-card">
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/red_panda.png" alt="红熊猫 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
     <div><div class="eq-name">红熊猫<span class="pos">SS</span></div><div class="eq-gear">环尾转盘</div></div>
   </div>
-  <div class="pillrow"><span class="tag tag-role">机制·双杀</span><span class="tag tag-owner">原主 红熊猫</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　踩垒封杀后传另一垒，前摇 −60 ms</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　未封杀就转传，前摇 +35 ms</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>猴子二传一</b></div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　跑垒和追球都更快。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　传出去的球软绵绵。</div></div>
 </article><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/hippo.png" alt="河马 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
-    <div><div class="eq-name">河马<span class="pos">1B</span></div><div class="eq-gear">兜底巨套</div></div>
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/chameleon.png" alt="变色龙 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
+    <div><div class="eq-name">变色龙<span class="pos">CF</span></div><div class="eq-gear">飞舌鞋</div></div>
   </div>
-  <div class="pillrow"><span class="tag tag-role">机制·救偏传</span><span class="tag tag-owner">原主 河马</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　接队友传球时横向容差 +14%</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　接传后再传前摇 +70 ms</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>鳄鱼守一垒</b></div>
-</article><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/chameleon.png" alt="变色龙 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
-    <div><div class="eq-name">变色龙<span class="pos">CF</span></div><div class="eq-gear">弹舌指兜</div></div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　守备追球快一大截。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　伸手能捞到的范围变小了。</div></div>
+</article></div></div><div class="eq-group"><div class="group-head"><h3>守备与技能｜抢得到，还要传得回</h3><span>8 件 · 横接、接高、传速与绝招冷却</span></div><div class="eq-grid"><article class="eq-card">
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/croc.png" alt="鳄鱼 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
+    <div><div class="eq-name">鳄鱼<span class="pos">1B</span></div><div class="eq-gear">巨口手套</div></div>
   </div>
-  <div class="pillrow"><span class="tag tag-role">机制·扑前</span><span class="tag tag-owner">原主 变色龙</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　向面朝方向扑接多 0.35 m</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　扑空多僵直 0.15 s</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>走蜥截平飞</b></div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　左右两边都能多捞一截。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　头顶的球更难够到。</div></div>
 </article><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/sea_otter.png" alt="海獭 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
-    <div><div class="eq-name">海獭<span class="pos">P</span></div><div class="eq-gear">双拍浮石</div></div>
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/spider.png" alt="蜘蛛 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
+    <div><div class="eq-name">蜘蛛<span class="pos">C</span></div><div class="eq-gear">蛛丝手套</div></div>
   </div>
-  <div class="pillrow"><span class="tag tag-role">机制·换速</span><span class="tag tag-owner">原主 海獭</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　快慢档交替时，快档用时 −5%、慢档 +5%</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　连投同档散布 +16%</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>企鹅打时间差</b></div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　接球早一点晚一点都能兜住。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　回传的球飞得慢。</div></div>
 </article><article class="eq-card">
-  <div class="eq-head"><img class="avatar" src="../../images/review/equip/giraffe.png" alt="长颈鹿 T2.5 头像" width="60" height="60" loading="lazy" decoding="async">
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/eagle.png" alt="老鹰 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
+    <div><div class="eq-name">老鹰<span class="pos">CF</span></div><div class="eq-gear">火箭臂套</div></div>
+  </div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　回传像颗小炮弹。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　接球得把时间掐准。</div></div>
+</article><article class="eq-card">
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/kangaroo.png" alt="袋鼠 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
+    <div><div class="eq-name">袋鼠<span class="pos">CF</span></div><div class="eq-gear">弹簧护膝</div></div>
+  </div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　高球能再往上够一截。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　落到两边的球更难捞。</div></div>
+</article><article class="eq-card">
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/giraffe.png" alt="长颈鹿 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
     <div><div class="eq-name">长颈鹿<span class="pos">LF</span></div><div class="eq-gear">伸缩领圈</div></div>
   </div>
-  <div class="pillrow"><span class="tag tag-role">机制·抬手</span><span class="tag tag-owner">原主 长颈鹿</span></div>
-  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>正面效果</b>　站立接高上限 +10%</div></div>
-  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>趣味副作用</b>　球高 ≤1 m 横接 −12%</div></div>
-  <div class="rec"><span>推荐跨搭</span><b>熊补三垒头顶</b></div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　头顶能拦下更高的球。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　追球迈不开腿。</div></div>
+</article><article class="eq-card">
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/koala.png" alt="考拉 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
+    <div><div class="eq-name">考拉<span class="pos">C</span></div><div class="eq-gear">抱树手套</div></div>
+  </div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　接球又宽又稳。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　追起球来像背着树。</div></div>
+</article><article class="eq-card">
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/hippo.png" alt="河马 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
+    <div><div class="eq-name">河马<span class="pos">1B</span></div><div class="eq-gear">大嘴球袋</div></div>
+  </div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　队友传歪了也更容易接住。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　自己扔回去慢悠悠。</div></div>
+</article><article class="eq-card">
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/penguin.png" alt="企鹅 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
+    <div><div class="eq-name">企鹅<span class="pos">P</span></div><div class="eq-gear">速冷冰袋</div></div>
+  </div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　绝招少等一球或一个打席。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　打击甜区缩了一圈。</div></div>
+</article></div></div><div class="eq-group"><div class="group-head"><h3>投手｜登丘才生效</h3><span>4 件 · 前 17 件人人可用，这 4 件只在投手丘生效</span></div><div class="eq-grid"><article class="eq-card">
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/owl.png" alt="猫头鹰 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
+    <div><div class="eq-name">猫头鹰<span class="pos">P</span></div><div class="eq-gear">静羽指套</div></div>
+  </div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　指哪儿就更容易投到哪儿。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　投球少了些速度。</div></div>
+</article><article class="eq-card">
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/gibbon.png" alt="长臂猿 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
+    <div><div class="eq-name">长臂猿<span class="pos">P</span></div><div class="eq-gear">火球护肘</div></div>
+  </div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　投出去的球更快。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　准星容易飘。</div></div>
+</article><article class="eq-card">
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/octopus.png" alt="章鱼 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
+    <div><div class="eq-name">章鱼<span class="pos">P</span></div><div class="eq-gear">墨囊缝线</div></div>
+  </div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　变化球能拐更大的弯。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　落点更难拿准。</div></div>
+</article><article class="eq-card">
+  <div class="eq-head"><img class="avatar" src="../../images/review/equip/sea_otter.png" alt="海獭 T2.5 头像" width="58" height="58" loading="lazy" decoding="async">
+    <div><div class="eq-name">海獭<span class="pos">P</span></div><div class="eq-gear">双拍浮石</div></div>
+  </div>
+  <div class="eff eff-good"><span class="eff-mark">＋</span><div><b>赚在哪</b>　一口气能多投几球才累。</div></div>
+  <div class="eff eff-bad"><span class="eff-mark">－</span><div><b>赔在哪</b>　变化球拐得浅。</div></div>
 </article></div></div>
-    <div class="unified"><b>细则备注</b>　双拍按球种表预标快、慢两档，首球无修正，换投清上次档位；钻地棒帽只改第一次落地后的滚速；贴地尾套保留老鹰最低接球高度与地滚球选人限制。</div>
-    <details><summary>五组必须先压测的高风险组合 · 统一结算与限幅</summary><div class="details-body">
-      <p><b>统一结算</b>　先按 RC2 算出同一动作的空槽结果 B（含技能、天气、气场），装备只修正一次。对每项被改值独立限幅，超界只截装备增量，空槽结果原样保留。装备不生成新技能事件，同一球同一穿戴者每项效果最多一次，不能靠互传反复触发。</p>
-      <div class="combo-list"><div class="combo"><h4>犀牛 × 翘头重棒</h4><p>蓄力已有 1.38 × 1.28，叠棒后约 1.855 → 力量等效倍率封顶 <b>1.85</b>。击速和滚速各限 0.90–1.10 B，仰角变化限 ±8°；甜区半径限 0.85–1.15 B，Perfect / Good 单侧时机窗限 0.8–1.2 B 且至少 30 ms，保持内外窗顺序和挥空边界。</p></div><div class="combo"><h4>袋鼠 × 伸缩领圈</h4><p>站立加高不乘进跳跃。接高、横接、接传容差各限 0.85–1.15 B；扑接延伸最多 0.35 m 且受同一比例约束；仍判位置、高度、时点及落地，装备不给必中或自动出局。</p></div><div class="combo"><h4>猴子 × 蛛丝腕扣</h4><p>预转已快，首传前摇取更短方案，不连减，装备减时下限 <b>30 ms</b>。回传速度限 0.90–1.10 B，改垒惩罚保留。</p></div><div class="combo"><h4>猎豹 × 弯刃滑垫</h4><p>冲刺结束才能侧移，每段垒间最多一次，照常判触杀。装备移速限 0.88–1.12 B；原生冲刺期间禁额外正加速；起步、僵直增量限 0–150 ms。</p></div><div class="combo"><h4>章鱼 × 冰纹计数环</h4><p>投技、守备、跑垒原冷却各 3 球，打击 2 打席。每轮只准一次额外减球（含企鹅自身返还），至少完整等 1 球，发动球不扣；罚散布记在本人至下次投技。投球用时限 0.92–1.08 B，散布限 0.85–1.20 B，变向起点最迟全程 85%，不把投技当普通球返还。</p></div></div>
+    <details><summary>附录 A · 21 件装备精确百分比结算表 + 字段口径 + 五组封顶验收</summary><div class="details-body">
+      <p><b>空槽基准 B</b>　同一穿戴者、同一情境，先算完技能、天气、气场，再在比赛副本上乘一次表中系数。百分比都是相对变化。按球、穿戴者、动作和属性去重，不把上次装备结果喂回下一次计算。只截越界的装备增量，原生越界值不削。装备不生成技能、接杀、额外投球或返还事件。</p>
+      <div class="table-wrap settle"><table><thead><tr><th>装备 ID · 名称</th><th>收益</th><th>代价</th></tr></thead><tbody><tr><td>01 暴力重锤</td><td>力量 +10%</td><td>甜区 −15%，跑速 −10%</td></tr><tr><td>02 轻羽短棒</td><td>挥棒窗 +18%</td><td>力量 −8%</td></tr><tr><td>03 香蕉宽棒</td><td>甜区 +15%</td><td>力量 −6%</td></tr><tr><td>04 巨口手套</td><td>横接 +15%</td><td>接高 −12%</td></tr><tr><td>05 火箭臂套</td><td>传速 +10%</td><td>稳接窗 −12%</td></tr><tr><td>06 蛛丝手套</td><td>稳接窗 +20%</td><td>传速 −8%</td></tr><tr><td>07 钻头棒</td><td>滚球初速 +10%</td><td>腾空击速 −8%</td></tr><tr><td>08 静羽指套</td><td>散布 −15%</td><td>投速 −6%</td></tr><tr><td>09 飞鱼滑垫</td><td>滑距 +15%</td><td>起身用时 +25%</td></tr><tr><td>10 火球护肘</td><td>投速 +8%</td><td>散布 +20%</td></tr><tr><td>11 速冷冰袋</td><td>冷却 −1 回合</td><td>甜区 −12%</td></tr><tr><td>12 弹簧护膝</td><td>接高 +15%</td><td>横接 −10%</td></tr><tr><td>13 疾风钉鞋</td><td>跑速 +12%</td><td>力量 −8%</td></tr><tr><td>14 铁角棒芯</td><td>力量 +8%</td><td>横接 −12%</td></tr><tr><td>15 抱树手套</td><td>横接 +10%，稳接窗 +12%</td><td>移速 −12%</td></tr><tr><td>16 墨囊缝线</td><td>变化幅度 +15%</td><td>散布 +15%</td></tr><tr><td>17 环尾转盘</td><td>跑速、移速各 +8%</td><td>传速 −10%</td></tr><tr><td>18 大嘴球袋</td><td>接传容差 +15%</td><td>传速 −8%</td></tr><tr><td>19 飞舌鞋</td><td>移速 +12%</td><td>横接 −10%</td></tr><tr><td>20 双拍浮石</td><td>投球预算 +25%</td><td>变化幅度 −12%</td></tr><tr><td>21 伸缩领圈</td><td>接高 +12%</td><td>移速 −8%</td></tr></tbody></table></div>
+      <p style="margin-top:10px"><b>字段口径</b>　力量、跑速、移速、横接、接高、传速依次对应 <code>AnimalProfile</code> 的 <code>batting_power / run_speed / move_speed / catch_h_radius / catch_v_radius / arm_speed</code>。接高按最终可及高度结算一次。甜区按半径，挥棒窗按 Perfect、Good 各侧宽度。钻头棒按空槽击球分类二选一：滚球首次进入滚动时修正水平速度，腾空球只改离棒初速。</p>
+      <p>稳接窗取接球输入有效时长（<code>ClassicActions.CATCH_WINDOW</code> 基准 0.22 秒），接传容差取接队友传球的水平接收半径。滑距、起身用时读 <code>slide_profile()</code> 的 <code>distance / recovery</code>，保留原动作类型。</p>
+      <p>投速乘球速，飞行时间取倒数比例、不再叠加。散布改二维误差半径；变化幅度只缩放球路自身的横纵偏移，不改重力，直球无变化仍为零。投球预算取 HUD 和 AI 换投的三局 24 / 九局 38，乘系数后四舍五入为 30 / 48。<b>新增实战疲劳提案</b>仅在装备规则开启时生效：双方超过本人预算后的投球散布 ×1.10 一次，换投保留个人球数；与空槽比较时使用各自预算，超额不逐球累乘。</p>
+      <p style="margin-top:8px"><b>五组封顶验收</b></p>
+      <div class="combo-list"><div class="combo"><h4>犀牛 × 暴力重锤</h4><p>蓄力 1.38 × 1.28 × 1.10 = 1.94304，力量等效倍率截至 <b>1.85</b>。力量、击速和滚速各限 0.90–1.10 B，不重复乘。甜区限 0.85–1.15 B，挥棒窗限 0.80–1.20 B，单侧至少 30 ms，守住内外窗顺序和挥空边界。</p></div><div class="combo"><h4>袋鼠 × 伸缩领圈</h4><p>横接、接高、接传容差各限 0.85–1.15 B。站立与跳跃不连乘，保留老鹰最低接球高度、地滚球过滤和蜘蛛追球区域。照常判位置、时点、落地，不能自动接杀。</p></div><div class="combo"><h4>猴子 × 火箭臂套</h4><p>预转只影响出手，传速限 0.90–1.10 B，稳接窗限 0.80–1.20 B。装备不再减出手前摇，未来减时下限 30 ms。接力每一传都从当前传球者的空槽值重算。</p></div><div class="combo"><h4>猎豹 × 飞鱼滑垫</h4><p>跑速、移速各限 0.88–1.12 B，原生冲刺不叠正加速。滑距限 0.85–1.15 B，起身限 1.00–1.25 B 且最多多等 150 ms。每段垒间一次，仍判触杀。猎豹平地滑距 4.8 → 5.52 米。</p></div><div class="combo"><h4>章鱼 × 速冷冰袋</h4><p>投、守、跑从 3 球变 2 球，打击从 2 打席变 1 打席。发动回合不扣，至少完整等一回合，每轮最多减一次，和企鹅原生返还共用额度。投球用时限 0.92–1.08 B，散布限 0.85–1.20 B，变化幅度限 0.85–1.15 B，预算最多为 1.25 B 四舍五入。</p></div></div>
     </div></details>
   </section>
+
   <section id="teams">
-    <div class="sec-head"><span class="sec-num">03 / META TEAMS</span><h2>四套可以直接排的九人队</h2></div>
-    <p class="sub">每套按固定守位顺序 <b>P / C / 1B · 2B / 3B / SS · LF / CF / RF</b> 排列；括号内为穿戴装备，九件互异，可直接用于验证跨搭与副作用联动。</p>
+    <div class="sec-head"><span class="sec-num">02 / META TEAMS</span><h2>四套九人实战队</h2></div>
+    <p class="sub">每队九人九件，全借别人的标配；按 <b>P / C / 1B · 2B / 3B / SS · LF / CF / RF</b> 排列，均可零后援上场。装备来自完整图鉴，原主可以不在阵中。</p>
     <div class="team-grid" style="margin-top:12px"><article class="team-card team-bucket">
-  <div class="team-top"><div><h3>稳健水桶队</h3><p class="team-sub">把每个险球变成普通球</p></div><span class="team-count">9 人 · 9 件互异</span></div>
-  <div class="roster"><div class="roster-row"><span class="rpos">P</span><img src="../../images/review/equip/owl.png" alt="猫头鹰 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">猫头鹰</span><span class="rgear">鞭梢护肘</span></div><div class="roster-row"><span class="rpos">C</span><img src="../../images/review/equip/spider.png" alt="蜘蛛 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">蜘蛛</span><span class="rgear">羽轴背带</span></div><div class="roster-row"><span class="rpos">1B</span><img src="../../images/review/equip/croc.png" alt="鳄鱼 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">鳄鱼</span><span class="rgear">伸缩领圈</span></div><div class="roster-row"><span class="rpos">2B</span><img src="../../images/review/equip/monkey.png" alt="猴子 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">猴子</span><span class="rgear">环尾转盘</span></div><div class="roster-row"><span class="rpos">3B</span><img src="../../images/review/equip/bear.png" alt="熊 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">熊</span><span class="rgear">活轴握把</span></div><div class="roster-row"><span class="rpos">SS</span><img src="../../images/review/equip/lizard.png" alt="走蜥 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">走蜥</span><span class="rgear">树抱鞋底</span></div><div class="roster-row"><span class="rpos">LF</span><img src="../../images/review/equip/mole.png" alt="鼹鼠 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">鼹鼠</span><span class="rgear">蛛丝腕扣</span></div><div class="roster-row"><span class="rpos">CF</span><img src="../../images/review/equip/eagle.png" alt="老鹰 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">老鹰</span><span class="rgear">贴地尾套</span></div><div class="roster-row"><span class="rpos">RF</span><img src="../../images/review/equip/stoat.png" alt="雪鼬 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">雪鼬</span><span class="rgear">折尾短棒</span></div></div>
-  <p class="team-note">先补鳄鱼头顶和老鹰低空，再让熊追迟球。最怕对手连续打短传换垒。</p>
+  <div class="team-top"><div><h3>稳健水桶队</h3><p class="team-sub">每个短板补一点</p></div><span class="team-count">9 人 · 9 件互异</span></div>
+  <div class="roster"><div class="roster-row"><span class="rpos">P</span><img src="../../images/review/equip/owl.png" alt="猫头鹰 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">猫头鹰</span><span class="rgear">火球护肘</span></div><div class="roster-row"><span class="rpos">C</span><img src="../../images/review/equip/spider.png" alt="蜘蛛 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">蜘蛛</span><span class="rgear">火箭臂套</span></div><div class="roster-row"><span class="rpos">1B</span><img src="../../images/review/equip/croc.png" alt="鳄鱼 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">鳄鱼</span><span class="rgear">弹簧护膝</span></div><div class="roster-row"><span class="rpos">2B</span><img src="../../images/review/equip/monkey.png" alt="猴子 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">猴子</span><span class="rgear">铁角棒芯</span></div><div class="roster-row"><span class="rpos">3B</span><img src="../../images/review/equip/bear.png" alt="熊 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">熊</span><span class="rgear">疾风钉鞋</span></div><div class="roster-row"><span class="rpos">SS</span><img src="../../images/review/equip/lizard.png" alt="走蜥 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">走蜥</span><span class="rgear">巨口手套</span></div><div class="roster-row"><span class="rpos">LF</span><img src="../../images/review/equip/mole.png" alt="鼹鼠 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">鼹鼠</span><span class="rgear">伸缩领圈</span></div><div class="roster-row"><span class="rpos">CF</span><img src="../../images/review/equip/eagle.png" alt="老鹰 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">老鹰</span><span class="rgear">蛛丝手套</span></div><div class="roster-row"><span class="rpos">RF</span><img src="../../images/review/equip/stoat.png" alt="雪鼬 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">雪鼬</span><span class="rgear">香蕉宽棒</span></div></div>
+  <p class="team-note">走蜥上垒，猴子送进得分圈，熊打向空当后跟着跑。碰到连续盗垒，蜘蛛得掐准接球时机。</p>
 </article><article class="team-card team-cannon">
-  <div class="team-top"><div><h3>玻璃大炮</h3><p class="team-sub">三四棒一高一低</p></div><span class="team-count">9 人 · 9 件互异</span></div>
-  <div class="roster"><div class="roster-row"><span class="rpos">P</span><img src="../../images/review/equip/gibbon.png" alt="长臂猿 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">长臂猿</span><span class="rgear">双拍浮石</span></div><div class="roster-row"><span class="rpos">C</span><img src="../../images/review/equip/koala.png" alt="考拉 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">考拉</span><span class="rgear">羽轴背带</span></div><div class="roster-row"><span class="rpos">1B</span><img src="../../images/review/equip/rhino.png" alt="犀牛 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">犀牛</span><span class="rgear">翘头重棒</span></div><div class="roster-row"><span class="rpos">2B</span><img src="../../images/review/equip/monkey.png" alt="猴子 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">猴子</span><span class="rgear">钻地棒帽</span></div><div class="roster-row"><span class="rpos">3B</span><img src="../../images/review/equip/bear.png" alt="熊 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">熊</span><span class="rgear">铁角棒芯</span></div><div class="roster-row"><span class="rpos">SS</span><img src="../../images/review/equip/red_panda.png" alt="红熊猫 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">红熊猫</span><span class="rgear">起爆钉鞋</span></div><div class="roster-row"><span class="rpos">LF</span><img src="../../images/review/equip/giraffe.png" alt="长颈鹿 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">长颈鹿</span><span class="rgear">活轴握把</span></div><div class="roster-row"><span class="rpos">CF</span><img src="../../images/review/equip/kangaroo.png" alt="袋鼠 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">袋鼠</span><span class="rgear">蛛丝腕扣</span></div><div class="roster-row"><span class="rpos">RF</span><img src="../../images/review/equip/cheetah.png" alt="猎豹 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">猎豹</span><span class="rgear">弯刃滑垫</span></div></div>
-  <p class="team-note">猎豹、红熊猫上垒，犀牛挑高，熊压平清垒。甜区变小，连续挥空就白跑。</p>
+  <div class="team-top"><div><h3>暴力玻璃大炮队</h3><p class="team-sub">给四棒留个满垒</p></div><span class="team-count">9 人 · 9 件互异</span></div>
+  <div class="roster"><div class="roster-row"><span class="rpos">P</span><img src="../../images/review/equip/gibbon.png" alt="长臂猿 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">长臂猿</span><span class="rgear">墨囊缝线</span></div><div class="roster-row"><span class="rpos">C</span><img src="../../images/review/equip/koala.png" alt="考拉 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">考拉</span><span class="rgear">钻头棒</span></div><div class="roster-row"><span class="rpos">1B</span><img src="../../images/review/equip/rhino.png" alt="犀牛 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">犀牛</span><span class="rgear">暴力重锤</span></div><div class="roster-row"><span class="rpos">2B</span><img src="../../images/review/equip/monkey.png" alt="猴子 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">猴子</span><span class="rgear">轻羽短棒</span></div><div class="roster-row"><span class="rpos">3B</span><img src="../../images/review/equip/bear.png" alt="熊 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">熊</span><span class="rgear">铁角棒芯</span></div><div class="roster-row"><span class="rpos">SS</span><img src="../../images/review/equip/red_panda.png" alt="红熊猫 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">红熊猫</span><span class="rgear">疾风钉鞋</span></div><div class="roster-row"><span class="rpos">LF</span><img src="../../images/review/equip/giraffe.png" alt="长颈鹿 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">长颈鹿</span><span class="rgear">速冷冰袋</span></div><div class="roster-row"><span class="rpos">CF</span><img src="../../images/review/equip/kangaroo.png" alt="袋鼠 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">袋鼠</span><span class="rgear">环尾转盘</span></div><div class="roster-row"><span class="rpos">RF</span><img src="../../images/review/equip/cheetah.png" alt="猎豹 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">猎豹</span><span class="rgear">香蕉宽棒</span></div></div>
+  <p class="team-note">猎豹、红熊猫、猴子抢上垒，四棒犀牛、五棒熊清台。对手若敢绕开犀牛，就得把满垒留给熊。守三垒的熊少了一截横接，最怕对手打边线。</p>
 </article><article class="team-card team-speedball">
-  <div class="team-top"><div><h3>极速小球</h3><p class="team-sub">点下去就跑</p></div><span class="team-count">9 人 · 9 件互异</span></div>
-  <div class="roster"><div class="roster-row"><span class="rpos">P</span><img src="../../images/review/equip/sea_otter.png" alt="海獭 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">海獭</span><span class="rgear">静羽指套</span></div><div class="roster-row"><span class="rpos">C</span><img src="../../images/review/equip/spider.png" alt="蜘蛛 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">蜘蛛</span><span class="rgear">羽轴背带</span></div><div class="roster-row"><span class="rpos">1B</span><img src="../../images/review/equip/croc.png" alt="鳄鱼 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">鳄鱼</span><span class="rgear">兜底巨套</span></div><div class="roster-row"><span class="rpos">2B</span><img src="../../images/review/equip/monkey.png" alt="猴子 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">猴子</span><span class="rgear">钻地棒帽</span></div><div class="roster-row"><span class="rpos">3B</span><img src="../../images/review/equip/bear.png" alt="熊 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">熊</span><span class="rgear">活轴握把</span></div><div class="roster-row"><span class="rpos">SS</span><img src="../../images/review/equip/lizard.png" alt="走蜥 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">走蜥</span><span class="rgear">起爆钉鞋</span></div><div class="roster-row"><span class="rpos">LF</span><img src="../../images/review/equip/mole.png" alt="鼹鼠 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">鼹鼠</span><span class="rgear">伸缩领圈</span></div><div class="roster-row"><span class="rpos">CF</span><img src="../../images/review/equip/kangaroo.png" alt="袋鼠 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">袋鼠</span><span class="rgear">蛛丝腕扣</span></div><div class="roster-row"><span class="rpos">RF</span><img src="../../images/review/equip/cheetah.png" alt="猎豹 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">猎豹</span><span class="rgear">折尾短棒</span></div></div>
-  <p class="team-note">走蜥领跑，猎豹沿三垒线触击，猴子补地滚。对手一牵制，走蜥回头就慢半拍。</p>
+  <div class="team-top"><div><h3>极速盗垒小球流</h3><p class="team-sub">三支短棒换一分</p></div><span class="team-count">9 人 · 9 件互异</span></div>
+  <div class="roster"><div class="roster-row"><span class="rpos">P</span><img src="../../images/review/equip/sea_otter.png" alt="海獭 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">海獭</span><span class="rgear">静羽指套</span></div><div class="roster-row"><span class="rpos">C</span><img src="../../images/review/equip/spider.png" alt="蜘蛛 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">蜘蛛</span><span class="rgear">轻羽短棒</span></div><div class="roster-row"><span class="rpos">1B</span><img src="../../images/review/equip/croc.png" alt="鳄鱼 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">鳄鱼</span><span class="rgear">香蕉宽棒</span></div><div class="roster-row"><span class="rpos">2B</span><img src="../../images/review/equip/monkey.png" alt="猴子 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">猴子</span><span class="rgear">钻头棒</span></div><div class="roster-row"><span class="rpos">3B</span><img src="../../images/review/equip/bear.png" alt="熊 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">熊</span><span class="rgear">火箭臂套</span></div><div class="roster-row"><span class="rpos">SS</span><img src="../../images/review/equip/lizard.png" alt="走蜥 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">走蜥</span><span class="rgear">疾风钉鞋</span></div><div class="roster-row"><span class="rpos">LF</span><img src="../../images/review/equip/mole.png" alt="鼹鼠 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">鼹鼠</span><span class="rgear">巨口手套</span></div><div class="roster-row"><span class="rpos">CF</span><img src="../../images/review/equip/kangaroo.png" alt="袋鼠 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">袋鼠</span><span class="rgear">环尾转盘</span></div><div class="roster-row"><span class="rpos">RF</span><img src="../../images/review/equip/cheetah.png" alt="猎豹 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">猎豹</span><span class="rgear">飞鱼滑垫</span></div></div>
+  <p class="team-note">走蜥上垒就偷二垒，猎豹短打抢一垒，猴子一记滚球送人回家。猎豹扑滑落空后起身慢，别在夹杀里赌第二次。</p>
 </article><article class="team-card team-wall">
-  <div class="team-top"><div><h3>铜墙铁壁</h3><p class="team-sub">让对方每次都差半步</p></div><span class="team-count">9 人 · 9 件互异</span></div>
-  <div class="roster"><div class="roster-row"><span class="rpos">P</span><img src="../../images/review/equip/octopus.png" alt="章鱼 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">章鱼</span><span class="rgear">冰纹计数环</span></div><div class="roster-row"><span class="rpos">C</span><img src="../../images/review/equip/koala.png" alt="考拉 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">考拉</span><span class="rgear">蛛丝腕扣</span></div><div class="roster-row"><span class="rpos">1B</span><img src="../../images/review/equip/hippo.png" alt="河马 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">河马</span><span class="rgear">伸缩领圈</span></div><div class="roster-row"><span class="rpos">2B</span><img src="../../images/review/equip/monkey.png" alt="猴子 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">猴子</span><span class="rgear">环尾转盘</span></div><div class="roster-row"><span class="rpos">3B</span><img src="../../images/review/equip/bear.png" alt="熊 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">熊</span><span class="rgear">贴地尾套</span></div><div class="roster-row"><span class="rpos">SS</span><img src="../../images/review/equip/red_panda.png" alt="红熊猫 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">红熊猫</span><span class="rgear">弹舌指兜</span></div><div class="roster-row"><span class="rpos">LF</span><img src="../../images/review/equip/giraffe.png" alt="长颈鹿 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">长颈鹿</span><span class="rgear">袋簧护膝</span></div><div class="roster-row"><span class="rpos">CF</span><img src="../../images/review/equip/eagle.png" alt="老鹰 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">老鹰</span><span class="rgear">树抱鞋底</span></div><div class="roster-row"><span class="rpos">RF</span><img src="../../images/review/equip/stoat.png" alt="雪鼬 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">雪鼬</span><span class="rgear">羽轴背带</span></div></div>
-  <p class="team-note">章鱼诱挥，考拉拖慢跑者，二游接双杀。对方耐心选球就换猫头鹰（墨囊缝线）。</p>
+  <div class="team-top"><div><h3>铁壁控场折磨流</h3><p class="team-sub">把长打收进手套</p></div><span class="team-count">9 人 · 9 件互异</span></div>
+  <div class="roster"><div class="roster-row"><span class="rpos">P</span><img src="../../images/review/equip/octopus.png" alt="章鱼 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">章鱼</span><span class="rgear">静羽指套</span></div><div class="roster-row"><span class="rpos">C</span><img src="../../images/review/equip/koala.png" alt="考拉 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">考拉</span><span class="rgear">火箭臂套</span></div><div class="roster-row"><span class="rpos">1B</span><img src="../../images/review/equip/hippo.png" alt="河马 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">河马</span><span class="rgear">蛛丝手套</span></div><div class="roster-row"><span class="rpos">2B</span><img src="../../images/review/equip/monkey.png" alt="猴子 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">猴子</span><span class="rgear">抱树手套</span></div><div class="roster-row"><span class="rpos">3B</span><img src="../../images/review/equip/bear.png" alt="熊 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">熊</span><span class="rgear">巨口手套</span></div><div class="roster-row"><span class="rpos">SS</span><img src="../../images/review/equip/red_panda.png" alt="红熊猫 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">红熊猫</span><span class="rgear">大嘴球袋</span></div><div class="roster-row"><span class="rpos">LF</span><img src="../../images/review/equip/giraffe.png" alt="长颈鹿 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">长颈鹿</span><span class="rgear">弹簧护膝</span></div><div class="roster-row"><span class="rpos">CF</span><img src="../../images/review/equip/eagle.png" alt="老鹰 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">老鹰</span><span class="rgear">飞舌鞋</span></div><div class="roster-row"><span class="rpos">RF</span><img src="../../images/review/equip/stoat.png" alt="雪鼬 头像" width="30" height="30" loading="lazy" decoding="async"><span class="rname">雪鼬</span><span class="rgear">伸缩领圈</span></div></div>
+  <p class="team-note">章鱼压边角，逼打者勉强出棒。猴子封中路，长颈鹿守墙，考拉专抓盗垒。多传一次就多给跑者一点时间，截到球先看最近的出局点。</p>
 </article></div>
   </section>
+
+  <section id="story">
+    <div class="sec-head"><span class="sec-num">03 / 晴空公园保卫战</span><h2>王道热血反派主线 + 1 模 6 色见习球童</h2></div>
+    <div class="story-hero">
+      <span class="goldtag">BLACK-GOLD SYNDICATE · 黑金巨兽联盟</span>
+      <h3>拆除告示贴上了晴空公园的墙</h3>
+      <p>老球场的左外野墙上钉着一排歪歪扭扭的木牌——谁第一次把球打过墙，谁就能写下名字。最矮那块写着「<b>熊</b>」，字还写反了。</p>
+      <p>今天，墙上多了一张拆除告示。<b>黑金巨兽联盟</b>要把晴空公园铲平，盖一座只卖贵宾票的球馆。冠军杯得主有权决定球场去留；卫冕总帅<b>犀牛</b>已经把推土机开到了场外。</p>
+      <div class="dialog">
+        <div><b>犀牛</b>：「豪门试训那天我就说过。你只会蛮力挥棒。」</div>
+        <div><b>熊</b>：「那就再看我挥一次。冠军杯决赛，别走啊！」</div>
+        <div><b>猫头鹰</b>：「算上你和我，还差七个。」</div>
+        <div><b>蜘蛛</b>把本垒板擦干净，蹲下举起手套。<b>「六个。」</b></div>
+      </div>
+    </div>
+    <div class="trio" style="margin-top:12px">
+      <div class="trio-card"><img src="../../images/review/equip/bear.png" alt="熊 T2.5 头像" width="48" height="48" loading="lazy" decoding="async"><div><b>熊 · 草根队长</b><span>守 3B · 打第四棒</span><p>暴力重锤入档：一棒更远，甜区变小、跑垒更慢。</p></div></div>
+      <div class="trio-card"><img src="../../images/review/equip/owl.png" alt="猫头鹰 T2.5 头像" width="48" height="48" loading="lazy" decoding="async"><div><b>猫头鹰 · 老派控球大师</b><span>P · 投第一球</span><p>静羽指套入档：指哪投哪更准，投球少了些速度。</p></div></div>
+      <div class="trio-card"><img src="../../images/review/equip/spider.png" alt="蜘蛛 T2.5 头像" width="48" height="48" loading="lazy" decoding="async"><div><b>蜘蛛 · 本垒守门员</b><span>C · 蹲本垒</span><p>蛛丝手套入档：早一点晚一点都兜得住，回传偏慢。</p></div></div>
+    </div>
+    <div class="rookie-box">
+      <div class="rookie-top"><div class="rookie-avatar">#91</div>
+        <div><h3>六个空位，一只见习球童小柴犬 <span class="big85">1 模 6 色 · 省约 85% 建模</span></h3>
+        <p>圆耳朵、大球帽、短一截的裤腿。<b>1 模 6 色</b>：共用网格、骨架、动作与材质模板，只换帽色与背号贴花；六套独立模型减至一套，少做五套，建模工作量目标约省 85%（按套数算 83.3%，工时待实测）。</p></div>
+      </div>
+      <div class="jersey-grid">
+        <div class="jersey"><span class="cap" style="background:#C4493C"></span><div><b>#91 · 朱红</b><span>先守 1B → 交给 鳄鱼</span></div></div><div class="jersey"><span class="cap" style="background:#D18A2E"></span><div><b>#92 · 橙黄</b><span>先守 2B → 交给 猴子</span></div></div><div class="jersey"><span class="cap" style="background:#2E7C9E"></span><div><b>#93 · 湖蓝</b><span>先守 SS → 交给 走蜥</span></div></div><div class="jersey"><span class="cap" style="background:#5E8C4A"></span><div><b>#94 · 草绿</b><span>先守 RF → 交给 雪鼬</span></div></div><div class="jersey"><span class="cap" style="background:#7B5E9E"></span><div><b>#95 · 葡萄紫</b><span>先守 LF → 交给 鼹鼠</span></div></div><div class="jersey"><span class="cap" style="background:#F2EEE0"></span><div><b>#96 · 白底黑字</b><span>先守 CF → 交给 老鹰</span></div></div>
+      </div>
+      <p class="note-small">六人统一力、守、速各 3/10，能打跑传接，无技能、装备和槽位。选人卡用实心号码牌，明星用肖像和星标，转播远景仍显示号码。完整九棒、三出局换边，开局只有 P1；明星接守位和棒次，小柴犬去看台举自己的号码牌。缺人模式和 AI 补位可按队侧与背号实例化，优先保留正式投手；临时编号独立，不入图鉴、抽池、分享码或永久解锁。</p>
+    </div>
+    <div class="act-head"><h3>Act 1 · 六场，四道关，打穿冠军杯</h3><span>每场三局，赢球晋级；输球保留已招队友，免费重赛，可先练关键动作；不强制落后/挥空/指定胜法。前五胜各招一人，第六场开球前完成最后一次交棒。</span></div>
+    <div class="stage"><div class="stage-top"><span class="stage-tag">第一关</span><h4>河岸突击队</h4><span class="who">鳄鱼和猴子</span><div class="boss-line"><span class="boss-chip"><img src="../../images/review/equip/croc.png" alt="鳄鱼 头像" width="24" height="24" loading="lazy" decoding="async">鳄鱼</span><span class="boss-chip"><img src="../../images/review/equip/monkey.png" alt="猴子 头像" width="24" height="24" loading="lazy" decoding="async">猴子</span></div></div><div class="game-card"><div class="game-head"><img src="../../images/review/equip/croc.png" alt="鳄鱼 头像" width="36" height="36" loading="lazy" decoding="async"><span class="game-title">第 1 场 · 把九个人数清楚</span><span class="game-recruit">鳄鱼 → 1B</span></div><div class="game-text">鳄鱼指着六顶球帽笑出声：「你们连九个人都凑不齐，还带了一窝捡球的？」让 #91 亮出手套，把内野滚球送到一垒。赛后鳄鱼伸出爪子，#91 以为要握手，他却要走了报名表。</div></div><div class="game-card"><div class="game-head"><img src="../../images/review/equip/monkey.png" alt="猴子 头像" width="36" height="36" loading="lazy" decoding="async"><span class="game-title">第 2 场 · 比球快一步</span><span class="game-recruit">猴子 → 2B</span></div><div class="game-text">猴子带河岸二队截住去路。盯住他的快传，用短打把他引离二垒。赛后猴子追上巴士：「喂！一垒那家伙，没我传球给他可不行！」</div></div></div><div class="stage"><div class="stage-top"><span class="stage-tag">第二关</span><h4>风暴盗垒团</h4><span class="who">雪鼬和走蜥</span><div class="boss-line"><span class="boss-chip"><img src="../../images/review/equip/stoat.png" alt="雪鼬 头像" width="24" height="24" loading="lazy" decoding="async">雪鼬</span><span class="boss-chip"><img src="../../images/review/equip/lizard.png" alt="走蜥 头像" width="24" height="24" loading="lazy" decoding="async">走蜥</span></div></div><div class="game-card"><div class="game-head"><img src="../../images/review/equip/lizard.png" alt="走蜥 头像" width="36" height="36" loading="lazy" decoding="async"><span class="game-title">第 3 场 · 球还在手里，分已经丢了</span><span class="game-recruit">走蜥 → SS</span></div><div class="game-text">走蜥摆出短打，雪鼬拔腿就跑。一个朝你招手，另一个已经绕过三垒。猫头鹰：「别追尾巴。把球送到他非去不可的地方。」用二游包夹堵住去路。</div></div><div class="game-card"><div class="game-head"><img src="../../images/review/equip/stoat.png" alt="雪鼬 头像" width="36" height="36" loading="lazy" decoding="async"><span class="game-title">第 4 场 · 让球替你跑</span><span class="game-recruit">雪鼬 → RF</span></div><div class="game-text">雪鼬把帽檐转到脑后：「数到三，我就回本垒。一！」蜘蛛不追，举手要球。试一次外野经内野中继回本。赛后雪鼬问蜘蛛：「你怎么知道我要去哪？」蜘蛛：「你喊出来了。」</div></div></div><div class="stage"><div class="stage-top"><span class="stage-tag">第三关</span><h4>深海黑金军团</h4><span class="who">铁壁副总章鱼</span><div class="boss-line"><span class="boss-chip"><img src="../../images/review/equip/octopus.png" alt="章鱼 头像" width="24" height="24" loading="lazy" decoding="async">章鱼</span><span class="boss-chip"><img src="../../images/review/equip/mole.png" alt="鼹鼠 头像" width="24" height="24" loading="lazy" decoding="async">鼹鼠</span></div></div><div class="game-card"><div class="game-head"><img src="../../images/review/equip/mole.png" alt="鼹鼠 头像" width="36" height="36" loading="lazy" decoding="async"><span class="game-title">第 5 场 · 第九只手</span><span class="game-recruit">鼹鼠 → LF</span></div><div class="game-text">黑金派出魔球术士章鱼。赛前试打，八条触手晃出八个出手点，熊连挥三空，棒子滚到拆除线外。章鱼：「明天，你连挥空的地方都没了。」泥里伸出一只手捡回球棒——一直在墙下听球落地的鼹鼠说：「八只手，落进手套的声音只有一下。」蜘蛛在场边拍响手套，熊松开攥白的指节，第一次放过了坏球。正式比赛从零比零开始：先看清一球，再用宽棒抓进区的变化球。赢下半决赛，鼹鼠接 LF；章鱼收起支票，把决赛门票留在本垒板上：「我想看你们把那堵墙留住。」</div></div></div><div class="stage"><div class="stage-top"><span class="stage-tag">第四关</span><h4>黑金全明星队</h4><span class="who">暴君犀牛</span><div class="boss-line"><span class="boss-chip"><img src="../../images/review/equip/rhino.png" alt="犀牛 头像" width="24" height="24" loading="lazy" decoding="async">犀牛</span><span class="boss-chip"><img src="../../images/review/equip/eagle.png" alt="老鹰 头像" width="24" height="24" loading="lazy" decoding="async">老鹰</span></div></div><div class="game-card"><div class="game-head"><img src="../../images/review/equip/eagle.png" alt="老鹰 头像" width="36" height="36" loading="lazy" decoding="async"><span class="game-title">第 6 场 · 把名字留下</span><span class="game-recruit">老鹰 → CF</span></div><div class="game-text">#96 发现自己的号牌挂到了墙顶。老鹰俯冲下来，把它交还给小柴犬：「墙上还有地方。给我留一块。」老鹰接 CF，还没开球就已凑齐 RC2 的 FULL_LINEUP；重试不重复发奖。</div></div></div>
+    <div class="blackgold">
+      <h4>第四关 · 黑金全明星队｜暴君犀牛</h4>
+      <div class="bg-roster"><span class="bg-chip"><img src="../../images/review/equip/gibbon.png" alt="长臂猿 头像" width="23" height="23" loading="lazy" decoding="async">长臂猿（火球护肘）</span><span class="bg-chip"><img src="../../images/review/equip/koala.png" alt="考拉 头像" width="23" height="23" loading="lazy" decoding="async">考拉（火箭臂套）</span><span class="bg-chip"><img src="../../images/review/equip/rhino.png" alt="犀牛 头像" width="23" height="23" loading="lazy" decoding="async">犀牛（暴力重锤）</span><span class="bg-chip"><img src="../../images/review/equip/chameleon.png" alt="变色龙 头像" width="23" height="23" loading="lazy" decoding="async">变色龙（巨口手套）</span><span class="bg-chip"><img src="../../images/review/equip/hippo.png" alt="河马 头像" width="23" height="23" loading="lazy" decoding="async">河马（铁角棒芯）</span><span class="bg-chip"><img src="../../images/review/equip/red_panda.png" alt="红熊猫 头像" width="23" height="23" loading="lazy" decoding="async">红熊猫（抱树手套）</span><span class="bg-chip"><img src="../../images/review/equip/giraffe.png" alt="长颈鹿 头像" width="23" height="23" loading="lazy" decoding="async">长颈鹿（弹簧护膝）</span><span class="bg-chip"><img src="../../images/review/equip/kangaroo.png" alt="袋鼠 头像" width="23" height="23" loading="lazy" decoding="async">袋鼠（飞舌鞋）</span><span class="bg-chip"><img src="../../images/review/equip/cheetah.png" alt="猎豹 头像" width="23" height="23" loading="lazy" decoding="async">猎豹（疾风钉鞋）</span></div>
+      <p style="margin:0 0 6px;font-size:12.5px;color:#EADFC8;line-height:1.7">黑金九人全部满装，遵守同一份唯一性和封顶规则。闪电猎豹打头阵，火球王长臂猿镇守投手丘，总帅犀牛打第四棒。</p>
+      <ul>
+        <li><b>第一局，追那道闪电。</b>猎豹上垒就伺机偷跑，蜘蛛得决定抓二垒还是守住本垒。</li>
+        <li><b>第二局，听手套响。</b>长臂猿用火球逼你抢挥；沿用上一场节奏，放掉坏球，把队友送上垒。</li>
+        <li><b>第三局，墙外有人等。</b>晴空队后攻。若上半局有本垒攻防，慢镜定格手套与跑者的脚；下半局再见安打或再见本垒打触发制胜回放；已领先直接守胜就播最后一杀，平分走加赛。只回放真实判定。</li>
+      </ul>
+      <div class="final-quotes">
+        <div><b>犀牛</b>：「只会蛮力挥棒？我看走眼了。」</div>
+        <div><b>熊</b>：「我会的还多着呢。明天来打球吗？」</div>
+        <div><b>蜘蛛</b>：「回家了。九个，一个不少。」</div>
+      </div>
+    </div>
+    <div class="win-note"><b>胜利后</b>　撕下拆除告示，六块号码牌翻面拼成「下场带我一个」。犀牛签字撤回改建案，亲手交出冠军徽章和黑金装备箱：徽章即刻点亮，三位宿敌的标配在奖柜封存，招到本人再取出，不发副本。晴空公园保住了——<b>9/21 位明星，9/21 件可穿</b>。<br><b>对话演出</b>　复用 <code>scripts/ui/coach_dialogue_overlay.gd</code> 的 <code>present(title, text, key, encouraging)</code>；每次一句，标题放场次和说话人，按键用当前设备字形；猫头鹰亲讲战术，其他角色用教练转述的引语，胜场切欢呼立绘；长段落拆到赛前、换局、赛后，实战中不抢输入。</div>
+    <div class="act-head"><h3>Act 2 · 全球挑战者锦标赛</h3><span>庆功照才拍了一半，记分牌忽然熄灯——挑战者乱入！</span></div>
+    <div class="panel">
+      <p style="margin:0;font-size:13px;line-height:1.72"><b>剪影砸开比分</b>，亮出本档第一位对手。上回穿黑金球衣的家伙，这次可能站到你身边。</p>
+      <div class="chips"><span class="challenger"><img src="../../images/review/equip/gibbon.png" alt="长臂猿 头像" width="25" height="25" loading="lazy" decoding="async">长臂猿</span><span class="challenger"><img src="../../images/review/equip/penguin.png" alt="企鹅 头像" width="25" height="25" loading="lazy" decoding="async">企鹅</span><span class="challenger"><img src="../../images/review/equip/kangaroo.png" alt="袋鼠 头像" width="25" height="25" loading="lazy" decoding="async">袋鼠</span><span class="challenger"><img src="../../images/review/equip/cheetah.png" alt="猎豹 头像" width="25" height="25" loading="lazy" decoding="async">猎豹</span><span class="challenger"><img src="../../images/review/equip/rhino.png" alt="犀牛 头像" width="25" height="25" loading="lazy" decoding="async">犀牛</span><span class="challenger"><img src="../../images/review/equip/koala.png" alt="考拉 头像" width="25" height="25" loading="lazy" decoding="async">考拉</span><span class="challenger"><img src="../../images/review/equip/octopus.png" alt="章鱼 头像" width="25" height="25" loading="lazy" decoding="async">章鱼</span><span class="challenger"><img src="../../images/review/equip/red_panda.png" alt="红熊猫 头像" width="25" height="25" loading="lazy" decoding="async">红熊猫</span><span class="challenger"><img src="../../images/review/equip/hippo.png" alt="河马 头像" width="25" height="25" loading="lazy" decoding="async">河马</span><span class="challenger"><img src="../../images/review/equip/chameleon.png" alt="变色龙 头像" width="25" height="25" loading="lazy" decoding="async">变色龙</span><span class="challenger"><img src="../../images/review/equip/sea_otter.png" alt="海獭 头像" width="25" height="25" loading="lazy" decoding="async">海獭</span><span class="challenger"><img src="../../images/review/equip/giraffe.png" alt="长颈鹿 头像" width="25" height="25" loading="lazy" decoding="async">长颈鹿</span></div>
+      <ol class="draft-list">
+        <li><b>每档一条路。</b>建档独立种子，捧杯后对未拥有者做 Fisher–Yates 无放回洗牌，持久化队列、游标和候场名单。首次在捧杯后揭晓，此后每场可计进度的常规赛正常完赛再揭一位，胜负都算；不同档可能偶然同序，读档不重抽，扩编只在队尾追加洗乱的新人。</li>
+        <li><b>谁都不会错过。</b>按比赛 ID 去重，挑战赛本身不触发下一位；输掉或跳过就留在候场区，免费随时再打，不挡下一位；最早捧杯再打 11 场常规赛就能见齐。全部亮相后只提醒尚未入队者，集齐停弹。</li>
+        <li><b>赢一场或亮一手。</b>赢短局，或完成 <code>scripts/game/animal_trial_catalog.gd</code> 中对应招牌动作；二选一成功即提交正式招募事件，动物和装备一起解锁，重复结算不再发奖；无付费、碎片或日限。</li>
+        <li><b>宿敌加入 + 全图鉴。</b>21 人、21 件点亮后，墙上多出一排新名字。成就墙记「九人到齐 / 首次跨搭 / 全员报到」；动物试炼可练招，街机 60 秒打靶可试搭，装备成绩单列，练习不刷乱入；对接 <code>scripts/game/achievement_toast_and_wall.gd</code> 与 <code>scripts/game/target_arcade_controller.gd</code>。</li>
+      </ol>
+      <div class="rival-say">
+        <div><b>章鱼</b>摘下副总胸牌：「球路能藏，想打球这事藏不住。」</div>
+        <div><b>长臂猿</b>要蜘蛛接他的第一百颗火球；<b>猎豹</b>开口就要第一棒。</div>
+        <div><b>犀牛</b>带着一块空木牌来报到：「第四棒归你。第五棒，敢交给我吗？」</div>
+      </div>
+    </div>
+  </section>
+
   <section id="share">
     <div class="sec-head"><span class="sec-num">04 / AB2 v1 CODE</span><h2>一条码借来整支队</h2></div>
     <p class="sub">本地默认关，线上默认开；<b>导入只在本场生效，物理隔离持久存档</b>，借来的满编队伍不会永久解锁任何动物或装备。</p>
@@ -411,7 +470,7 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-spa
       <div class="share-card"><h3>物理分离 · 临时对象</h3><p>导入器只读静态目录，解码成新对象 <code>MatchSession.match_ephemeral_loadout[side]</code>，不持有存档引用，不进自动保存、预设、云同步或续局；退场、断线终结、重赛均销毁，重赛需重新导入。持久化的 <code>profile_unlocks</code> 由独立进度服务管理，只接受正式招募事件。</p></div>
       <div class="share-card"><h3>整场隔离 · 红线验收</h3><p>任一方借用，本场双方都不发进度事件、不抽挑战者、不记成就/故事/试炼/街机纪录；选秀等入口不收码。验收用新档借满编，完赛、强退重启后仍只有三位主角和三件装备，存档解锁集完全相同。</p></div>
     </div>
-    <div class="redline"><b>防永久解锁红线</b>　导入配置只临时使用，不代表本机后续解锁对应动物和装备；所有持久解锁只走正式招募事件。选秀故事入口不接受分享码；离线/本地码只用于本局临时阵容。</div>
+    <div class="redline"><b>防永久解锁红线</b>　导入配置只临时使用，不代表本机后续解锁对应动物和装备；所有持久解锁只走正式招募事件。故事模式入口不接受分享码；离线/本地码只用于本局临时阵容。</div>
     <details><summary>AB2 v1 协议细节 · 25 字节位段表 / 实算解码 / 旧原型取舍</summary><div class="details-body">
       <p><b>编码规则</b>　固定大端、高位在前，从 bit 0 起。动物编号看 RC2 核对卡；装备编号 = 原主编号 + 1；动物 0–63 / 装备 1–64，0 表示空槽；冻结映射、只追加不复用，扩到 64 只不用加长。</p>
       <div class="bits"><table><thead><tr><th>位段</th><th>位数</th><th>内容</th></tr></thead><tbody><tr><td>0–3</td><td>4</td><td>格式版本 1</td></tr><tr><td>4–5</td><td>2</td><td>局数 0 三局 / 1 九局，装备 0 关 / 1 开</td></tr><tr><td>6–7</td><td>2</td><td>后援数 0、1、2，3 非法</td></tr><tr><td>8–124</td><td>117</td><td>九个 13 位记录，按固定守位顺序，每人动物 6 位 + 装备 7 位</td></tr><tr><td>125–150</td><td>26</td><td>P2、P3 各 13 位，未用全零，P1 已在首发</td></tr><tr><td>151–169</td><td>19</td><td>棒次排列序号 0–362879</td></tr><tr><td>170–183</td><td>14</td><td>规则表修订号，首版 1，绑定目录和装备数值</td></tr><tr><td>184–199</td><td>16</td><td>前 23 字节 CRC‑16/CCITT‑FALSE，0x1021，初值 0xFFFF，不反射，末异或 0，先高字节</td></tr></tbody></table></div>
@@ -424,44 +483,19 @@ td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-spa
         <div class="proto"><b>scripts/core/unified_animal_stats.gd</b>保留：九属性键、非法值检查、差量限幅、零差量原样返回。改造：旧 ROWS 仅 14 只，弃旧数值与惯用手覆盖；按 RC2 取新 profile，旧 contact_scale 等字段不能直接写入。</div>
         <div class="proto"><b>scripts/core/equipment_system.gd</b>保留：两队独立、换装覆盖、卸下、changed 通知。改造：移除棒/套/鞋三槽、12 件旧物、实例切换和随机 roll；改为一人一个可空 ID，加同队唯一校验。</div>
         <div class="proto"><b>tests/integration/v2_2a_stats_equipment.gd</b>沿用空装等价、替换、实战与两队隔离用例思路；改写三槽断言；补 21×21 跨搭、导入后零写档、零牛棚、异常码与五组极限组合。</div>
-        <div class="proto"><b>新增结算点</b>静态属性取比赛副本；挥棒、球路、接传、跑垒与回合结算分别读动作条件，最后限幅；别把「封杀后快传」折算成常驻臂力。</div>
       </div>
     </div></details>
   </section>
-  <section id="draft">
-    <div class="sec-head"><span class="sec-num">05 / DRAFT STORY</span><h2>街区九人队：从借球衣到全明星</h2></div>
-    <p class="sub">熊作为队长想组球队，先拉猫头鹰和蜘蛛；六位街区志愿者临时顶上空位。故事模式是获得动物与装备的主要途径：Act 1 固定六场交棒，Act 2 每档顺序不同的挑战者随机解锁。</p>
-    <div class="act-head"><h3>第 0 分钟 · 今天到场的都上</h3><span>三主角入队 + 三件装备同时入库；棒球 101 先空槽</span></div>
-    <div class="draft-open">
-      <div class="protag"><div class="protag-card"><img src="../../images/review/equip/bear.png" alt="熊 T2.5 头像" width="48" height="48" loading="lazy" decoding="async"><div><b>熊</b><span>3B · 第四棒 · 队长</span><p>翘头重棒入档——强打仰角 +7°，但时机窗更紧。</p></div></div><div class="protag-card"><img src="../../images/review/equip/owl.png" alt="猫头鹰 T2.5 头像" width="48" height="48" loading="lazy" decoding="async"><div><b>猫头鹰</b><span>P · 投第一球</span><p>静羽指套入档——瞄准外沿一格更准，中心格更散。</p></div></div><div class="protag-card"><img src="../../images/review/equip/spider.png" alt="蜘蛛 T2.5 头像" width="48" height="48" loading="lazy" decoding="async"><div><b>蜘蛛</b><span>C · 蹲本垒</span><p>蛛丝腕扣入档——接前选垒快传，改垒要再等 90 ms。</p></div></div></div>
-      <div class="panel"><p style="margin:0 0 8px;font-size:13px;line-height:1.7"><b>开局只有 P1</b>：完整九棒轮转、三出局换边，有四坏、三振、封杀和触杀。熊守 3B 打第四棒，猫头鹰投第一球，蜘蛛蹲本垒。</p>
-        <div class="vol-grid"><div class="vol"><span class="vnum">01</span><b>小柴犬</b><span class="vpos">1B</span><div class="vstats">力 4 · 守 4 · 速 2</div></div><div class="vol"><span class="vnum">02</span><b>小狸猫</b><span class="vpos">2B</span><div class="vstats">力 3 · 守 4 · 速 3</div></div><div class="vol"><span class="vnum">03</span><b>小麻雀</b><span class="vpos">SS</span><div class="vstats">力 2 · 守 3 · 速 4</div></div><div class="vol"><span class="vnum">04</span><b>小刺猬</b><span class="vpos">LF</span><div class="vstats">力 3 · 守 3 · 速 3</div></div><div class="vol"><span class="vnum">05</span><b>小绵羊</b><span class="vpos">CF</span><div class="vstats">力 2 · 守 4 · 速 3</div></div><div class="vol"><span class="vnum">06</span><b>小田鼠</b><span class="vpos">RF</span><div class="vstats">力 2 · 守 3 · 速 4</div></div></div>
-        <p class="note-small">六位街区志愿者各有号码和帽色，白板三维 2–4（十分制），无主动、被动、标配和槽位；仅故事内部临时角色，用独立编号，不能导出，不进正式图鉴和抽池。新人接过对应球衣和棒次，原志愿者转到看台举自己的号牌。</p>
-      </div>
-    </div>
-    <div class="act-head"><h3>Act 1 · 六场，六次交棒</h3><span>每场三局，正常完赛即招募；教学目标只送贴纸</span></div>
-    <div class="act1"><div class="act-item"><div class="game-no">1</div><img src="../../images/review/equip/croc.png" alt="鳄鱼 T2.5 头像" width="44" height="44" loading="lazy" decoding="async"><div><div class="act-title">鳄鱼 → <em>1B</em>　<span style="font-weight:600;color:#5B6B62;font-size:12px">这一场试：捡滚球传一垒</span></div><div class="owl-say"><b>猫头鹰教练说</b>　“传给手套。那排白的不是手套。”</div></div></div><div class="act-item"><div class="game-no">2</div><img src="../../images/review/equip/monkey.png" alt="猴子 T2.5 头像" width="44" height="44" loading="lazy" decoding="async"><div><div class="act-title">猴子 → <em>2B</em>　<span style="font-weight:600;color:#5B6B62;font-size:12px">这一场试：接球前先选垒</span></div><div class="owl-say"><b>猫头鹰教练说</b>　“他球还没接，就把下一棒的香蕉订好了。”</div></div></div><div class="act-item"><div class="game-no">3</div><img src="../../images/review/equip/lizard.png" alt="走蜥 T2.5 头像" width="44" height="44" loading="lazy" decoding="async"><div><div class="act-title">走蜥 → <em>SS</em>　<span style="font-weight:600;color:#5B6B62;font-size:12px">这一场试：二游夹杀</span></div><div class="owl-say"><b>猫头鹰教练说</b>　“别跟着他转，记住垒包不会跑。”</div></div></div><div class="act-item"><div class="game-no">4</div><img src="../../images/review/equip/mole.png" alt="鼹鼠 T2.5 头像" width="44" height="44" loading="lazy" decoding="async"><div><div class="act-title">鼹鼠 → <em>LF</em>　<span style="font-weight:600;color:#5B6B62;font-size:12px">这一场试：压低击球穿内野</span></div><div class="owl-say"><b>猫头鹰教练说</b>　“左外野报到！……声音从鞋底下来的。”</div></div></div><div class="act-item"><div class="game-no">5</div><img src="../../images/review/equip/eagle.png" alt="老鹰 T2.5 头像" width="44" height="44" loading="lazy" decoding="async"><div><div class="act-title">老鹰 → <em>CF</em>　<span style="font-weight:600;color:#5B6B62;font-size:12px">这一场试：高飞接杀后回传</span></div><div class="owl-say"><b>猫头鹰教练说</b>　“球接到了。麻烦把球还给地面。”</div></div></div><div class="act-item"><div class="game-no">6</div><img src="../../images/review/equip/stoat.png" alt="雪鼬 T2.5 头像" width="44" height="44" loading="lazy" decoding="async"><div><div class="act-title">雪鼬 → <em>RF</em>　<span style="font-weight:600;color:#5B6B62;font-size:12px">这一场试：抢二垒，再滑垒</span></div><div class="owl-say"><b>猫头鹰教练说</b>　“垒包上那道弯，是他的签名。”</div></div></div></div>
-    <div class="unified"><b>Act 1 完成态</b>　第 6 场后九人正好复原 RC2 的 <code>FULL_LINEUP</code>：<b>9/9 特色首发，9/21 件装备</b>。赛后展示替换前后与刚拿到的装备，允许马上借给别人；用 <code>scripts/ui/coach_dialogue_overlay.gd</code> 的 <code>present()</code> 播一条猫头鹰教练台词。看台六块号牌翻面，拼出「下场带我一个」。</div>
-    <div class="act-head"><h3>Act 2 · 挑战者来袭</h3><span>剩余 12 只 · 独立随机种子 · 每档路线可不同</span></div>
-    <div class="panel">
-      <div class="chips" style="margin-top:0"><span class="challenger"><img src="../../images/review/equip/gibbon.png" alt="长臂猿 头像" width="25" height="25" loading="lazy" decoding="async">长臂猿</span><span class="challenger"><img src="../../images/review/equip/penguin.png" alt="企鹅 头像" width="25" height="25" loading="lazy" decoding="async">企鹅</span><span class="challenger"><img src="../../images/review/equip/kangaroo.png" alt="袋鼠 头像" width="25" height="25" loading="lazy" decoding="async">袋鼠</span><span class="challenger"><img src="../../images/review/equip/cheetah.png" alt="猎豹 头像" width="25" height="25" loading="lazy" decoding="async">猎豹</span><span class="challenger"><img src="../../images/review/equip/rhino.png" alt="犀牛 头像" width="25" height="25" loading="lazy" decoding="async">犀牛</span><span class="challenger"><img src="../../images/review/equip/koala.png" alt="考拉 头像" width="25" height="25" loading="lazy" decoding="async">考拉</span><span class="challenger"><img src="../../images/review/equip/octopus.png" alt="章鱼 头像" width="25" height="25" loading="lazy" decoding="async">章鱼</span><span class="challenger"><img src="../../images/review/equip/red_panda.png" alt="红熊猫 头像" width="25" height="25" loading="lazy" decoding="async">红熊猫</span><span class="challenger"><img src="../../images/review/equip/hippo.png" alt="河马 头像" width="25" height="25" loading="lazy" decoding="async">河马</span><span class="challenger"><img src="../../images/review/equip/chameleon.png" alt="变色龙 头像" width="25" height="25" loading="lazy" decoding="async">变色龙</span><span class="challenger"><img src="../../images/review/equip/sea_otter.png" alt="海獭 头像" width="25" height="25" loading="lazy" decoding="async">海獭</span><span class="challenger"><img src="../../images/review/equip/giraffe.png" alt="长颈鹿 头像" width="25" height="25" loading="lazy" decoding="async">长颈鹿</span></div>
-      <ol class="draft-list">
-        <li><b>建档生成独立随机种子</b>：Act 1 结算后按该档种子做 Fisher–Yates 无放回洗牌，保存队列、游标和待挑战名单。扩编只把新增未拥有者打乱后追加，旧顺序不变；不同档路线可不同，随机排列允许偶然撞序。</li>
-        <li><b>每场可计进度的比赛弹一位</b>：正常完赛不论胜负弹一位新对手，按比赛 ID 去重；挑战本身不再触发。败北或跳过就留在候场区，随时免费再试，不挡下一位；全部登场后只提醒未过关者，集齐停弹。</li>
-        <li><b>二选一通关</b>：赢短局，或从 <code>scripts/game/animal_trial_catalog.gd</code> 借一个招牌动作（例如袋鼠墙前接一次高球）。成功后一次性写入动物与装备，重复结算无额外奖励；无需付费、碎片或日限，最顺 12 场常规赛就能遇齐。</li>
-        <li><b>联动</b>：成就墙点亮「九人到齐 / 首次跨搭 / 全员报到」；动物试炼提供免费重试和招式教学；街机 60 秒打靶可试新搭配，装备成绩单列，练习不刷挑战者；对接 <code>scripts/game/achievement_toast_and_wall.gd</code> 与 <code>scripts/game/target_arcade_controller.gd</code>。</li>
-      </ol>
-    </div>
-  </section>
+
   <section id="check">
-    <div class="sec-head"><span class="sec-num">06 / APPENDIX</span><h2>核对卡 · RC2 21 动物原始能力与协议编号</h2></div>
+    <div class="sec-head"><span class="sec-num">APPENDIX B</span><h2>核对卡 · RC2 原始能力与协议编号</h2></div>
     <details><summary>展开 RC2 21 动物原始能力表（力/守/速 · 移/跑 · 击/臂/控 · 原生招牌）</summary><div class="details-body">
       <p>名单、默认守位与物理值取 <code>scripts/core/animal_catalog.gd</code>，技能按同目录 <code>animal_special.gd</code> 核对；中文名按同版 <code>scripts/game/ui_text.gd</code> 和试炼表对读。编号沿用本次 IDS 顺序（装备编号 = 原主编号 + 1）。</p>
       <p>力/守/速是 <code>scripts/game/smash_team_menu.gd</code> 的 <code>_compute_normalized_stats()</code> ×100 取整；前 14 只由物理值折算，后 7 只用显式 ratings。移/跑为实际 m/s，移速最低 5.8，前 14 只跑速已乘 0.94。末列为击球倍率、传球 m/s、原始控球。RC2 无独立打击精准属性，精准看时机和甜区：猴子、蜘蛛时差分别乘 0.85、0.90，犀牛蓄力甜区距离乘 0.72。</p>
       <div class="rc2-wrap"><table><thead><tr><th>编号 · 动物 · 守位</th><th>力/守/速</th><th>移/跑</th><th>击/臂/控</th><th>原生招牌（含被动）</th></tr></thead><tbody><tr><td><span class="rid">00</span> <img src="../../images/review/equip/bear.png" alt="熊 头像" width="26" height="26" loading="lazy" decoding="async"> <b>熊</b> <span class="rpos">3B</span></td><td>87/61/20</td><td>5.8/5.076</td><td>1.26/27/0.58</td><td>强力蓄力、激光直传</td></tr><tr><td><span class="rid">01</span> <img src="../../images/review/equip/lizard.png" alt="走蜥 头像" width="26" height="26" loading="lazy" decoding="async"> <b>走蜥</b> <span class="rpos">SS</span></td><td>18/53/80</td><td>10/7.896</td><td>0.8/21/0.68</td><td>凌波闪步、夹杀鬼步</td></tr><tr><td><span class="rid">02</span> <img src="../../images/review/equip/monkey.png" alt="猴子 头像" width="26" height="26" loading="lazy" decoding="async"> <b>猴子</b> <span class="rpos">2B</span></td><td>41/78/40</td><td>7/6.204</td><td>1/22/0.78</td><td>稳健全能、灵猴预转</td></tr><tr><td><span class="rid">03</span> <img src="../../images/review/equip/croc.png" alt="鳄鱼 头像" width="26" height="26" loading="lazy" decoding="async"> <b>鳄鱼</b> <span class="rpos">1B</span></td><td>40/78/23</td><td>5.8/5.452</td><td>0.99/20/0.62</td><td>甩尾咬合、近垒自踩</td></tr><tr><td><span class="rid">04</span> <img src="../../images/review/equip/eagle.png" alt="老鹰 头像" width="26" height="26" loading="lazy" decoding="async"> <b>老鹰</b> <span class="rpos">CF</span></td><td>35/84/34</td><td>6.5/6.016</td><td>0.96/20/0.72</td><td>高空俯冲、顺势回传</td></tr><tr><td><span class="rid">05</span> <img src="../../images/review/equip/spider.png" alt="蜘蛛 头像" width="26" height="26" loading="lazy" decoding="async"> <b>蜘蛛</b> <span class="rpos">C</span></td><td>35/83/20</td><td>5.8/5.076</td><td>0.96/24/0.76</td><td>本垒蛛丝阵、阻杀快传</td></tr><tr><td><span class="rid">06</span> <img src="../../images/review/equip/mole.png" alt="鼹鼠 头像" width="26" height="26" loading="lazy" decoding="async"> <b>鼹鼠</b> <span class="rpos">LF</span></td><td>53/64/24</td><td>5.8/5.64</td><td>1.08/19/0.65</td><td>常驻钻地、破土直捕</td></tr><tr><td><span class="rid">07</span> <img src="../../images/review/equip/owl.png" alt="猫头鹰 头像" width="26" height="26" loading="lazy" decoding="async"> <b>猫头鹰</b> <span class="rpos">P</span></td><td>35/76/26</td><td>6/5.64</td><td>0.96/23/0.94</td><td>静谧曲球、展翼拦截</td></tr><tr><td><span class="rid">08</span> <img src="../../images/review/equip/stoat.png" alt="雪鼬 头像" width="26" height="26" loading="lazy" decoding="async"> <b>雪鼬</b> <span class="rpos">RF</span></td><td>21/70/67</td><td>8.8/7.52</td><td>0.86/21/0.72</td><td>弧线长滑铲、绕触滑垒</td></tr><tr><td><span class="rid">09</span> <img src="../../images/review/equip/gibbon.png" alt="长臂猿 头像" width="26" height="26" loading="lazy" decoding="async"> <b>长臂猿</b> <span class="rpos">P</span></td><td>34/93/45</td><td>7.2/6.58</td><td>0.95/26/0.42</td><td>甩鞭火球、中路强袭截杀</td></tr><tr><td><span class="rid">10</span> <img src="../../images/review/equip/penguin.png" alt="企鹅 头像" width="26" height="26" loading="lazy" decoding="async"> <b>企鹅</b> <span class="rpos">P</span></td><td>26/73/21</td><td>5.8/5.264</td><td>0.9/21/0.92</td><td>滑行变速球、节奏陷阱</td></tr><tr><td><span class="rid">11</span> <img src="../../images/review/equip/kangaroo.png" alt="袋鼠 头像" width="26" height="26" loading="lazy" decoding="async"> <b>袋鼠</b> <span class="rpos">CF</span></td><td>44/82/60</td><td>8.4/7.144</td><td>1.02/22.5/0.7</td><td>蹬墙抄截、弹簧二段越障</td></tr><tr><td><span class="rid">12</span> <img src="../../images/review/equip/cheetah.png" alt="猎豹 头像" width="26" height="26" loading="lazy" decoding="async"> <b>猎豹</b> <span class="rpos">RF</span></td><td>18/68/97</td><td>11.2/8.648</td><td>0.8/21.5/0.66</td><td>起跑闪电盗垒、锁点猎杀冲刺</td></tr><tr><td><span class="rid">13</span> <img src="../../images/review/equip/rhino.png" alt="犀牛 头像" width="26" height="26" loading="lazy" decoding="async"> <b>犀牛</b> <span class="rpos">1B</span></td><td>99/73/16</td><td>5.8/4.324</td><td>1.38/24/0.52</td><td>重甲穿防炮、铁角吃球</td></tr><tr><td><span class="rid">14</span> <img src="../../images/review/equip/koala.png" alt="考拉 头像" width="26" height="26" loading="lazy" decoding="async"> <b>考拉</b> <span class="rpos">C</span></td><td>60/90/30</td><td>5.8/4.8</td><td>0.98/23/0.7</td><td>慢悠悠气场、抱树稳接</td></tr><tr><td><span class="rid">15</span> <img src="../../images/review/equip/octopus.png" alt="章鱼 头像" width="26" height="26" loading="lazy" decoding="async"> <b>章鱼</b> <span class="rpos">P</span></td><td>50/90/60</td><td>7.2/6.4</td><td>0.9/23/0.8</td><td>八爪藏球、幻影出手</td></tr><tr><td><span class="rid">16</span> <img src="../../images/review/equip/red_panda.png" alt="红熊猫 头像" width="26" height="26" loading="lazy" decoding="async"> <b>红熊猫</b> <span class="rpos">SS</span></td><td>50/60/90</td><td>8.8/7.8</td><td>0.87/22/0.72</td><td>环尾翻转、极速双杀</td></tr><tr><td><span class="rid">17</span> <img src="../../images/review/equip/hippo.png" alt="河马 头像" width="26" height="26" loading="lazy" decoding="async"> <b>河马</b> <span class="rpos">1B</span></td><td>100/80/30</td><td>5.8/4.7</td><td>1.24/21/0.6</td><td>大口稳接</td></tr><tr><td><span class="rid">18</span> <img src="../../images/review/equip/chameleon.png" alt="变色龙 头像" width="26" height="26" loading="lazy" decoding="async"> <b>变色龙</b> <span class="rpos">CF</span></td><td>50/90/70</td><td>7.4/6.9</td><td>0.9/20/0.76</td><td>弹舌瞬捞</td></tr><tr><td><span class="rid">19</span> <img src="../../images/review/equip/sea_otter.png" alt="海獭 头像" width="26" height="26" loading="lazy" decoding="async"> <b>海獭</b> <span class="rpos">P</span></td><td>60/70/60</td><td>6.4/6.1</td><td>0.97/23/0.84</td><td>仰泳双节奏魔球</td></tr><tr><td><span class="rid">20</span> <img src="../../images/review/equip/giraffe.png" alt="长颈鹿 头像" width="26" height="26" loading="lazy" decoding="async"> <b>长颈鹿</b> <span class="rpos">LF</span></td><td>70/100/60</td><td>6.6/6.1</td><td>1.04/23/0.74</td><td>天生长颈、云端长捞</td></tr></tbody></table></div>
     </div></details>
   </section>
-  <div class="foot"><a class="back" href="../">← 返回审图目录</a><span>基于 v2-equipment-and-draft-design.md · RC2 d57cbee 基线 · 提案稿，数值为首轮试玩起点</span></div>
+  <div class="foot"><a class="back" href="../">← 返回审图目录</a><span>v2 直观热血版 · 基线 RC2 d57cbee · 2026-12-22 · 装备数值供首轮试玩，剧情和分享功能待实现</span></div>
 </div>
 <script>
 document.querySelectorAll('[data-copy]').forEach(function(btn){
