@@ -34,11 +34,82 @@ export function interpolate(a, b, t) {
 const ink = '#11382e',
   paper = '#fffaf0',
   gold = '#ffcf60',
-  mint = '#70ffcf',
-  red = '#fa7048'
+  mint = '#70ffcf'
 const rad = Math.PI / 180,
   polar = (angle, r) => [Math.sin(rad * angle) * r, -Math.cos(rad * angle) * r]
 const bounds = [-45, -34, -12, 12, 34, 45, -45, -15, 15, 45]
+// One unit of progress is one base path. At a turn, blend the last and
+// first four metres around the actual bag, with a shared tangent at contact.
+function basePath(B, from, u, turn) {
+  const bag = (i) => B[(from + i) % 4]
+  const leg = Math.min(1, Math.floor(u))
+  const point = interpolate(bag(leg), bag(leg + 1), u - leg)
+  const d = Math.abs(u - 1)
+  if (turn && d < 0.2) {
+    const bend = 0.5 * d * (1 - d / 0.2) ** 2
+    return point.map((v, i) => v + bend * (2 * bag(1)[i] - bag(0)[i] - bag(2)[i]))
+  }
+  return point
+}
+
+// Public inputs only. This same model drives live play, review and AI playback.
+export function runnerFrame({ bases, outs, ball_type, ball_landing_pos }, B, progress, after = 0) {
+  const family = kind(ball_type),
+    fly = family === 'fly',
+    depth = Math.hypot(...ball_landing_pos)
+  const t = clamp(progress),
+    result = []
+  for (let from = 0; from < 4; from++) {
+    if (from ? !bases[from - 1] : family === 'steal') continue
+    const forced = bases.slice(0, Math.max(0, from - 1)).every(Boolean)
+    let mode = 'sprint',
+      stop = from ? 0.66 : 0.59
+    if (family === 'steal') {
+      mode = 'steal'
+      stop = 0.74
+    } else if (fly && from && outs < 2) {
+      const tag = from === 3 || (from === 2 && depth >= 36)
+      mode = tag ? 'tag' : 'halfway'
+      stop = tag ? 0.034 : 0.35
+    } else if (family === 'deep' || (family === 'liner' && from === 2 && depth >= 38)) {
+      mode = from < 3 ? 'round' : 'sprint'
+      stop = from === 3 ? 0.73 : 1.22 + 0.04 * from
+    } else if (!fly && from && !forced && outs < 2 && depth < 32) {
+      mode = 'probe'
+      stop = 0.3
+    }
+    const turn = mode === 'round'
+    const rate = mode === 'tag' || mode === 'probe' || mode === 'halfway' ? ease(t) : t * (0.78 + 0.22 * t)
+    let advance = stop * rate,
+      limit = turn ? 2 : 1
+    let opacity = 1
+    if (after > 0) {
+      if (fly && (!from || outs === 2)) opacity = 1 - clamp(after * 3)
+      else if (mode === 'halfway' || mode === 'probe' || (mode === 'tag' && depth < 32))
+        advance *= 1 - ease(after)
+      else {
+        advance += (limit - stop) * ease(after)
+        if (from === 3 && !fly && bases[1] && (family === 'deep' || (family === 'liner' && depth >= 38)))
+          opacity = 1 - ease((after - 0.5) * 3)
+      }
+    }
+    const reach = mode === 'tag' ? 0.29 : mode === 'halfway' || mode === 'probe' ? 0.22 : 0.34
+    const end = Math.min(
+      turn && from === 2 && bases[2] ? 1.54 : limit - 0.085,
+      advance + reach * (0.56 + 0.44 * clamp(t * 3)),
+    )
+    const path = (u) => basePath(B, from, u, turn)
+    // Trim old legs when rounding so that trailing runners keep a clear lane.
+    const start = Math.max(0.08, advance - 0.38)
+    const points = []
+    if (end > advance + 0.1 && end > start && !(after && advance < stop)) {
+      const n = turn ? 16 : 1
+      for (let k = 0; k <= n; k++) points.push(path(start + ((end - start) * k) / n))
+    }
+    result.push({ from, mode, advance, point: path(advance), points, opacity })
+  }
+  return result
+}
 export function court(canvas, geometry, positions, refresh) {
   const g = canvas.getContext('2d'),
     A = geometry.anchors,
@@ -122,7 +193,7 @@ export function court(canvas, geometry, positions, refresh) {
     g.textBaseline = 'middle'
     g.fillText(text, x, y)
   }
-  function terrain(q, zone) {
+  function terrain(q, zone, setup) {
     fan(-45, 45, 0, 59, ink)
     fan(-45, 45, 58, 58.6, '#97b38b')
     fan(-45, 45, 0, 57, '#417e59')
@@ -165,8 +236,9 @@ export function court(canvas, geometry, positions, refresh) {
           [x, y + 1.24],
           [x - 1.24, y],
         ],
-        j && q.bases[j - 1] ? gold : paper,
-        ink,
+        j && q.bases[j - 1] ? (setup ? gold : '#fff4d8') : paper,
+        j && q.bases[j - 1] && !setup ? '#9b6a19' : ink,
+        j && q.bases[j - 1] && !setup ? 0.38 : 0.2,
       ),
     )
   }
@@ -320,16 +392,70 @@ export function court(canvas, geometry, positions, refresh) {
       g.restore()
     }
   }
-  function batted(family, end, t, showBall, impact) {
-    if (family === 'steal') {
-      for (const i of [1, 3]) {
-        let pos = interpolate(B[i], B[(i + 1) % 4], t * (i === 1 ? 0.72 : 0.39))
-        line([B[i], pos], red, 0.55, [0.8, 0.55])
-        circle(pos, 1.06, '#d74b32', paper, 0.24)
+  // Decorative Canvas paint, no DOM hit target. Render below every defender.
+  function offense(q, t, after, alpha, reduced) {
+    if (alpha <= 0) return
+    const dark = '#19171e',
+      orange = '#ffab38',
+      r = mobile ? 1.42 : 1.17
+    const runners = runnerFrame(q, B, t, after)
+    for (const { from, mode, advance, point, points, opacity } of runners) {
+      if (!opacity) continue
+      g.save()
+      g.globalAlpha = alpha * opacity
+      const phase = reduced || t === 1 ? 0 : Math.sin(t * 13 * Math.PI + from * 2)
+      if (points.length) {
+        const tip = points.at(-1),
+          prev = points.at(-2)
+        const a = Math.atan2(tip[1] - prev[1], tip[0] - prev[0])
+        const head = mobile ? 2.05 : 1.75
+        const back = (angle, len) => [
+          tip[0] - len * Math.cos(a + angle),
+          tip[1] - len * Math.sin(a + angle),
+        ]
+        const dash = mobile ? [1.25, 0.89] : [1.13, 0.83]
+        g.lineDashOffset = reduced ? 0 : -t * 6
+        const stem = points.filter((p) => dist(p, tip) > head * 0.7)
+        stem.push(back(0, head * 0.55))
+        line(stem, dark, mobile ? 0.93 : 0.78, dash)
+        line(stem, orange, mobile ? 0.52 : 0.42, dash)
+        g.lineDashOffset = 0
+        poly(
+          [tip, back(-0.58, head), back(0, head * 0.62), back(0.58, head)],
+          orange,
+          dark,
+          mobile ? 0.34 : 0.26,
+        )
       }
-      if (showBall) baseball(H)
-      return
+      if (!reduced && advance > 0.13 && t < 1 && mode !== 'tag') {
+        const [x, y] = B[from],
+          [u, v] = B[(from + 1) % 4]
+        for (let i = 0; i < 3; i++) {
+          const k = (t * 4 + i / 3) % 1,
+            side = (i - 1) * 0.05
+          const p = [
+            point[0] + (x - u) * (0.06 + k * 0.11) + (y - v) * side,
+            point[1] + (y - v) * (0.06 + k * 0.11) - (x - u) * side,
+          ]
+          circle(p, 0.31 * (1 - k * 0.7), paper)
+        }
+      }
+      const [x, y] = point,
+        pos = [x, y - 0.15 * Math.abs(phase)]
+      circle([x, y + 0.32], r + 0.12, '#19171e42')
+      circle(pos, r, '#ff6b2c', dark, mobile ? 0.4 : 0.3)
+      circle([pos[0] - r * 0.29, pos[1] - r * 0.34], r * 0.27, '#fffef3')
+      g.restore()
+      if (alpha >= 0.5) {
+        // Reserve the lane, not just this frame's dot, to keep the tag still.
+        for (let k = 1; k < 6; k++)
+          obstacles.push([...interpolate(B[from], B[(from + 1) % 4], k / 6), r + 0.15])
+        if (mode === 'round') obstacles.push([...point, r + 0.2])
+      }
     }
+  }
+  function batted(family, end, t, impact) {
+    if (family === 'steal') return
     const fn = (x) => sample(family, end, x)
     const [ground, h] = fn(t)
     const track = Array.from({ length: 53 }, (_, i) => air(fn((t * i) / 52)))
@@ -359,10 +485,12 @@ export function court(canvas, geometry, positions, refresh) {
         )
       g.restore()
     }
-    if (showBall) {
-      if (t < 1) trail(fn, t, paper, family === 'liner' ? 1.7 : 1.16, family === 'liner' ? 0.34 : 0.155)
-      baseball(ground, h)
-    }
+  }
+  function liveBall(family, end, t) {
+    if (family === 'steal') return baseball(H)
+    const fn = (x) => sample(family, end, x)
+    if (t < 1) trail(fn, t, paper, family === 'liner' ? 1.7 : 1.16, family === 'liner' ? 0.34 : 0.155)
+    baseball(...fn(t))
   }
   // Move only the captions aside at the end, keeping the precise endpoints visible.
   function annotations(points, me, route) {
@@ -434,11 +562,10 @@ export function court(canvas, geometry, positions, refresh) {
       throwing = stage === 'throw'
     const r = roles[me],
       hit = q.ball_landing_pos,
-      steal = q.ball_type === '双盗',
-      fly = q.ball_type.includes('高飞')
+      steal = q.ball_type === '双盗'
     breath = reduced || review ? 0 : (1 + Math.sin(now / 375)) / 2
     obstacles = B.map(([x, y]) => [x, y, 1.45])
-    terrain(q, setup ? zone : -1)
+    terrain(q, setup ? zone : -1, setup)
     if (grid) paintGrid(g, grid, hover)
     if (throwing) B.forEach(([x, y], j) => obstacles.push([x, y + (j ? 3.7 : -3.7), 3.3]))
     let pulse = (Math.sin(now / 175) + 1) * 0.44
@@ -452,17 +579,27 @@ export function court(canvas, geometry, positions, refresh) {
       return
     }
     const family = kind(q.ball_type)
-    const chain = q.primary_chain.map((p) => positions.indexOf(p)),
-      route = chain.map((j) => roles[j].target_pos)
-    const last = roles[chain.at(-1)]
-    if (last.optimal_throw) route.push(A[last.optimal_throw])
-    const self = chain.length === 1 && route.length === 2,
-      legs = route.length - 1
     const catchTime = review ? 610 : demo ? flight + 620 : flight
-    const span = review ? 660 / Math.max(1, legs) : 980
     const progress = review ? 1 : clamp((elapsed - 95) / (catchTime - 95))
-    const passes = clamp((elapsed - catchTime - (review ? 0 : 200)) / (Math.max(1, legs) * span)) * legs
+    const offAlpha = review
+      ? (0.42 - 0.22 * ease(elapsed / 650)) * (1 - ease((elapsed - revealMs - 1000) / 600))
+      : throwing
+        ? 0.7
+        : demo
+          ? 0.82
+          : 1
+    // Ball trace below the live lanes, relay lines above the muted review paint.
+    if (!review && !demo) batted(family, hit, progress, elapsed)
+    offense(q, progress, demo ? clamp((elapsed - catchTime) / 1350) : 0, offAlpha, reduced)
     if (review || demo) {
+      const chain = q.primary_chain.map((p) => positions.indexOf(p)),
+        route = chain.map((j) => roles[j].target_pos)
+      const last = roles[chain.at(-1)]
+      if (last.optimal_throw) route.push(A[last.optimal_throw])
+      const self = chain.length === 1 && route.length === 2,
+        legs = route.length - 1
+      const span = review ? 660 / Math.max(1, legs) : 980
+      const passes = clamp((elapsed - catchTime - (review ? 0 : 200)) / (Math.max(1, legs) * span)) * legs
       const moving = roles.map((v, j) => {
         const start = startPos[j],
           end = v.target_pos
@@ -473,7 +610,7 @@ export function court(canvas, geometry, positions, refresh) {
           ? interpolate(start, v.approach_pos, t / 0.39)
           : interpolate(v.approach_pos, end, (t - 0.39) / 0.61)
       })
-      batted(family, hit, progress, false, review ? -1 : elapsed)
+      batted(family, hit, progress, review ? -1 : elapsed)
       const others = review && !all ? 1 - ease((elapsed - revealMs - 1000) / 600) : 1
       roles.forEach((v, j) => {
         if (j !== me && others === 0) return
@@ -501,39 +638,6 @@ export function court(canvas, geometry, positions, refresh) {
         arrow(a, b, mint, 0.62)
         if (dist(a, b) > 7) arrow(a, interpolate(a, b, 0.63), mint, 0.53)
       }
-      // Runner timing is illustrative, never part of grading.
-      const deep = q.ball_type.includes('长打'),
-        outside = chain[0] >= 6
-      const target = B.indexOf(A[roles[chain[0]].optimal_throw])
-      if (demo && !steal)
-        for (let i = 0; i < 4; i++) {
-          if ((i && !q.bases[i - 1]) || (!i && (steal || fly)) || (fly && (!outside || q.outs === 2)))
-            continue
-          if (fly && i !== Math.max(1, q.bases.lastIndexOf(true) + 1)) continue
-          if (
-            !steal &&
-            !fly &&
-            !outside &&
-            i &&
-            !q.bases.slice(0, i - 1).every(Boolean) &&
-            q.ball_type !== '触击'
-          )
-            continue
-          let count = 1
-          if (!fly && outside) {
-            if (deep) count = i ? 4 - i : target === 3 ? 3 : 2
-            else if (i) count = 2
-            else if (target === 2) count = 2
-          }
-          let adv =
-            clamp(
-              (elapsed - (fly ? catchTime : 150)) / (catchTime + span * Math.max(1, route.length - 1)),
-            ) * Math.min(4 - i, count)
-          if (steal && i === 3) adv = Math.sin(adv * Math.PI) * 0.24
-          let j = Math.min(3, i + Math.floor(adv)),
-            p = interpolate(B[j], B[(j + 1) % 4], adv + i - j)
-          circle(p, 0.96, '#ce4527', paper, 0.24)
-        }
       let labels = moving
       const fade = review ? ease((elapsed - 960) / 440) : 0
       if (fade) {
@@ -625,7 +729,7 @@ export function court(canvas, geometry, positions, refresh) {
     sticker(me, runner, true, true, throwing && guide)
     obstacles.push([...hit, 1.6])
     placeTag()
-    batted(family, hit, progress, true, elapsed)
+    liveBall(family, hit, progress)
     if (!throwing && guide) ring(r.target_pos, r.radius_m, mint, pulse)
     if (throwing) {
       B.forEach((p, j) => {

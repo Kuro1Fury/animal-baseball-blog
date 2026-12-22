@@ -1207,3 +1207,25 @@ textarea {
     padding: 3px;
   }
 }
+
+.summary [data-a='reflight'] {
+  border: 1px solid #d4be8e;
+  background: #fff1cd;
+  color: var(--ink);
+  font-size: 15px;
+  min-height: 37px;
+  padding: 4px 13px;
+}
+.offenseKey {
+  color: #924117;
+}
+@media (max-width: 930px) {
+  .summary [data-a='reflight'] {
+    font-size: 12px;
+    min-height: 32px;
+    padding: 3px 6px;
+  }
+  .summary:has([data-a='reflight']) {
+    gap: 3px;
+  }
+}

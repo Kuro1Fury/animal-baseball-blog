@@ -58,6 +58,7 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     guide = false,
     stage = 'setup',
     result,
+    replayState,
     attempt,
     runner,
     flight,
@@ -414,9 +415,9 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     $('situation').innerHTML = `<strong>${trajectory(q().ball_type)}${ballText()}</strong>${scorebug(q())}`
     $('legend').innerHTML =
       reviewing || demo
-        ? '金色 · 击球<br>青色 · 传球<br>虚线 · 跑位<br>橙色 · 护球' +
+        ? '金色 · 击球<br>青色 · 传球<br>虚线 · 跑位<br>橙线 · 护球' +
           (demo
-            ? '<br>红点 · 跑者'
+            ? '<br>橙点 · 跑者'
             : result?.pos === me
               ? (result.move ? '<br>圆点 · 作答' : '<br>红叉 · 作答') +
                 (result.base ? '<br>菱形 · 选垒' : '')
@@ -430,6 +431,9 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
               : kb
                 ? 'WASD 移动<br>Enter 交卷'
                 : '点击跑位点'
+    const deciding = stage === 'run' || throwing
+    if (deciding)
+      $('legend').innerHTML = '<span class="offenseKey">橙点 · 跑者</span><br>' + $('legend').innerHTML
     $('legend').hidden = intro || stage === 'flight'
     action.innerHTML = intro
       ? btn('skip', '▶　立即开球', false, false, 'primary') + btn('reset', '返回选题')
@@ -486,6 +490,13 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
         `<div class="quiz">${portrait}<h2>${prompt}</h2></div>` +
         (guide ? coach(role().why_lines.join('')) : '')
     }
+    if (deciding)
+      panel
+        .querySelector('.summary .scorebug')
+        .insertAdjacentHTML(
+          'afterend',
+          btn('reflight', q().ball_type === '双盗' ? '↻ 重看双盗' : '↻ 重放球路'),
+        )
     if (session) {
       const status = session.full ? '全随机 · 随机守位' : '持续随机 · 固定 ' + positions[session.pos]
       panel.insertAdjacentHTML(
@@ -510,6 +521,7 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     render()
   }
   function reset() {
+    replayState = null
     leave()
     cancelIntro()
     sound.stop()
@@ -528,7 +540,8 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     } else if (stage === 'demo') start(true)
     else reset()
   }
-  function start(demo = false) {
+  function start(demo = false, repeat = false) {
+    replayState = repeat ? { stage, runner } : null
     if (innerWidth <= 930) scrollTo(0, 0)
     cancelIntro()
     if (free && stage === 'setup' && needsIntro && !demo) {
@@ -621,6 +634,7 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
     }
     if (a === 'random' || a === 'challenge') return begin(a === 'challenge')
     if (a === 'advance') return advance()
+    if (a === 'reflight') return start(false, true)
     if (a === 'skip') return start()
     if (a === 'exit') return reset()
     if (['matrix', 'classic'].includes(a)) {
@@ -749,7 +763,10 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
       dt = Math.min(0.04, (now - last) / 1000)
     last = now
     if (stage === 'flight' && elapsed >= flight) {
-      stage = 'run'
+      if (replayState) {
+        ;({ stage, runner } = replayState)
+        replayState = null
+      } else stage = 'run'
       render()
       return
     }
@@ -772,7 +789,7 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
       reduced: motion.matches,
       moveCorrect: result?.move,
       q: q(),
-      roles: q().roles.map((i) => pool[i]),
+      roles: guide || stage === 'demo' || stage === 'review' ? q().roles.map((i) => pool[i]) : [],
       zone: free ? zone : -1,
       me,
       stage: stage === 'intro' ? 'setup' : stage,
