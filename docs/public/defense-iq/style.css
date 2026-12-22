@@ -978,3 +978,150 @@ textarea {
     padding-inline: 7px;
   }
 }
+
+.headside {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  justify-content: flex-end;
+  min-width: 21%;
+}
+.headside a {
+  min-width: auto;
+}
+#sound {
+  font-size: 20px;
+  border-radius: 50%;
+  background: var(--white);
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  height: 42px;
+  width: 42px;
+}
+#lines {
+  position: absolute;
+  right: 1%;
+  bottom: 2%;
+  background: var(--white);
+  font-size: 14px;
+  min-height: 36px;
+  border: 1px solid var(--line);
+}
+#lines::before {
+  content: '＋ ';
+  font-weight: 800;
+}
+#lines.on {
+  background: var(--ink);
+  color: var(--gold);
+}
+#lines.on::before {
+  content: '✓ ';
+}
+#field:has(#lines:not([hidden])) #legend {
+  bottom: calc(2% + 42px);
+}
+#zoneTip,
+#intro {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+#zoneTip {
+  transform: translate(-50%, -100%);
+  background: var(--ink);
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  box-shadow: 0 3px 8px #001e1540;
+  font-size: 15px;
+  padding: 5px 11px;
+  border-radius: 9px;
+  white-space: nowrap;
+}
+#intro {
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(370px, 72%);
+  text-align: center;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 8px 18px #08251f4d);
+}
+#intro .plate {
+  border-radius: 22px;
+  background: var(--white);
+  border: 3px solid var(--gold);
+  padding: 18px 12px 15px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+#intro .scorebug {
+  width: 67%;
+}
+#intro strong {
+  font-size: 24px;
+}
+#intro span {
+  background: var(--green);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 5px 17px;
+  border-radius: 30px;
+  font-size: 16px;
+}
+#intro span svg {
+  width: 36px;
+  color: var(--gold);
+}
+#intro .flying {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: var(--ink);
+}
+#field:has(#intro:not([hidden])) #situation .scorebug {
+  visibility: hidden;
+}
+@media (max-width: 930px) {
+  .headside {
+    gap: 6px;
+  }
+  #sound {
+    width: 31px;
+    height: 31px;
+    min-height: 31px;
+    font-size: 15px;
+    padding: 1px;
+  }
+  #intro .plate {
+    padding: 10px;
+    gap: 5px;
+    border-radius: 16px;
+  }
+  #intro strong {
+    font-size: 17px;
+  }
+  #intro span {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+  #intro span svg {
+    width: 25px;
+  }
+  #zoneTip {
+    font-size: 12px;
+    padding: 3px 7px;
+  }
+  #lines {
+    font-size: 11px;
+    padding: 4px;
+    min-height: 29px;
+  }
+  #field:has(#lines:not([hidden])) #legend {
+    bottom: calc(2% + 33px);
+  }
+}

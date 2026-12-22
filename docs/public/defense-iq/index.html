@@ -28,7 +28,9 @@
       <header>
         <h1><img src="img/caught.webp" alt="" />守备思维实验室</h1>
         <nav><button id="classic">每日 ／ 经典 24 题</button><button id="matrix">自由全矩阵</button></nav>
-        <a href="../">动物棒球　/　在线练习</a>
+        <div class="headside">
+          <button id="sound" aria-label="静音">🔊</button><a href="../">动物棒球　/　在线练习</a>
+        </div>
       </header>
       <div class="layout">
         <section class="left">
@@ -39,6 +41,9 @@
             <div id="player"></div>
             <div id="situation"></div>
             <div id="legend"></div>
+            <button id="lines" hidden aria-pressed="false">全员路线</button>
+            <div id="zoneTip" hidden></div>
+            <div id="intro" hidden aria-hidden="true"></div>
           </div>
           <div class="modes">
             <div><button id="mouse">点选</button><button id="keys">WASD / 1–4</button></div>

@@ -1,3 +1,5 @@
+import { makeGrid } from './zones.js'
+import { createAudio } from './sfx.js'
 import { court, startPos, dist, animals, kind, revealMs } from './court.js'
 // Icons share the same six trajectory families as the canvas renderer.
 const tracks = {
@@ -67,6 +69,104 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     key = () => [out, mask, zone, type].join(':'),
     role = () => pool[q().roles[me]],
     q = () => (free ? matrix[key()] : questions[idx])
+  const sound = createAudio($('sound'))
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  let all = false,
+    hover = -1,
+    pointer = null,
+    sequence,
+    needsIntro = true
+  let gridFor = null,
+    tactics
+  function gridNow() {
+    if (gridFor !== q()) {
+      gridFor = q()
+      tactics = makeGrid(geometry.anchors, q())
+    }
+    return tactics
+  }
+  function cancelIntro() {
+    if (sequence) {
+      sequence.cancel()
+      sequence = null
+    }
+    $('intro').hidden = true
+    $('intro').replaceChildren()
+  }
+  function announce(complete) {
+    cancelIntro()
+    sound.play('tick')
+    if (motion.matches) {
+      complete?.()
+      return
+    }
+    const overlay = $('intro')
+    overlay.innerHTML = `<div class="plate"><span>${trajectory(q().ball_type)}${ballText()}</span><div style="width:100%;display:grid;justify-items:center">${scorebug(q())}</div><strong>${situation()}</strong></div>`
+    overlay.hidden = false
+    const src = overlay.querySelector('.scorebug'),
+      dest = $('situation').querySelector('.scorebug')
+    const b = src.getBoundingClientRect(),
+      a = dest.getBoundingClientRect()
+    // Move the SVG itself to its exact HUD bounds as the surrounding card dissolves.
+    const x = a.left + a.width / 2 - b.left - b.width / 2,
+      y = a.top + a.height / 2 - b.top - b.height / 2
+    const flight = src.cloneNode(true)
+    src.style.visibility = 'hidden'
+    flight.classList.add('flying')
+    Object.assign(flight.style, {
+      width: b.width + 'px',
+      height: b.height + 'px',
+      left: b.left - overlay.getBoundingClientRect().left + 'px',
+      top: b.top - overlay.getBoundingClientRect().top + 'px',
+      right: 'auto',
+      bottom: 'auto',
+      margin: '0',
+    })
+    overlay.append(flight)
+    overlay.firstChild.animate(
+      [
+        { opacity: 1, transform: 'scale(1)' },
+        { opacity: 0, transform: 'scale(.84)' },
+      ],
+      { delay: 450, duration: 170, fill: 'forwards' },
+    )
+    const animation = flight.animate(
+      [{ transform: 'none' }, { transform: `translate(${x}px,${y}px) scale(${a.width / b.width})` }],
+      { delay: 450, duration: 400, easing: 'cubic-bezier(.18,.72,.23,1)', fill: 'both' },
+    )
+    sequence = animation
+    animation.onfinish = () => {
+      if (sequence !== animation) return
+      sequence = null
+      overlay.hidden = true
+      overlay.replaceChildren()
+      complete?.()
+    }
+  }
+  function setHover(point) {
+    let region = point ? gridNow().locate(point) : -1
+    if (region !== hover && region >= 0) sound.play('tick')
+    hover = region
+    const tip = $('zoneTip')
+    tip.hidden = hover < 0
+    if (tip.hidden) return
+    const text = gridNow().cells[hover].name
+    if (text !== tip.textContent) tip.textContent = text
+    const [x, y] = field.screen(point),
+      w = tip.offsetWidth / 2 + 3
+    const right = field.canvas.clientWidth
+    if (right < 550) {
+      tip.style.left = w + 3 + 'px'
+      tip.style.top = field.canvas.clientHeight - 12 + 'px'
+      return
+    }
+    const offset = w + 53
+    const side = x < right / 2 ? -1 : 1
+    let u = x + side * offset
+    if (u < w || u > right - w) u = x - side * offset
+    tip.style.left = Math.max(w, Math.min(right - w, u)) + 'px'
+    tip.style.top = Math.max(40, Math.min(field.canvas.clientHeight - 3, y + 7)) + 'px'
+  }
   const field = court(document.querySelector('canvas'), geometry, positions, draw)
   const baseName = (b) => labels[bases.indexOf(b)]
   const situation = () =>
@@ -157,7 +257,7 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
       tried && result.grade === 'miss'
         ? result.move
           ? '你选择了' + baseName(result.base) + '，再看看传球顺序。'
-          : '跑位超出到位圈，沿高亮路线再试一次。'
+          : '跑位区选偏了，沿高亮路线再试一次。'
         : ''
     let why = r.why_lines.join('')
     if (r.why_lines.length === 1) {
@@ -214,6 +314,13 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     })) {
       $(id).classList.toggle('on', v)
       $(id).setAttribute('aria-pressed', v)
+    }
+    $('lines').hidden = !reviewing
+    $('lines').classList.toggle('on', all)
+    $('lines').setAttribute('aria-pressed', String(all))
+    if (stage !== 'run' || !kb) {
+      pointer = null
+      setHover(null)
     }
     $('player').innerHTML =
       `<b>${positions[me]}　${names[me]}</b><br><small>${setup ? '点头像换守位' : throwing ? '✓ 跑位到位' : demo ? 'AI 联动演示' : reviewing ? '战术复盘' : '跑位练习'}</small>`
@@ -290,12 +397,24 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     }
     draw()
   }
-  function reveal() {
+  function relay(duration, full = false) {
+    const chain = q().primary_chain
+    if (chain.length === 1) return
+    const last = pool[q().roles[positions.indexOf(chain.at(-1))]]
+    const count = chain.length - 1 + Number(!!last.optimal_throw)
+    sound.relay(count, duration, full ? 0.98 : 0.66 / count)
+  }
+  function reveal(switching = false) {
+    all = false
+    if (!switching) relay(0.61)
     stage = 'review'
-    last = phaseTime = performance.now()
+    last = phaseTime = performance.now() - (switching ? 3100 : 0)
     render()
   }
   function reset() {
+    cancelIntro()
+    sound.stop()
+    all = false
     stage = 'setup'
     result = attempt = null
     down.clear()
@@ -303,12 +422,20 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
   }
   function change(i) {
     me = (i + 9) % 9
-    if (stage === 'review') reveal()
-    else if (stage === 'demo') start(true)
+    if (stage === 'review') {
+      sound.stop()
+      reveal(true)
+    } else if (stage === 'demo') start(true)
     else reset()
   }
   function start(demo = false) {
     if (innerWidth <= 930) scrollTo(0, 0)
+    cancelIntro()
+    if (free && stage === 'setup' && needsIntro && !demo) {
+      needsIntro = false
+      announce(() => start(false))
+      return
+    }
     if (!demo) {
       result = attempt = null
     }
@@ -319,12 +446,15 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     flight = { steal: 1000, ground: 1050, fly: 1850, liner: 790, bunt: 1150, deep: 1780 }[
       kind(q().ball_type)
     ]
+    sound.pitch(kind(q().ball_type), flight + (demo ? 620 : 0))
+    if (demo) relay((flight + 820) / 1000, true)
     render()
   }
   function answer(base) {
     let r = role(),
-      move = dist(runner, r.target_pos) <= r.radius_m
+      move = gridNow().accepts(runner, r)
     if (move && r.acceptable_throws.length && !base) {
+      sound.play('pop')
       stage = 'throw'
       down.clear()
       render()
@@ -335,6 +465,8 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
         ? r.acceptable_throws.find((c) => c.target === base)?.grade || 'miss'
         : 'optimal'
       : 'miss'
+    if (base) sound.play('throw')
+    sound.play(grade, base ? 0.11 : 0)
     result = { grade, base, move, pos: me }
     attempt = runner.slice()
     if (!free && grade !== 'miss') {
@@ -369,6 +501,7 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
     }
   }
   function setZone(i) {
+    needsIntro = true
     zone = i
     if (!matrix[key()]) {
       type = legal_pairs.find((v) => v.zone === i).type
@@ -381,12 +514,22 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
     if (!el) return
     const a = el.id || el.dataset.a,
       i = Number(a.slice(1))
-    if (['matrix', 'classic'].includes(a)) free = a === 'matrix'
-    else if (['guide', 'exam'].includes(a)) {
+    if (a === 'sound') return
+    if (a === 'lines') {
+      all = !all
+      render()
+      return
+    }
+    if (['matrix', 'classic'].includes(a)) {
+      free = a === 'matrix'
+      needsIntro = free
+    } else if (['guide', 'exam'].includes(a)) {
+      cancelIntro()
       guide = a === 'guide'
       render()
       return
     } else if (['keys', 'mouse'].includes(a)) {
+      cancelIntro()
       kb = a === 'keys'
       down.clear()
       render()
@@ -397,6 +540,7 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
     else if (a === 'daily') idx = daily
     else if (a === 'random') idx = (idx + 1 + Math.floor(Math.random() * 23)) % 24
     else if (a === 'review' || a === 'replay') {
+      sound.stop()
       reveal()
       return
     } else if (a === 'submit') {
@@ -431,10 +575,32 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
           return answer(bases[i])
       }
     reset()
+    if (free && /^[obt]\d$/.test(a)) needsIntro = true
+    if (['daily', 'random', 'advance'].includes(a) || /^[fc]\d+$/.test(a)) {
+      needsIntro = false
+      if (innerWidth <= 930) scrollTo(0, 0)
+      announce()
+    }
+  })
+  field.canvas.addEventListener('pointerdown', (e) => {
+    if (stage === 'run' && !kb && e.pointerType === 'touch') setHover(field.point(e))
+  })
+  field.canvas.addEventListener('pointermove', (e) => {
+    if (stage === 'run' && !kb) {
+      pointer = field.point(e)
+      setHover(pointer)
+    }
+  })
+  field.canvas.addEventListener('pointerleave', () => {
+    if (!kb) {
+      pointer = null
+      setHover(null)
+    }
   })
   field.canvas.addEventListener('click', (e) => {
     let p = field.point(e)
     if (stage === 'setup') {
+      cancelIntro()
       let j = field.pick(p, me)
       if (j >= 0) return change(j)
       let i = field.sector(p)
@@ -496,9 +662,15 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
         Math.min(35, Math.max(-35, runner[0] + x * speed)),
         Math.max(-59, Math.min(6, runner[1] + y * speed)),
       ]
-      if (dist(runner, role().target_pos) <= role().radius_m) return answer()
+      if ((x || y) && dist(runner, role().target_pos) <= role().radius_m) return answer()
     }
+    if (stage === 'run' && kb) setHover(runner)
     const status = field.paint({
+      grid: stage === 'run' ? gridNow() : null,
+      hover,
+      all,
+      reduced: motion.matches,
+      moveCorrect: result?.move,
       q: q(),
       roles: q().roles.map((i) => pool[i]),
       zone: free ? zone : -1,
@@ -522,7 +694,8 @@ ${free ? '' : questions.map((t) => (done.has(t.id) ? '🟩' : '⬜')).join('') +
     }
     const revealing = stage === 'review' && elapsed < revealMs
     if (panel.dataset.revealing !== String(revealing)) panel.dataset.revealing = String(revealing)
-    if (revealing || !['setup', 'review'].includes(stage)) raf = requestAnimationFrame(draw)
+    if (stage === 'review' ? elapsed < 3000 : stage !== 'setup' || !motion.matches)
+      raf = requestAnimationFrame(draw)
   }
   render()
 }

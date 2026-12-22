@@ -1,3 +1,4 @@
+import { paintGrid } from './zones.js'
 export const revealMs = 1400
 export const animals = 'penguin spider croc monkey bear lizard mole eagle stoat'.split(' ')
 export const kind = (t) =>
@@ -43,7 +44,10 @@ export function court(canvas, geometry, positions, refresh) {
     A = geometry.anchors,
     H = A.HOME,
     B = [H, A['1B'], A['2B'], A['3B']]
-  let s, cx, cy, mobile
+  let s, cx, cy, mobile, breath, obstacles, currentTag
+  function screen([x, z]) {
+    return [cx + x * s, cy + z * s]
+  }
   const images = animals.map((name) => {
     let img = new Image()
     img.onload = refresh
@@ -169,7 +173,10 @@ export function court(canvas, geometry, positions, refresh) {
   function sticker(j, [x, y], sel, small = false, arrived = false) {
     const r = small ? (sel ? 2.65 : 1.96) : sel ? 4 : 3.26
     circle([x, y + 0.36], r + 0.22, '#0d302d77')
-    if (sel) circle([x, y], r + 0.43, null, arrived ? mint : gold, 0.32)
+    if (sel) {
+      circle([x, y], r + 0.43, null, arrived ? mint : gold, 0.35)
+      circle([x, y], r + 0.7 + breath * 0.5, null, '#ffd26b96', 0.21 + 0.14 * breath)
+    }
     circle([x, y], r, sel ? (arrived ? mint : gold) : paper, ink, 0.22)
     const img = images[j]
     if (img.naturalWidth) {
@@ -182,9 +189,15 @@ export function court(canvas, geometry, positions, refresh) {
         img.naturalHeight * k,
       )
     }
+    if (sel) {
+      currentTag = { x, y, r, txt: '当前位置 - ' + positions[j] }
+      return
+    }
+    obstacles.push([x, y, r])
     let labelY = y + r + (small ? 0.82 : 1.26)
     // Keep the catcher’s tag clear of the pitcher backing up home in the replay.
     if (small && j === 1 && y < 2) labelY = y - r - 1.45
+    obstacles.push([x, labelY, 1.85])
     tag(
       [x, labelY],
       (arrived ? '✓ ' : '') + positions[j],
@@ -192,6 +205,35 @@ export function court(canvas, geometry, positions, refresh) {
       sel ? ink : paper,
       small ? (mobile ? 1.9 : 1.46) : mobile ? 2.16 : 1.7,
     )
+  }
+  function placeTag() {
+    const { x, y, r, txt } = currentTag
+    const size = mobile ? 2.55 : 1.87
+    g.font = 'bold ' + size + 'px system-ui,sans-serif'
+    const w = (g.measureText(txt).width + size * 1.1) / 2,
+      h = size * 0.81
+    const candidates = []
+    for (const side of [1, -1]) {
+      for (const dx of [0, -0.62, 0.62, -1, 1]) candidates.push([x + w * dx, y + side * (r + h + 0.13)])
+    }
+    for (const dy of [0, -4, 4])
+      for (const side of [1, -1]) candidates.push([x + side * (w + r + 0.4), y + dy])
+    let best,
+      score = Infinity
+    for (const [u, v] of candidates) {
+      const a = Math.max(w - cx / s + 0.5, Math.min(cx / s - w - 0.5, u)),
+        b = Math.max(-cy / s + h + 0.6, Math.min(14.55 - h, v))
+      let cost = Math.abs(u - a) + Math.abs(v - b) + Math.abs(u - x) * 0.12
+      for (const [px, py, pr] of [...obstacles, [x, y, r]]) {
+        const gap = Math.hypot(Math.max(0, Math.abs(px - a) - w), Math.max(0, Math.abs(py - b) - h))
+        cost += Math.max(0, pr + 0.1 - gap) * 20
+      }
+      if (cost < score) {
+        best = [a, b]
+        score = cost
+      }
+    }
+    tag(best, txt, gold, ink, size)
   }
   function ring(p, r, c, pulse = 0) {
     circle(p, r, null, ink, 0.6)
@@ -351,7 +393,25 @@ export function court(canvas, geometry, positions, refresh) {
     }
     return offsets
   }
-  function paint({ q, roles, zone, me, stage, guide, runner, attempt, chosen, elapsed, flight, now }) {
+  function paint({
+    q,
+    roles,
+    zone,
+    me,
+    stage,
+    guide,
+    runner,
+    attempt,
+    chosen,
+    elapsed,
+    flight,
+    now,
+    grid,
+    hover,
+    moveCorrect,
+    all = false,
+    reduced = false,
+  }) {
     const width = canvas.clientWidth,
       height = canvas.clientHeight,
       dpr = Math.min(3, devicePixelRatio)
@@ -376,10 +436,15 @@ export function court(canvas, geometry, positions, refresh) {
       hit = q.ball_landing_pos,
       steal = q.ball_type === '双盗',
       fly = q.ball_type.includes('高飞')
+    breath = reduced || review ? 0 : (1 + Math.sin(now / 375)) / 2
+    obstacles = B.map(([x, y]) => [x, y, 1.45])
     terrain(q, setup ? zone : -1)
+    if (grid) paintGrid(g, grid, hover)
+    if (throwing) B.forEach(([x, y], j) => obstacles.push([x, y + (j ? 3.7 : -3.7), 3.3]))
     let pulse = (Math.sin(now / 175) + 1) * 0.44
     if (setup) {
       startPos.forEach((p, j) => sticker(j, p, j === me))
+      placeTag()
       if (guide && !steal && !startPos.some((p) => dist(p, hit) < 4.6)) {
         ring(hit, 1.5, gold)
         baseball(hit)
@@ -409,7 +474,11 @@ export function court(canvas, geometry, positions, refresh) {
           : interpolate(v.approach_pos, end, (t - 0.39) / 0.61)
       })
       batted(family, hit, progress, false, review ? -1 : elapsed)
+      const others = review && !all ? 1 - ease((elapsed - revealMs - 1000) / 600) : 1
       roles.forEach((v, j) => {
+        if (j !== me && others === 0) return
+        g.save()
+        if (j !== me) g.globalAlpha = others
         const t = clamp(elapsed / catchTime)
         if (v.backup_at && t > 0.42) {
           const extended = v.target_pos.map((d, i) => d + (d - v.backup_at[i]) * 0.35)
@@ -424,6 +493,7 @@ export function court(canvas, geometry, positions, refresh) {
         for (let k = 1; k < points.length; k++)
           arrow(points[k - 1], points[k], j === me ? gold : paper, j === me ? 0.52 : 0.26, true)
         if (review) circle(p, 0.52, j === me ? gold : paper, ink, 0.16)
+        g.restore()
       })
       for (let j = 1; j < route.length && passes > j - 1; j++) {
         let a = route[j - 1],
@@ -479,6 +549,15 @@ export function court(canvas, geometry, positions, refresh) {
         if (j !== me) sticker(j, p, false, true)
       })
       sticker(me, labels[me], true, true, elapsed >= catchTime * 1.08)
+      if (review && fade) {
+        // Keep the selected nameplate clear of the hit and primary relay.
+        const routePoints = [H, ...route]
+        for (let i = 1; i < routePoints.length; i++)
+          for (let j = 1; j < 9; j++)
+            obstacles.push([...interpolate(routePoints[i - 1], routePoints[i], j / 9), 0.85])
+        obstacles.push([...r.target_pos, 1.4])
+      }
+      placeTag()
       if (progress < 1) {
         if (!steal) {
           const fn = (x) => sample(family, hit, x)
@@ -507,7 +586,7 @@ export function court(canvas, geometry, positions, refresh) {
           circle(p, 3.42 * (1 - fade) + fade * r.radius_m, null, mint, 0.32)
         }
         if (attempt) {
-          const miss = dist(attempt, r.target_pos) > r.radius_m
+          const miss = moveCorrect === false
           const col = miss ? '#b63424' : '#ffcc4d'
           if (miss) tag(attempt, '×', col, paper, 2.15)
           else {
@@ -544,6 +623,8 @@ export function court(canvas, geometry, positions, refresh) {
       sticker(j, pos, false, true)
     })
     sticker(me, runner, true, true, throwing && guide)
+    obstacles.push([...hit, 1.6])
+    placeTag()
     batted(family, hit, progress, true, elapsed)
     if (!throwing && guide) ring(r.target_pos, r.radius_m, mint, pulse)
     if (throwing) {
@@ -564,5 +645,5 @@ export function court(canvas, geometry, positions, refresh) {
       })
     }
   }
-  return { canvas, point, pick, sector, paint, hit: () => Math.max(4.3, 22 / s) }
+  return { canvas, point, pick, sector, paint, screen, hit: () => Math.max(4.3, 22 / s) }
 }
