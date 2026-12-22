@@ -25,9 +25,11 @@ const stadiums = [
   { id: 'cloudtop', name: '云海天际', tag: '彩虹云海', feature: '漂浮热气球与彩虹弧，专属灯塔光照。' }
 ]
 const quickLinks = [
-  { title: '守备思维实验室 · 648+24 题在线秒玩', desc: 'Thinking Baseball 网页版：经典 24 题 + 648 局面自由全矩阵（5,832 解），打开即玩', href: '/defense-iq/', tag: 'DEFENSE IQ' },
+  { title: '今日晨报 · Wave 36 RC3 夜间攻坚与协作日记', desc: '两轮 DeepSeek 严审 PASS、4K 渲染减负 87.5%、60 球零泄漏；3 个今日审阅直达', href: '/changelog/', tag: '2026-12-23' },
+  { title: '4 套零毛壳 4K 稳 60 帧 3D 雕塑方案 · 360° 展厅', desc: 'S1 丝绒 / S2 软陶 / S3 手绘 / S4 搪胶；18 人仅 53.8k–85.9k 面 / 18 Draw Calls', href: '/review/3d-pilot-60fps/', tag: '3D 展厅' },
+  { title: 'Wave 36 全改动页面 9 张 16:9 实装预览', desc: '01–04 已拍板 + 05–09 全量补齐；投球 HUD / 引棒 1.0s / 夹杀触杀 / 回放键帽 / 主菜单', href: '/review/#round-v2-w36-ui-polish', tag: '9 图审阅' },
+  { title: '守备思维实验室 v5（官网版已定版）', desc: '648+24 题在线秒玩：跑者奔跑动画、暖橙金方向箭头、自动开球与双随机挑战', href: '/defense-iq/', tag: 'DEFENSE IQ' },
   { title: '玩家手册', desc: '14 动物贴纸图鉴、6 球场真机卡、键位速查', href: '/guide/player-manual', tag: 'MANUAL' },
-  { title: '每日更新', desc: 'Visual Changelog：每天做了什么、效果长什么样', href: '/changelog/', tag: 'CHANGELOG' },
   { title: '关键决策', desc: '每个方向拍板的理由与落地视觉，时间轴速览', href: '/decisions/', tag: 'DECISIONS' }
 ]
 </script>
@@ -50,7 +52,7 @@ const quickLinks = [
           <span class="t25-chip">14 只动物 · 9 守位</span>
           <span class="t25-chip">6 座球场 · 3 种天气</span>
           <span class="t25-chip t25-chip--terra">T2.5 已锁定为全项目长期艺术基调</span>
-          <span class="t25-chip">185/185 全绿 · 41/41 清零</span>
+          <span class="t25-chip">189/189 全绿 · RC3 两轮终审 PASS</span>
         </div>
       </div>
       <div class="t25-hero-art">
@@ -189,12 +191,18 @@ const quickLinks = [
       <div class="t25-grid cols-2">
         <article class="t25-card t25-card-pad" style="padding:24px 26px">
           <span class="t25-kicker">当前项目进度</span>
-          <h2 class="t25-h2" style="font-size:26px;margin-top:10px">1.0 进入最后验收与发布收口。</h2>
-          <p class="t25-p" style="margin-top:8px">最新 <b>Wave 34 RC2（d57cbee）</b>已出：<b>41/41</b> 实机反馈清零 + <b>21 只动物满编</b>（真八爪章鱼 8 球种 + 长颈鹿），<b>185/185</b> 全绿，RC2 独立预览包已就绪；7f7f75e 80%+ 封存版、Wave 30-D <b>2a5469d</b>、Wave 29 <b>d94a371</b> 与晨间 <b>721ab83</b> 原样保留。</p>
+          <h2 class="t25-h2" style="font-size:26px;margin-top:10px">1.0 新基线候选 RC3 已过两轮终审，等待今晚 4K 实机验收。</h2>
+          <p class="t25-p" style="margin-top:8px">最新 <b>Wave 36 RC3（07742d8）</b>完成两轮 DeepSeek 跨模型严审 <b>PASS</b>：<b>4K 渲染减负 87.5%</b> + 外野墙防抖 + 60 球零泄漏 + 全仓图形化键帽，<b>189/189</b> 全绿，<b>12.26 1.0 新基线候选</b>就绪；Wave 34 RC2（d57cbee）、Wave 31（7f7f75e）等留档原样保留；真机 Apple Silicon 4K Metal 帧率、实体 Switch Pro 手感与浏览器真机 WebGL2 待 Kuro 晚间 20:00 本机实测。</p>
           <div class="t25-progress-card" style="margin-top:16px;background:#FBF8F0">
             <div class="t25-progress-row"><span>1.0 整体完成度</span><b>约 99%</b></div>
             <div class="t25-bar"><i style="width:99%"></i></div>
-            <div class="t25-progress-row" style="margin-bottom:0"><span class="t25-small">最新 d57cbee · 185/185 · 21 动物 · 41/41 清零 · RC2 就绪</span><a class="t25-more" :href="withBase('/progress/')">完整进度</a></div>
+            <div class="t25-progress-row" style="margin-bottom:0"><span class="t25-small">最新 07742d8 · 189/189 · RC3 两轮终审 PASS · 待 4K 实机验收</span><a class="t25-more" :href="withBase('/progress/')">完整进度</a></div>
+            <div class="t25-chips" style="margin-top:12px">
+              <a class="t25-chip" :href="withBase('/changelog/')">今日晨报与协作日记</a>
+              <a class="t25-chip" :href="withBase('/review/3d-pilot-60fps/')">60fps 真 3D 展厅</a>
+              <a class="t25-chip" :href="withBase('/review/#round-v2-w36-ui-polish')">Wave 36 全 9 图</a>
+              <a class="t25-chip" :href="withBase('/defense-iq/')">守备实验室 v5</a>
+            </div>
           </div>
         </article>
         <article class="t25-card t25-card-pad" style="padding:24px 26px">

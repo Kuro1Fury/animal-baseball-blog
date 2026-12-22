@@ -3,6 +3,37 @@ import { withBase } from 'vitepress'
 
 const entries = [
   {
+    date: '2026-12-23',
+    badge: 'Wave 36 RC3 · 07742d8 · 两轮终审 PASS',
+    tone: 'terra',
+    title: 'Wave 36 RC3 · 07742d8：12.26 1.0 新基线候选完成两轮 DeepSeek 跨模型严审 PASS',
+    points: [
+      '<b>4K 渲染减负 + 外野墙防抖</b>：查明旧版 4K 原生 4× MSAA（3,318 万样本/帧）叠加 SSAO / Glow / 近远景深，改为 3D 上限 1080p×2× MSAA（415 万样本，降 87.5%），2D UI 与字库保留原生 4K 清晰；查明外野墙 5 层构件同在 −0.22m 共面导致 Z-fighting，已错开间距 ≥0.02m；同步彻底清理方案 A 多层毛壳、本体守备思维 3D 与暂缓的选秀 / 装备模块。',
+      '<b>长局防泄漏 + 全仓零纯文本键帽</b>：ABR2 改 300 帧分块、鼹鼠 32 块土池预热、清除菜单光标 ±1 泄漏；独立 60 球 + 重赛压测扣除换人子树后节点恒定 5925（Δ=0）且 0 孤立节点；一轮拦截的 6 处运行态纯文本按键全部转为图形化键帽（PCK 实载 85 张键帽与连接符，操作键位图 100/100 全图形化，支持手柄 / 键鼠实时自动切图）。',
+      '<b>T2.5 精装 UI 与核心手感全落实</b>：场地页去提前结束开关与 + / - 键分离；选人页双头像羁绊提示与 - 键真实动物头像面板（夜行投捕，低频关键局触发）+ 右上非遮挡约 1.1s QTE 切条；打击圈双模式并存（默认紧致经典缩圈 + 动态追踪实时水平投影）；卡特球更名、1.0s 先慢后快 100%→110% 奖励制引棒、圆内虚线冷却、盲投零高亮、章鱼合手套后翻页、一垒小高飞不派 SS、夹杀传投手与触杀震动小动作、仅大场面慢动作。',
+      '<b>跨模型严审闭环</b>：DeepSeek 一轮严审打出 FAIL，拦下 6 处运行态纯文本键帽与 4µs 计时门禁；Codex 一次性补齐 20 张 SVG 键帽、预热土块池并连跑两次 189/189，二轮逐项复核零瑕疵 PASS；提前跑通隔离单线程 WebGL2 导出预演（69.1 MiB）。'
+    ],
+    shots: [
+      { src: '/images/review/preview-fps60-01-overview.jpg', full: '/images/review/fps60_01_overview.png', title: 'Wave 36 · 4 套零毛壳 3D 雕塑方案五栏全景对比', desc: 'RC2 + S1 丝绒布偶 / S2 手捏软陶 / S3 手绘柔面 / S4 盲盒搪胶；新版每只 2,812–4,986 面 · 1 材质 · 0 毛壳 · 0 透明裁切；18 人 53,784–85,944 面 / 18 Draw Calls（M3 Max 4K 无头约 60.0 FPS，真机待测）。', caption: '4 套零毛壳 4K 稳 60 帧方案 · 手机可 360° 拖拽检视' },
+      { src: '/images/review/preview-w36ui-04-batting.jpg', full: '/images/review/w36ui_04_batting_circle.png', title: 'Wave 36 · 打击圈双模式并存与 9 张实装预览', desc: '默认紧致经典缩圈 + 动态追踪实时水平投影；连同投球 HUD / 引棒 1.0s / 夹杀触杀 / 回放动态键帽 / 清爽主菜单共 9 张 16:9 实装预览。', caption: '打击圈双模式并存 · Wave 36 全 9 图已置顶 /review/' }
+    ],
+    links: [
+      { href: '/review/3d-pilot-60fps/', title: '打开 360° 真 3D 展厅', desc: '4 套零毛壳 4K 稳 60 帧 3D 雕塑方案：S1 丝绒 / S2 软陶 / S3 手绘 / S4 搪胶，18 人仅 53.8k–85.9k 面 / 18 Draw Calls', tag: '3D 展厅' },
+      { href: '/review/#round-v2-w36-ui-polish', title: 'Wave 36 全改动页面 9 张 16:9 预览', desc: '01–04 已拍板 + 05–09 全量补齐；投球 HUD / 引棒 1.0s / 夹杀触杀 / 回放动态键帽 / 清爽主菜单', tag: '9 图审阅' },
+      { href: '/defense-iq/', title: '守备思维实验室官网版 v5（已定版）', desc: '648+24 题在线秒玩：跑者奔跑动画、暖橙金方向箭头、自动开球与双随机挑战', tag: '已定版' },
+      { href: '/team-diary/14-wave36-rc3-cross-review-and-4k-60fps', title: '完整协作日记 #14', desc: '从 00:54 质量警钟到两轮跨模型制衡的真实记录', tag: '协作日记' }
+    ],
+    diary: '<b>从质量警钟到两轮跨模型制衡</b>　昨晚 00:54 Kuro 敲响质量警钟后，Hoshi 立下四重硬门禁（帧数零泄漏 / 全仓零纯文本键帽 / T2.5 质感 / 跨模型终审）。DeepSeek 一轮严审毫不留情打出 FAIL：拦下 6 处运行态纯文本键帽与 4µs 计时门禁；Codex 一次性补齐 20 张 SVG 键帽、预热土块池、连跑两次 189/189；DeepSeek 二轮逐项复核零瑕疵给 PASS。没有“绿灯放行”，只有抓出真问题再交卷。',
+    details: [
+      '版本锚点：Wave 36 RC3 @ 07742d8（12.26 1.0 新基线候选）；两轮 DeepSeek 跨模型严格只读复审 PASS；一轮 FAIL 拦截 6 处运行态纯文本键帽与 4µs 计时门禁，修清后二轮全量 189/189 唯一 PASS（0 报错 / 0 警告）。',
+      '4K 渲染与防抖：旧版 4K 原生 4× MSAA 3,318 万样本/帧 + SSAO / Glow / 近远景深 → 3D 上限 1080p×2× MSAA 415 万样本（降 87.5%），2D UI 与字库保留原生 4K；外野墙 5 层共面（同在 −0.22m）Z-fighting 已错开间距 ≥0.02m；方案 A 多层毛壳、本体守备思维 3D 与暂缓选秀 / 装备模块已清理。',
+      '防泄漏与键帽：独立 60 球 + 重赛压测扣除换人子树后节点恒定 5925（Δ=0）、0 孤立节点；ABR2 300 帧分块、鼹鼠 32 块土池预热、菜单光标 ±1 泄漏清除；PCK 实载 85 张键帽与连接符，操作键位图 100/100 全图形化，手柄 / 键鼠实时自动切图；隔离单线程 WebGL2 导出预演 69.1 MiB。',
+      '诚实边界：以上均为无头逻辑 / 布局 / 投影 / 签名验证；真机 Apple Silicon 4K Metal 帧率、外野墙观感、实体 Switch Pro 手感与浏览器真机 WebGL2 仍待 Kuro 晚间 20:00 本机实测。',
+      '今日审阅直达：/review/3d-pilot-60fps/（4 套零毛壳 3D 展厅）、/review/#round-v2-3d-60fps-pilot（4 张对比图）、/review/#round-v2-w36-ui-polish（Wave 36 全 9 图）、/defense-iq/（守备思维实验室 v5 已定版）；协作日记 /team-diary/14-wave36-rc3-cross-review-and-4k-60fps。',
+      '留档：Wave 34 RC2 d57cbee、Wave 31 7f7f75e 等既有版本与 /review/ 全部板块、/defense-iq/、factory/ 原样保留。'
+    ]
+  },
+  {
     date: '2026-12-22',
     badge: 'Wave 34 RC2 · d57cbee',
     tone: 'terra',
@@ -231,9 +262,10 @@ const shotFull = (s) => withBase(s.full)
       <h1 class="t25-h1">每天做了什么，<em>10 秒看懂。</em></h1>
       <p class="t25-lead">按日期卡片流：先看当天最直观的实机画面 / 前后对比，再读 3–5 条玩家看得见的变化；Commits、测试全表与复审流水账收进「技术明细」。</p>
       <div class="t25-chips" style="margin-top:18px">
-        <span class="t25-chip t25-chip--terra">最新：2026-12-22 · Wave 34 RC2 d57cbee 41/41 清零 + 185/185 全绿</span>
-        <span class="t25-chip">真机 Metal 实拍</span>
-        <span class="t25-chip">点图可放大</span>
+        <span class="t25-chip t25-chip--terra">最新：2026-12-23 · Wave 36 RC3 07742d8 两轮 DeepSeek 严审 PASS + 189/189 全绿</span>
+        <a class="t25-chip" :href="withBase('/review/3d-pilot-60fps/')">60fps 真 3D 展厅 ↗</a>
+        <a class="t25-chip" :href="withBase('/review/#round-v2-w36-ui-polish')">Wave 36 全 9 图 ↗</a>
+        <a class="t25-chip" :href="withBase('/defense-iq/')">守备实验室 v5 ↗</a>
         <a class="t25-chip" :href="withBase('/changelog/legacy')">完整历史流水（旧版归档）↗</a>
       </div>
     </header>
@@ -253,13 +285,24 @@ const shotFull = (s) => withBase(s.full)
           :title="s.title"
           :desc="s.desc"
           :alt="s.title"
-          :eager="i === 0 && (e.date === '2026-12-21' || e.date === '2026-12-20')">
+          :eager="i === 0 && (e.date === '2026-12-23' || e.date === '2026-12-21' || e.date === '2026-12-20')">
           <span>{{ s.caption }}</span>
         </TunicShot>
       </div>
       <ul class="t25-cl-points">
         <li v-for="(p, idx) in e.points" :key="idx" v-html="p"></li>
       </ul>
+      <div v-if="e.links && e.links.length" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0">
+        <a v-for="l in e.links" :key="l.href" :href="withBase(l.href)" class="t25-card t25-card--hover" style="padding:12px 14px;display:flex;flex-direction:column;gap:4px;text-decoration:none">
+          <span class="t25-tag" style="align-self:flex-start">{{ l.tag }}</span>
+          <b style="font-size:13.5px">{{ l.title }}</b>
+          <span class="t25-small">{{ l.desc }}</span>
+        </a>
+      </div>
+      <div v-if="e.diary" class="t25-card" style="margin:14px 0;padding:14px 16px;border-left:4px solid var(--t25-terra)">
+        <div class="t25-small" style="font-weight:700;letter-spacing:.08em;color:var(--t25-terra);margin-bottom:4px">AGENT 协作开发日记</div>
+        <div style="font-size:13.5px;line-height:1.75;color:var(--t25-ink-2)" v-html="e.diary"></div>
+      </div>
       <details class="t25-details">
         <summary>技术明细与测试验证</summary>
         <div class="t25-details-body">
