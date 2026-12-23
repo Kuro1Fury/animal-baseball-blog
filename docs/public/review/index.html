@@ -140,6 +140,22 @@
   details.ep .beats code { font: 600 11.5px/1.4 ui-monospace, Menlo, monospace; color: var(--gold-soft); }
   .cur-h3 { margin: 16px 0 6px; font-size: 16px; }
   .cur-note { margin: 0 0 8px; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
+
+  .w37b-picks { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); margin: 0 0 12px; }
+  .w37b-pick { padding: 12px 14px; border: 1px solid var(--gold); border-radius: 14px; background: color-mix(in srgb, var(--gold) 9%, transparent); }
+  .w37b-pick .num { font: 700 11px/1 ui-monospace, Menlo, monospace; letter-spacing: .1em; color: var(--gold); }
+  .w37b-pick b { display: block; margin-top: 5px; color: var(--ink); font-size: 13.5px; line-height: 1.6; }
+  .w37b-item { margin: 10px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(27, 51, 40, .55); }
+  .w37b-item h3 { margin: 0 0 6px; font-size: 15px; color: var(--gold-soft); }
+  .w37b-item p { margin: 0 0 6px; color: #dce7dc; font-size: 13px; line-height: 1.68; }
+  .w37b-item ul { margin: 0 0 6px; padding-left: 18px; display: grid; gap: 4px; }
+  .w37b-item li { color: #dce7dc; font-size: 12.8px; line-height: 1.65; }
+  .w37b-item b { color: var(--ink); }
+  .w37b-item code { font: 600 11.5px/1.4 ui-monospace, Menlo, monospace; color: var(--gold-soft); }
+  .w37b-media { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .w37b-table { min-width: 640px; }
+  .w37b-table td:nth-child(1) { white-space: nowrap; }
+  .w37b-table td:nth-child(4) { white-space: nowrap; color: var(--gold-soft); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -151,8 +167,8 @@
 
   <section class="head">
     <h1>临时验收专门页</h1>
-    <p><b>置顶板块 0 为「棒球 101 零基础手把手 10 集交互课程深度重做（Item 242）」</b>（15 张 Godot 4.6.3 Metal 1600×900 实机截图 + 10 集逐拍教案与核心目录，直达 <code>#round-v2-w37-baseball-101</code>；代码已完成 <code>05997dd</code>、191/191 PASS，Hoshi 15/15 目检发现 2 处细节瑕疵，正在走 DeepSeek 严格只读复审，复审后统一修净再合流）。<b>原置顶板块 Wave 36-E 「真实 Godot 4.6.3 Metal 引擎实拍（午间 5 项全修 + 四审 PASS）」</b>（2 段 1600×900 H.264 实机短片原生内联播放 + 15 张实机截图，统一 <code>?v=36e</code> 防缓存；全部直取 Mac Godot 4.6.3 Metal 4.0 Forward+ 根视口，非概念图 / 非后期拼图；提交 <code>97b3a6a</code> 已过 DeepSeek 四轮严格只读终审 PASS、189/189 唯一 PASS、0 P0/P1、995 条独立对抗探针全过）。<b>原置顶板块 1 为「Item 233 阶段 4 · Post-1.0 真机整场 18 人 4K 实拍与红熊猫手套精修」</b>（1 段 7 秒连续热切实机 MP4 + 7 张 1600×900 实拍与 4K 压测总览；隔离分支 <code>e244d23</code> 已过 Hoshi 7 图全量高清目检与 DeepSeek 只读复审 PASS）。<b>原置顶板块 2 为「Item 233 v4.1 · 道具与握姿精修：饱满内扣手套 / 扛肩握棒 / 卷触手托球与 18 人动态同场展厅」</b>（直达 v4.1 动态 3D 展厅 <code>/review/3d-pilot-v4/</code>：可切单人特写 / 两队 18 人同场动态 / 线框检视；已启用 <code>?v=41</code> 防缓存）。<b>原置顶板块 3 为「21 只动物 × 3 出局动作：63 枚 T2.5 贴图总览」</b>。<b>原置顶板块 4 为「4 套零毛壳 4K 稳 60 帧 3D 雕塑方案」</b>（直达 <code>/review/3d-pilot-60fps/</code>）。<b>原置顶板块 5 为「Wave 36 全改动页面 9 张 16:9 全幅实装预览」</b>。<b>下方既有板块完整保留</b>：Item 235 美术审图（装备图标 T2.5 同画风 v2 + 小柴犬已锁版）、联机 UI 先审图、装备 UI 先审图、装备与晴空公园保卫战审阅稿 v2（<a href="./equipment-draft/">打开审阅页</a>）、聚会 v2、守备思维实验室 v2（<code>/defense-iq/</code> 在线秒玩）、真实 3D 模型试点 v2（<code>/review/3d-pilot/</code>）、Wave 32-C 五大重做与长颈鹿审图、Wave 30 考拉与章鱼设计审图、Wave 30 界面重构 6 张全幅预览、Wave 29-D App 图标 4 选 1 与 T2.5 全套资产质检总览、官网高级简约改版预览、Wave 29-B T2.5 融合定稿确认板等全部历史审图页；旧 Wave 28-B 与更早素材在页尾归档。手机可直接点图全屏放大、再点「新标签打开原图」看原图。</p>
-    <div class="meta">本轮更新：2026-12-24 01:15（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
+    <p><b>置顶板块 0 为「Wave 37-B · 7 项方案与 4 张 16:9 T2.5 审图（拍板稿）」</b>（DESIGN_PROPOSAL.md 已由 Hoshi 全文审阅通过、4 张 1600×900 审图 4/4 高清终审通过，直达 <code>#round-v2-w37b-7items-preview</code>；含 3 个核心拍板点、7 项精炼要点与 21 动物守备 3 倍折叠表，仅方案与审图，数值为首轮试玩建议）。<b>原置顶板块 1 为「棒球 101 零基础手把手 10 集交互课程深度重做（Item 242）」</b>（15 张 Godot 4.6.3 Metal 1600×900 实机截图 + 10 集逐拍教案与核心目录，直达 <code>#round-v2-w37-baseball-101</code>；代码已完成 <code>05997dd</code>、191/191 PASS，Hoshi 15/15 目检发现 2 处细节瑕疵，正在走 DeepSeek 严格只读复审，复审后统一修净再合流）。<b>原置顶板块 Wave 36-E 「真实 Godot 4.6.3 Metal 引擎实拍（午间 5 项全修 + 四审 PASS）」</b>（2 段 1600×900 H.264 实机短片原生内联播放 + 15 张实机截图，统一 <code>?v=36e</code> 防缓存；全部直取 Mac Godot 4.6.3 Metal 4.0 Forward+ 根视口，非概念图 / 非后期拼图；提交 <code>97b3a6a</code> 已过 DeepSeek 四轮严格只读终审 PASS、189/189 唯一 PASS、0 P0/P1、995 条独立对抗探针全过）。<b>原置顶板块 1 为「Item 233 阶段 4 · Post-1.0 真机整场 18 人 4K 实拍与红熊猫手套精修」</b>（1 段 7 秒连续热切实机 MP4 + 7 张 1600×900 实拍与 4K 压测总览；隔离分支 <code>e244d23</code> 已过 Hoshi 7 图全量高清目检与 DeepSeek 只读复审 PASS）。<b>原置顶板块 2 为「Item 233 v4.1 · 道具与握姿精修：饱满内扣手套 / 扛肩握棒 / 卷触手托球与 18 人动态同场展厅」</b>（直达 v4.1 动态 3D 展厅 <code>/review/3d-pilot-v4/</code>：可切单人特写 / 两队 18 人同场动态 / 线框检视；已启用 <code>?v=41</code> 防缓存）。<b>原置顶板块 3 为「21 只动物 × 3 出局动作：63 枚 T2.5 贴图总览」</b>。<b>原置顶板块 4 为「4 套零毛壳 4K 稳 60 帧 3D 雕塑方案」</b>（直达 <code>/review/3d-pilot-60fps/</code>）。<b>原置顶板块 5 为「Wave 36 全改动页面 9 张 16:9 全幅实装预览」</b>。<b>下方既有板块完整保留</b>：Item 235 美术审图（装备图标 T2.5 同画风 v2 + 小柴犬已锁版）、联机 UI 先审图、装备 UI 先审图、装备与晴空公园保卫战审阅稿 v2（<a href="./equipment-draft/">打开审阅页</a>）、聚会 v2、守备思维实验室 v2（<code>/defense-iq/</code> 在线秒玩）、真实 3D 模型试点 v2（<code>/review/3d-pilot/</code>）、Wave 32-C 五大重做与长颈鹿审图、Wave 30 考拉与章鱼设计审图、Wave 30 界面重构 6 张全幅预览、Wave 29-D App 图标 4 选 1 与 T2.5 全套资产质检总览、官网高级简约改版预览、Wave 29-B T2.5 融合定稿确认板等全部历史审图页；旧 Wave 28-B 与更早素材在页尾归档。手机可直接点图全屏放大、再点「新标签打开原图」看原图。</p>
+    <div class="meta">本轮更新：2026-12-24 01:40（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
   </section>
 
 
@@ -173,7 +189,8 @@
 
   <nav aria-label="页内快捷锚点" style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 14px;font-size:12px">
     <span style="color:var(--muted);font-weight:700;padding:4px 2px">快捷锚点</span>
-    <a href="#round-v2-w37-baseball-101" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">棒球 101 15 图</a>
+    <a href="#round-v2-w37b-7items-preview" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">Wave 37-B 拍板稿</a>
+    <a href="#round-v2-w37-baseball-101" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">棒球 101 15 图</a>
     <a href="#round-v2-w36d-real-capture" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">Wave 36-E 实机实拍</a>
     <a href="#round-v2-3d-v41-fullmatch" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">Item 233 阶段4 · 整场4K实拍</a>
     <a href="#round-v2-3d-v4-sculpt" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">v4.1 一体雕塑 3D</a>
@@ -187,6 +204,201 @@
     <a href="#round-v2-defense-iq-preview" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">守备实验室</a>
     <a href="./3d-pilot/" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">真 3D 展厅</a>
   </nav>
+
+  <!-- 置顶板块：Wave 37-B 7 项方案与 4 张 16:9 T2.5 审图（拍板稿） -->
+  <section class="round" id="round-v2-w37b-7items-preview">
+    <div class="round-head">
+      <h2>Wave 37-B · 7 项方案与 4 张 16:9 T2.5 审图（Kuro 拍板稿）</h2>
+      <span class="badge">Hoshi 全文审阅通过 · 审图 4/4 高清终审通过</span>
+      <span class="badge badge--pending">待 Kuro 拍板 3 个核心点 · 仅方案与审图</span>
+    </div>
+    <div class="meta-line">
+      <span>来源：handoffs/w37b-7items-design-and-previews（DESIGN_PROPOSAL.md + 4 张 1600×900 T2.5 审图 + SHA256SUMS 4/4 校验）</span>
+      <span>基线 RC5 824ee66 · 仅方案与审图，数值为首轮试玩建议；未改游戏代码、未上线 WebGL2</span>
+      <span>更新：2026-12-24 01:40</span>
+    </div>
+    <div class="w37b-picks">
+      <div class="w37b-pick"><span class="num">01 · 红熊猫</span><b>红熊猫改纯被动。走蜥跑、守共用一次冲刺。</b></div>
+      <div class="w37b-pick"><span class="num">02 · 守备主轴</span><b>三倍指守备主轴长度。红熊猫例外，常驻只加小幅容错。区域只扩接球，不扩封杀、触杀和踩垒判定。</b></div>
+      <div class="w37b-pick"><span class="num">03 · 同队分权</span><b>同队按守位分权。真人可在赛前分配 CPU，活球时禁止抢控。</b></div>
+    </div>
+    <p class="cur-note">建议先定上面三件事，再一边看 4 张 16:9 审图（点击任意图片可全屏放大看细节）一边拍板；以下 7 项精炼要点保留设计动机、机制与验收口径，21 动物守备 3 倍表已折叠为简洁表格。</p>
+    <h3 class="cur-h3">4 张 16:9 T2.5 审图（1600×900，点击看大图）</h3>
+    <div class="media w37b-media">
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w37b_01_records_hall.jpg"
+          data-title="01 · #21 战绩馆 T2.5 全新精装界面"
+          data-desc="深绿顶底栏 + 暖奶油卡 + 暗墨边 + #FFD65A 焦点；首屏四项核心数据、左侧五行动物榜、右侧队伍战绩与成就墙入口。">
+          <img fetchpriority="low" src="../images/review/preview-w37b-01_records_hall.jpg" width="1600" height="900" alt="01 · #21 战绩馆 T2.5 全新精装界面：深绿顶底栏 + 暖奶油卡 + 暗墨边 + #FFD65A 焦点；首屏四项核心数据、左侧五行动物榜、右侧队伍战绩与成就墙入口。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>01 · #21 战绩馆 T2.5 全新精装界面</b>：深绿顶底栏 + 暖奶油卡 + 暗墨边 + #FFD65A 焦点；首屏四项核心数据、左侧五行动物榜、右侧队伍战绩与成就墙入口。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w37b_02_cpu_tag_select.jpg"
+          data-title="02 · #25 P1–P4 人机自由混编与大乱斗式拖 CPU tag 选人页"
+          data-desc="四槽真人 / 电脑 / 空独立切换；上方 21 只动物分组、右侧蓝队守备钻石、底部九守位筹码带；P1 控 5 位、P2 CPU 控 4 位、P3/P4 空。">
+          <img fetchpriority="low" src="../images/review/preview-w37b-02_cpu_tag_select.jpg" width="1600" height="900" alt="02 · #25 P1–P4 人机自由混编与大乱斗式拖 CPU tag 选人页：四槽真人 / 电脑 / 空独立切换；上方 21 只动物分组、右侧蓝队守备钻石、底部九守位筹码带；P1 控 5 位、P2 CPU 控 4 位、P3/P4 空。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>02 · #25 P1–P4 人机自由混编与大乱斗式拖 CPU tag 选人页</b>：四槽真人 / 电脑 / 空独立切换；上方 21 只动物分组、右侧蓝队守备钻石、底部九守位筹码带；P1 控 5 位、P2 CPU 控 4 位、P3/P4 空。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w37b_03_skill_party_3x.jpg"
+          data-title="03 · #9 局内技能直观提示 + #11 3 倍夸张所见即所得"
+          data-desc="金色短签「L 云端长捞」+ 长颈鹿上下双环；河马「大口稳接」巨口张开、门牙上抬、舌面托球，范围与动作一致。">
+          <img fetchpriority="low" src="../images/review/preview-w37b-03_skill_party_3x.jpg" width="1600" height="900" alt="03 · #9 局内技能直观提示 + #11 3 倍夸张所见即所得：金色短签「L 云端长捞」+ 长颈鹿上下双环；河马「大口稳接」巨口张开、门牙上抬、舌面托球，范围与动作一致。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>03 · #9 局内技能直观提示 + #11 3 倍夸张所见即所得</b>：金色短签「L 云端长捞」+ 长颈鹿上下双环；河马「大口稳接」巨口张开、门牙上抬、舌面托球，范围与动作一致。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w37b_04_laser_arm.jpg"
+          data-title="04 · #22 外野激光肩开阔无遮挡第一人称 HUD"
+          data-desc="眼高 1.7–1.9m、水平视角约 69°；菱形四垒选垒 + 虚线抛物线 + 日常守备 9→12 点圆弧计量表 + 准直 / 微偏 / 明显偏传三档提示。">
+          <img fetchpriority="low" src="../images/review/preview-w37b-04_laser_arm.jpg" width="1600" height="900" alt="04 · #22 外野激光肩开阔无遮挡第一人称 HUD：眼高 1.7–1.9m、水平视角约 69°；菱形四垒选垒 + 虚线抛物线 + 日常守备 9→12 点圆弧计量表 + 准直 / 微偏 / 明显偏传三档提示。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>04 · #22 外野激光肩开阔无遮挡第一人称 HUD</b>：眼高 1.7–1.9m、水平视角约 69°；菱形四垒选垒 + 虚线抛物线 + 日常守备 9→12 点圆弧计量表 + 准直 / 微偏 / 明显偏传三档提示。</figcaption>
+      </figure>
+    </div>
+    <h3 class="cur-h3">7 项精炼要点（#9 · #10 · #13 · #11 · #21 · #22 · #25）</h3>
+
+<article class="w37b-item" id="w37b-item-9">
+  <h3>#9 ｜ 只在按了有用时提示</h3>
+  <p><b>核心</b>：触发与提示读取同一个可执行判定——当前真人操控、阶段正确、冷却归零、未用、当前输入能产生效果五项同时成立才显示；每位真人至多一条。</p>
+  <ul>
+    <li><b>投</b>：投手选好兼容球种、仍能发动、尚未起手时显示「尾段急弯」等；盲选阶段不向对手泄露球种，共屏只写「强化投球」。</li>
+    <li><b>打</b>：熊、犀牛可蓄技且未挥棒时提示「重炮蓄力」「穿防强打」；触击、收棒、发动即撤；看球未挥不扣打席。</li>
+    <li><b>跑</b>：仅当前可控跑者；走蜥有效跑动、雪鼬距目标 ≤4.5m 可绕触时亮；猎豹沿用盗垒专键图形与起跑窗口，自动爆发不另报技能键。</li>
+    <li><b>守</b>：预测球轨在本招有效时长内与可达域相交才预告；追球技按移动可达距离判断；接传限目标接手，持球仅提示能快传的招式；死球、脱离、切人、已用或冷却立即撤。</li>
+    <li><b>画面</b>：1600×900 下 192×58 像素金色短签，项目左肩键 SVG 加 2–4 字；1.2 秒呼吸一次、缩放 100%–103%；优先头侧，依次试另一侧、脚边；避开球与未来 0.35 秒轨迹外扩 28px、手套、垒包和计量表；无空位即隐藏。</li>
+    <li><b>时序</b>：发动当帧换实域，短词无键回执最多 0.45 秒；被动无按键。</li>
+  </ul>
+</article>
+
+
+<article class="w37b-item" id="w37b-item-10">
+  <h3>#10 ｜ 红熊猫</h3>
+  <p><b>痛点</b>：「环尾翻转／极速双杀」要求距二垒 ≤1.8m、二垒仍有强迫进垒、本人正接二垒传球或已持球；发动窗 0.48 秒，封杀后仍未三出局且转传一垒才省 0.14 秒倒手（最低 0.08 秒）。接稳时往往已失去发动资格。</p>
+  <ul>
+    <li><b>主推「环尾快手」</b>：全天候、任意合法守位常驻；接球水平半径 1.26 → 1.45m；每次取得球权后首次倒手 ×0.75（最低 0.08s）；触发时环尾绕手套一圈、0.18 秒收回；无按键、无冷却、不替人选垒、不与其他倒手加速叠乘。</li>
+    <li><b>备选「环尾兜接」</b>：来球时点一次左肩键，0.60 秒内尾巴扫出半径 3.78m 的圆，接住后首次倒手 ×0.75，冷却 3 球；两案互斥。</li>
+    <li><b>试炼</b>：原 FLIP / DOUBLE 保留存档位；晴天第一关接横偏 1.38m 普通滚地，第二关接球后任择合法垒传出，按真实倒手减时判定；备选改为 2.8m 偏球并要求技能窗内接住；撤掉强制双杀、旧键提示与解说。</li>
+  </ul>
+</article>
+
+
+<article class="w37b-item" id="w37b-item-13">
+  <h3>#13 ｜ 走蜥</h3>
+  <p><b>痛点</b>：已有守备 3.4 米闪步，跑垒「夹杀鬼步」却只接受本人陷入非强迫夹杀，普通进垒按了没反应。</p>
+  <ul>
+    <li><b>推荐「疾风冲刺」</b>：同一左肩键点按一次；跑垒沿当前合法进退路线 ×1.85，守备无球时按摇杆方向 ×2.0（无输入朝拦截点）；均持续 0.60 秒、可转向；到垒、停跑、接球或死球立即结束；不免触杀、不穿障碍、不叠旧闪步。</li>
+    <li><b>冷却与外观</b>：同一动物跨阶段共享 3 球冷却，每个活球最多一次；无目标不扣。晴天地面两道水纹加两帧残影，尾迹 0.18 秒消退。</li>
+    <li><b>试炼</b>：BLINK 改晴天横移追接，RUNDOWN 改一垒直冲二垒；分别验证冲刺中救球并完成传球、加速且安全上垒；保留夹杀折返作加练。</li>
+  </ul>
+</article>
+
+
+<article class="w37b-item" id="w37b-item-11">
+  <h3>#11 ｜ 21 只动物的动作与范围（守备主轴约 3 倍）</h3>
+  <p><b>统一口径</b>：下列距离均为米。箭头左侧取现有主动技的有效主轴，缺少独立接球域时取基础半径；箭头右侧是建议上限，非面积倍数。扇形朝来球，移动带只判当前扫过的截面。默认 0.65 秒、冷却 3 球，另注明者优先。保留各自投打跑特长，下面均可在晴空公园晴天使用。</p>
+  <ul>
+    <li><b>河马｜大口稳接</b>：原一垒来传限定、前方 100° 扇区，最远 2.35。改为任意正面低传或低平击球，椭圆纵深 7.05、宽 9.44，后缘在脚后 1.73m，高 0.10–2.60，0.55 秒。唇沿按椭圆横截面张开，两颗门牙随上颚抬起，舌面托球，收口花 0.16 秒；遮住球时前唇淡出。</li>
+    <li><b>长颈鹿｜天生长颈／云端长捞</b>：保留常态增高 12%，主动高度再增 18% 至 4.23，横向半径 1.55 → 4.65。0.45 秒内脖颈伸向接触点，上下双环与虚线标高，结束恢复 0.35 秒；外野高球和一垒高传都可救，越墙后不回捞。</li>
+    <li><b>变色龙｜弹舌瞬捞</b>：3.6 → 10.8，前摇 0.08 秒，伸舌 0.24 秒，舌尖半径 0.26 → 0.78，高 0.45–2.65。锁向后身体彩色斑纹融入草地，舌尖实圈扫过虚线带；只验舌尖，遇障截断，收回 0.32 秒。</li>
+  </ul>
+  <details class="ep">
+    <summary>21 动物守备 3 倍建议上限表（点击展开简洁表格）</summary>
+    <div class="cur-wrap"><table class="cur w37b-table">
+      <thead><tr><th>位置</th><th>动物</th><th>招式与要点</th><th>3 倍建议上限</th></tr></thead>
+      <tbody>
+          <tr><td>投捕</td><td><b>猫头鹰</b></td><td>静谧曲球 / 展翼拦截</td><td>保留完美曲球末段加深；展翼左右各 2.71 → 8.14，薄翼横墙截中路，翼尖羽片标端点。　<b>2.71 → 8.14</b></td></tr>
+          <tr><td>投捕</td><td><b>长臂猿</b></td><td>甩鞭晚出手火球 / 中路强袭截杀</td><td>藏球甩臂；接球双臂扫 120° 扇，半径 3.33 → 9.99，截强袭后反手快传。　<b>3.33 → 9.99</b></td></tr>
+          <tr><td>投捕</td><td><b>企鹅</b></td><td>滑行变速球 / 节奏陷阱 / 冰原滑接</td><td>保留诱早挥减冷却；草上腹滑双鳍推水，半宽 2.48 → 7.43，只接低球。　<b>2.48 → 7.43</b></td></tr>
+          <tr><td>投捕</td><td><b>章鱼</b></td><td>八爪藏球 / 幻影出手</td><td>保留藏球；投手丘触手圈 2.25 → 6.75，八腕撑伞，首传倒手 ×0.6。　<b>2.25 → 6.75</b></td></tr>
+          <tr><td>投捕</td><td><b>海獭</b></td><td>仰泳双节奏魔球 / 翻身捞球</td><td>保留快滑晚拐、慢漂早拐；新增「翻身捞球」，侧翻双爪兜横移球，弧带半径 1.47 → 4.41。　<b>1.47 → 4.41</b></td></tr>
+          <tr><td>投捕</td><td><b>蜘蛛</b></td><td>本垒蛛丝阵 / 撒网稳接</td><td>6.5m 软滚减速与盗垒快传保留；新增「撒网稳接」，低中球织网半径 3.70 → 11.10，仅前方 70°、高 ≤2.60，0.35s，蛛丝绷紧处才可接。　<b>3.70 → 11.10</b></td></tr>
+          <tr><td>投捕</td><td><b>考拉</b></td><td>慢悠悠气场 / 抱树稳接</td><td>保留 10% 气场；本垒双臂环抱 1.98 → 5.94，0.45s，手套随球收紧；触杀沿用普通判定。　<b>1.98 → 5.94</b></td></tr>
+          <tr><td>内野</td><td><b>鳄鱼</b></td><td>甩尾咬合</td><td>低扫半径 4.41 → 13.23，贴地 55°、高 ≤0.95；尾尖逐段扫亮，取消额外突进叠加，接稳后仍须踩包。　<b>4.41 → 13.23</b></td></tr>
+          <tr><td>内野</td><td><b>犀牛</b></td><td>重甲穿防炮 / 铁角吃球</td><td>保留低平强打；扎地 0.8s，正面盾墙半宽 2.31 → 6.93，角尖顶出土浪挡强袭。　<b>2.31 → 6.93</b></td></tr>
+          <tr><td>内野</td><td><b>猴子</b></td><td>稳健全能 / 灵猴预转</td><td>保留巧打；身周旋转接球半径 1.65 → 4.95，前 0.45s 扩圈，1.4s 内按预选垒快传，尾端箭头标去向。　<b>1.65 → 4.95</b></td></tr>
+          <tr><td>内野</td><td><b>熊</b></td><td>强力蓄力 / 激光直传</td><td>保留蓄力与持球激光；无球发动双掌合拢，前方半径 1.20 → 3.60，接后沿选垒线直传；两段只扣一次。　<b>1.20 → 3.60</b></td></tr>
+          <tr><td>内野</td><td><b>走蜥</b></td><td>凌波闪步 / 夹杀鬼步</td><td>按 #13 改冲刺；守备以原 3.4m 位移为尺，首 10.2m 水纹带可拦低球，末段只跑动。　<b>3.4 → 10.2 带</b></td></tr>
+          <tr><td>内野</td><td><b>红熊猫</b></td><td>环尾翻转 / 极速双杀</td><td>按 #10 选常驻快手；选主动备案时才开三倍尾圈。　<b>例外常驻</b></td></tr>
+          <tr><td>内野</td><td><b>河马</b></td><td>大口稳接</td><td>原一垒来传限定、前方 100° 扇区最远 2.35；改为任意正面低传或低平击球，椭圆纵深 7.05、宽 9.44，后缘在脚后 1.73m，高 0.10–2.60，0.55s。　<b>2.35 → 7.05 / 9.44</b></td></tr>
+          <tr><td>外野</td><td><b>鼹鼠</b></td><td>常驻钻地 / 破土直捕</td><td>落点破土圆 3.24 → 9.72，高 ≤2.82，0.45s；土环翻起，1.2s 内首传加速 25%。　<b>3.24 → 9.72</b></td></tr>
+          <tr><td>外野</td><td><b>老鹰</b></td><td>高空俯冲 / 顺势回传</td><td>空中追踪截面半径 2.81 → 8.42，0.85s；俯冲翼影对齐高度切片，空接后回传前摇减 40%。　<b>2.81 → 8.42</b></td></tr>
+          <tr><td>外野</td><td><b>袋鼠</b></td><td>蹬墙抄截 / 弹簧二段越障</td><td>起跳横向半径 2.03 → 6.08；近墙亮墙内弧，离墙亮双跳落点，落地长传加速。　<b>2.03 → 6.08</b></td></tr>
+          <tr><td>外野</td><td><b>雪鼬</b></td><td>弧线长滑铲 / 绕触滑垒</td><td>保留近垒绕触；晴天也能转弯，0.75s 滑带半宽 1.96 → 5.87，尾尖画内外边。　<b>1.96 → 5.87</b></td></tr>
+          <tr><td>外野</td><td><b>猎豹</b></td><td>起跑闪电盗垒 / 锁点猎杀冲刺</td><td>保留抢跑；锁落点直扑，终点半径 1.75 → 5.25，距中心 1.8m 刹停，爪印收拢。　<b>1.75 → 5.25</b></td></tr>
+          <tr><td>外野</td><td><b>长颈鹿</b></td><td>天生长颈 / 云端长捞</td><td>常态增高 12%，主动高度再增 18% 至 4.23，横向半径 1.55 → 4.65，0.45s；外野高球和一垒高传都可救，越墙后不回捞。　<b>1.55 → 4.65 / 高 4.23</b></td></tr>
+          <tr><td>外野</td><td><b>变色龙</b></td><td>弹舌瞬捞</td><td>3.6 → 10.8，前摇 0.08s、伸舌 0.24s，舌尖半径 0.26 → 0.78，高 0.45–2.65；只验舌尖，遇障截断，收回 0.32s。　<b>3.6 → 10.8</b></td></tr>
+      </tbody>
+    </table></div>
+    <p class="cur-note">共 21 只动物：投捕 7 只（猫头鹰、长臂猿、企鹅、章鱼、海獭、蜘蛛、考拉）+ 内野 7 只（鳄鱼、犀牛、猴子、熊、走蜥、红熊猫、河马）+ 外野 7 只（鼹鼠、老鹰、袋鼠、雪鼬、猎豹、长颈鹿、变色龙）。</p>
+  </details>
+  <ul>
+    <li><b>实装约束</b>：预览金边、已启动薄荷边，填色透明度 14%–22%；同一份几何与时钟驱动网格和连续碰撞，球影永远在上，越界及障碍按规则裁边；重合取最早合法触球，完全同刻按守位固定序、结算一次；各招试炼同步换晴天边界球，内外各偏 5cm 须一中一失。</li>
+    <li><b>性能验收（未实测）</b>：共用低面数圆环、扇片、带状网格，每域单 Pass，描边写进顶点色；预热对象池，活球不创建节点、材质或贴图；目标机四人同屏连续 10 分钟帧耗时 P95 ≤16.67 毫秒，连续开关 100 局后节点、资源、显存回到预热平台。</li>
+  </ul>
+</article>
+
+
+<article class="w37b-item" id="w37b-item-21">
+  <h3>#21 ｜ 战绩馆</h3>
+  <p><b>痛点</b>：现有单页列完赛、红蓝队、P1、个人纪录和最近五场；旧动物使用量累计打数、保送与投球数，无法据此算出场胜率。</p>
+  <ul>
+    <li><b>推荐界面（见图 01）</b>：保留深绿顶底栏、暖奶油卡、暗墨边和 #FFD65A 焦点；顶部四页，首屏四项核心数据，左侧五行动物榜，右侧队伍与成就入口。</li>
+    <li><b>总览</b>：完赛、P1 胜率、最远本垒打、最高出球初速；最近五场和原单场纪录保留详情；胜率为胜场除以完赛，平局计入分母，零场显示横线。</li>
+    <li><b>队伍／动物</b>：按 P1 所在队统计，红蓝分开；正式完赛每队一次，每只实际上场的动物每场最多一次（含同队 CPU）；按出场、胜率、MVP 排序，同率先比出场；旧总数和纪录照读，新增分项显示「更新后统计」，原使用量单列，不回填虚构胜负。</li>
+    <li><b>成就墙</b>：页签和总览卡均可直达；沿用五组各六枚，亮章显示日期，暗章显示目标和进度，隐藏项不剧透；清战绩入口收在设置，二次确认，不连带清成就。</li>
+    <li><b>操作</b>：肩键换页，摇杆或方向键按邻接移动，横向切栏，纵向滚动；右键进详情，下键逐级返回，顶键排序，左键开战报；返回恢复页签、行及滚动位置；键帽统一读 Switch Pro SVG。</li>
+  </ul>
+</article>
+
+
+<article class="w37b-item" id="w37b-item-22">
+  <h3>#22 ｜ 外野激光肩</h3>
+  <p><b>痛点</b>：旧版仍是后撤 3.8 米的过肩镜头，近墙会穿入结构；主要练本垒与三垒，独立长按松手条的 0.55–0.69 秒甜区无法迁移到经典守备。</p>
+  <ul>
+    <li><b>推荐镜头（见图 04）</b>：外野第一人称，眼高 1.7–1.9 米，水平视角约 69°，隐藏本人头身；镜头不后退，来球与内野接手保持在画面中间 70%；贴墙时隐藏挡住球、落点或目标的近墙、看台和观众分块（仅改当前相机可见性）；保留物理墙和越界规则，退出恢复。</li>
+    <li><b>选垒与投传</b>：跑进落点接稳，清掉接前按键；菱形按物理方位选垒（右一垒、上二垒、左三垒、下本垒）；合法目标亮环，换垒同步刷新虚线抛物线。</li>
+    <li><b>经典守备原操作</b>：左扳机起表、右扳机定格出手；共用日常 9 点至 12 点圆弧、输入保护与时钟；0.32 秒走到 0.60，常规绿区 ±0.095，黄区外界 ±0.28，其余红区；特殊宽度随日常逻辑；模式入口明确写「经典守备训练」，不把现代直传误教成蓄力。</li>
+    <li><b>衔接 37-A #16</b>：绿区精准激光直塞；黄区微偏，接手调整后倒手慢；红区明显偏传，可能漏接。直接传入同一出手刻度、投掷手和接手状态，偏移与处理耗时由 #16 单处结算；基线仅极端刻度 ≤0.10 或 ≥0.94 有额外偏侧逻辑，三档后果属于联动提案。</li>
+    <li><b>10 球一轮</b>：前两球固定目标教学，中六球轮换左右外野和四垒，末两球贴墙；只按实际封杀或触杀计成功，同刻安全；失误显示早晚、偏向和结果，接手没拿到球不判出局。</li>
+  </ul>
+</article>
+
+
+<article class="w37b-item" id="w37b-item-25">
+  <h3>#25 ｜ 四槽混编与拖筹码</h3>
+  <p><b>痛点</b>：原排阵已有四槽、球队与守位，电脑补位缺少让真人明确分配九个角色的操作。</p>
+  <ul>
+    <li><b>推荐界面（见图 02）</b>：保留上方四组 21 只动物、右侧守备钻石和底部筹码带；每槽独立循环真人／电脑／空，左肩切类型，顶部面键切队，右肩自动补齐；真人须绑定唯一设备，空槽可随时加入；对方无人则整队 AI，不占本队名额。</li>
+    <li><b>图中蓝队示例</b>：P1 控投手企鹅、一垒河马、二垒猴子、游击走蜥、中外老鹰；P2 电脑控捕手蜘蛛、三垒熊、左外长颈鹿、右外雪鼬；P3、P4 空，可再加两个电脑同队。</li>
+    <li><b>抓取 → 落位 ①</b>：真人移到同队 CPU 槽，按住确认抓起筹码副本；手套跟随光标，原分配保留，预览不计第十人；多 CPU 时筹码同时标槽号。</li>
+    <li><b>抓取 → 落位 ②</b>：拖到已上阵动物或钻石守位，松开改归属；拖到未上阵动物先高亮合法位置，有多个则方向选择，确认替换（图示右外雪鼬可换猎豹）；非法目标不落位，返回键原路撤销。</li>
+    <li><b>抓取 → 落位 ③</b>：从守位抓已有筹码拖回槽释放，拖到另一已占位守位则交换；移除槽前预览待分配人数；自动补齐只填空缺，九位各有且仅有一个主人才能开赛；牛棚沿用投手位归属；并发抓取先到先锁，同帧按槽号，取消或断线释放锁。</li>
+    <li><b>活球边界</b>：阵容按队、守位、槽号存归属；开球冻结，投手、打者及其上垒后的跑者跟各自槽；电脑独立投、打、进退垒、追球、接传和放技，不借真人输入。</li>
+    <li><b>切人与传球</b>：真人切人只遍历自己的位置；本人未聚焦的队员自动补位，球转给自己名下另一人时焦点跟随；跨槽传球以接稳帧交权，清旧输入、计量表和技能提示；传球在途不抢接手。</li>
+    <li><b>追球与归属变更</b>：冲同一球只派预计最早可达者主追，其余补垒或中继；真人仍可自主移动；命中冲突按 #11 结算；AI 不接管在线真人正在操作的动物；断线后电脑临时代打，重连等死球归还；改归属只在死球确认后生效。</li>
+  </ul>
+</article>
+
+    <div class="honest"><b>待 Kuro 拍板：</b>是否接受红熊猫纯被动，以及按守备主轴约三倍、首轮只开放经典激光肩的组合。其余建议按上文先行试做；本页仅为方案与审图，未改游戏代码。</div>
+    <details class="t25-details" style="margin-top:14px">
+      <summary>素材来源、压缩规格与审阅状态</summary>
+      <div class="t25-details-body">
+        <ul>
+          <li>方案全文：<code>handoffs/w37b-7items-design-and-previews/DESIGN_PROPOSAL.md</code>，Hoshi 已全文审阅通过；4 张 1600×900 T2.5 审图已由 Hoshi 4/4 高清终审通过。</li>
+          <li>页面配图：4 张原 PNG 共 3.76 MiB → 1200px JPG 预览 0.81 MiB（21.4%，全部 <code>loading="lazy"</code> + <code>decoding="async"</code>）；点击放大时按需加载 1600px JPG 大图 1.58 MiB（42.0%）。</li>
+          <li>既有 /review/ 板块（含刚上架的 #round-v2-w37-baseball-101 棒球 101 15 图、Wave 36-E 实拍与全部历史板块）原样保留不删；仅修改博客仓库与双站静态页面。</li>
+          <li>诚实边界：本页数值为首轮试玩建议，性能验收目标（四人同屏 10 分钟 P95 ≤16.67ms、100 局无泄漏）尚未实测；待 Kuro 拍板后另行拆分实现与回归。</li>
+        </ul>
+      </div>
+    </details>
+  </section>
 
   <!-- 置顶板块：棒球 101 深度重做（Item 242）15 张 Metal 实机 + 10 集逐拍教案 -->
   <section class="round" id="round-v2-w37-baseball-101">
