@@ -7,10 +7,11 @@ const bars = [
   { name: '6 座真机球场与 4 大模式', pct: 98, note: '6 座真机 Metal 球场卡 + MLB 差异本垒打墙；本垒打大赛 / 冠军杯 / 绝境挑战 / 打靶全开。' },
   { name: '视听演出与街机手感', pct: 98, note: 'Wave 30-D 大场面 5 项演出落地（5 档打击冲击 / 再见击杀 / 绕垒 / 踩垒回放 / 挥棒慢镜）；动态 BGM、42 动物萌声与 174 条解说。' },
   { name: '本地多人 1–8 人（1v1 / 2v2 / 4v4）', pct: 92, note: '4v4 8 席已实装；1v1/2v2 经典+现代混编 706 项压测 + 4 组合多席位 PVP 高压压测全过。' },
-  { name: '发布与打包（Web / macOS / 镜像）', pct: 92, note: 'Wave 36 RC3（07742d8）两轮 DeepSeek 严审 PASS、189/189 全绿；待今晚 4K 真机验收后转 12.26 1.0 新基线；RC2 / Wave 31 留档；正式 1.0 包 12.26 前发布。' }
+  { name: '发布与打包（Web / macOS / 镜像）', pct: 92, note: 'Wave 36 RC5（824ee66）Kuro 验收通过，正式定档 12.26 1.0 新基线：原生 4K 117.79 FPS / P95 9.65 ms、190/190 全绿、五轮 DeepSeek 跨模型只读终审 PASS；RC2 / RC3 / Wave 31 留档；正式 1.0 包 12.26 前发布。' }
 ]
 const tracks = [
-  { tag: '当前最新候选', title: 'Wave 36 RC3 · 12.26 1.0 新基线候选', ver: '07742d8', desc: '4K 渲染减负 87.5% + 外野墙防抖 + 60 球零泄漏 + 全仓图形化键帽；两轮 DeepSeek 跨模型严审 PASS，189/189 全绿；待 Kuro 今晚 4K 实机验收。', tone: 'terra' },
+  { tag: '12.26 1.0 新基线 · 已验收', title: 'Wave 36 RC5 · 永久留档基线', ver: '824ee66', desc: '原生 4K 117.79 FPS / P95 9.65 ms + 外野墙防抖 + 60 球零增长 + 85 枚图形键帽 + 63 枚出局贴图 + 真实 3D 回放；五轮 DeepSeek 跨模型只读终审 PASS，190/190 全绿，Kuro 正式验收通过。', tone: 'terra' },
+  { tag: '已留档候选', title: 'Wave 36 RC3 · 4K 减负 + 2× MSAA 候选', ver: '07742d8', desc: '4K 渲染减负 87.5% + 外野墙防抖 + 60 球零泄漏 + 全仓图形化键帽；两轮 DeepSeek 跨模型严审 PASS，189/189 全绿。', tone: '' },
   { tag: '已留档 RC2', title: 'Wave 34 RC2 · 41/41 清零与 21 动物满编', ver: 'd57cbee', desc: '41/41 实机反馈清零 + 21 动物满编（真八爪章鱼 8 球种 + 长颈鹿）；185/185 全绿，RC2 独立预览包留档未动。', tone: '' },
   { tag: '80%+ 封存版', title: 'Wave 31 · 21/21 全功能完整版', ver: '7f7f75e', desc: '21/21 齐活（20 动物 + 棒球 101 7 课 + 全 UI），177/177 全绿；永久封存原样保留。', tone: 'cobalt' },
   { tag: '上一封板', title: 'Wave 30-D · 大场面与手感冲刺版', ver: '2a5469d', desc: '9 项局内手感 + 2v2 混编底盘修复、5 项大场面演出；174/174 全绿，预览包已出。', tone: '' },
@@ -29,7 +30,8 @@ const milestones = [
   ['Wave 30', '局内手感 9 项 + 2v2 混编 706 项压测、大场面 5 项演出（2a5469d），174/174 全绿，独立预览包已导出'],
   ['Wave 31', '21/21 全功能完整版（20 动物满编 + 棒球 101 7 课 + 全 UI），177/177 全绿，独立预览包 Wave31-All21-Complete-Preview-7f7f75e 已就绪（80%+ 封存版保留）'],
   ['Wave 34 RC2', '41/41 实机反馈清零 + 21 动物满编（章鱼 8 球种 + 长颈鹿），185/185 全绿，独立预览包 Wave34-All41-RC2-Preview-d57cbee 已就绪'],
-  ['Wave 36 RC3', '4K 渲染减负 87.5% + 外野墙防抖 + 60 球零泄漏 + 全仓图形化键帽；两轮 DeepSeek 跨模型严审 PASS，189/189 全绿，待今晚 4K 实机验收']
+  ['Wave 36 RC3', '4K 渲染减负 87.5% + 外野墙防抖 + 60 球零泄漏 + 全仓图形化键帽；两轮 DeepSeek 跨模型严审 PASS，189/189 全绿'],
+  ['Wave 36 RC5', 'Kuro 验收通过并永久留档为 12.26 1.0 新基线（824ee66 / archive/w36-rc5-10-baseline-20261224）：原生 4K 117.79 FPS / P95 9.65 ms + 60 球零增长 + 85 枚图形键帽 + 63 枚出局贴图 + 五轮终审 PASS，190/190 全绿']
 ]
 </script>
 
@@ -38,14 +40,15 @@ const milestones = [
     <header class="t25-page-head">
       <span class="t25-kicker">Progress · 项目进度</span>
       <h1 class="t25-h1">1.0 已经走到<em>最后一段。</em></h1>
-      <p class="t25-lead">目标 2026-12-26 交付完整体验版：规则、赛前排阵、经典/现代双模式、本地多人、视听打磨与发布。最新候选 <b>Wave 36 RC3（07742d8）</b>：两轮 DeepSeek 跨模型严审 PASS，4K 渲染减负 87.5% + 外野墙防抖 + 60 球零泄漏 + 全仓图形化键帽，189/189 全绿；等待 Kuro 今晚 4K 实机验收后转 12.26 1.0 新基线。</p>
+      <p class="t25-lead">目标 2026-12-26 交付完整体验版：规则、赛前排阵、经典/现代双模式、本地多人、视听打磨与发布。<b>Wave 36 RC5（824ee66）</b>已获 Kuro 正式验收，永久留档为 <b>12.26 1.0 新基线</b>：原生 4K 117.79 FPS / P95 9.65 ms、60 球零增长、85 枚图形键帽、63 枚出局贴图与五轮 DeepSeek 跨模型只读终审 PASS，190/190 全绿。</p>
       <div class="t25-chips" style="margin-top:18px">
         <span class="t25-chip t25-chip--terra">1.0 整体约 99%</span>
-        <span class="t25-chip">最新 07742d8</span>
-        <span class="t25-chip">189/189 全绿</span>
-        <span class="t25-chip">RC3 两轮终审 PASS</span>
-        <span class="t25-chip">待 4K 实机验收</span>
-        <a class="t25-chip" :href="withBase('/changelog/')">今日晨报与协作日记 ↗</a>
+        <span class="t25-chip">最新 824ee66</span>
+        <span class="t25-chip">190/190 全绿</span>
+        <span class="t25-chip">RC5 五轮终审 PASS</span>
+        <span class="t25-chip">12.26 1.0 新基线已定档</span>
+        <a class="t25-chip" :href="withBase('/review/#round-v2-w37-baseball-101')">棒球 101 15 图 ↗</a>
+        <a class="t25-chip" :href="withBase('/changelog/')">最新开发日志 ↗</a>
         <a class="t25-chip" :href="withBase('/review/3d-pilot-60fps/')">60fps 真 3D 展厅 ↗</a>
         <a class="t25-chip" :href="withBase('/review/#round-v2-w36-ui-polish')">Wave 36 全 9 图 ↗</a>
       </div>
@@ -94,9 +97,10 @@ const milestones = [
 
     <section class="t25-section">
       <div class="t25-card t25-card-pad" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center">
-        <div><b style="font-size:15px">今日晨报：Wave 36 RC3 夜间攻坚进度与协作日记</b><div class="t25-small">两轮 DeepSeek 严审 PASS、4K 渲染减负 87.5%、60 球零泄漏；3 个手机直达审阅入口已备好。</div></div>
+        <div><b style="font-size:15px">最新日志：Wave 36 RC5 验收定档 12.26 1.0 新基线</b><div class="t25-small">4K 117.79 FPS / P95 9.65 ms、190/190 全绿；棒球 101 15 张实机与 10 集教案已上 /review/。</div></div>
         <div class="t25-chips">
-          <a class="t25-btn" :href="withBase('/changelog/')">看今日晨报 →</a>
+          <a class="t25-btn" :href="withBase('/changelog/')">看最新日志 →</a>
+          <a class="t25-btn t25-btn--ghost t25-btn--sm" :href="withBase('/review/#round-v2-w37-baseball-101')">棒球 101 15 图</a>
           <a class="t25-btn t25-btn--ghost t25-btn--sm" :href="withBase('/review/3d-pilot-60fps/')">60fps 3D 展厅</a>
           <a class="t25-btn t25-btn--ghost t25-btn--sm" :href="withBase('/review/#round-v2-w36-ui-polish')">Wave 36 9 图</a>
           <a class="t25-btn t25-btn--ghost t25-btn--sm" :href="withBase('/defense-iq/')">守备实验室 v5</a>

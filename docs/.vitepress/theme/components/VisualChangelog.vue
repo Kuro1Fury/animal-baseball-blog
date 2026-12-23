@@ -3,6 +3,41 @@ import { withBase } from 'vitepress'
 
 const entries = [
   {
+    date: '2026-12-24',
+    badge: 'Wave 36 RC5 · 824ee66 · 已验收 · 12.26 1.0 新基线',
+    tone: 'terra',
+    title: 'Wave 36 RC5 · 824ee66：Kuro 验收通过，正式定档 12.26 1.0 新基线',
+    points: [
+      '<b>原生 4K 锐利画质 + 外野墙防抖</b>：默认 <b>1.00 原生比例 × 2× MSAA + 8× 各向异性过滤</b>；M3 Max Metal 实测 <b>117.79 FPS / P95 9.65 ms</b>（3840×2160 渲染视口，600 帧含 4 次击球守备循环；FSR 0.85 档 119.17 FPS / P95 9.64 ms）；暂停「手感与镜头」三档清晰度可切（原生 4K 默认 / 1440p / 1080p，低档 FSR 等比缩放并写回用户配置）；外野墙 5 层共面构件错开 ≥0.02 m，Z-fighting 清零。',
+      '<b>60 球 + 重赛零孤立节点与零增长</b>：种子 147/148/149 各跑 60 球 + 重赛（12 次击球 / 12 个半局），预热后每十球节点恒定 <b>5924（Δ=0）</b>、孤立节点 <b>0</b>；首尾窗口合并逻辑帧 P95 为 1723 / 1724 μs，低于 1831.92 μs 门槛，长局门禁正式收口。',
+      '<b>85 枚 T2.5 图形键帽 + 全菜单统一字体与极简滑块</b>：全界面 / 局内 / 回放共 <b>85 枚 T2.5 图形键帽</b>，零纯文本残留；全菜单统一 T2.5 粗润字体、圆角奶油卡、深绿 / 暖奶油选中态与无「开 / 关」文字的极简滑块，图形肩键与四页签导航统一。',
+      '<b>63 枚动物专属出局贴图 + 双杀双卡 + 零光污染黄涟漪</b>：21 只动物 × 3 出局动作共 <b>63 枚 T2.5 贴图</b>右上切条、双杀「双卡叠层」；出局涟漪改为粗墨边 <b>#FFD65A 2D 简约黄涟漪</b>（无发光、单圈 0.65 s、两波间隔 0.16 s、半径至 3.17 m），零光污染。',
+      '<b>聚会规则 / 羁绊 / 3D 回放 / 海獭 4 球种 / 准星与盲投</b>：聚会规则抽屉、低频非遮挡羁绊 QTE 约 1.1 s 切条、结算真实 3D 球场高光回放（独立 3D 视口重演，支持回放码）、海獭 4 球种（直球 / 变速球 / 滑球 / 卡特球）、曲球大弧度动态追踪与三档准星（经典缩圈 / 隧道大圈 / 动态追踪）、本地盲投零高亮（中性音效 + 微震）全部落地；另含 18 条反馈修复（扑垒、夹杀、结算返回、投球超时、本垒打镜头、海獭控制权等）。',
+      '<b>五轮 DeepSeek 跨模型只读终审 PASS</b>：<b>190/190 唯一 PASS</b>，0 FAIL / 0 ERROR / 0 WARNING，字库 1,554 必需码点 0 missing；Kuro 正式验收通过并永久留档为 <b>12.26 1.0 新基线</b>（<code>feat/w36-10-baseline-p0 @ 824ee66</code>，标签 <code>archive/w36-rc5-10-baseline-20261224</code>）。'
+    ],
+    shots: [
+      { src: '/images/review/preview-w36f-01-4k.jpg', full: '/images/review/w36f_01_4k_native.jpg', title: 'Wave 36 RC5 · 原生 4K 渲染 + 海獭 4 球种', desc: '3840×2160 原生 1.00 比例 × 2× MSAA / 8× 各向异性，M3 Max Metal 实测 117.79 FPS、P95 9.65 ms；画面右下为海獭直球 / 变速球 / 滑球 / 卡特球四球种 HUD。', caption: '原生 4K 117.79 FPS · 海獭 4 球种' },
+      { src: '/images/review/preview-w36f-02-pause-resolution.jpg', full: '/images/review/w36f_02_pause_resolution.jpg', title: 'Wave 36 RC5 · 暂停「手感与镜头」三档清晰度', desc: '清晰度可在原生 4K（默认）/ 1440p / 1080p 间切换，低档使用 FSR 等比缩放并写回用户配置；右侧为 T2.5 粗润字体与简约滑块。', caption: '暂停三档清晰度可切 · T2.5 统一界面' },
+      { src: '/images/review/preview-w36f-03-stage-t25.jpg', full: '/images/review/w36f_03_stage_t25.jpg', title: 'Wave 36 RC5 · 场地页 T2.5 字体与聚会规则入口', desc: '统一 T2.5 粗润字体、圆角奶油卡与极简滑块；比赛局数、聚会规则与图形键帽同屏，全界面零纯文本残留。', caption: '全菜单 T2.5 粗润字体 · 极简滑块' },
+      { src: '/images/review/preview-w36f-04-out-ripple.jpg', full: '/images/review/w36f_04_out_ripple.jpg', title: 'Wave 36 RC5 · #FFD65A 2D 简约黄涟漪 + 动物专属出局切条', desc: '零光污染粗墨边 #FFD65A 平涂 2D 黄涟漪，右上角为 21 动物专属 T2.5 出局贴图切条（本图为猴子触杀出局）。', caption: '#FFD65A 2D 黄涟漪 · 63 枚出局贴图切条' },
+      { src: '/images/review/preview-w36f-05-replay-3d.jpg', full: '/images/review/w36f_05_replay_3d.jpg', title: 'Wave 36 RC5 · 结算真实 3D 球场高光回放', desc: '结算高光回放改为独立 3D 视口重演真实球场、天气、阵容与公开帧，替代旧 Canvas 俯视示意；支持图形跳过键与 ABR2 回放码。', caption: '结算真实 3D 球场高光回放' },
+      { src: '/images/review/preview-w36f-06-homerun-lap.jpg', full: '/images/review/w36f_06_homerun_lap.jpg', title: 'Wave 36 RC5 · 本垒打绕垒与图形跳过键', desc: '本垒打直接重现打者挥棒与甩棒、追球到看台再接绕垒庆祝；底部暖金图形键帽可随时跳过，零纯文本按键。', caption: '本垒打绕垒 · 图形键帽跳过' }
+    ],
+    links: [
+      { href: '/review/#round-v2-w37-baseball-101', title: '棒球 101 深度重做 · 15 张 Metal 实机与 10 集教案', desc: 'Item 242（05997dd，191/191 PASS）：Hoshi 已目检发现 2 处待修细节，DeepSeek 严格只读复审进行中', tag: '15 图审阅' },
+      { href: '/review/', title: '审图与素材现场 /review/', desc: 'Wave 36-E 实拍、3D 展厅与棒球 101 新板块；既有历史板块全部保留', tag: '实机审阅' },
+      { href: '/review/3d-pilot-60fps/', title: '4 套零毛壳 4K 稳 60 帧 3D 雕塑方案', desc: 'S1 丝绒 / S2 软陶 / S3 手绘 / S4 搪胶，手机可 360° 拖拽检视', tag: '3D 展厅' }
+    ],
+    diary: '<b>从 RC3 候选到 RC5 正式基线</b>　RC3 两轮终审之后，RC4 补齐 18 项实机反馈，RC5（<code>824ee66</code>）在真机 Apple M3 Max Metal 下把原生 4K 跑到 117.79 FPS / P95 9.65 ms，60 球加重赛长局节点零增长、零孤立节点；五个模型只读审阅轮次逐项复核后，以 190/190 唯一 PASS 收官。Kuro 已正式验收，将 RC5 永久留档为 12.26 1.0 新基线；同时「棒球 101」深度重做（Item 242）正在走只读复审，15 张实机与教案先上 /review/ 供手机随时翻看。',
+    details: [
+      '版本锚点：Wave 36 RC5 @ 824ee66e51bbeb2d74fdcb75a4bcbf7c9105d0b5（feat/w36-10-baseline-p0）；归档标签 archive/w36-rc5-10-baseline-20261224；Kuro 正式验收通过，永久留档为 12.26 1.0 新基线；Wave 34 RC2 d57cbee、Wave 31 7f7f75e 等既有版本原样保留。',
+      '4K 真机数据：Godot 4.6.3 stable · Apple M3 Max · Metal 4.0 Forward+ · 3840×2160 渲染视口，每档预热 120 帧再测 600 帧（含 4 次击球守备循环）；原生 1.00 档 117.79 FPS / P50 8.204 ms / P95 9.647 ms / P99 10.014 ms / 超 16.67 ms 仅 2/600 帧；FSR 0.85 档 119.17 FPS / P95 9.640 ms。测量的是游戏渲染与帧回调间隔，未测外接 4K 显示器全屏扫描输出。',
+      '门禁：双次隔离无头导入第二次 0 ERROR / 0 WARNING；字库 1,554 必需码点 0 missing；31 个 Shader 静态审计 100 处 smoothstep 无逆序、3 处幂函数有保护；TEST_JOBS=2 ./scripts/tools/run_tests.sh 退出码 0，190/190 唯一 PASS（0 FAIL / 0 ERROR / 0 WARNING）；3 种子各 60 球 + 重赛节点预热后恒定 5924（Δ=0）、孤立节点 0；曾出现一次压测首尾 P95 超限，同代码同门槛复跑通过且两份日志保留。',
+      '审阅与素材：五轮 DeepSeek 跨模型严格只读终审 PASS；本轮配图取自 handoffs/w36f-rc5-capture 真机 Metal 1600×900 / 4K 实拍并转轻量 JPG（预览 1200px 约 138–221 KB，懒加载）；输入回归使用合成手柄与键盘事件，实体手柄轴映射与震感仍待实机体验。',
+      '诚实边界：以上帧率、节点与测试为真机 / 自动化证据；实体 Switch Pro / DualSense / Xbox 手感、手机浏览器真机 WebGL2 尚未实测。棒球 101（Item 242 @ 05997dd，191/191 PASS）仍有 2 处待修细节（Ep03 拍 5 3 坏球 B 灯未亮及顶部 B/S/O 对比度偏弱；Ep01/Ep10 庆祝镜头捕手蜘蛛横躺），当前只读复审中、未合流。'
+    ]
+  },
+  {
     date: '2026-12-23',
     badge: 'Wave 36 RC3 · 07742d8 · 两轮终审 PASS',
     tone: 'terra',
@@ -262,7 +297,8 @@ const shotFull = (s) => withBase(s.full)
       <h1 class="t25-h1">每天做了什么，<em>10 秒看懂。</em></h1>
       <p class="t25-lead">按日期卡片流：先看当天最直观的实机画面 / 前后对比，再读 3–5 条玩家看得见的变化；Commits、测试全表与复审流水账收进「技术明细」。</p>
       <div class="t25-chips" style="margin-top:18px">
-        <span class="t25-chip t25-chip--terra">最新：2026-12-23 · Wave 36 RC3 07742d8 两轮 DeepSeek 严审 PASS + 189/189 全绿</span>
+        <span class="t25-chip t25-chip--terra">最新：2026-12-24 · Wave 36 RC5 824ee66 验收定档 12.26 1.0 新基线 + 190/190 全绿</span>
+        <a class="t25-chip" :href="withBase('/review/#round-v2-w37-baseball-101')">棒球 101 15 图 ↗</a>
         <a class="t25-chip" :href="withBase('/review/3d-pilot-60fps/')">60fps 真 3D 展厅 ↗</a>
         <a class="t25-chip" :href="withBase('/review/#round-v2-w36-ui-polish')">Wave 36 全 9 图 ↗</a>
         <a class="t25-chip" :href="withBase('/defense-iq/')">守备实验室 v5 ↗</a>
@@ -285,7 +321,7 @@ const shotFull = (s) => withBase(s.full)
           :title="s.title"
           :desc="s.desc"
           :alt="s.title"
-          :eager="i === 0 && (e.date === '2026-12-23' || e.date === '2026-12-21' || e.date === '2026-12-20')">
+          :eager="i === 0 && (e.date === '2026-12-24' || e.date === '2026-12-23' || e.date === '2026-12-21' || e.date === '2026-12-20')">
           <span>{{ s.caption }}</span>
         </TunicShot>
       </div>
