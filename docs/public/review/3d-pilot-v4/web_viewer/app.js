@@ -30,7 +30,7 @@ for(let x of [-5,5]){let chalk=obj(park,new T.RingGeometry(4.46,4.52,80),0xffe7c
 const loader=new T.GLTFLoader(),cache={},species=['bear','octopus','red_panda'],heights=[2.329,1.486,1.512]
 let a=0,s=1,team=false,wire=false,play=true,mixers=[],serial=0
 function load(st,i){
- const path=('../'+(st>=3?'.work/':'models/')+['rc2','s1_v4','s3_v4','s1','s3'][st]+'_'+species[i]+'.glb')
+ const path=('../'+(st>=3?'.work/':'models/')+['rc2','s1_v4','s3_v4','s1','s3'][st]+'_'+species[i]+'.glb'+(st>0&&st<3?'?v=41':''))
  return cache[path]??=loader.loadAsync(path)
 }
 function view(angle=-.32,tilt=.11,zoom=1){
@@ -60,7 +60,7 @@ async function show(st=s,id=a,many=team){
   roster.add(g)
  }
  let l=team?13:2;Object.assign(sun.shadow.camera,{left:-l,right:l,top:l,bottom:-l});sun.shadow.camera.updateProjectionMatrix()
- $('#stats').textContent=(team?'9 × 2':['棕熊','章鱼','红熊猫'][a])+'　/　'+tris.toLocaleString()+' tris'
+ $('#stats').textContent=(team?'9 × 2':['棕熊 · 强打者','章鱼 · 投手','红熊猫 · 游击手'][a])+'　/　'+tris.toLocaleString()+' tris'
  toggle();resize();window.state={s,a,team,tris,calls,players:roster.children.length,animated:mixers.length};return state
 }
 $('#styles').onclick=e=>{if(e.target.tagName==='BUTTON')show([...e.currentTarget.children].indexOf(e.target))}
@@ -71,5 +71,5 @@ $('#play').onclick=()=>{play=!play;toggle()}
 window.addEventListener('resize',resize)
 let last=0
 function render(t){if(play&&s>=3)roster.children.forEach((g,j)=>g.rotation.y=(j<9?.19:-.19)+.12*Math.sin(t*.002+j));if(play)for(let m of mixers)m.update(Math.min(.08,(t-last)/1000));last=t;controls.update();r.info.reset();r.render(scene,cam);requestAnimationFrame(render)}
-Object.assign(window,{show,view,r,scene,cam,roster})
+Object.assign(window,{show,view,r,scene,cam,roster,controls,pose:t=>mixers.forEach(m=>m.setTime(t))})
 await show();requestAnimationFrame(render);window.ready=true
