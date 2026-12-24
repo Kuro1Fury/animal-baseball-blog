@@ -871,6 +871,7 @@ textarea {
   }
   .quick svg {
     width: 16px;
+    height: 16px;
   }
   .quick button {
     font-size: 14px;
@@ -993,10 +994,23 @@ textarea {
   font-size: 20px;
   border-radius: 50%;
   background: var(--white);
-  padding: 2px 8px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--line);
   height: 42px;
   width: 42px;
+}
+#sound svg {
+  width: 21px;
+  height: 21px;
+  display: block;
+}
+.quick svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
 }
 #lines {
   position: absolute;

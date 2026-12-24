@@ -1,4 +1,6 @@
 // Short synthesized cues. No media files or network requests.
+const SOUND_ON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.8L12 18V6L7.8 9.5H4Z" fill="currentColor"/><path d="M15.2 8.6a4.8 4.8 0 0 1 0 6.8M17.9 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`
+const SOUND_OFF = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.8L12 18V6L7.8 9.5H4Z" fill="currentColor"/><path d="m15.5 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`
 export function createAudio(button) {
   let ctx,
     master,
@@ -10,7 +12,7 @@ export function createAudio(button) {
     muted = localStorage.getItem('diqMuted') === '1'
   } catch {}
   function display() {
-    button.textContent = muted ? '🔇' : '🔊'
+    button.innerHTML = muted ? SOUND_OFF : SOUND_ON
     button.title = muted ? '开启音效' : '静音'
     button.setAttribute('aria-label', button.title)
     button.setAttribute('aria-pressed', String(muted))

@@ -351,6 +351,10 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     }>${text}</button>`
   }
   const row = (a, b) => `<div class="row">${a}${b}</div>`
+  const shuffleIcon =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.2c2 0 3.4 1 4.4 2.8l2.8 4.4c1 1.8 2.4 2.8 4.4 2.8H21"/><path d="m18 4 3 3-3 3"/><path d="M3 17h3.2c2 0 3.4-1 4.4-2.8l2.8-4.4c1-1.8 2.4-2.8 4.4-2.8H21"/><path d="m18 14 3 3-3 3"/></svg>'
+  const diceIcon =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.2"/><circle cx="8.6" cy="8.6" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.4" cy="15.4" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"/></svg>'
   const grid = (a, list, active, n = list.length, disabled = () => false) =>
     `<div class="grid" style="--n:${n}">${list
       .map((t, i) => btn(a + i, t, typeof active === 'function' ? active(i) : i === active, disabled(i)))
@@ -365,8 +369,8 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
   function quick(today = false) {
     return `<div class="quick">${today ? btn('daily', '★ 今日一题', false, false, 'today') : ''}${btn(
       'random',
-      '🔀 持续随机',
-    )}${btn('challenge', '🎲 全随机挑战')}</div>`
+      `${shuffleIcon} 持续随机`,
+    )}${btn('challenge', `${diceIcon} 全随机挑战`)}</div>`
   }
   function list() {
     const category = q().category
