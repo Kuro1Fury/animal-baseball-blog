@@ -1,7 +1,6 @@
 <script setup>
 import { withBase } from 'vitepress'
 import { crafts } from './tunicData.js'
-const playUrl = 'https://kuro1fury.github.io/animal-baseball-v2-preview/'
 const hero = {
   src: withBase('/images/t25/key_art_1600x900.png'),
   full: withBase('/images/t25/key_art_1600x900.png'),
@@ -43,8 +42,7 @@ const quickLinks = [
         <h1 class="t25-h1">在暖阳手办球场里，<br><em>打一场上头的动物棒球。</em></h1>
         <p class="t25-lead">14 只动物、6 座微缩球场、经典 / 现代双模式。一个人能打 AI，也能和朋友同屏开派对。</p>
         <div class="t25-hero-actions">
-          <a class="t25-btn" :href="playUrl" target="_blank" rel="noopener">在线试玩 ↗</a>
-          <a class="t25-btn t25-btn--ghost" :href="withBase('/defense-iq/')">守备思维实验室 · 648+24 题在线秒玩</a>
+          <a class="t25-btn" :href="withBase('/defense-iq/')">守备思维实验室 · 648+24 题在线秒玩</a>
           <a class="t25-btn t25-btn--ghost" :href="withBase('/guide/player-manual')">玩家手册</a>
           <a class="t25-btn t25-btn--ghost" :href="withBase('/changelog/')">看每日更新</a>
         </div>

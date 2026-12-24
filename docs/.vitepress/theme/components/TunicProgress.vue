@@ -17,7 +17,7 @@ const tracks = [
   { tag: '上一封板', title: 'Wave 30-D · 大场面与手感冲刺版', ver: '2a5469d', desc: '9 项局内手感 + 2v2 混编底盘修复、5 项大场面演出；174/174 全绿，预览包已出。', tone: '' },
   { tag: '上一封板', title: 'Wave 29-E/F · T2.5 视觉统一版', ver: 'd94a371', desc: 'T2.5 全套 14×2 头像 + 30 成就 + 6 荣誉徽章 + 候选 C 狐尾破风棒球图标入库。', tone: '' },
   { tag: '上一封板', title: '晨间惊艳典藏版', ver: '721ab83', desc: '雕塑手办模型、6 座微缩生态球场、4 大模式与真机 Metal R2 12 景。', tone: '' },
-  { tag: '线上稳定基线', title: 'v2-m6 Web 预览', ver: 'c443344', desc: '10 动物九守位、Rules V2、三步赛前与 5×5 九宫格；线上试玩走 HTTPS。', tone: '' }
+  { tag: '内部留档基线', title: 'v2-m6 Web 预览', ver: 'c443344', desc: '10 动物九守位、Rules V2、三步赛前与 5×5 九宫格；当前线上试玩入口暂未开放（待 1.0 正式发布）。', tone: '' }
 ]
 const milestones = [
   ['M1–M3', '训练场 → 三局人机 → 10 动物 + Rules V2，首版 Web/zip 发布'],

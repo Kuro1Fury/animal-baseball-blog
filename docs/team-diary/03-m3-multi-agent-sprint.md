@@ -123,9 +123,9 @@ M3 不是“所有问题都解决了”。长局平衡、跨设备（手柄/手�
 
 ::: info M3 试玩与下载
 
-- **Web 在线试玩**：[https://kuro1fury.github.io/animal-baseball-v2-preview/](https://kuro1fury.github.io/animal-baseball-v2-preview/)（已实测 HTTP 200）
-- **macOS Universal zip（63.1 MB）**：[animal-baseball-v2-m3-macos.zip](https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/download/v2-m3-preview/animal-baseball-v2-m3-macos.zip)（未公证；首次打开如被拦截，请右键“打开”）
-- **Web 离线包 zip（10.5 MB）**：[animal-baseball-v2-m3-web.zip](https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/download/v2-m3-preview/animal-baseball-v2-m3-web.zip)
+- **Web 在线试玩**：（线上试玩入口已下线）（已实测 HTTP 200）
+- **macOS Universal zip（63.1 MB）**：animal-baseball-v2-m3-macos.zip（下载已下线）（未公证；首次打开如被拦截，请右键“打开”）
+- **Web 离线包 zip（10.5 MB）**：animal-baseball-v2-m3-web.zip（下载已下线）
 
 :::
 

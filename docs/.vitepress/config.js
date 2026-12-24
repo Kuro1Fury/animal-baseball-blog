@@ -52,8 +52,7 @@ export default defineConfig({
           { text: '研发车间看板', link: '/factory/' },
           { text: 'Agent 团队协作日记', link: '/team-diary/' },
           { text: 'v2 开发日志（最新）', link: '/devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone' },
-          { text: 'v1 历史归档（2D 原型）', link: '/v1-archive/' },
-          { text: '在线试玩 ↗', link: 'https://kuro1fury.github.io/animal-baseball-v2-preview/' }
+          { text: 'v1 历史归档（2D 原型）', link: '/v1-archive/' }
         ]
       }
     ],

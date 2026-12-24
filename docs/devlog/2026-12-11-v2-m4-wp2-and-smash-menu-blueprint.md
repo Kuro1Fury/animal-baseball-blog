@@ -173,8 +173,8 @@ WP-2 闭环后，接下来两条线并行推进：
 | 实机图 | 2 张 1600×900 Metal（2P 守备光环 / 2v2 盲选投球） |
 | Web 预览 | 已重新发布，浏览器可直接试玩 |
 
-- **在线试玩 Web 版**：[https://kuro1fury.github.io/animal-baseball-v2-preview/](https://kuro1fury.github.io/animal-baseball-v2-preview/)
-- **演示视频页**：[https://kuro1fury.github.io/animal-baseball-v2-preview/preview.html](https://kuro1fury.github.io/animal-baseball-v2-preview/preview.html)
+- **在线试玩 Web 版**：（线上试玩入口已下线）
+- **演示视频页**：（线上试玩入口已下线）
 - **M4 契约**：游戏仓库 `docs/M4_LOCAL_MULTIPLAYER_CONTRACT.md`
 
 ## 涉及文件

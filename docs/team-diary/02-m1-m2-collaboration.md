@@ -177,27 +177,24 @@ M2 的审查把“测试里能过”推到了“真实物理帧里也能过”�
 长期规范：每个 Milestone 完成后都附 Web 在线试玩与可下载 zip 包。M3 发布后，Web 与 macOS/Web 两个 zip 包均已挂链；M1/M2 的内容包含在当前构建中。
 
 ::: info M1 试玩与下载
-- **Web 在线试玩**：[打开当前线上预览](https://kuro1fury.github.io/animal-baseball-v2-preview/)（M3 最新构建；训练沙盒仍可从模式菜单进入）
-- **macOS Universal zip（63.1 MB，未公证）**：[animal-baseball-v2-m3-macos.zip](https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/download/v2-m3-preview/animal-baseball-v2-m3-macos.zip)（首次打开如被拦截，请右键“打开”）
-- **Web 离线包 zip（10.5 MB）**：[animal-baseball-v2-m3-web.zip](https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/download/v2-m3-preview/animal-baseball-v2-m3-web.zip)
+- **Web 在线试玩**：打开当前线上预览（已下线）（M3 最新构建；训练沙盒仍可从模式菜单进入）
+- **macOS Universal zip（63.1 MB，未公证）**：animal-baseball-v2-m3-macos.zip（下载已下线）（首次打开如被拦截，请右键“打开”）
+- **Web 离线包 zip（10.5 MB）**：animal-baseball-v2-m3-web.zip（下载已下线）
 :::
 
 ::: info M2 试玩与下载
-- **Web 在线试玩**：[打开当前线上预览](https://kuro1fury.github.io/animal-baseball-v2-preview/)
-- **macOS Universal zip（63.1 MB，未公证）**：[animal-baseball-v2-m3-macos.zip](https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/download/v2-m3-preview/animal-baseball-v2-m3-macos.zip)（首次打开如被拦截，请右键“打开”）
-- **Web 离线包 zip（10.5 MB）**：[animal-baseball-v2-m3-web.zip](https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/download/v2-m3-preview/animal-baseball-v2-m3-web.zip)
+- **Web 在线试玩**：打开当前线上预览（已下线）
+- **macOS Universal zip（63.1 MB，未公证）**：animal-baseball-v2-m3-macos.zip（下载已下线）（首次打开如被拦截，请右键“打开”）
+- **Web 离线包 zip（10.5 MB）**：animal-baseball-v2-m3-web.zip（下载已下线）
 :::
 
 ### 演示视频
 
 下面这段 2 秒片段只展示训练场的「投球 → 挥棒 → 守备镜头切换」，用于确认流程跑通；它不是完整对局，画面也不代表当前 Metal 视觉样例。
 
-<video controls playsinline preload="metadata" poster="https://kuro1fury.com/animal-baseball/images/v2/demo-poster.png" style="width:100%;border-radius:8px;">
-  <source src="https://kuro1fury.github.io/animal-baseball-v2-preview/media/demo.mp4" type="video/mp4">
-  你的浏览器不支持 HTML5 视频，请直接打开 <a href="https://kuro1fury.github.io/animal-baseball-v2-preview/media/demo.mp4">demo.mp4</a>。
-</video>
+> 演示视频链接已下线（1.0 正式发布后开放）。
 
-> 视频预览页：[Animal Baseball Demo](https://kuro1fury.github.io/animal-baseball-v2-preview/preview.html) ｜ 直链 MP4：[demo.mp4](https://kuro1fury.github.io/animal-baseball-v2-preview/media/demo.mp4)
+> 视频预览页：Animal Baseball Demo（已下线） ｜ 直链 MP4：demo.mp4（已下线）
 
 ## 读完你应该能回答
 

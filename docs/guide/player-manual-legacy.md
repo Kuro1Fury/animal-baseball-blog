@@ -8,14 +8,14 @@ title: 玩家手册 · 旧版完整归档
 
 > 14 只动物图鉴 · 现代 / 经典双模式 · 场地与天气 · 键盘 / Switch Pro 全键位速查
 
-**最新线上 Web 试玩（v2-m6 稳定基线）**：[https://kuro1fury.github.io/animal-baseball-v2-preview/](https://kuro1fury.github.io/animal-baseball-v2-preview/)
+**线上 Web 试玩（v2-m6 稳定基线）**：入口已下线（1.0 正式发布后开放）
 
 ::: warning 版本说明（2026-12-16）
 本手册**第一至六章的主体表格对应已发布的线上 `v2-m6` 基线**（10 只动物、三步赛前菜单、旧键位与现代模式投打）。本地整合验收轨已推进到 **Wave 12–14 合流验收版（`7fa3b23`，97 个唯一套件 + 主场景烟测 / 130,726 次检查 0 失败，字库 1,427 码点 0 missing）**，包含 14 只动物、经典模式与 1/4 圆弧计时表、GGST 6 课单人教学关 + 28 关真引擎角色教学、独立场地与天气页、14/14 动物技能与多关节骨骼、离垒与真假牵制、2v2 攻防分工与防守接力、双模式活球回传 / 登板（带回滚开关）。这些新内容与**已定稿的统一键位**汇总在下面「0.5 新版变化」一节，等验收并刷新线上预览后成为正式默认。
 :::
 
 ::: tip 手机一点即开
-- **直接开玩**：[kuro1fury.github.io/animal-baseball-v2-preview](https://kuro1fury.github.io/animal-baseball-v2-preview/)
+- **线上试玩**：入口已下线（1.0 正式发布后开放）
 - **本页固定地址**：`https://kuro1fury.com/animal-baseball/guide/player-manual`
 - **手机建议**：横屏 + 先点一下画面再按键；蓝牙手柄连上后，在第 0 步按 `L+R` 让游戏认领设备。
 :::
@@ -638,7 +638,7 @@ R_max = 0.016 + 0.52 × (1 − control)     （米，duel.gd:max_scatter_radius�
 
 ---
 
-**相关页面**：[M4 + M4.5 完整预览开发日志](/devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone) ｜ [M4 WP-2 与菜单蓝图](/devlog/2026-12-11-v2-m4-wp2-and-smash-menu-blueprint) ｜ [Agent 团队协作日记](/team-diary/) ｜ [在线试玩](https://kuro1fury.github.io/animal-baseball-v2-preview/)
+**相关页面**：[M4 + M4.5 完整预览开发日志](/devlog/2026-12-11-v2-m4-full-preview-smash-menu-nine-zone) ｜ [M4 WP-2 与菜单蓝图](/devlog/2026-12-11-v2-m4-wp2-and-smash-menu-blueprint) ｜ [Agent 团队协作日记](/team-diary/) ｜ 在线试玩（已下线）
 
 <style>
 .manual-wide {

@@ -8,9 +8,9 @@ M2 结束时，v2 已经能打一场三局人机比赛，但还停在“代码�
 
 ::: info M3 试玩与下载
 
-- **Web 在线试玩**：[https://kuro1fury.github.io/animal-baseball-v2-preview/](https://kuro1fury.github.io/animal-baseball-v2-preview/)（已实测 HTTP 200）
-- **macOS Universal zip（63.1 MB）**：[animal-baseball-v2-m3-macos.zip](https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/download/v2-m3-preview/animal-baseball-v2-m3-macos.zip)（x86_64 + arm64，ad-hoc 签名，未公证；首次打开如被 Gatekeeper 拦截，请右键“打开”）
-- **Web 离线包 zip（10.5 MB）**：[animal-baseball-v2-m3-web.zip](https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/download/v2-m3-preview/animal-baseball-v2-m3-web.zip)
+- **Web 在线试玩**：（线上试玩入口已下线）（已实测 HTTP 200）
+- **macOS Universal zip（63.1 MB）**：animal-baseball-v2-m3-macos.zip（下载已下线）（x86_64 + arm64，ad-hoc 签名，未公证；首次打开如被 Gatekeeper 拦截，请右键“打开”）
+- **Web 离线包 zip（10.5 MB）**：animal-baseball-v2-m3-web.zip（下载已下线）
 
 :::
 

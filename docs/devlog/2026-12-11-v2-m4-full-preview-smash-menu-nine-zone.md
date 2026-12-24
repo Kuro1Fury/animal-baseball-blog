@@ -16,7 +16,7 @@
 | M4 WP-4 设备连接前导 | `feat/m4-wp4-device-connect` / `97689bb` | Codex 二轮复审 **PASS** |
 | 全量合流 | `feat/m4-full-preview` / `9b3fe41` | 25 组套件 + 主场景冒烟，**2,703 / 2,703** |
 
-**最新线上 Web 试玩（完整合流版）**：[https://kuro1fury.github.io/animal-baseball-v2-preview/](https://kuro1fury.github.io/animal-baseball-v2-preview/)
+**最新线上 Web 试玩（完整合流版）**：（线上试玩入口已下线）
 
 这版构建已实测 **HTTP 200**，Chromium 打开后 **0 报错**。当前它仍保留在 `feat/m4-full-preview` 集成预览分支上，等本地实机试玩验收通过后，再合入 `main` 并打包 M4 Release zip。也就是说，现在线上是“可试玩的完整预览”，不是最终发布版。
 
@@ -175,8 +175,8 @@ M4.5 把原来的 5 轨横向落点扩展成 **5×5 的离散本垒板网格**�
 | `main` | 尚未合入 |
 | Release | M4 Release zip 尚未打包 |
 
-- **完整合流版在线试玩**：[https://kuro1fury.github.io/animal-baseball-v2-preview/](https://kuro1fury.github.io/animal-baseball-v2-preview/)
-- **演示视频页**：[https://kuro1fury.github.io/animal-baseball-v2-preview/preview.html](https://kuro1fury.github.io/animal-baseball-v2-preview/preview.html)
+- **完整合流版在线试玩**：（线上试玩入口已下线）
+- **演示视频页**：（线上试玩入口已下线）
 - **M4 契约**：游戏仓库 `docs/M4_LOCAL_MULTIPLAYER_CONTRACT.md`
 
 下一步很明确：**本地实机试玩验收**。实机通过后，把 `feat/m4-full-preview` 合入 `main`，再打包 M4 Release zip。在那之前，线上版本仍是预览，不把“预览可玩”说成“正式发布”。

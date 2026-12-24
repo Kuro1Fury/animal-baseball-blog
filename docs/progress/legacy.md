@@ -19,7 +19,7 @@ title: 进度与目标 · 旧版完整归档
   </div>
   <div class="aba-card">
     <h4>Web · v2-m6（线上公开预览）</h4>
-    <p>公开预览已同步 v2-m6，打开即玩：Squad Strike 选人、开屏 3D 实战、3D 球棒打击、5×5 九宫格、垒间夹杀与 9 局。<strong>4,845 项全绿</strong>。试玩必须走 HTTPS：<a href="https://kuro1fury.github.io/animal-baseball-v2-preview/" target="_blank" rel="noopener">GitHub Pages 入口</a>；国内 2C2G 镜像目前只提供博客与下载。</p>
+    <p>公开预览曾同步 v2-m6：Squad Strike 选人、开屏 3D 实战、3D 球棒打击、5×5 九宫格、垒间夹杀与 9 局。<strong>4,845 项全绿</strong>。当前线上试玩入口已下线（待 1.0 正式发布后开放）；国内 2C2G 镜像目前只提供博客与下载。</p>
   </div>
   <div class="aba-card">
     <h4>本地稳定预览 · Wave 12–14 @ 7fa3b23（archive/w14-playtest-20261216）</h4>

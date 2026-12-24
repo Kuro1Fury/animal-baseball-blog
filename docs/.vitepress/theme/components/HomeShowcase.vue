@@ -72,11 +72,6 @@ const plates = {
 }
 
 const links = {
-  play: 'https://kuro1fury.github.io/animal-baseball-v2-preview/',
-  mirrorDownloads: 'http://8.155.146.140:8080/downloads/',
-  ghPlay: 'https://kuro1fury.github.io/animal-baseball-v2-preview/',
-  ghVideo: 'https://kuro1fury.github.io/animal-baseball-v2-preview/preview.html',
-  ghRelease: 'https://github.com/Kuro1Fury/animal-baseball-v2-preview/releases/tag/v2-m3-preview',
   manual: withBase('/guide/player-manual'),
   media: withBase('/media/'),
   factory: withBase('/factory/'),
@@ -252,13 +247,6 @@ const decisions = [
           </p>
 
           <div class="ab-hero-actions">
-            <a class="ab-btn-primary" :href="links.play" target="_blank" rel="noopener">
-              <span>在线试玩</span>
-              <span class="ab-btn-sub">HTTPS · 浏览器直接开玩</span>
-            </a>
-            <a class="ab-btn-secondary" :href="links.ghRelease" target="_blank" rel="noopener">
-              <span>下载离线包（v2-m3）</span>
-            </a>
             <a class="ab-btn-link" :href="links.manual">
               <span>玩家手册</span>
               <span aria-hidden="true">→</span>
@@ -534,14 +522,14 @@ const decisions = [
 
               <div class="ab-track-item is-live">
                 <div>
-                  <div class="ab-track-status"><span class="ab-status-dot gold" /><span>当前线上 Web 预览</span></div>
+                  <div class="ab-track-status"><span class="ab-status-dot gold" /><span>内部开发版本（试玩未开放）</span></div>
                   <div class="ab-track-code">Web · v2-m6</div>
                 </div>
                 <div>
-                  <div class="ab-track-label">与主分支同步的公开预览</div>
-                  <p class="ab-track-desc">GitHub Pages 与国内 2C2G HTTP 镜像均已更新到 v2-m6，打开即玩：Squad Strike 选人、开屏 3D 实战、3D 球棒打击、垒间夹杀与 9 局。</p>
+                  <div class="ab-track-label">内部留档版本</div>
+                  <p class="ab-track-desc">内部留档 v2-m6；当前线上试玩入口暂未开放，待 1.0 正式发布后统一开放。</p>
                 </div>
-                <div class="ab-track-tests">4,845 项全绿 · 公开可玩</div>
+                <div class="ab-track-tests">4,845 项全绿 · 内部留档</div>
               </div>
 
               <div class="ab-track-item is-local">
@@ -641,20 +629,16 @@ const decisions = [
           </div>
 
           <div>
-            <div class="ab-footer-heading">Play Now · 在线试玩</div>
+            <div class="ab-footer-heading">Play Now · 试玩入口</div>
             <ul class="ab-footer-links">
-              <li><a :href="links.play" target="_blank" rel="noopener">在线试玩（HTTPS · GitHub Pages）</a></li>
-              <li><a :href="links.ghVideo" target="_blank" rel="noopener">实机流程演示视频</a></li>
-              <li><span style="opacity:.66">国内镜像的试玩需 HTTPS 域名，配置后启用；当前镜像仅提供博客与下载。</span></li>
+              <li><span style="opacity:.75">线上试玩与离线包入口暂未开放，待 1.0 正式发布后开放。</span></li>
             </ul>
           </div>
 
           <div>
-            <div class="ab-footer-heading">Guide &amp; Builds · 手册与下载</div>
+            <div class="ab-footer-heading">Guide · 手册</div>
             <ul class="ab-footer-links">
               <li><a :href="links.manual">玩家手册（14 动物与键位速查）</a></li>
-              <li><a :href="links.mirrorDownloads" target="_blank" rel="noopener">macOS / Web 离线包（当前 v2-m3 · 镜像）</a></li>
-              <li><a :href="links.ghRelease" target="_blank" rel="noopener">GitHub Release（桌面 zip 当前 v2-m3）</a></li>
             </ul>
           </div>
 

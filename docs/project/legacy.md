@@ -51,7 +51,7 @@ Animal Baseball v2 是一款 3D 街机向棒球游戏。你选一支由动物组
 ## 技术选择 {#tech}
 
 - **引擎**：Godot 4.6.3 + GDScript；真 3D、米制球场，镜头有两段式（本垒后方 / 全场全景）。
-- **分发**：桌面 macOS zip（当前下载基线 `v2-m3`）+ Web（Godot 4.6.3 Web 导出，WASM 约 37 MB，gzip 后约 9.4 MB）。线上公开预览为 `v2-m6`，走 [GitHub Pages（HTTPS）](https://kuro1fury.github.io/animal-baseball-v2-preview/)；本地整合验收轨为 `feat/w4-local-preview` @ `7fa3b23`（Wave 12–14 合流验收版，待实机验收）。国内 [2C2G 镜像](http://8.155.146.140:8080/) 提供博客与下载，试玩待域名配好 HTTPS 后启用。
+- **分发**：桌面 macOS zip（当前下载基线 `v2-m3`）+ Web（Godot 4.6.3 Web 导出，WASM 约 37 MB，gzip 后约 9.4 MB）。历史公开预览为 `v2-m6`，原 GitHub Pages（HTTPS）试玩入口已下线；本地整合验收轨为 `feat/w4-local-preview` @ `7fa3b23`（Wave 12–14 合流验收版，待实机验收）。国内 2C2G 镜像（`http://8.155.146.140:8080/`）提供博客与下载，不再作为对外试玩入口。
 - **质量**：本地验收版 `7fa3b23` 的无头组合回归达 **97 个唯一套件（11 单元 + 86 集成）+ 12 帧主场景烟测、130,726 次检查 0 失败**（标准断言 121,107 + 角色教学独立计数 9,619；字库 1,427 码点 0 missing），覆盖规则、状态机、跑垒、经典四环节、教学关、2v2 分工接力、活球登板与批量对抗模拟；每次合流必跑全量。
 - **视觉**：Low-Poly「Tunic 风」球场与动物，程序化生成音效。
 
