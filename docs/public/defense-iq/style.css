@@ -1229,3 +1229,21 @@ textarea {
     gap: 3px;
   }
 }
+
+.brief, .sources {
+  padding: 12px 15px;
+  font-size: 14px;
+  line-height: 1.65;
+  border-radius: 12px;
+  background: #e8f1df;
+  color: #123a30;
+}
+.brief small { display: block; margin-top: 6px; }
+.calls, #action, .filters { flex-wrap: wrap; }
+.calls { display: flex; gap: 6px; margin-top: 8px; }
+.calls button, #action:has([data-a="a4"]) button { font-size: 14px; padding: 6px 10px; min-height: 38px; }
+.calls button.on, #action button.on { background: var(--ink); color: var(--gold); }
+.sources { max-width: 1150px; width: 94%; margin: 20px auto; }
+.sources summary { cursor: pointer; font-weight: bold; }
+.sources a { color: #00614e; text-decoration: underline; }
+.sources p { margin-top: 8px; }

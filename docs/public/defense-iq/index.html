@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#10392f" />
     <meta
       name="description"
-      content="用动物棒球练守备思维。挑战经典 24 题或自由组合 648 个棒球局面，切换九个守位，练补位、双杀、中继与护球。"
+      content="用动物棒球练守备思维。挑战经典 24 题或自由组合 648 个棒球局面，切换九个守位，练补垒、双杀、中继与护球。"
     />
     <title>守备思维实验室 · 动物棒球</title>
     <link rel="icon" href="img/caught.webp" />
@@ -46,7 +46,7 @@
             <div id="intro" hidden aria-hidden="true"></div>
           </div>
           <div class="modes">
-            <div><button id="mouse">点选</button><button id="keys">WASD / 1–4</button></div>
+            <div><button id="mouse">点选</button><button id="keys">WASD / 数字键</button></div>
             <div><button id="exam">无提示</button><button id="guide">有引导</button></div>
           </div>
           <div id="action"></div>
@@ -54,8 +54,15 @@
         <section class="panel" id="panel">正在铺设球场…</section>
       </div>
     </main>
+    <details class="sources">
+      <summary>官方规则与权威教材依据 · 主流流派说明</summary>
+      <p>判罚按 <a href="https://mktg.mlbstatic.com/mlb/official-information/2026-official-baseball-rules.pdf">MLB 2026 Official Baseball Rules</a> 第 5.08、5.09 条及术语定义。接杀后跑者从野手首次触球起可离垒。第三出局若为封杀、打者跑者触一垒前出局，或前位跑者因漏踏垒包被判出局，相应得分不计。</p>
+      <p>练习参考 <a href="https://usabdevelops.com/page/1363/drills/3311/pfp-circuit">USA Baseball 投手守备</a>、
+      <a href="https://www.abca.org/magazine/magazine/2020-4-July_August/The_Hot_Corner_Execution_of_the_Cutoff_and_Relay_System.aspx">ABCA 截传与接力传球</a>及
+      <a href="https://www.abca.org/magazine/magazine/2021-5-September_October/Inside_Interview_Defending_First_Third.aspx">一三垒战术</a>。覆盖分工、丘前或丘后截传、常规或 Wheel 轮转由队规约定。开球前可选整套方案，显式选择后按该方案练习。示意图用游戏单位，位置和时长不作实测。</p>
+    </details>
     <footer>
-      <img src="img/bear.webp" alt="" /><span>《动物棒球》　去 3D 球场亲自跑一次补位。</span
+      <img src="img/bear.webp" alt="" /><span>《动物棒球》　去 3D 球场亲自跑一次补垒。</span
       ><a href="../">查看项目进展　→</a>
     </footer>
     <div role="status" id="toast"></div>

@@ -66,7 +66,7 @@ export function makeGrid(anchors, q) {
   const bags = bases.map(([x, z], i) => {
     let poly = circle(x, z, [3.25, 2.62, 3.25, 2.62][i], 8)
     if (i === 2) poly = clip(poly, 0, -1, 29.1)
-    return { name: ['本垒板', '一垒补位', '二垒补位', '三垒补位'][i], poly }
+    return { name: ['本垒板', '一垒补垒', '二垒补垒', '三垒补垒'][i], poly }
   })
   const cells = [...bags, ...fixed]
   if (q.ball_type !== '双盗') {
@@ -81,7 +81,20 @@ export function makeGrid(anchors, q) {
   }
   const locate = (p) => cells.findIndex((c) => contains(c.poly, p))
   function accepts(p, role) {
-    if (Math.hypot(p[0] - role.target_pos[0], p[1] - role.target_pos[1]) <= role.radius_m) return true
+    const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1])
+    const d = distance(p, role.target_pos)
+    // A nearby cell never overrides ownership of a bag or a catcher's safety margin.
+    if (!role.bag && role.duty !== 'FIELD' && bases.some((b) => distance(p, b) < 1.45)) return false
+    if (role.backup_at) {
+      const [x, y] = role.backup_at,
+        [u, v] = role.backup_from
+      const length = Math.hypot(x - u, y - v)
+      const depth = ((p[0] - x) * (x - u) + (p[1] - y) * (y - v)) / length
+      const cross = ((p[0] - x) * (y - v) - (p[1] - y) * (x - u)) / length
+      if (depth < 1.9 || Math.abs(cross) > 4.2 || d > 3.25) return false
+    }
+    if (d <= role.radius) return true
+    if (role.duty === 'SUPPORT' || role.duty === 'CUTOFF' || role.bag) return false
     const index = locate(p)
     return index >= 0 && index === locate(role.target_pos)
   }
@@ -117,4 +130,36 @@ export function paintGrid(g, grid, hover) {
     }
   }
   g.restore()
+}
+
+export function selectPlan(question, index = 0) {
+  const variant = index ? question.variants[index - 1] : question
+  return { ...question, ...variant }
+}
+
+export function resolveAction(play, position, action) {
+  const branch = play.branches[position + '/' + action]
+  return branch ? { ...play, ...branch } : play
+}
+
+// Lock the whole lineup at the movement step. Only compatible calls may share a prompt.
+export function matchPlan(question, preferred, me, point, grid, pool, locked = false) {
+  const plans = [preferred]
+  if (!locked) {
+    for (let i = 0; i <= question.variants.length; i++) {
+      const candidate = selectPlan(question, i)
+      if (
+        (candidate.brief === preferred.brief || question.id === 'DIQ-18') &&
+        candidate.field === preferred.field
+      )
+        plans.push(candidate)
+    }
+  }
+  const distance = (plan) => {
+    const r = pool[plan.roles[me]]
+    return grid.accepts(point, r)
+      ? Math.hypot(point[0] - r.target_pos[0], point[1] - r.target_pos[1])
+      : Infinity
+  }
+  return plans.filter((p) => Number.isFinite(distance(p))).sort((a, b) => distance(a) - distance(b))[0]
 }
