@@ -121,7 +121,7 @@ export function court(canvas, geometry, positions, refresh) {
     A = geometry.anchors,
     H = A.HOME,
     B = [H, A['1B'], A['2B'], A['3B']]
-  let s, cx, cy, mobile, breath, obstacles, currentTag
+  let width, height, s, cx, cy, mobile, breath, obstacles, currentTag
   function screen([x, z]) {
     return [cx + x * s, cy + z * s]
   }
@@ -133,10 +133,18 @@ export function court(canvas, geometry, positions, refresh) {
   })
   new ResizeObserver(refresh).observe(canvas)
   function point(e) {
-    let box = canvas.getBoundingClientRect()
-    return [(e.clientX - box.left - cx) / s, (e.clientY - box.top - cy) / s]
+    // Undo CSS scaling even between a resize and the next paint.
+    const box = canvas.getBoundingClientRect()
+    const x = ((e.clientX - box.left) * width) / box.width
+    const y = ((e.clientY - box.top) * height) / box.height
+    return [(x - cx) / s, (y - cy) / s]
   }
-  function pick(p, me, q) {
+  function pick(p, me, q, touch) {
+    if (touch) {
+      const distances = starting(q).map((v) => dist(v, p))
+      const nearest = Math.min(...distances)
+      if (nearest <= 22 / s) return distances.indexOf(nearest)
+    }
     return starting(q).findIndex(
       ([x, y], j) =>
         dist([x, y], p) < (j === me ? 4.6 : 3.8) ||
@@ -541,9 +549,8 @@ export function court(canvas, geometry, positions, refresh) {
     reduced = false,
   }) {
     const startPos = starting(q)
-    const width = canvas.clientWidth,
-      height = canvas.clientHeight,
-      dpr = Math.min(3, devicePixelRatio)
+    ;({ width, height } = canvas.getBoundingClientRect())
+    const dpr = Math.min(3, devicePixelRatio)
     if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
       canvas.width = Math.round(width * dpr)
       canvas.height = Math.round(height * dpr)
@@ -555,7 +562,9 @@ export function court(canvas, geometry, positions, refresh) {
     cx = width / 2
     // 6.6 for the catcher, 4 for the selected sticker, plus label and padding.
     cy = height - 15.25 * s
-    g.setTransform(dpr * s, 0, 0, dpr * s, cx * dpr, cy * dpr)
+    // Rounded backing-store dimensions can differ from CSS pixels × DPR.
+    const dx = canvas.width / width, dy = canvas.height / height
+    g.setTransform(dx * s, 0, 0, dy * s, cx * dx, cy * dy)
     g.lineJoin = g.lineCap = 'round'
     const setup = stage === 'setup',
       demo = stage === 'demo',
@@ -747,5 +756,5 @@ export function court(canvas, geometry, positions, refresh) {
       })
     }
   }
-  return { canvas, point, pick, sector, paint, screen, hit: () => Math.max(4.3, 22 / s) }
+  return { canvas, point, pick, sector, paint, screen, hit: (touch) => Math.max(4.3, (touch ? 26 : 22) / s) }
 }

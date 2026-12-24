@@ -114,6 +114,7 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     locked = false
   }
   const sound = createAudio($('sound'))
+  const phone = matchMedia('(max-width: 768px)')
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   let all = false,
     hover = -1,
@@ -490,6 +491,8 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     )
   }
   function render() {
+    cancelAim()
+    const previous = panel.dataset.stage
     const intro = stage === 'intro',
       setup = stage === 'setup',
       reviewing = stage === 'review',
@@ -513,7 +516,11 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
       pointer = null
       setHover(null)
     }
-    $('player').innerHTML = `<b>${positions[me]}　${names[me]}</b><br><small>${
+    const player = positions[me] + '　' + names[me]
+    const number = free ? '自由' : q().id.slice(-2) + ' / 24'
+    $('player').innerHTML = `<span class="number">${number}</span><b>${player}</b>${
+      setup ? btn('next', player, false, false, 'cycle') : ''
+    }<br><small>${
       setup
         ? '点头像换守位'
         : throwing
@@ -545,7 +552,10 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
     const deciding = stage === 'run' || throwing
     if (deciding)
       $('legend').innerHTML = '<span class="offenseKey">橙点 · 跑者</span><br>' + $('legend').innerHTML
+    if (phone.matches && setup) $('legend').textContent = free ? '点扇区改球路' : '点头像换守位'
+    if (phone.matches && throwing) $('legend').innerHTML = '<span class="offenseKey">橙点 · 跑者</span><br>点垒包或按钮'
     $('legend').hidden = intro || stage === 'flight'
+    action.classList.toggle('targets', throwing)
     action.innerHTML = intro
       ? btn('skip', '▶　立即开球', false, false, 'primary') + btn('reset', '返回选题')
       : setup
@@ -561,7 +571,7 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
             : throwing
               ? throwButtons()
               : '<span>' +
-                (stage === 'flight' ? '观察球路…' : kb ? 'WASD / 方向键跑位' : '点击球场，选择跑位点') +
+                (stage === 'flight' ? '观察球路…' : kb ? 'WASD / 方向键跑位' : phone.matches ? '轻点跑位，或拖动微调后松手' : '点击球场，选择跑位点') +
                 '</span>' +
                 (kb ? btn('submit', '交卷', false, stage === 'flight') : '') +
                 btn('reset', '返回选题')
@@ -627,6 +637,10 @@ function init({ positions, geometry, pool, classic, matrix, legal_pairs, zones, 
           positions[session.pos]
         }"><strong>${status} · <b>连对 ${session.correct}</b></strong>${btn('exit', '退出随机')}</div>`,
       )
+    }
+    if (phone.matches && previous !== stage && (throwing || reviewing || stage === 'run')) {
+      // Reveal the entire choice group on short screens, including multi-row throws.
+      action.scrollIntoView({ block: 'nearest' })
     }
     draw()
   }
@@ -799,6 +813,7 @@ ${
     else if (a === 'share') return share()
     else if (a === 'daily') idx = daily
     else if (a === 'review' || a === 'replay') {
+      if (phone.matches) $('field').scrollIntoView({ block: 'nearest' })
       sound.stop()
       reveal()
       return
@@ -836,39 +851,114 @@ ${
       announce()
     }
   })
-  field.canvas.addEventListener('pointerdown', (e) => {
-    if (stage === 'run' && !kb && e.pointerType === 'touch') setHover(field.point(e))
-  })
-  field.canvas.addEventListener('pointermove', (e) => {
-    if (stage === 'run' && !kb) {
-      pointer = field.point(e)
-      setHover(pointer)
+  const canvas = field.canvas,
+    aim = $('aim'),
+    lens = aim.querySelector('canvas'),
+    context = lens.getContext('2d')
+
+  let aiming = null, handledTouch = false
+  function cancelAim() {
+    if (aiming === null) return
+    aiming = null
+    aim.hidden = true
+    pointer = null
+    setHover(null)
+  }
+  function throwAt(p, touch) {
+    // Keep the lower edge of the home target above the catcher's sticker.
+    return bases.find((b) => (b !== 'HOME' || p[1] <= 4.2) && dist(p, geometry.anchors[b]) < field.hit(touch))
+  }
+  function aimAt(e) {
+    const p = field.point(e)
+    if (stage === 'throw') {
+      const base = throwAt(p, true)
+      return base ? geometry.anchors[base] : p
     }
-  })
-  field.canvas.addEventListener('pointerleave', () => {
-    if (!kb) {
-      pointer = null
-      setHover(null)
+    // Only snap bag duties within the same visible bag cell. Backup depth,
+    // cutoff lanes and catch points always use the original finger position.
+    if (role().bag && !role().backup_at) {
+      const grid = gridNow()
+      const cell = grid.locate(p)
+      const bag = bases.find((b) => cell >= 0 && grid.locate(geometry.anchors[b]) === cell)
+      if (bag) return geometry.anchors[bag]
     }
-  })
-  field.canvas.addEventListener('click', (e) => {
+    return p
+  }
+  function preview(e) {
+    pointer = aimAt(e)
+    const base = stage === 'throw' && throwAt(pointer, true)
+    if (stage === 'run') setHover(pointer)
+    $('zoneTip').hidden = true
+    aim.querySelector('span').textContent = stage === 'throw'
+      ? (base ? '传向' + baseName(base) : '移到垒包')
+      : (gridNow().cells[hover]?.name || '区域外')
+    const [x, y] = field.screen(pointer)
+    const box = canvas.getBoundingClientRect()
+    // A 2× loupe follows the finger. Flip below it near the top of the viewport.
+    aim.hidden = false
+    const half = aim.offsetWidth / 2
+    aim.style.left = Math.max(half, Math.min(box.width - half, x)) + 'px'
+    aim.style.top = (box.top + y >= aim.offsetHeight + 46 ? y - aim.offsetHeight - 42 : y + 46) + 'px'
+    const dx = canvas.width / box.width, dy = canvas.height / box.height
+    context.clearRect(0, 0, lens.width, lens.height)
+    context.drawImage(canvas, (x - 30) * dx, (y - 22.5) * dy, 60 * dx, 45 * dy, 0, 0, lens.width, lens.height)
+  }
+  function choose(p, touch) {
     if (stage === 'intro') return start()
-    let p = field.point(e)
     if (stage === 'setup') {
       cancelIntro()
-      let j = field.pick(p, me, q())
+      const j = field.pick(p, me, q(), touch)
       if (j >= 0) return change(j)
-      let i = field.sector(p)
+      const i = field.sector(p)
       if (free && i >= 0) setZone(i)
     } else if (stage === 'run' && !kb) {
       runner = p
       answer()
     } else if (stage === 'throw') {
-      // Keep the lower edge of the home target above the catcher's sticker.
-      let b = bases.find((b) => (b !== 'HOME' || p[1] <= 4.2) && dist(p, geometry.anchors[b]) < field.hit())
+      const b = throwAt(p, touch)
       if (b) answer(b)
       else toast('请选择一、二、三垒或本垒')
     }
+  }
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary) return
+    handledTouch = e.pointerType === 'touch' && stage !== 'setup' && stage !== 'intro'
+    const canAim = (stage === 'run' && !kb) || stage === 'throw'
+    if (!handledTouch || !canAim) return
+    aiming = e.pointerId
+    canvas.setPointerCapture(aiming)
+    preview(e)
+  })
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerId === aiming) return preview(e)
+    if (aiming === null && e.pointerType !== 'touch' && stage === 'run' && !kb) {
+      pointer = field.point(e)
+      setHover(pointer)
+    }
+  })
+  canvas.addEventListener('pointerup', (e) => {
+    if (e.pointerId !== aiming) return
+    const p = aimAt(e)
+    const box = canvas.getBoundingClientRect()
+    cancelAim()
+    if (e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom)
+      choose(p, true)
+  })
+  for (const event of ['pointercancel', 'lostpointercapture']) {
+    canvas.addEventListener(event, (e) => {
+      if (e.pointerId === aiming) cancelAim()
+    })
+  }
+  addEventListener('blur', cancelAim)
+  canvas.addEventListener('pointerleave', () => {
+    if (!kb && aiming === null) {
+      pointer = null
+      setHover(null)
+    }
+  })
+  canvas.addEventListener('click', (e) => {
+    // Never let the compatibility click answer the next step as well.
+    if (!handledTouch) choose(field.point(e), e.pointerType === 'touch')
   })
   const dirs = ['w', 'a', 's', 'd', 'arrowup', 'arrowleft', 'arrowdown', 'arrowright']
   addEventListener('keydown', (e) => {
