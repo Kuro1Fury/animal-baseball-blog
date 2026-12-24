@@ -3,6 +3,36 @@ import { withBase } from 'vitepress'
 
 const entries = [
   {
+    date: '2026-12-25',
+    badge: 'Wave 38 RC8 · 9cb8d897 · 新留档开发基线',
+    tone: 'terra',
+    title: 'Wave 38 RC8 · 9cb8d897：22+9 项精修收口，留档为新开发基线（12.26 1.0 稳定版仍守 RC5 824ee66）',
+    points: [
+      '<b>开发基线双轨</b>：Wave 38 RC8（<code>feat/w38-rc8-dev-baseline @ 9cb8d897</code>，归档标签 <code>archive/w38-rc8-dev-baseline-20261225</code>）正式留档为新开发基线；<b>RC5（824ee66）继续保留为 12.26 1.0 稳定保底版</b>，RC8 暂不替换 1.0 稳定版。',
+      '<b>RC6 实机 22 项修复</b>：大乱斗式设备自加入（手柄不再拉键盘）、1 设备默认 2 槽与 2 设备一红一蓝、玩家席位改非红蓝撞色（P1 金 / P2 翠 / P3 紫 / P4 橙）、选人页 CPU 筹码拖拽与 1 秒漂移补齐、CPU 捕手防挡好球带、出局跑者慢跑退场、袋鼠自动接球、经典下手抛回归、60Hz 高光回放插值、林间树冠拦截减速、ZL 满槽自动取消传球、压线慢动作当拍不卡登板、五投手球种技能全收口进选球页、左上角扫光技能卡与周身微光、熊技能收敛、袋鼠打击加强、变色龙 84° 扇形。',
+      '<b>RC7 收口 9 项精修</b>：冷启动首局与首次登板 61.55→13.62 ms（零管线增量）、红区立体渐变质感（无异常色差）、跑垒 T2.5 微徽标、浅纸风机器人电脑卡片、现代模式技能范围与普通接球键单设备共存、21 动物真实前手触垒根治二垒扑垒误判、随时 ZL+ZR 扑垒 + 0.65s 慢起身惩罚、8 段真随机乱飘蝴蝶球 + 模糊进垒大圈、左摇杆偏移惩罚收敛本垒打。',
+      '<b>门禁与终审</b>：<b>200/200 唯一 PASS</b>（0 FAIL / 0 ERROR / 0 WARNING / 0 SCRIPT ERROR），DeepSeek 跨模型严格只读终审 PASS；RC8 分支与旧包、主仓、27 条保护引用零改动；RC5 稳定版、旧归档标签与 12.26 线上发布流程保持不动。',
+      '<b>同期审阅</b>：Wave 39-C 棒球 101 18 集慢节奏重做（<code>feat/w39c-baseball-101-18ep @ 7819aff</code>）已通过 Hoshi 8/8 实拍目检与 DeepSeek 终审 PASS，8 张实拍与完整 18 集课纲已置顶到 <code>/review/</code>，待与 Wave 39-A/B 合流。'
+    ],
+    shots: [
+      { src: '/images/review/preview-w38d1-01-cpu-card.jpg?v=38rc8', full: '/images/review/w38d1_01_lobby_cpu_card_refined.jpg?v=38rc8', title: 'Wave 38 RC8 · 设备连接页浅纸风电脑卡片', desc: '双方共用浅纸卡；电脑卡自绘机器人与鼠标左右键，左键换队、右键或移除键帽移除；选人页与席位改暖纸底。', caption: '浅纸风机器人电脑卡片 · 左键换队' },
+      { src: '/images/review/preview-w38d1-02-meter-red.jpg?v=38rc8', full: '/images/review/w38d1_02_meter_red_textured_no_banding.jpg?v=38rc8', title: 'Wave 38 RC8 · 红区立体渐变计量表（零异常色差）', desc: '红区改为共享边界的不透明径向渐变，保留暖黑槽线和分界刻度；修复异常色差并保留 T2.5 立体质感。', caption: '红区立体渐变 · 零异常色差' },
+      { src: '/images/review/preview-w38d2-01-slide-safe.jpg?v=38rc8', full: '/images/review/w38d2_01_slide_reach_2b_safe.jpg?v=38rc8', title: 'Wave 38 RC8 · 二垒扑垒前手触垒判 SAFE', desc: '21 动物真实前手触包采样（横向 ≤0.40 m、高度 ≤0.36 m、伸展段）+ 包近边 0.33 m 与 0.025 m 压线容差；先提交合法触垒再裁决持球，根治二垒误判触杀。', caption: '21 动物前手触垒 · 二垒 SAFE 根治误判' },
+      { src: '/images/review/preview-w38d2-03-knuckleball.jpg?v=38rc8', full: '/images/review/w38d2_03_knuckleball_random_flutter_and_fuzzy_ring.jpg?v=38rc8', title: 'Wave 38 RC8 · 章鱼蝴蝶球真随机乱飘 + 模糊进垒大圈', desc: '每次出手独立抽取 8 段双轴扰动；所有准星只显示半透明漂移大圈（0.42→约 0.365 m），92% 后才在约 106 ms 向真实落点收束，隐藏精确圆心。', caption: '8 段真随机乱飘 · 模糊进垒大圈' }
+    ],
+    links: [
+      { href: '/review/#round-v2-w39c-baseball-101-18ep', title: '棒球 101 18 集慢节奏重做 · 8 张实拍 + 完整课纲', desc: 'feat/w39c-baseball-101-18ep @ 7819aff：Hoshi 8/8 实拍目检 + DeepSeek 终审 PASS，双设备全通关 75,069/0 断言', tag: '18 集审阅' },
+      { href: '/review/', title: '审图与素材现场 /review/', desc: 'Wave 39-C 棒球 101 18 集、Wave 37-B 22 图与 Wave 37-A 17 图；首页顶部锚点导航已同步更新', tag: '实机审阅' }
+    ],
+    diary: '<b>从 RC6 实机 22 条到 RC8 开发基线</b>　RC6 先把设备连接、选人页、局内遮挡与技能提示等 22 条实机反馈逐项修齐；RC7 又收口 9 项精修，把首局首次登板从 61.55 ms 压到 13.62 ms 且管线增量归零，补回红区立体渐变、跑垒徽标、浅纸风电脑卡、前手触垒二垒判定、随时扑垒与真随机蝴蝶球。RC8 将两批修复合流并以 200/200 唯一 PASS 通过 DeepSeek 只读终审，正式留档为新开发基线；RC5 仍保留为 12.26 1.0 稳定保底版。',
+    details: [
+      '版本锚点：Wave 38 RC8 @ 9cb8d897dd227b80ece9c08e3adb7f3c7e412fe5（feat/w38-rc8-dev-baseline）；归档标签 archive/w38-rc8-dev-baseline-20261225。RC5 @ 824ee66e51bbeb2d74fdcb75a4bcbf7c9105d0b5 继续保留为 12.26 1.0 稳定保底版，不被替换。',
+      '门禁：200/200 唯一 PASS，0 FAIL / 0 ERROR / 0 WARNING / 0 SCRIPT ERROR；W38-D1 无头 33/33、W38-D2 4,931/4,931、W37 20,501/20,501、W9A 1,736/1,736、W12C 164/164、W36 P0 2,918/2,918；DeepSeek 跨模型严格只读终审 PASS；RC8 分支与旧包、主仓及 27 条保护引用零改动。',
+      '配图来源与压缩：handoffs/w38d1-perf-ui-polish/screens/01_lobby_cpu_card_refined.png、02_meter_red_textured_no_banding.png；handoffs/w38d2-slide-knuckleball/screens/01_slide_reach_2b_safe.png、03_knuckleball_random_flutter_and_fuzzy_ring.png；页面压缩为 1200px JPG 预览（q80）+ 1600px JPG 大图（q82），带 ?v=38rc8。',
+      '诚实边界：RC8 为新开发基线，不代表 12.26 1.0 稳定版已替换；实体多把手柄手感、完整人工对局与部分外设场景仍保留未测边界；Wave 39-C 棒球 101 18 集已审待与 Wave 39-A/B 合流。'
+    ]
+  },
+  {
     date: '2026-12-24',
     badge: 'Wave 36 RC5 · 824ee66 · 已验收 · 12.26 1.0 新基线',
     tone: 'terra',
@@ -24,8 +54,8 @@ const entries = [
       { src: '/images/review/preview-w36f-06-homerun-lap.jpg', full: '/images/review/w36f_06_homerun_lap.jpg', title: 'Wave 36 RC5 · 本垒打绕垒与图形跳过键', desc: '本垒打直接重现打者挥棒与甩棒、追球到看台再接绕垒庆祝；底部暖金图形键帽可随时跳过，零纯文本按键。', caption: '本垒打绕垒 · 图形键帽跳过' }
     ],
     links: [
-      { href: '/review/#round-v2-w37-baseball-101', title: '棒球 101 深度重做 · 15 张 Metal 实机与 10 集教案', desc: 'Item 242（05997dd，191/191 PASS）：Hoshi 已目检发现 2 处待修细节，DeepSeek 严格只读复审进行中', tag: '15 图审阅' },
-      { href: '/review/', title: '审图与素材现场 /review/', desc: 'Wave 36-E 实拍、3D 展厅与棒球 101 新板块；既有历史板块全部保留', tag: '实机审阅' },
+      { href: '/review/#round-v2-w39c-baseball-101-18ep', title: '棒球 101 18 集慢节奏重做 · 8 张 Metal 实机与完整课纲', desc: 'Hoshi 8/8 实拍目检 + DeepSeek 终审 PASS，双设备全通关 75,069/0 断言（feat/w39c-baseball-101-18ep @ 7819aff）', tag: '18 集审阅' },
+      { href: '/review/', title: '审图与素材现场 /review/', desc: 'Wave 39-C 棒球 101 18 集、Wave 37-B 22 图与 Wave 37-A 17 图；旧板块独占素材已清理', tag: '实机审阅' },
       { href: '/review/3d-pilot-60fps/', title: '4 套零毛壳 4K 稳 60 帧 3D 雕塑方案', desc: 'S1 丝绒 / S2 软陶 / S3 手绘 / S4 搪胶，手机可 360° 拖拽检视', tag: '3D 展厅' }
     ],
     diary: '<b>从 RC3 候选到 RC5 正式基线</b>　RC3 两轮终审之后，RC4 补齐 18 项实机反馈，RC5（<code>824ee66</code>）在真机 Apple M3 Max Metal 下把原生 4K 跑到 117.79 FPS / P95 9.65 ms，60 球加重赛长局节点零增长、零孤立节点；五个模型只读审阅轮次逐项复核后，以 190/190 唯一 PASS 收官。Kuro 已正式验收，将 RC5 永久留档为 12.26 1.0 新基线；同时「棒球 101」深度重做（Item 242）正在走只读复审，15 张实机与教案先上 /review/ 供手机随时翻看。',
@@ -297,8 +327,8 @@ const shotFull = (s) => withBase(s.full)
       <h1 class="t25-h1">每天做了什么，<em>10 秒看懂。</em></h1>
       <p class="t25-lead">按日期卡片流：先看当天最直观的实机画面 / 前后对比，再读 3–5 条玩家看得见的变化；Commits、测试全表与复审流水账收进「技术明细」。</p>
       <div class="t25-chips" style="margin-top:18px">
-        <span class="t25-chip t25-chip--terra">最新：2026-12-24 · Wave 36 RC5 824ee66 验收定档 12.26 1.0 新基线 + 190/190 全绿</span>
-        <a class="t25-chip" :href="withBase('/review/#round-v2-w37-baseball-101')">棒球 101 15 图 ↗</a>
+        <span class="t25-chip t25-chip--terra">最新：2026-12-25 · RC8 9cb8d897 留档新开发基线 + 200/200 PASS · 12.26 1.0 稳定版仍守 RC5 824ee66</span>
+        <a class="t25-chip" :href="withBase('/review/#round-v2-w39c-baseball-101-18ep')">棒球 101 18 集 8 图 ↗</a>
         <a class="t25-chip" :href="withBase('/review/3d-pilot-60fps/')">60fps 真 3D 展厅 ↗</a>
         <a class="t25-chip" :href="withBase('/review/#round-v2-w36-ui-polish')">Wave 36 全 9 图 ↗</a>
         <a class="t25-chip" :href="withBase('/defense-iq/')">守备实验室 v5 ↗</a>
@@ -321,7 +351,7 @@ const shotFull = (s) => withBase(s.full)
           :title="s.title"
           :desc="s.desc"
           :alt="s.title"
-          :eager="i === 0 && (e.date === '2026-12-24' || e.date === '2026-12-23' || e.date === '2026-12-21' || e.date === '2026-12-20')">
+          :eager="i === 0 && (e.date === '2026-12-25' || e.date === '2026-12-24' || e.date === '2026-12-23' || e.date === '2026-12-21' || e.date === '2026-12-20')">
           <span>{{ s.caption }}</span>
         </TunicShot>
       </div>

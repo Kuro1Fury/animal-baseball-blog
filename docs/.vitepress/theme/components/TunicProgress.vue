@@ -3,7 +3,7 @@ import { withBase } from 'vitepress'
 const bars = [
   { name: '14 动物阵容、9 守位与专属技能', pct: 99, note: '21 只动物满编（真八爪章鱼 8 球种 + 长颈鹿 OF/1B）；全员 T2.5 贴纸与雕塑 3D 模型。' },
   { name: '核心棒球规则与双模式操作', pct: 99, note: '多槽独立 CD、动态隧道进垒圈、引棒/预瞄/双键守备、暴传镜像、星港湾海风、6 球场差异墙与分差扣倒。' },
-  { name: '赛前流程与纸签 UI', pct: 98, note: '主菜单二级纸签、暂停 3 Tab、教练对话框、MVP 颁奖、杯赛自定义与棒球 101 10 集全齐活；Wave 36 双头像羁绊提示、- 键真实动物头像面板与约 1.1s 非遮挡 QTE、全仓图形化键帽。' },
+  { name: '赛前流程与纸签 UI', pct: 98, note: '主菜单二级纸签、暂停 3 Tab、教练对话框、MVP 颁奖、杯赛自定义与棒球 101 18 集慢节奏重做（已审待合流）；Wave 36 双头像羁绊提示、- 键真实动物头像面板与约 1.1s 非遮挡 QTE、全仓图形化键帽。' },
   { name: '6 座真机球场与 4 大模式', pct: 98, note: '6 座真机 Metal 球场卡 + MLB 差异本垒打墙；本垒打大赛 / 冠军杯 / 绝境挑战 / 打靶全开。' },
   { name: '视听演出与街机手感', pct: 98, note: 'Wave 30-D 大场面 5 项演出落地（5 档打击冲击 / 再见击杀 / 绕垒 / 踩垒回放 / 挥棒慢镜）；动态 BGM、42 动物萌声与 174 条解说。' },
   { name: '本地多人 1–8 人（1v1 / 2v2 / 4v4）', pct: 92, note: '4v4 8 席已实装；1v1/2v2 经典+现代混编 706 项压测 + 4 组合多席位 PVP 高压压测全过。' },
@@ -47,7 +47,7 @@ const milestones = [
         <span class="t25-chip">190/190 全绿</span>
         <span class="t25-chip">RC5 五轮终审 PASS</span>
         <span class="t25-chip">12.26 1.0 新基线已定档</span>
-        <a class="t25-chip" :href="withBase('/review/#round-v2-w37-baseball-101')">棒球 101 15 图 ↗</a>
+        <a class="t25-chip" :href="withBase('/review/#round-v2-w39c-baseball-101-18ep')">棒球 101 18 集 8 图 ↗</a>
         <a class="t25-chip" :href="withBase('/changelog/')">最新开发日志 ↗</a>
         <a class="t25-chip" :href="withBase('/review/3d-pilot-60fps/')">60fps 真 3D 展厅 ↗</a>
         <a class="t25-chip" :href="withBase('/review/#round-v2-w36-ui-polish')">Wave 36 全 9 图 ↗</a>
@@ -97,10 +97,10 @@ const milestones = [
 
     <section class="t25-section">
       <div class="t25-card t25-card-pad" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center">
-        <div><b style="font-size:15px">最新日志：Wave 36 RC5 验收定档 12.26 1.0 新基线</b><div class="t25-small">4K 117.79 FPS / P95 9.65 ms、190/190 全绿；棒球 101 15 张实机与 10 集教案已上 /review/。</div></div>
+        <div><b style="font-size:15px">最新日志：Wave 38 RC8 留档新开发基线 · 12.26 1.0 稳定版仍守 RC5</b><div class="t25-small">RC8 200/200 唯一 PASS、DeepSeek 终审 PASS；棒球 101 18 集慢节奏重做 8 张实机与完整课纲已上 /review/。</div></div>
         <div class="t25-chips">
           <a class="t25-btn" :href="withBase('/changelog/')">看最新日志 →</a>
-          <a class="t25-btn t25-btn--ghost t25-btn--sm" :href="withBase('/review/#round-v2-w37-baseball-101')">棒球 101 15 图</a>
+          <a class="t25-btn t25-btn--ghost t25-btn--sm" :href="withBase('/review/#round-v2-w39c-baseball-101-18ep')">棒球 101 18 集 8 图</a>
           <a class="t25-btn t25-btn--ghost t25-btn--sm" :href="withBase('/review/3d-pilot-60fps/')">60fps 3D 展厅</a>
           <a class="t25-btn t25-btn--ghost t25-btn--sm" :href="withBase('/review/#round-v2-w36-ui-polish')">Wave 36 9 图</a>
           <a class="t25-btn t25-btn--ghost t25-btn--sm" :href="withBase('/defense-iq/')">守备实验室 v5</a>
