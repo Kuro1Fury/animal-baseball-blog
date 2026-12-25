@@ -3,6 +3,40 @@ import { withBase } from 'vitepress'
 
 const entries = [
   {
+    date: '2026-12-26',
+    badge: 'Wave 41 · 7be8a37 · 全 24 动物 1.0 候选版永久留档',
+    tone: 'terra',
+    title: 'Wave 41 · 7be8a37：全 24 动物 1.0 候选版永久留档（12.26 聚会终极候选）',
+    points: [
+      '<b>永久留档与独立体验包</b>：分支 <code>feat/w41c-pitcher-balance-tune @ 7be8a37fa39841943ca7dd7cfb9a02259d5e9d5b</code>，永久归档标签 <code>archive/w41-all24-10-candidate-20261226</code> 已原子推送私有远端 origin，29 条保护引用快照锁定；独立本地体验包 <code>previews/Wave41-All24-1226-Party-Final-v2/</code>（209 MiB Universal Metal：72/72 出局贴图、24 动物 48 头像、85 键帽、1,626 字零缺失、四包 SHA256 全 10/10 PASS）。',
+      '<b>全员 24 动物完全体</b>：新增 #22 黑红酷帅飞龙捕手（龙翼腾空 4.20m 2× 制空 + 疾风快传二垒 / 本垒龙威换手 -12%）、#23 大熊猫投手（选球第 4 槽太极沉坠指叉急坠 40cm / 收敛伸卡 21cm + 修正准星虚增 / 圆滚耐力）、#24 火焰旋转仓鼠投手（陀螺旋身 + 选球第 4 槽焰旋暴风球 64.91→涡轮 69.34 km/h、末段真上飘 +35/+43.4cm、短打补位 +15%）；全员 72 枚出局贴图、48 关双模式试炼、选人 7 投 / 3 捕 / 7 内 / 7 外满排、图鉴 12+12 完美对称。',
+      '<b>04 排棒次 UI 整体重构 + 棒球 101 四专题 Tab × 24 课</b>：04 排棒次红蓝强分区 + 我方席位亮标 + 「1 局上先攻执棒 → 1 局下后攻执手套」顺位条 + 双人独立调序与双队确认锁；棒球 101 四专题 Tab × 24 课零基础全覆盖（青蓝通用棒球 vs 暖金本游戏双色标签、每 Tab 基础/进阶、新增上下半局 / 九守位 / 三种出局全景对比 / 安打本垒打 / 内野高飞 / 夹杀脱困、0.40s 防误触全手动翻页、根治教学好球带 0.55 倍变扁并与正式 1:1 一致）。',
+      '<b>聚会压测排雷与大场面精修</b>：Wave 39 聚会混沌压测清零决胜双倍分胜负、回放吞暂停、3 局扣倒 7 分、跨场重复着色编译等 8 处隐患；木棒分层打击音效 + 30–50ms 顿帧与四大聚会大场面（全垒打 / 双杀双卡 + #FFD65A 涟漪 / 三振 / 再见）镜头与彩屑池复用；自动化测试防阻 Mac 自动熄屏。',
+      '<b>跨模型终审 PASS 与性能门禁</b>：DeepSeek 跨模型严格只读终审 <b>PASS</b>，<b>206/206 唯一 PASS</b>（0 FAIL / 0 ERROR / 0 WARNING）；4K Metal 雪场 <b>118.94 FPS</b>、比赛期 <b>0 管线增量 / 0 孤立节点 / pmset 0 防熄屏</b>；定于今晚 18:00 导出 12.26 聚会终极候选包。'
+    ],
+    shots: [
+      { src: '/images/review/preview-w41-01_all24_draft_screen_full_roster.jpg?v=41r1', full: '/images/review/w41_01_all24_draft_screen_full_roster.jpg?v=41r1', title: 'Wave 41 · 选人页 24 动物满排（7 投 / 3 捕 / 7 内 / 7 外）', desc: '24 张卡片同屏，文字无截断或重叠；新增 #22 黑红酷帅飞龙捕手、#23 大熊猫投手、#24 火焰旋转仓鼠投手后全员满编。', caption: '24 动物完全体 · 7 投 / 3 捕 / 7 内 / 7 外' },
+      { src: '/images/review/preview-w41-02_all24_codex_symmetric_grid.jpg?v=41r1', full: '/images/review/w41_02_all24_codex_symmetric_grid.jpg?v=41r1', title: 'Wave 41 · 图鉴 12+12 完美对称 + 黑红飞龙 3D 转盘', desc: '图鉴左右各 12 行、01–24 连续，48 张头像与 72 枚出局贴图资源齐全，选中 #22 飞龙。', caption: '图鉴 12+12 对称 · 01–24 连续' },
+      { src: '/images/review/preview-w41-03_dragon_wing_leap_skill_ingame.jpg?v=41r1', full: '/images/review/w41_03_dragon_wing_leap_skill_ingame.jpg?v=41r1', title: 'Wave 41 · #22 飞龙捕手 · 龙翼腾空 4.20m 2× 制空 + 疾风快传二垒', desc: '0.08s 蓄势 / 0.32s 展翼 / 0.20s 收翼；手套最高点 2.10→4.20m；接球后 0.45s 内指定二垒球速 +15%；被动本垒龙威换手 -12%。', caption: '飞龙展翅 4.20m · 2× 制空 + 快传二垒' },
+      { src: '/images/review/preview-w41-01_lineup_single_red_p1.jpg?v=41r1', full: '/images/review/w41_01_lineup_single_red_p1.jpg?v=41r1', title: 'Wave 41 · 04 排棒次整体 UI 重构', desc: '蓝左红右强视觉分区、我方金色 P1 席位亮标、先攻执棒 → 后攻执手套顺位条；双人独立调序、单队准备锁定、双队确认才开赛。', caption: '04 排棒次 · 红蓝分区 + 金色 P1 + 顺位条' },
+      { src: '/images/review/preview-w41-01_101_tab1_rules_universal.jpg?v=41r1', full: '/images/review/w41_01_101_tab1_rules_universal.jpg?v=41r1', title: 'Wave 41 · 棒球 101 四专题 Tab × 24 课', desc: '青蓝通用棒球 vs 暖金本游戏双色标签，规则 12 + 操作 6 + 绝招与聚会 4 + 实战毕业 2；191 拍、0.40s 防误触、全手动翻页；教学好球带与正式比赛 1:1。', caption: '棒球 101 四 Tab × 24 课 · 双色标签' },
+      { src: '/images/review/preview-w41-04_panda_bamboo_fork_pitch_and_slot.jpg?v=41r1', full: '/images/review/w41_04_panda_bamboo_fork_pitch_and_slot.jpg?v=41r1', title: 'Wave 41 · 大熊猫 #23 · 太极沉坠指叉 40cm 急坠 vs 伸卡 21cm', desc: '选球第 4 槽专属技：指叉前 70% 与四缝共轨后急坠 40cm，伸卡收敛至 21cm 并修正准星虚增；圆滚耐力每球体力消耗 -8%。', caption: '大熊猫 #23 · 指叉 40cm / 伸卡 21cm' },
+      { src: '/images/review/preview-w41-05_hamster_flame_spin_pitch_and_slot.jpg?v=41r1', full: '/images/review/w41_05_hamster_flame_spin_pitch_and_slot.jpg?v=41r1', title: 'Wave 41 · 焰旋仓鼠 #24 · 焰旋暴风球 64.91→涡轮 69.34 km/h 末段真上飘', desc: '选球第 4 槽专属技：末段真上飘 +35/+43.4cm；短打补位 +15%；陀螺旋身蓄力与涡轮被动同屏实拍。', caption: '焰旋仓鼠 #24 · 暴风球→涡轮 69.34 km/h' }
+    ],
+    links: [
+      { href: '/review/#round-v2-w41-all24-real-capture', title: 'Wave 41 · 24 动物完全体真实引擎实拍 · 15 图', desc: 'Hoshi 全量实拍 1:1 对照终审 + DeepSeek 终审 PASS；15 张原生 Metal 1600×900 实拍按 4 组展示', tag: '15 图实拍' },
+      { href: '/progress/', title: '项目进度 /progress/', desc: 'Wave 41 1.0 候选版留档与全量里程碑时间线', tag: '进度' }
+    ],
+    diary: '<b>从 RC8 开发基线到 Wave 41 全 24 动物 1.0 候选版</b>　RC6/RC7 把 22+9 项实机反馈收口并留档 RC8 开发基线后，Wave 39 完成聚会混沌压测与大场面视听精修，Wave 40 落地 04 排棒次整体 UI 重构与棒球 101 四专题 Tab × 24 课，41-A/41-B 补上 #22 黑红酷帅飞龙、#23 大熊猫与 #24 火焰旋转仓鼠，最终以 Wave 41-C 投手平衡收尾。全量 206/206 唯一 PASS、DeepSeek 只读终审 PASS，4K Metal 雪场 118.94 FPS、0 管线增量、0 孤立节点、pmset 0 防熄屏；今天正式把全 24 动物 1.0 候选版永久留档，并备好 209 MiB 独立体验包。',
+    details: [
+      '版本与归档：feat/w41c-pitcher-balance-tune @ 7be8a37fa39841943ca7dd7cfb9a02259d5e9d5b；永久归档标签 archive/w41-all24-10-candidate-20261226（已原子推送私有远端 origin，29 条保护引用快照锁定）；前序基线 feat/w41-all24-1226-party-final @ 789a8751。',
+      '独立体验包：previews/Wave41-All24-1226-Party-Final-v2/，209 MiB Universal Metal；72/72 出局贴图、24 动物 48 头像、85 枚键帽、联合字体 1,626 必需码点 0 缺失、四包 SHA256 全 10/10 PASS。',
+      '终审与门禁：DeepSeek 跨模型严格只读终审 PASS；TEST_JOBS=2 全量 206/206 唯一 PASS（0 FAIL / 0 ERROR / 0 WARNING）；4K Metal 雪场 118.94 FPS、比赛期管线增量 0、孤立节点 0、pmset 采样 0 防熄屏；Wave 41-C 投手平衡（伸卡 21cm / 指叉 40cm、仓鼠暴风球 64.91→涡轮 69.34 km/h、末段真上飘 +35/+43.4cm、短打补位 +15%）经 DeepSeek 终审 PASS。',
+      '配图复用：全部复用 /review/ 已有 Wave 41 原生 Metal 实拍（选人满排、图鉴、飞龙展翅、04 排棒次、棒球 101 四 Tab、大熊猫与仓鼠专属球轨迹/选球盘共 7 张，其中大熊猫/仓鼠各 1 张）；零新增上传图片文件，保持既有 1200px 预览 + 1600px 大图与 lazy/async。',
+      '诚实边界：永久留档为已验收的 1.0 候选版与本地独立体验包，线上 WebGL2 本体未改动；本日志记录已验证的自动化、终审与 Metal 性能事实，实体多手柄与完整人工聚会对局手感以现场实测为准。'
+    ]
+  },
+  {
     date: '2026-12-25',
     badge: 'Wave 38 RC8 · 9cb8d897 · 新留档开发基线',
     tone: 'terra',
@@ -327,7 +361,7 @@ const shotFull = (s) => withBase(s.full)
       <h1 class="t25-h1">每天做了什么，<em>10 秒看懂。</em></h1>
       <p class="t25-lead">按日期卡片流：先看当天最直观的实机画面 / 前后对比，再读 3–5 条玩家看得见的变化；Commits、测试全表与复审流水账收进「技术明细」。</p>
       <div class="t25-chips" style="margin-top:18px">
-        <span class="t25-chip t25-chip--terra">最新：2026-12-25 · Wave 41 24 动物完全体真实引擎实拍 15 图（789a8751，206/206）+ RC8 9cb8d897 开发基线</span>
+        <span class="t25-chip t25-chip--terra">最新：2026-12-26 · Wave 41 全 24 动物 1.0 候选版永久留档（7be8a37，206/206）· 209 MiB 独立体验包就绪</span>
         <a class="t25-chip" :href="withBase('/review/#round-v2-w41-all24-real-capture')">Wave 41 24 动物实拍 15 图 ↗</a>
         <a class="t25-chip" :href="withBase('/review/3d-pilot-60fps/')">60fps 真 3D 展厅 ↗</a>
         <a class="t25-chip" :href="withBase('/review/#round-v2-w36-ui-polish')">Wave 36 全 9 图 ↗</a>
@@ -351,7 +385,7 @@ const shotFull = (s) => withBase(s.full)
           :title="s.title"
           :desc="s.desc"
           :alt="s.title"
-          :eager="i === 0 && (e.date === '2026-12-25' || e.date === '2026-12-24' || e.date === '2026-12-23' || e.date === '2026-12-21' || e.date === '2026-12-20')">
+          :eager="i === 0 && (e.date === '2026-12-26' || e.date === '2026-12-25' || e.date === '2026-12-24' || e.date === '2026-12-23' || e.date === '2026-12-21' || e.date === '2026-12-20')">
           <span>{{ s.caption }}</span>
         </TunicShot>
       </div>

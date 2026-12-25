@@ -24,7 +24,7 @@ const stadiums = [
   { id: 'cloudtop', name: '云海天际', tag: '彩虹云海', feature: '漂浮热气球与彩虹弧，专属灯塔光照。' }
 ]
 const quickLinks = [
-  { title: '最新开发日志 · Wave 36 RC5 验收定档 12.26 1.0 新基线', desc: '原生 4K 117.79 FPS / P95 9.65 ms、60 球零增长、85 枚图形键帽；五轮终审 PASS，190/190 全绿', href: '/changelog/', tag: '2026-12-24' },
+  { title: '最新开发日志 · Wave 41 全 24 动物 1.0 候选版永久留档（7be8a37）', desc: '24 动物 / 72 出局贴图 / 48 关试炼 / 206/206 唯一 PASS / 4K Metal 118.94 FPS / 0 管线增量 / 0 孤立节点 / pmset 0 防熄屏；DeepSeek 终审 PASS，209 MiB 独立体验包就绪', href: '/changelog/', tag: '2026-12-26' },
   { title: 'Wave 41 · 24 动物完全体 12.26 聚会终极候选真实引擎实拍', desc: 'Hoshi 全量实拍 1:1 对照 + DeepSeek 终审 PASS，24 动物 / 72 贴图 / 48 试炼 / 206/206 唯一 PASS（feat/w41-all24-1226-party-final @ 789a8751）', href: '/review/#round-v2-w41-all24-real-capture', tag: '15 图实拍' },
   { title: '4 套零毛壳 4K 稳 60 帧 3D 雕塑方案 · 360° 展厅', desc: 'S1 丝绒 / S2 软陶 / S3 手绘 / S4 搪胶；18 人仅 53.8k–85.9k 面 / 18 Draw Calls', href: '/review/3d-pilot-60fps/', tag: '3D 展厅' },
   { title: 'Wave 36 全改动页面 9 张 16:9 实装预览', desc: '01–04 已拍板 + 05–09 全量补齐；投球 HUD / 引棒 1.0s / 夹杀触杀 / 回放键帽 / 主菜单', href: '/review/#round-v2-w36-ui-polish', tag: '9 图审阅' },
@@ -190,12 +190,12 @@ const quickLinks = [
       <div class="t25-grid cols-2">
         <article class="t25-card t25-card-pad" style="padding:24px 26px">
           <span class="t25-kicker">当前项目进度</span>
-          <h2 class="t25-h2" style="font-size:26px;margin-top:10px">Wave 36 RC5 已验收，正式定档 12.26 1.0 新基线。</h2>
-          <p class="t25-p" style="margin-top:8px">Kuro 已正式验收通过 <b>Wave 36 RC5（824ee66）</b>并永久留档为 <b>12.26 1.0 稳定保底版</b>：原生 4K 锐利画质（1.00 × 2× MSAA、8× 各向异性，M3 Max Metal 实测 <b>117.79 FPS / P95 9.65 ms</b>，暂停三档清晰度可切）、60 球 + 重赛零增长、85 枚 T2.5 图形键帽、63 枚动物专属出局贴图与 3D 球场高光回放；五轮 DeepSeek 跨模型只读终审 <b>PASS</b>，<b>190/190</b> 全绿。Wave 38 RC8（9cb8d897）已留档为新的开发基线（200/200 PASS）；Wave 41 · 24 动物完全体真实引擎实拍 15 图已上 <a class="t25-more" :href="withBase('/review/#round-v2-w41-all24-real-capture')">/review/</a> 审阅，定于今晚 18:00 导出 12.26 聚会终极候选包。</p>
+          <h2 class="t25-h2" style="font-size:26px;margin-top:10px">Wave 41 全 24 动物 1.0 候选版永久留档。</h2>
+          <p class="t25-p" style="margin-top:8px"><b>Wave 41 全 24 动物 1.0 候选版</b>（<code>feat/w41c-pitcher-balance-tune @ 7be8a37</code>，永久归档标签 <code>archive/w41-all24-10-candidate-20261226</code>）已永久留档：24 动物 / 72 枚出局贴图 / 48 关双模式试炼 / 棒球 101 四专题 Tab × 24 课 / 04 排棒次整体 UI 重构 / 聚会大场面与木棒打击精修；<b>206/206 唯一 PASS</b>、DeepSeek 跨模型严格只读终审 <b>PASS</b>、4K Metal 雪场 <b>118.94 FPS</b>（0 管线增量 / 0 孤立节点 / pmset 0 防熄屏），209 MiB Universal Metal 独立体验包 <code>Wave41-All24-1226-Party-Final-v2</code> 就绪。Wave 36 RC5（824ee66 / 190/190）继续保留为 <b>12.26 1.0 稳定保底版</b>，Wave 38 RC8（9cb8d897）为开发基线；15 张真实引擎实拍见 <a class="t25-more" :href="withBase('/review/#round-v2-w41-all24-real-capture')">/review/</a>。</p>
           <div class="t25-progress-card" style="margin-top:16px;background:#FBF8F0">
             <div class="t25-progress-row"><span>1.0 整体完成度</span><b>约 99%</b></div>
             <div class="t25-bar"><i style="width:99%"></i></div>
-            <div class="t25-progress-row" style="margin-bottom:0"><span class="t25-small">最新 824ee66 · 190/190 · RC5 五轮终审 PASS · 12.26 1.0 新基线</span><a class="t25-more" :href="withBase('/progress/')">完整进度</a></div>
+            <div class="t25-progress-row" style="margin-bottom:0"><span class="t25-small">最新 7be8a37 · 206/206 · Wave 41 全 24 动物 1.0 候选版永久留档 · DeepSeek 终审 PASS</span><a class="t25-more" :href="withBase('/progress/')">完整进度</a></div>
             <div class="t25-chips" style="margin-top:12px">
               <a class="t25-chip" :href="withBase('/changelog/')">最新开发日志</a>
               <a class="t25-chip" :href="withBase('/review/#round-v2-w41-all24-real-capture')">Wave 41 24 动物实拍 15 图</a>
