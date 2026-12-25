@@ -21,7 +21,7 @@ const entries = [
       { src: '/images/review/preview-w38d2-03-knuckleball.jpg?v=38rc8', full: '/images/review/w38d2_03_knuckleball_random_flutter_and_fuzzy_ring.jpg?v=38rc8', title: 'Wave 38 RC8 · 章鱼蝴蝶球真随机乱飘 + 模糊进垒大圈', desc: '每次出手独立抽取 8 段双轴扰动；所有准星只显示半透明漂移大圈（0.42→约 0.365 m），92% 后才在约 106 ms 向真实落点收束，隐藏精确圆心。', caption: '8 段真随机乱飘 · 模糊进垒大圈' }
     ],
     links: [
-      { href: '/review/#round-v2-w39c-baseball-101-18ep', title: '棒球 101 18 集慢节奏重做 · 8 张实拍 + 完整课纲', desc: 'feat/w39c-baseball-101-18ep @ 7819aff：Hoshi 8/8 实拍目检 + DeepSeek 终审 PASS，双设备全通关 75,069/0 断言', tag: '18 集审阅' },
+      { href: '/review/#round-v2-w41-all24-real-capture', title: 'Wave 41 · 24 动物完全体真实引擎实拍 · 15 图', desc: 'Hoshi 全量实拍 1:1 对照 + DeepSeek 终审 PASS（feat/w41-all24-1226-party-final @ 789a8751，24 动物 / 72 贴图 / 48 试炼 / 206/206 唯一 PASS）', tag: '15 图实拍' },
       { href: '/review/', title: '审图与素材现场 /review/', desc: 'Wave 39-C 棒球 101 18 集、Wave 37-B 22 图与 Wave 37-A 17 图；首页顶部锚点导航已同步更新', tag: '实机审阅' }
     ],
     diary: '<b>从 RC6 实机 22 条到 RC8 开发基线</b>　RC6 先把设备连接、选人页、局内遮挡与技能提示等 22 条实机反馈逐项修齐；RC7 又收口 9 项精修，把首局首次登板从 61.55 ms 压到 13.62 ms 且管线增量归零，补回红区立体渐变、跑垒徽标、浅纸风电脑卡、前手触垒二垒判定、随时扑垒与真随机蝴蝶球。RC8 将两批修复合流并以 200/200 唯一 PASS 通过 DeepSeek 只读终审，正式留档为新开发基线；RC5 仍保留为 12.26 1.0 稳定保底版。',
@@ -54,7 +54,7 @@ const entries = [
       { src: '/images/review/preview-w36f-06-homerun-lap.jpg', full: '/images/review/w36f_06_homerun_lap.jpg', title: 'Wave 36 RC5 · 本垒打绕垒与图形跳过键', desc: '本垒打直接重现打者挥棒与甩棒、追球到看台再接绕垒庆祝；底部暖金图形键帽可随时跳过，零纯文本按键。', caption: '本垒打绕垒 · 图形键帽跳过' }
     ],
     links: [
-      { href: '/review/#round-v2-w39c-baseball-101-18ep', title: '棒球 101 18 集慢节奏重做 · 8 张 Metal 实机与完整课纲', desc: 'Hoshi 8/8 实拍目检 + DeepSeek 终审 PASS，双设备全通关 75,069/0 断言（feat/w39c-baseball-101-18ep @ 7819aff）', tag: '18 集审阅' },
+      { href: '/review/#round-v2-w41-all24-real-capture', title: 'Wave 41 · 24 动物完全体真实引擎实拍 · 15 图', desc: 'Hoshi 全量实拍 1:1 对照终审 + DeepSeek 终审 PASS，24 动物 / 72 贴图 / 48 试炼 / 206/206 唯一 PASS（feat/w41-all24-1226-party-final @ 789a8751）', tag: '15 图实拍' },
       { href: '/review/', title: '审图与素材现场 /review/', desc: 'Wave 39-C 棒球 101 18 集、Wave 37-B 22 图与 Wave 37-A 17 图；旧板块独占素材已清理', tag: '实机审阅' },
       { href: '/review/3d-pilot-60fps/', title: '4 套零毛壳 4K 稳 60 帧 3D 雕塑方案', desc: 'S1 丝绒 / S2 软陶 / S3 手绘 / S4 搪胶，手机可 360° 拖拽检视', tag: '3D 展厅' }
     ],
@@ -327,8 +327,8 @@ const shotFull = (s) => withBase(s.full)
       <h1 class="t25-h1">每天做了什么，<em>10 秒看懂。</em></h1>
       <p class="t25-lead">按日期卡片流：先看当天最直观的实机画面 / 前后对比，再读 3–5 条玩家看得见的变化；Commits、测试全表与复审流水账收进「技术明细」。</p>
       <div class="t25-chips" style="margin-top:18px">
-        <span class="t25-chip t25-chip--terra">最新：2026-12-25 · RC8 9cb8d897 留档新开发基线 + 200/200 PASS · 12.26 1.0 稳定版仍守 RC5 824ee66</span>
-        <a class="t25-chip" :href="withBase('/review/#round-v2-w39c-baseball-101-18ep')">棒球 101 18 集 8 图 ↗</a>
+        <span class="t25-chip t25-chip--terra">最新：2026-12-25 · Wave 41 24 动物完全体真实引擎实拍 15 图（789a8751，206/206）+ RC8 9cb8d897 开发基线</span>
+        <a class="t25-chip" :href="withBase('/review/#round-v2-w41-all24-real-capture')">Wave 41 24 动物实拍 15 图 ↗</a>
         <a class="t25-chip" :href="withBase('/review/3d-pilot-60fps/')">60fps 真 3D 展厅 ↗</a>
         <a class="t25-chip" :href="withBase('/review/#round-v2-w36-ui-polish')">Wave 36 全 9 图 ↗</a>
         <a class="t25-chip" :href="withBase('/defense-iq/')">守备实验室 v5 ↗</a>

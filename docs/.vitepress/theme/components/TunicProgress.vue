@@ -47,7 +47,7 @@ const milestones = [
         <span class="t25-chip">190/190 全绿</span>
         <span class="t25-chip">RC5 五轮终审 PASS</span>
         <span class="t25-chip">12.26 1.0 新基线已定档</span>
-        <a class="t25-chip" :href="withBase('/review/#round-v2-w39c-baseball-101-18ep')">棒球 101 18 集 8 图 ↗</a>
+        <a class="t25-chip" :href="withBase('/review/#round-v2-w41-all24-real-capture')">Wave 41 24 动物实拍 15 图 ↗</a>
         <a class="t25-chip" :href="withBase('/changelog/')">最新开发日志 ↗</a>
         <a class="t25-chip" :href="withBase('/review/3d-pilot-60fps/')">60fps 真 3D 展厅 ↗</a>
         <a class="t25-chip" :href="withBase('/review/#round-v2-w36-ui-polish')">Wave 36 全 9 图 ↗</a>
@@ -97,10 +97,10 @@ const milestones = [
 
     <section class="t25-section">
       <div class="t25-card t25-card-pad" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center">
-        <div><b style="font-size:15px">最新日志：Wave 38 RC8 留档新开发基线 · 12.26 1.0 稳定版仍守 RC5</b><div class="t25-small">RC8 200/200 唯一 PASS、DeepSeek 终审 PASS；棒球 101 18 集慢节奏重做 8 张实机与完整课纲已上 /review/。</div></div>
+        <div><b style="font-size:15px">最新日志：Wave 38 RC8 留档新开发基线 · 12.26 1.0 稳定版仍守 RC5</b><div class="t25-small">Wave 41 206/206 唯一 PASS、DeepSeek 终审 PASS；24 动物完全体 15 张真实引擎实拍已上 /review/。</div></div>
         <div class="t25-chips">
           <a class="t25-btn" :href="withBase('/changelog/')">看最新日志 →</a>
-          <a class="t25-btn t25-btn--ghost t25-btn--sm" :href="withBase('/review/#round-v2-w39c-baseball-101-18ep')">棒球 101 18 集 8 图</a>
+          <a class="t25-btn t25-btn--ghost t25-btn--sm" :href="withBase('/review/#round-v2-w41-all24-real-capture')">Wave 41 24 动物实拍 15 图</a>
           <a class="t25-btn t25-btn--ghost t25-btn--sm" :href="withBase('/review/3d-pilot-60fps/')">60fps 3D 展厅</a>
           <a class="t25-btn t25-btn--ghost t25-btn--sm" :href="withBase('/review/#round-v2-w36-ui-polish')">Wave 36 9 图</a>
           <a class="t25-btn t25-btn--ghost t25-btn--sm" :href="withBase('/defense-iq/')">守备实验室 v5</a>
