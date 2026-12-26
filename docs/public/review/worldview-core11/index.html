@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Wave 43 选秀 v3 世界观三案与固定 11 人 · 完整审批阅读页</title>
+<meta name="theme-color" content="#14251e">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #101e18; --bg2: #162a21; --panel: #1b3328; --panel2: #213d31;
+    --ink: #f4efe2; --muted: #b9c9bd; --line: #355746; --gold: #e3b24f;
+    --gold-soft: #f5d689; --mint: #7fe7c4; --orange: #ffad6e; --blue: #67c6ff;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
+  body {
+    margin: 0; max-width: 100%; overflow-x: hidden;
+    background: radial-gradient(120% 80% at 50% 0%, #203b30 0%, var(--bg) 58%);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+    line-height: 1.78; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--gold-soft); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 14px 14px 48px; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 4px 12px; border-bottom: 1px solid var(--line);
+  }
+  .back { font-size: 13px; color: var(--muted); }
+  .back b { color: var(--gold-soft); font-weight: 700; }
+  .top-tag {
+    font: 600 10px/1 ui-monospace, Menlo, monospace; letter-spacing: .12em;
+    color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+    border-radius: 999px; padding: 4px 9px; white-space: nowrap;
+  }
+  .head { padding: 18px 2px 12px; }
+  .kicker { font: 700 11px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .16em; color: var(--gold); }
+  .head h1 { margin: 8px 0 8px; font-size: clamp(24px, 5.8vw, 36px); letter-spacing: -.02em; line-height: 1.32; }
+  .head p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.75; }
+  .head .meta { margin-top: 10px; font: 500 11.5px/1.6 ui-monospace, Menlo, monospace; color: #8ea99a; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--gold-soft);
+    font-size: 12px; font-weight: 700; text-decoration: none;
+  }
+  .chip:hover { border-color: var(--gold); text-decoration: none; }
+  .chip--gold { border-color: var(--gold); color: var(--gold-soft); }
+  .doc-card {
+    margin: 18px 0; padding: 16px 14px 8px; border: 1px solid var(--line); border-radius: 16px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--panel2) 70%, transparent), color-mix(in srgb, var(--panel) 80%, transparent));
+    box-shadow: 0 12px 32px rgba(0,0,0,.16);
+  }
+  .doc-label {
+    display: inline-block; margin: 0 0 6px; padding: 3px 9px; border-radius: 999px;
+    border: 1px solid var(--gold); color: var(--gold); font: 700 10.5px/1.4 ui-monospace, Menlo, monospace;
+    letter-spacing: .06em;
+  }
+  .doc-card .doc-h1 { margin: 8px 0 12px; font-size: clamp(22px, 5.2vw, 31px); line-height: 1.35; color: var(--ink); }
+  .doc-card .doc-h2 {
+    margin: 28px 0 10px; padding-left: 11px; border-left: 4px solid var(--gold);
+    font-size: clamp(19px, 4.5vw, 25px); line-height: 1.4; color: var(--gold-soft);
+  }
+  .doc-card .doc-h3 { margin: 22px 0 8px; font-size: clamp(16px, 3.9vw, 19px); line-height: 1.5; color: var(--mint); }
+  .doc-card .doc-h4 { margin: 18px 0 8px; font-size: 15.5px; color: var(--gold-soft); }
+  .doc-card p { margin: 0 0 12px; font-size: 15px; line-height: 1.85; overflow-wrap: anywhere; }
+  .doc-card strong { color: var(--ink); }
+  .doc-card code {
+    font: 600 .88em/1.5 ui-monospace, Menlo, monospace; color: var(--gold-soft);
+    background: rgba(0,0,0,.28); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere;
+  }
+  .doc-card ul, .doc-card ol { margin: 0 0 14px; padding-left: 22px; }
+  .doc-card li { margin: 0 0 8px; font-size: 14.5px; line-height: 1.78; overflow-wrap: anywhere; }
+  .table-wrap {
+    width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    margin: 10px 0 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(16,30,24,.35);
+  }
+  table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 13px; line-height: 1.65; }
+  th, td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--panel2); color: var(--gold-soft); font-weight: 700; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td:last-child, th:last-child { border-right: 0; }
+  .code-wrap {
+    width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    margin: 10px 0 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(8,18,14,.55);
+  }
+  pre { margin: 0; padding: 12px; font: 500 12.5px/1.62 ui-monospace, Menlo, Consolas, monospace; color: #e9e4d5; white-space: pre; tab-size: 2; width: max-content; }
+  pre code { background: transparent; padding: 0; color: inherit; font: inherit; border-radius: 0; overflow-wrap: normal; }
+  .foot {
+    margin-top: 22px; padding: 14px 4px 0; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 12.5px; line-height: 1.7;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 12px 10px 40px; }
+    .doc-card { padding: 14px 10px 6px; border-radius: 14px; }
+    .doc-card p { font-size: 14.5px; line-height: 1.85; }
+    .doc-card li { font-size: 14px; }
+    table { min-width: 620px; font-size: 12.5px; }
+    th, td { padding: 7px 8px; }
+    pre { font-size: 11.5px; padding: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="back" href="../#round-v2-w43-worldview-core11">← 返回 <b>Wave 43 选秀 v3 审图与拍板页</b></a>
+    <span class="top-tag">W43 · WORLDVIEW V3</span>
+  </header>
+  <section class="head">
+    <span class="kicker">WAVE 43 · SELECTION V3 · WORLDVIEW &amp; CORE 11</span>
+    <h1>选秀 v3 世界观三案与固定 11 人组队期 · 完整审批阅读页</h1>
+    <p>本页完整呈现 <b>WORLDVIEW_AND_CORE10_PROPOSAL.md</b> 全文：酷炫王道世界观三案（甲《星环远征·天穹大满贯》/ 乙《地心巨兽·第十一颗心脏》/ 丙《潮王群岛·捕风旗争夺战》）、三张地图上的 11 座球场映射、固定 11 人签约表与六个航站八次交锋、第 8 路技能联动接线表、两段各 14 拍王道纸片剧场逐句台词、第二幕星海偶遇契约（含 JSON Schema 与变色龙实例及 24→40 人验证口径）。</p>
+    <div class="meta">静态提案与概念审图 · 尚未向正式游戏接入镜头/剧情/UI · 表格与代码块在窄屏内各自横向滑动，正文不横向溢出</div>
+    <nav class="chips" aria-label="页内快捷跳转">
+      <a class="chip chip--gold" href="../#round-v2-w43-worldview-core11">← 返回 /review/ 审图与 3 项拍板</a>
+      <a class="chip" href="#story">世界观三案与 11 座球场</a>
+      <a class="chip" href="#story">固定 11 人签约与纸片剧场</a>
+      <a class="chip" href="../story-40-blueprint/">选秀故事《九份夜班》阅读页 ↗</a>
+    </nav>
+  </section>
+
+  <section class="doc-card" id="story">
+    <span class="doc-label">WORLDVIEW_AND_CORE10_PROPOSAL.md · 全文</span>
+    <h2 class="doc-h1">天穹大满贯</h2>
+<p>世界观选案与第一幕定调稿　｜　前十人集结，决战签下第十一人</p>
+<p><strong>开场第一镜。</strong> 一颗燃烧的棒球从日食中心坠下。熊挥棒。击球声响遍六座浮岛。镜头一路追到云层之上，一只黑色手套轻轻合拢。整个世界听见了那声出局。</p>
+<p><strong>建议选甲。</strong> 打者想把球打穿天顶，捕手张翼守住天空。两位主角隔着整个世界，连第一句对白都可以省掉。玩家真正要解开的谜，是一个接住了全世界的捕手，为什么从来不肯把球传出去。</p>
+<p>本稿按最新 11 人决议编排。文件名中的 CORE10 指决战前十人。开局三人，七场各招一人，满十人打第八战，取胜签下黑红飞龙。首版只需已有六场与现有 24 人中的角色。五座新场在世界观里有确切位置，首版不依赖其碰撞与资产。三张图均取甲案同一段决战。</p>
+<h3 class="doc-h2">一　三个世界，同一声开球</h3>
+<h4 class="doc-h3">甲　星环远征 · 天穹大满贯　〔主推〕</h4>
+<p><strong>天空像一座倒悬的球场。</strong> 海在脚下，云海之上还有一片星海。每到日食，太阳外沿会浮出一圈金色缝线。沿着缝线看得足够久，会发现整片天穹在缓慢旋转。晴空公园上空那四颗白星，正好排成本垒和三座垒包。</p>
+<p>古代航手把第一颗星火从本垒送出去，让它依次掠过三座灯塔，再由一个人带回原点。航路在那一瞬间点亮。今天，每一次正式比赛的得分都会在天上复现这一圈轨迹。<strong>棒球是世界的航海术。</strong> 投手把星火送上路，打者给它方向，跑者把四颗星连成一圈。守队的每一次接杀都能拦下失控的流星。最强队伍获得一次重开最高星环的权利，称为「天穹大满贯」。赛事名不改变棒球中满垒本垒打的含义。</p>
+<p><strong>坠日之年。</strong> 上一届决赛，冠军打出去的球在天顶裂成两半。一半坠向看台，捕手飞龙离地展翼，接住了它。另一半擦过搭档的指尖，连同投手丘一起消失在星海里。自那以后，每当最后一座灯塔亮起，黑红双翼就会盖住太阳。他把王冠圣殿封成一只手套，把后来者的冠军球一颗颗嵌进墙里。千百颗球，每一颗都在发出同一个求救信号。</p>
+<p><strong>他守住的代价。</strong> 没有星环，最下面的浮岛开始一片片沉进云海。飞龙相信，再强的第二只手也有接空的时候。熊相信，一次漏接之后，身后还能有第三只手。争论只用一次接力就能讲完。</p>
+<p><strong>十道星火。</strong> 它们是十名队员手套或球棒上的火印，开局三道，每次签约多一道。九人守住九个位置，第十人是能在先发退场后接过球的人。上一届王座只有九个凹槽，第十道光照到背面，显出一块几乎磨平的投手板。飞龙这才知道，王座曾经朝向另一座球场。决战胜负仍由比分决定，火印只参与地图和过场。</p>
+<p><strong>结尾的动作。</strong> 夺冠后，球从日食里再次裂开。飞龙伸出手。和当年一样，他只能接住一半。另一半被袋鼠改向托起，猴子预转传回，蜘蛛在本垒拉起高网。熊站上投手丘，向飞龙摊开空手套。停两拍。飞龙终于做出十年来第一次回传。球离手时，原来钉在墙里的冠军球同时升空，化作第二幕的挑战者星座。这是赛后演出，无论玩家以最后一杀还是再见安打夺冠都能成立。</p>
+<h4 class="doc-h3">乙　地心巨兽 · 第十一颗心脏</h4>
+<p><strong>核心奇观。</strong> 大陆趴在一头比海还大的石兽背上。第一场开打时，群山同时吸气。观众席下方一排排古代巨像站起来，露出地底通向心室的旋梯。每座球场是一面鼓，从地表打到地心，最后抬头看见自己的家园贴在天花板上。</p>
+<p><strong>为什么挥棒。</strong> 石兽靠十一颗心脏交替跳动。一次发球是吸气，一次击球是心跳，三出局换边让另一组心室接上节奏。古人把唤醒心脏的鼓谱刻在四个垒包上。不同地形还会改变回声，队伍必须在六座主鼓场取得共鸣，才能听见第十一颗心脏。</p>
+<p><strong>飞龙的王座。</strong> 他吞下第一声失控的心跳，鳞片从此一明一暗。石兽上一次翻身，沿海古城就成了海底看台。他派石像把每一次过强的击球原路砸回，宁愿世界永远沉睡。决赛前他把手套按在地上，远在千里外的山峰随之合拢。胜后，两位投手用交替节奏让巨兽只睁眼、不翻身。飞龙加入，领队去唤醒剩余的五颗心。主视觉用黑曜石、铜绿与巨型骨纹。</p>
+<h4 class="doc-h3">丙　潮王群岛 · 捕风旗争夺战</h4>
+<p><strong>核心奇观。</strong> 大潮每年一次逆流上天，十一艘岛船在浪壁上竖起球场，海平线变成了左外野墙。船帆上绣着历代冠军的阵容。决赛开始时，整座观众席随鲸群一起潜入透明浪管，头顶是倒游的鲨群。</p>
+<p><strong>为什么打球。</strong> 岛船沿着得分升起的航旗转向。每拿下一座主场就赢得一面捕风旗，六旗合帆，才有力量追上永昼洋流。谁赢最后一场，谁来决定整支船团下一年的航向。失去主场的船仍随队航行，客场球员也能夺回舵权。</p>
+<p><strong>飞龙的封海令。</strong> 飞龙是唯一闯过大潮眼的船长。他曾发现另一侧有一座没有风的海，成百上千的冠军船正停在那里。他用折断的桅杆造了一副巨大护胸，连海上浮标都被他一传钉回原地。这一届，他要把所有船帆接进自己的手套。熊在决赛后把第六面旗倒过来升，帆布背面是回程的风向。飞龙亲自掌舵，带新队友出海找回旧船团。主视觉用群青、朱砂和象牙帆布。</p>
+<h4 class="doc-h3">三张地图上的十一座球场</h4>
+<p>甲案图一的号码是六个航站的剧情顺序，装备与动物另有独立编号。乙、丙可沿用相同场次和招募顺序，替换地理、美术与台词。</p>
+<div class="table-wrap"><table><thead><tr><th>球场</th><th>甲 · 浮岛航路</th><th>乙 · 石兽剖面</th><th>丙 · 岛船海图</th></tr></thead><tbody><tr><td>晴空公园</td><td>西南低环，第一颗坠星落点</td><td>背甲中央的启程鼓</td><td>南港的白帆旗舰</td></tr><tr><td>林间巨石</td><td>西北高地，断桥石门</td><td>左肩骨的回音石窟</td><td>西舷礁链上的石锚船</td></tr><tr><td>雪地冰川</td><td>正北第二环，冻结的飞瀑</td><td>脊背冰封的换气孔</td><td>极北冰筏舰队</td></tr><tr><td>星港湾</td><td>下环中央，飞船补给港</td><td>胸腔内海的蓝光码头</td><td>群岛正中的鲸背港</td></tr><tr><td>樱岚山谷</td><td>东南花海，上升风眼</td><td>右耳内侧的花粉峡谷</td><td>东南花帆双体船</td></tr><tr><td>云海天际</td><td>东北日食下，王冠圣殿</td><td>最深心室的倒悬穹顶</td><td>大潮眼顶端的龙骨船</td></tr><tr><td>屋顶铁道</td><td>星港上空的环城列车，左侧高墙</td><td>沿肋骨行驶的矿车顶</td><td>北港货船间的浮轨</td></tr><tr><td>风车草原</td><td>晴空以西，顺风廊通往石门</td><td>鼻腔上方的双风道</td><td>西南引风帆阵</td></tr><tr><td>黑曜火山</td><td>雪川背面，硬岩与短左墙</td><td>喉口的熔岩瓣膜</td><td>东侧火山拖船</td></tr><tr><td>水镜梯田</td><td>星港与樱岚之间的浅水带</td><td>内海下游的阶梯泪池</td><td>南方蓄水舱群</td></tr><tr><td>巨树古林</td><td>巨石下方倒长的根岛，双干折射</td><td>尾骨末端的寄生树冠</td><td>赤道红树林筏</td></tr></tbody></table></div>
+<p>在甲案里，远征结束后五块失色的海图各接到一颗冠军球。老鹰俯冲追回屋顶铁道的末班星车，猎豹追上风车草原的风，犀牛在火山撞开黑曜岩门，海獭领航梯田水道，变色龙藏进倒生林。新场未安装时，他们各自在星港、晴空、雪川、樱岚、林间巨石应战。新场开放后再给主场重战，不收回已签队友。</p>
+<h3 class="doc-h2">二　第一幕 · 十人登顶，十一人归航</h3>
+<h4 class="doc-h3">固定签约表</h4>
+<p>八场全胜可在第六战后拥有九名不同守位的明星，第七战补上后援，第八战迎来第二捕手。三局制，正规九人，三出局换边，平分加赛。所有战斗都允许正常取胜，不强制某一招、盗垒或满垒。每场只在首次胜利发人发装。输球保留进度和装备，免费重战。首版不抽选、不刷碎片。</p>
+<div class="table-wrap"><table><thead><tr><th>签约序</th><th>原目录号 / 动物键</th><th>主守位</th><th>获得时点</th><th>标配</th></tr></thead><tbody><tr><td>01</td><td>01 熊 bear</td><td>3B</td><td>开局队长</td><td>暴力重锤</td></tr><tr><td>02</td><td>08 猫头鹰 owl</td><td>P1</td><td>开局先发</td><td>静羽指套</td></tr><tr><td>03</td><td>06 蜘蛛 spider</td><td>C</td><td>开局捕手</td><td>蛛丝手套</td></tr><tr><td>04</td><td>04 鳄鱼 croc</td><td>1B</td><td>第一战后</td><td>巨口手套</td></tr><tr><td>05</td><td>03 猴子 monkey</td><td>2B</td><td>第二战后</td><td>香蕉宽棒</td></tr><tr><td>06</td><td>07 鼹鼠 mole</td><td>LF</td><td>第三战后</td><td>钻头棒</td></tr><tr><td>07</td><td>09 雪鼬 stoat</td><td>RF</td><td>第四战后</td><td>飞鱼滑垫</td></tr><tr><td>08</td><td>02 走蜥 lizard</td><td>SS</td><td>第五战后</td><td>轻羽短棒</td></tr><tr><td>09</td><td>12 袋鼠 kangaroo</td><td>CF</td><td>第六战后</td><td>弹簧护膝</td></tr><tr><td>10</td><td>11 企鹅 penguin</td><td>P2</td><td>第七战后</td><td>速冷冰袋</td></tr><tr><td>11</td><td>22 黑红飞龙 dragon</td><td>C 替补</td><td>第八战后</td><td>龙翼护腕</td></tr></tbody></table></div>
+<p>开局六名小柴犬分别守一垒、二垒、左外野、右外野、游击、中外野。每签下一位同守位明星便提示交棒，可在正常池继续选用见习卡。九棒始终不变。后援换上时承接投手棒次。飞龙加入后在下一场选人时可与蜘蛛互换，双捕不占同一个守位。随队与首发名单分开保存。赛前十槽按先发投手、后援投手、捕手、一二三垒、游击、左中右外野显示。决战后第十一人显示在替补名单。</p>
+<h4 class="doc-h3">六个航站，八次交锋</h4>
+<p><strong>第一站 · 晴空公园｜第 1 战《一垒尽头》</strong> <br> 日食把公园从大陆上切了下来，唯一的吊桥正从一垒线开始崩断。鳄鱼一周翻滚扑住滚地星火，另一只脚还踩着垒包。「敢跨过我的一垒，我就替你守住它。」他的巨口手套横向强，头顶弱。先让玩家看见熊蓄力、猫头鹰晚弯、蜘蛛在本垒接偏传。赢后桥绳断掉，鳄鱼咬住绳头把对岸的六顶帽子都拉了回来。「一垒归我。下一座呢？」</p>
+<p><strong>第二站 · 林间巨石｜第 2 战《提前一格》</strong> <br> 猴子背对一垒接球，球刚进手套就穿过正在闭拢的石门。门上刻着两次出局，中间没有停顿。他用香蕉宽棒缠斗，防守时预转抢双杀。别靠连续内野滚地送他两个出局数。胜后熊说「我要你替我接住下一球。」猴子已转过半身。「下一球？我在看下下一球。」</p>
+<p><strong>同站｜第 3 战《地下的左外野》</strong> <br> 左侧草皮先后鼓起七段红土，最后一段越过倒下的门柱，鼹鼠破土举球。钻头棒把反击压成滚地，玩家应尽早补左侧。赢后他带大家钻进倒挂的球场，旧冠军刻下的航图在脚底展开。「我在地底追了十年。那颗球还在往上飞。」</p>
+<p><strong>第三站 · 雪地冰川｜第 4 战《第二道刹痕》</strong> <br> 两道蓝线在同一块冰上迎面相撞。镜头拉开，两条都是雪鼬留下的。他先滑过球，再反推折返。飞鱼滑垫延长滑垒，也让起身更慢。打他折返后的空侧，不要一看到他滑过头就多跑一垒。赛后他指着云层里另一道倒飞的轨迹。「飞龙漏掉的那半颗星，掉头了。」</p>
+<p><strong>第四站 · 星港湾｜第 5 战《和浪头赛跑》</strong> <br> 星火落入一条正在升空的瀑布。走蜥追着水面上的影子，在低球前急转。轻羽短棒提高击中机会，力量有限。善用一垒封杀，让球走直线。赢后他冲过游击位把星火挑回船上。「你们有接球的。有谁跟我一起追到天上？」</p>
+<p><strong>第五站 · 樱岚山谷｜第 6 战《空中还有一步》</strong> <br> 袋鼠第一跳扑空。全场以为球要落下，他借第二次蹬跃换了方向，从花瓣反面捞住球。弹簧护膝能抢高点，侧边更难接。逼出第二跳再打两侧。赢后，九名明星的守位全亮，天门只开一指宽。猫头鹰抬起投球手，手背的火印正碎成灰。袋鼠把第十枚空徽章扔回来。「你打算让他一个人投到天亮？」</p>
+<p><strong>同站｜第 7 战《换投》</strong> <br> 樱花落在一条细长的冰道上。企鹅松开双翼滑向投手丘，反推刹停，鞋尖恰好抵住投手板。速冷冰袋和滑行变速球逼人早挥，盯出手，别跟上一次的节奏。赢后猫头鹰把球交给他。「下一局呢？」企鹅说「你坐好。我投给你看。」第十道星火落进旧投手板，六座浮岛首次连成完整的菱形航线。</p>
+<p><strong>第六站 · 云海天际｜第 8 战《天空到此为止》</strong> <br> 黑红飞龙站在本垒。他背后的日食只剩一线光。首领阵按投捕、一二三游、左中右排出长臂猿、飞龙、犀牛、红熊猫、河马、变色龙、长颈鹿、老鹰、猎豹。飞龙全场守捕，装备龙翼护腕。长臂猿藏火球，飞龙展翼封高球。压低打，别在他刚空接时硬偷。每守备半局仅一次起飞，已经用过就让档案图标熄灭。输球只见飞龙把比赛球放回王座。「还有一只手，敢伸出来吗？」赢球播放双星接力，飞龙入队并发护腕。日食解除，其他十三道星光散入第二幕。</p>
+<h4 class="doc-h3">第八路演出接线表</h4>
+<p>以 <code>81a260f</code> 和《SKILL_OVERHAUL_MATRIX》为准。档案先教读法，短片只讲角色为什么使这一招，比赛特写用真实技能状态。开局三人用同一档案与镜头模板做首次教学。招募对象在对方阵中锁位，不能被自动填人换掉。没有出现合适球路时，不伪造发动。</p>
+<div class="table-wrap"><table><thead><tr><th>角色</th><th>赛前档案的操作与装备取舍</th><th>特写落点与招募记忆</th></tr></thead><tbody><tr><td>熊</td><td>双掌先接再激光直传；重锤换距离，甜区变小</td><td>两道金弧夹住热角来球，宣战挥棒切回同一双掌</td></tr><tr><td>猫头鹰</td><td>完美投球加深曲球尾弯；指套以速度换精度</td><td>真出手后才显青蓝羽线；交棒时让同一只翼落下</td></tr><tr><td>蜘蛛</td><td>本垒附近自动保护队友偏传；蛛丝手套接稳但回传慢</td><td>压低八足，竖网从下撑开。只兜传球，不放大触杀</td></tr><tr><td>鳄鱼</td><td>推杆向来球翻滚飞扑，松杆原地扫；巨口横宽顶窄</td><td>起手 0.22 秒的扑势，跟身体滚转一周，金弧落在一垒</td></tr><tr><td>猴子</td><td>接前预选下一垒；宽棒牺牲长打</td><td>跟腰部金弧切向下一垒，保留真实目标箭头</td></tr><tr><td>鼹鼠</td><td>球在 6.48 米圈外时向球推杆，可地下突进至多 0.18 秒；钻头棒重滚轻飞</td><td>低机位贴七段土垄，破土那帧抬升。松杆原地破土也成立</td></tr><tr><td>雪鼬</td><td>滑行中可反推一次折返；滑垫让起身更慢</td><td>第一次反向倾身时切到冰蓝弧线。守备折返与跑垒绕触分开</td></tr><tr><td>走蜥</td><td>守备弯追低球，跑垒走直线；短棒提高容错、降低力量</td><td>贴薄荷尾线追到触球或到垒，立即收势</td></tr><tr><td>袋鼠</td><td>离墙第二蹬可重选方向；护膝抢接高球、损失侧接</td><td>从第一圈暖金气环切向第二圈，贴墙救球不误播改向</td></tr><tr><td>企鹅</td><td>推杆定向、松手续滑、反推刹停；冰袋换冷却，甜区更小</td><td>先看冰晶双刻痕；投球特写等实际出手才亮冰蓝螺旋</td></tr><tr><td>飞龙</td><td>每守备半局一次，展翼在本垒空接后 0.45 秒内选二垒或盗垒目标；护腕快传但追球慢</td><td>镜头随真手套升至最高 4.2 米，捕捉朱红与米白翼痕。接地滚球不给疾风窗口</td></tr></tbody></table></div>
+<h4 class="doc-h3">纸片剧场一 · 开篇宣战《接住它》</h4>
+<div class="table-wrap"><table><thead><tr><th>拍</th><th>站位与角色</th><th>动效与表情</th><th>独屏台词</th></tr></thead><tbody><tr><td>01</td><td>中景 猫头鹰</td><td>天空翻黑，瞳孔收紧</td><td>那不是流星。</td></tr><tr><td>02</td><td>右 蜘蛛</td><td>八足压低，白线竖起，惊愕</td><td>它有两道红缝！</td></tr><tr><td>03</td><td>左 熊</td><td>扛棒翻面，咧嘴</td><td>那就好办了。</td></tr><tr><td>04</td><td>前景 熊</td><td>向前一跃，金弧合拢，凝神</td><td>球来了，就打！</td></tr><tr><td>05</td><td>高处 飞龙</td><td>一翼切入，接球骤停，冷眼</td><td>出局。</td></tr><tr><td>06</td><td>中景 猫头鹰</td><td>羽梢震动，望向日食</td><td>从这里，接到天顶？</td></tr><tr><td>07</td><td>高处 飞龙</td><td>两翼铺满画面，肃然</td><td>再往上，连太阳都会坠落。</td></tr><tr><td>08</td><td>右 蜘蛛</td><td>身后公园下沉，回头惊怒</td><td>往下看！我们已经在掉了！</td></tr><tr><td>09</td><td>左 熊</td><td>棒尖擦出火星，抬头</td><td>喂！守本垒的！</td></tr><tr><td>10</td><td>高处 飞龙</td><td>竖瞳转向下方，轻蔑</td><td>想从我手里拿回这颗球？</td></tr><tr><td>11</td><td>前景 熊</td><td>举起空手套，认真</td><td>我要你把它传回来。</td></tr><tr><td>12</td><td>高处 飞龙</td><td>爪尖一颤，王座翻出十道刻痕</td><td>带齐十道星火。来赢我。</td></tr><tr><td>13</td><td>右 蜘蛛</td><td>掀起六顶小帽，战意昂扬</td><td>九个守位，一个没空！</td></tr><tr><td>14</td><td>前景 熊</td><td>踏碎暗边，球棒指天，大笑</td><td>开球！咱们一路打上去！</td></tr></tbody></table></div>
+<h4 class="doc-h3">纸片剧场二 · 决战前夜《还差一只手》</h4>
+<div class="table-wrap"><table><thead><tr><th>拍</th><th>站位与角色</th><th>动效与表情</th><th>独屏台词</th></tr></thead><tbody><tr><td>01</td><td>右 飞龙</td><td>单翼掀开王座，目光低垂</td><td>看清楚。这里少了什么？</td></tr><tr><td>02</td><td>左 猫头鹰</td><td>俯身翻开底板，惊疑</td><td>投手丘。整块都没了。</td></tr><tr><td>03</td><td>右 飞龙</td><td>旧影一分为二，眼神发空</td><td>那天，太阳裂成两颗球。</td></tr><tr><td>04</td><td>前景 飞龙</td><td>左翼顿停，手套合拢，咬牙</td><td>我接住一颗。他差了一寸。</td></tr><tr><td>05</td><td>中景 蜘蛛</td><td>一缕断丝飘落，沉默后抬眼</td><td>他身后呢？</td></tr><tr><td>06</td><td>右 飞龙</td><td>画面抽成薄片，茫然</td><td>什么？</td></tr><tr><td>07</td><td>中景 蜘蛛</td><td>竖网弹起，直视对面</td><td>他身后，谁在补位？</td></tr><tr><td>08</td><td>右 飞龙</td><td>九块旧徽章依次熄灭，失神</td><td>大家都在看我。</td></tr><tr><td>09</td><td>左 袋鼠</td><td>第一跳落空，转身再跳，笑</td><td>那就让他们看第二跳。</td></tr><tr><td>10</td><td>左 猴子</td><td>接住徽章，预转抛向右侧，挑眉</td><td>接不到？再往后传！</td></tr><tr><td>11</td><td>中景 企鹅</td><td>冰道急停，把球递给猫头鹰，坚定</td><td>你投不完的，我来投。</td></tr><tr><td>12</td><td>前景 熊</td><td>从手套里抽出一根红线，平静</td><td>差那一寸，我们来补。</td></tr><tr><td>13</td><td>右 飞龙</td><td>红翼震开星尘，第一次微笑</td><td>明天，我连天空一起接下来。</td></tr><tr><td>14</td><td>前景 熊</td><td>翻面亮出全队，棒尖破框，怒吼</td><td>那就看好了。一棒，打出黎明！</td></tr></tbody></table></div>
+<p><strong>胜利尾声。</strong> 飞龙把球传回来，蜘蛛接住，直接反抛。飞龙怔住。「为什么还给我？」熊把第十一枚徽章扣上他的护胸。「你是捕手。下一球，当然往你那儿投。」此处显示新队员和龙翼护腕，再揭第二幕星图。</p>
+<h3 class="doc-h2">三　第二幕 · 星海偶遇</h3>
+<p><strong>固定与随机共用一套出场流程。</strong> 第一幕把入口绑定到八场固定名单，第二幕只替换第一步的选人来源。图二、图三以第十一人的固定挑战示范共用页面。飞龙已招募，不会在第二幕再次占用偶遇名额。</p>
+<ol><li><strong>入场遇见一人。</strong> 进入模式时从已安装、可用、尚未正式签约的动物中抽一位。先恢复未完邀约；无邀约才从本档打乱队列取一位，并持久化对手、种子和阵容。可免费重试。暂别则移到队尾，不因读档重抽。没有候选就展示全员合照与宿敌重战。</li><li><strong>先看懂威胁。</strong> 左边是本人立绘、宣言和航站徽章。右边显示一张实际技能动作、一条轨迹或范围、一个反制提示和本人标配的收益代价。此处只讲可能性，绝不显示下一球选择。</li><li><strong>再演专属短剧。</strong> 每个包至少有赛前和胜后两段独立台词。姓名牌随说话人移位，当前角色微放大，回看和跳过不写奖励。首次展示后重赛可略过。设备变更时由项目字形服务换键帽。</li><li><strong>本人必上场，发动必有特写。</strong> 先锁挑战者在对手首发对应守位和装备，再补齐合法九人。禁止阵容生成器、换投脚本或自动换防在首个真实展示机会前移除目标。由 AI 优先选择合规时机。每次真实发动均发镜头事件，被动取生效沿，不逐帧触发。若整场没有合法时机，用赛后独立示范回放补教学，不要求重打，也不把示范计作赛况。</li><li><strong>赢球签约，胜后演出，领取标配。</strong> 仅正式比赛胜利创建唯一签约凭据，把队员加入名单、装备置为待领。胜后短剧末尾或跳过时领取同一件标配，断线重进先恢复未完成结算。败北、退出、借用分享码均不发奖。用动作达标无法替代赢球。再进模式抽下一位。</li></ol>
+<p><strong>现有十三人池。</strong> 老鹰、长臂猿、猎豹、犀牛、考拉、章鱼、红熊猫、河马、变色龙、海獭、长颈鹿、大熊猫、火焰旋转仓鼠。全量 40 人安装后，新档首幕仍为同一十一人，其他 29 位进入偶遇。旧档只追加差集。</p>
+<h4 class="doc-h3">技能近景规则</h4>
+<ul><li>触发键为比赛、回合、演员实例和发动序号。防守动作按技能实际启用帧，二段改向只延续镜头。投球在真实出手且对手可见后触发，盲选与蓄力预备不发镜头。绝不通过字幕、翼痕、音效或镜头预告盲投。</li><li>本地剧情默认短特写，取真实动作的镜头快照，约 0.12 秒推近、0.24 秒聚焦、0.10 秒回切。若需要即时输入，原视角不断，将该次近景排到第一个安全死球，以回放标记重现。计时、球路、碰撞、冷却与输入窗口不随镜头改变。连续触发按事件顺序播放，长按可跳过。简化模式只保留短推近或静态名牌，关闭震动和速度线。</li><li>一条镜头事件只读比赛快照。回看、断点恢复与跳过均不能重放比赛事件或重复招募。新成员页面、按钮、演出可复用，平衡数值由技能目录读取。</li></ul>
+<h4 class="doc-h3">一份包的最小契约</h4>
+<p>下面先给 JSON Schema 概念，再给可对照的变色龙实例。角色、装备和场地按稳定字符串键注册，外部资源引用在装包时解析。模板用于第二幕，首幕名单与章节不从扩展包覆写。</p>
+<div class="code-wrap"><pre><code class="lang-json">{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;required&quot;: [&quot;version&quot;,&quot;actor&quot;,&quot;position&quot;,&quot;portrait&quot;,&quot;arena&quot;,&quot;fallback&quot;,&quot;intro&quot;,&quot;equipment&quot;,&quot;skill&quot;,&quot;before&quot;,&quot;after&quot;,&quot;match&quot;,&quot;reward&quot;],
+  &quot;properties&quot;: {
+    &quot;version&quot;: {&quot;const&quot;: 1},
+    &quot;actor&quot;: {&quot;$ref&quot;:&quot;#/$defs/key&quot;},
+    &quot;position&quot;: {&quot;enum&quot;:[&quot;P&quot;,&quot;C&quot;,&quot;1B&quot;,&quot;2B&quot;,&quot;3B&quot;,&quot;SS&quot;,&quot;LF&quot;,&quot;CF&quot;,&quot;RF&quot;]},
+    &quot;portrait&quot;: {&quot;$ref&quot;:&quot;#/$defs/key&quot;},
+    &quot;arena&quot;: {&quot;$ref&quot;:&quot;#/$defs/key&quot;},
+    &quot;fallback&quot;: {&quot;$ref&quot;:&quot;#/$defs/key&quot;},
+    &quot;intro&quot;: {&quot;$ref&quot;:&quot;#/$defs/line&quot;},
+    &quot;equipment&quot;: {&quot;$ref&quot;:&quot;#/$defs/key&quot;},
+    &quot;skill&quot;: {
+      &quot;type&quot;:&quot;object&quot;,
+      &quot;required&quot;:[&quot;id&quot;,&quot;diagram&quot;,&quot;threat&quot;,&quot;counter&quot;,&quot;on&quot;,&quot;camera&quot;],
+      &quot;properties&quot;:{
+        &quot;id&quot;:{&quot;$ref&quot;:&quot;#/$defs/key&quot;},
+        &quot;diagram&quot;:{&quot;$ref&quot;:&quot;#/$defs/key&quot;},
+        &quot;threat&quot;:{&quot;$ref&quot;:&quot;#/$defs/line&quot;},
+        &quot;counter&quot;:{&quot;$ref&quot;:&quot;#/$defs/line&quot;},
+        &quot;on&quot;:{&quot;enum&quot;:[&quot;activated&quot;,&quot;released_public&quot;,&quot;passive_edge&quot;]},
+        &quot;camera&quot;:{&quot;$ref&quot;:&quot;#/$defs/key&quot;}
+      }
+    },
+    &quot;before&quot;:{&quot;$ref&quot;:&quot;#/$defs/scene&quot;},
+    &quot;after&quot;:{&quot;$ref&quot;:&quot;#/$defs/scene&quot;},
+    &quot;match&quot;:{&quot;const&quot;:{&quot;innings&quot;:3,&quot;lock_starter&quot;:true,&quot;equip_owner&quot;:true}},
+    &quot;reward&quot;:{&quot;const&quot;:&quot;win_recruit_then_scene_then_equipment&quot;}
+  },
+  &quot;$defs&quot;:{
+    &quot;key&quot;:{&quot;type&quot;:&quot;string&quot;,&quot;pattern&quot;:&quot;^[a-z][a-z0-9_]*$&quot;},
+    &quot;line&quot;:{&quot;type&quot;:&quot;string&quot;,&quot;minLength&quot;:1,&quot;maxLength&quot;:32},
+    &quot;scene&quot;:{&quot;type&quot;:&quot;array&quot;,&quot;minItems&quot;:2,&quot;items&quot;:{
+      &quot;type&quot;:&quot;object&quot;,&quot;required&quot;:[&quot;actor&quot;,&quot;position&quot;,&quot;motion&quot;,&quot;expression&quot;,&quot;text&quot;],
+      &quot;properties&quot;:{
+        &quot;actor&quot;:{&quot;$ref&quot;:&quot;#/$defs/key&quot;},
+        &quot;position&quot;:{&quot;enum&quot;:[&quot;left&quot;,&quot;center&quot;,&quot;right&quot;]},
+        &quot;motion&quot;:{&quot;enum&quot;:[&quot;bounce&quot;,&quot;flip&quot;,&quot;shake&quot;,&quot;none&quot;]},
+        &quot;expression&quot;:{&quot;$ref&quot;:&quot;#/$defs/key&quot;},
+        &quot;text&quot;:{&quot;$ref&quot;:&quot;#/$defs/line&quot;}
+      }
+    }}
+  }
+}</code></pre></div>
+<div class="code-wrap"><pre><code class="lang-json">{
+  &quot;version&quot;:1,
+  &quot;actor&quot;:&quot;chameleon&quot;,
+  &quot;position&quot;:&quot;CF&quot;,
+  &quot;portrait&quot;:&quot;chameleon_away&quot;,
+  &quot;arena&quot;:&quot;great_tree&quot;,
+  &quot;fallback&quot;:&quot;forest_boulder&quot;,
+  &quot;intro&quot;:&quot;看得见球，你看得见我吗？&quot;,
+  &quot;equipment&quot;:&quot;tongue_shoes&quot;,
+  &quot;skill&quot;:{
+    &quot;id&quot;:&quot;tongue_lunge&quot;,
+    &quot;diagram&quot;:&quot;air_fan_110&quot;,
+    &quot;threat&quot;:&quot;舌尖伸到最远，连空中的侧球都能卷走。&quot;,
+    &quot;counter&quot;:&quot;改打滚地，绕开正前方。&quot;,
+    &quot;on&quot;:&quot;activated&quot;,
+    &quot;camera&quot;:&quot;follow_tongue_tip&quot;
+  },
+  &quot;before&quot;:[
+    {&quot;actor&quot;:&quot;bear&quot;,&quot;position&quot;:&quot;left&quot;,&quot;motion&quot;:&quot;shake&quot;,&quot;expression&quot;:&quot;alert&quot;,&quot;text&quot;:&quot;中外野怎么空了？&quot;},
+    {&quot;actor&quot;:&quot;chameleon&quot;,&quot;position&quot;:&quot;right&quot;,&quot;motion&quot;:&quot;flip&quot;,&quot;expression&quot;:&quot;grin&quot;,&quot;text&quot;:&quot;球落下来之前，别眨眼。&quot;}
+  ],
+  &quot;after&quot;:[
+    {&quot;actor&quot;:&quot;chameleon&quot;,&quot;position&quot;:&quot;right&quot;,&quot;motion&quot;:&quot;bounce&quot;,&quot;expression&quot;:&quot;surprised&quot;,&quot;text&quot;:&quot;你一直看得见我？&quot;},
+    {&quot;actor&quot;:&quot;bear&quot;,&quot;position&quot;:&quot;left&quot;,&quot;motion&quot;:&quot;none&quot;,&quot;expression&quot;:&quot;smile&quot;,&quot;text&quot;:&quot;我看见了你脚下那片叶子。&quot;}
+  ],
+  &quot;match&quot;:{&quot;innings&quot;:3,&quot;lock_starter&quot;:true,&quot;equip_owner&quot;:true},
+  &quot;reward&quot;:&quot;win_recruit_then_scene_then_equipment&quot;
+}</code></pre></div>
+<p><strong>接入方法。</strong> 例中的资源键是提议的包内别名。通过清单映射到项目中变色龙、飞舌鞋、头像和弹舌动作。装备效果与代价从唯一装备目录解析，禁用跨人冒领。剧场适配器将首次出场映射成 enter，之后为 pose，默认门禁 300 毫秒。前景作为表现层缩放，不扩充站位枚举。主场缺失使用保底场；角色、装备、技能事件或剧本损坏则隔离该包，保留玩家原档并报告具体键。</p>
+<p><strong>如何验证 24 到 40 无需改主线。</strong> 固定十一人和八场写在主线清单。抽选器读已注册包减去已拥有集合，不按编号上限遍历。用相同档案依次装入 24、25、40 名有效成员，首幕顺序应完全相同，新通关候选分别为 13、14、29。已集齐 24 的存档新增十六包后只出现十六新人。版本退回时保留不可用成员的拥有标记，禁止覆盖保存为陌生动物。新模型、动作、地形、装备注册上限与分享码白名单仍要补齐；「零改主线」专指章节、招募状态机和演出入口可复用。</p>
+  </section>
+
+  <footer class="foot">
+    <p>本页为 Wave 43 选秀 v3 世界观与固定 11 人提案全文阅读页，不进入官网主导航。看完请回到 <a href="../#round-v2-w43-worldview-core11">/review/ 选秀 v3 审图板块</a> 查看 3 张 1600×900 审图并对 3 项选择拍板。</p>
+  </footer>
+</div>
+</body>
+</html>
