@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>港湾棒球社 · 活眼展厅 05</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf0;color:#193f38;font:15px system-ui;height:100dvh;display:flex;flex-direction:column}
+header,footer,nav,.tools{display:flex;align-items:center;gap:8px}
+header,footer{justify-content:space-between;padding:16px 4vw;flex-wrap:wrap}
+header strong{display:block;font-size:23px;letter-spacing:1px}
+small{font-weight:750;letter-spacing:2px;color:#ad4c2c}
+button{font:inherit;color:inherit;cursor:pointer;background:#ecece1;border:0;padding:11px 17px;border-radius:13px;font-weight:650}
+button.on{background:#164e44;color:white}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid #e88346}
+#track.on,#team.on{background:#bb4f32}
+main{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 45%,#fff6d6 5%,#deede0 59%,#b7d9ce)}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+aside{position:absolute;bottom:5%;left:4%;line-height:1.8;pointer-events:none}
+#stats{font-size:20px;font-weight:750}
+.tools{position:absolute;right:4%;bottom:5%}
+.tools button{background:#fffbef}.tools button.on{background:#164e44}
+footer{justify-content:center;gap:32px}
+#ball{position:absolute;touch-action:none;cursor:grab;transform:translate(-50%,-50%);width:48px;height:48px;padding:0;border-radius:50%;box-shadow:0 8px 13px #1643353b;background:radial-gradient(circle at 34% 28%,white,#fff5df 54%,#d4b699);overflow:hidden}
+#ball:before,#ball:after{content:"";position:absolute;top:-5px;width:45px;height:56px;border-radius:50%;border:3px dashed #c34a37}
+#ball:before{left:-35px}#ball:after{right:-35px}
+@media(max-width:1000px){header,footer{gap:9px;justify-content:center;padding:10px 12px}button{padding:10px 12px}}
+@media(max-width:700px){
+ header strong{font-size:17px;display:inline}small{font-size:10px}nav{width:100%;gap:5px}button{font-size:13px;padding:10px 1px;flex:1}aside{bottom:auto;top:10px;font-size:11px;line-height:1.45}#stats{font-size:14px}
+ .tools{bottom:10px;right:50%;transform:translateX(50%);width:90%}.tools button{padding:10px 2px}}
+</style>
+<header><div><small>HARBOR CLUB　/　05　</small><strong>活眼展厅</strong></div>
+<nav id="animals"><button>棕熊</button><button>章鱼</button><button>红熊猫</button><button>狐狸</button><button id="team">18 人</button></nav>
+<nav id="versions"><button>v4.1 旧眼</button><button>v5 活眼</button></nav></header>
+<main><canvas></canvas><aside><div id="stats" aria-live="polite">载入中…</div><span id="hint">拖动旋转 · 双指或滚轮缩放</span></aside>
+<div class="tools"><button id="portrait">面部特写</button><button id="track">盯球测试</button><button id="reset">复位</button></div>
+<button hidden id="ball" aria-label="拖动棒球，或用方向键移动"></button></main>
+<footer><nav id="emotions"><button>待机</button><button>专注</button><button>用力</button><button>开心</button><button>晕眩</button></nav>
+<nav id="styles"><button>S3 手绘</button><button>S1 丝绒</button></nav></footer>
+<script type="module" src="./app.js"></script></html>
