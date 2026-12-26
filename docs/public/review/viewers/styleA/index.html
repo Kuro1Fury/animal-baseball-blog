@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>动物棒球 · A 运动精雕手办</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173749;font:15px system-ui,sans-serif;background:radial-gradient(ellipse at 52% 37%,#fffdf2,#f6ece1 45%,#f5c89a 110%);overflow:hidden}
+body[data-player="1"],body[data-player="2"]{background:radial-gradient(ellipse at 52% 37%,#f6fffa,#c7e9f7 60%,#84bddb)}
+body[data-player="3"]{background:radial-gradient(#c3e6b3,#68b498)}
+canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer,aside{position:fixed;z-index:1}header{top:5vh;left:5vw;pointer-events:none}
+b{font:900 12px ui-monospace,monospace;letter-spacing:.12em}h1{font-weight:900;letter-spacing:-.04em;font-size:clamp(24px,3vw,54px);margin:10px 0 6px}
+p{margin:0;font-size:13px}footer{bottom:max(4vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);text-align:center}
+nav,aside{display:flex;gap:3px;background:#fff9;backdrop-filter:blur(20px);border-radius:34px;padding:5px;box-shadow:0 7px 25px #163c5820}
+button{background:none;border:none;border-radius:30px;color:inherit;font:700 15px system-ui;white-space:nowrap;padding:12px 21px;cursor:pointer}
+button:hover{background:#fff8}button[aria-pressed=true]{background:#15364b;color:white}
+aside{right:5vw;top:5vh}footer p{margin-top:12px;font-weight:500}
+@media(max-width:760px){header{top:3vh}aside{left:50%;right:auto;top:auto;bottom:calc(max(4vh,env(safe-area-inset-bottom)) + 94px);transform:translateX(-50%)}button{font-size:14px;padding:10px 13px}}
+@media(max-height:540px){aside{right:3vw;top:3vh;left:auto;bottom:auto;transform:none}footer p{display:none}footer{bottom:2vh}header{top:3vh}button{font-size:12px;padding:7px 12px}}
+</style>
+<body><header><b>A &nbsp; / &nbsp; ANIMAL BASEBALL</b><h1>运动精雕手办</h1><p id="info">正在载入球员…</p></header>
+<aside><button id="spin" aria-pressed="false">自转</button><button id="action" aria-pressed="false">挥棒</button><button id="home">归位</button></aside>
+<footer><nav><button>棕熊</button><button>红熊猫</button><button>章鱼</button><button>18 人</button></nav><p>拖动旋转 · 双指或滚轮缩放</p></footer>
+<script src="show.js"></script></body></html>

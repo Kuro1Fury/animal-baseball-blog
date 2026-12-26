@@ -175,6 +175,28 @@
   .w45-card p:last-child { margin-bottom: 0; }
   .w45-card b { color: var(--ink); }
   .w45-card .w45-k { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--gold-soft); font: 600 10.5px/1.5 ui-monospace, Menlo, monospace; white-space: nowrap; }
+  .w45dp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 12px; }
+  .w45dp-grid figure.shot-card { min-width: 0; }
+  .w45dp-subnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+  .w45dp-subnav a { color: var(--gold-soft); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; text-decoration: none; }
+  .w45dp-subnav a:hover { border-color: var(--gold); text-decoration: none; }
+  .w45dp-style { margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(27, 51, 40, .55); }
+  .w45dp-style h3 { margin: 0 0 6px; font-size: 16px; color: var(--gold-soft); overflow-wrap: anywhere; }
+  .w45dp-style h3 code { font: 600 11.5px/1.4 ui-monospace, Menlo, monospace; color: var(--gold-soft); word-break: break-all; }
+  .w45dp-style p { margin: 0 0 8px; color: #dce7dc; font-size: 13px; line-height: 1.68; }
+  .w45dp-style p code { font: 600 11.5px/1.4 ui-monospace, Menlo, monospace; color: var(--gold-soft); word-break: break-all; }
+  .w45dp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 10px; }
+  .w45dp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; border-radius: 12px; background: var(--gold); color: #14251e; font-weight: 800; font-size: 13.5px; line-height: 1.45; text-decoration: none; box-shadow: 0 8px 22px rgba(0,0,0,.2); max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+  .w45dp-btn:hover { text-decoration: none; filter: brightness(1.05); }
+  .w45dp-btn--ghost { background: var(--panel); color: var(--gold-soft); border: 1px solid var(--gold); box-shadow: none; font-weight: 700; }
+  .w45dp-table { min-width: 820px; }
+  .w45dp-style .media { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .w45dp-sha { margin-top: 12px; }
+  @media (max-width: 560px) {
+    .w45dp-grid { gap: 6px; }
+    .w45dp-grid figcaption { font-size: 11px; line-height: 1.5; }
+    .w45dp-style { padding: 10px 10px; }
+  }
 </style>
 </head>
 <body>
@@ -186,29 +208,31 @@
 
   <section class="head">
     <h1>临时验收专门页</h1>
-    <p><b>当前保留 17 个最新审阅板块（置顶新增 Wave 45 专班4 路 3 · 球场 D「霓虹屋顶夜景球场」（确定性特殊地形 · 自然建筑天际线 × 高空风 × 玻璃护栏反弹 × 守备 AI 绕行）+ Wave 45 专班4 路 2 · 球场 C「火山熔岩峡谷」（确定性特殊地形 · 自然地貌 × 熔瀑热流 × 黑曜石齿墙反弹 × AI 绕行）+ Wave 44 专班1 · A 风车草原（Item 263）+ B1 古庙石阶 v2·林下草坡与石垣折角（Item 264）+ Item 265 40 动物扩军补齐（v2 方案 2 浮游水环）+ 今日 Wave 43 十板块：Item 233 纠偏重塑 · 100% 动物形象 × 4 套 3D 建模风格对比 + 选秀 v3 世界观三案 + 选秀 Phase 1B 实机 1:1 落地 + 全 24 动物技能大革命 + 动物俱乐部总部 v2 + 正式比赛临场感 v3 + 联机 Phase 2 v3 + 全垒打大赛/Statcast/P5 + 3D 模型 v6 纯净洗净 + 选秀故事/40 动物/28+12 装备）</b>：
-      <b>① <a href="#round-w45-stage-rooftop">Wave 45 专班4 路 3 · 球场 D「霓虹屋顶夜景球场」（确定性特殊地形 · 自然建筑天际线 × 高空风 × 玻璃护栏反弹 × 守备 AI 绕行 × 原生 4K 169.76 FPS）</a></b>（8 张图：3840×2160 总览拼图 + 概念图 + 6 张 Metal 实拍；四半局 8 m/s 高空风、30 面 3.2 m 单层钢化玻璃护栏、11 组 12,357 项断言 0 失败；独占 Metal Forward+ 原生 4K MSAA 2× 均帧 169.76 / 1% Low 77.38 / P99 11.035 ms，有并发复测 160.34 / 71.22 FPS；请 Kuro 拍板当前氛围与玻璃护栏是否定版、或加入屋顶错层天桥 / 采光天窗脊等更大胆天然建筑地形，置顶）；
-      <b>② <a href="#round-w45-stage-volcano">Wave 45 专班4 路 2 · 球场 C「火山熔岩峡谷」（确定性特殊地形 · 自然地貌 × 熔瀑热流 × 黑曜石齿墙反弹 × AI 绕行 × 独占 4K 122.81 FPS）</a></b>（8 张 16:9 图：总览拼图 + 概念图 + 6 张 Metal 实拍；648 条绕障全通、CPU 截球预测误差 0.000034 单位、正式入口 288 项与定向回归全绿；独占锁 4K Metal Forward+ 2× MSAA 平均 122.81 FPS / 1% Low 80.43 / Draw Call 中位 463，末次微调仅实拍未重测帧率；请 Kuro 重点确认左外野 / 右中外野警戒区边缘玄武岩柱与熔沟是否自然，置顶）；
-      <b>③ <a href="#round-w44-stadium-windmill-meadow">Wave 44 专班1 · 球场 A「风车草原」v2 浑然天成（Item 263 · 围墙外山丘风车 × 木墙折角 × 14 风旗 + 112 飘絮 × 确定性风道）</a></b>（按 Kuro 18:09 自然地貌铁律清除场内石基与白色箭头贴花，四座风车全部移至围墙外山坡；3 概念 + 4 Metal 实拍 + 1600×900 总览，全部 ?v=w44w2；专项 500/500 + 核心回归 7688/7688 全绿；原生 4K Metal Forward+ 2× MSAA 无并发首组均帧 113.00 / 最慢 60 帧 102.30 FPS，经典 117.08 / 103.94 FPS，稳过 60 FPS 红线；repeat 并发干扰 88.58 / 51.80 如实单列；DeepSeek v2 终审 PASS WITH MINOR NOTES、零阻断）；
-      <b>④ <b>⑤ <a href="#round-w44-stadium-elevation-arena">Wave 44 专班1 · 球场 B「古庙石阶」v2 浑然天成（Item 264 · 林下非对称草坡 × 青苔石阶 × 古庙石垣折角自然折射）</a></b>（响应 Kuro 意见对标「林间 / 冰原」彻底重构，撤销场中对称方块石台与大箭头反弹靶牌，改两翼非对称草坡左 2.36 m / 右 1.28 m 与 -24°/+21° 古庙石垣折角；3 概念 + 4 Metal 实拍 + 1472×878 总览，全部 ?v=w44e2；18 套测试 20,698 断言（专项 910 + 核心 19,788）零失败，独立复算 520/520 墙角滚球通过；4K 两轮合并古庙 73.06 vs 经典 78.29 FPS（−6.69%），最慢 60 帧 55.72 / 49.76，诚实标注 performance_pass:false / target_120:false，空闲独占复测留待后续；DeepSeek v2 终审 PASS WITH MINOR NOTES、零代码/视觉阻断）；
-      <b>⑤ <a href="#round-w44-roster-expand-40">Wave 44 专班1 · 40 动物扩军补齐 · v2 方案 2 浮游水环（Item 265 · 新增 16 只补齐 12P/6C/11IF/11OF · 技能 × 装备 × T2.5 展示板 × 偶遇小剧场）</a></b>（v2 新增 06 浮游水环 Hydro-Halo 专项效果板置顶 + 更新 01/04/05/总览/蝠鲼/旗鱼立绘，共 6 张 1600×900 展示板 + 总览拼图 + 16 张透明立绘、全部 ?v=w44r2；DeepSeek 跨模型只读终审 PASS WITH MINOR NOTES、零阻断 · 零改主仓）；
-      <b>⑥ <a href="#round-v2-w45-3d-animal-styles">Item 233 纠偏重塑 · 100% 保留动物形象 × 4 套主机级 3D 建模风格对比（A 精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩）</a></b>（ImageGen 原创 5 张 1600×900 概念对比图：四风格总览 + 4 套风格独立图；100% 动物棒球原班阵容、零人类 / 零机甲；建议先做 B 三角色动态样片、保留 A 作对照）；
-      <b>⑦ <a href="#round-v2-w43-worldview-core11">Wave 43 选秀 v3 · 酷炫王道世界观三案（主推《星环远征·天穹大满贯》）× 固定 11 人组队期（黑红飞龙 Boss）× 3 张新审图</a></b>（Hoshi 3 张新审图目检 PASS · 6/6 SHA256 校验；<a href="worldview-core11/">完整世界观阅读页 ↗</a>）；
-      <b>⑧ <a href="#round-v2-w43-story-phase1b-real">Wave 43 选秀 Phase 1B · 实机引擎 1:1 落地实拍 · 《岛屿大满贯》正式剧本版（5 图 + 9.13s 偶遇闭环短片）</a></b>（已按 Kuro 拍板方案 1 完成 24 人介绍 + 8 战 + 13 偶遇共 152 拍王道对白与 3 枚新装备独立贴纸；209/209 唯一 PASS · 4K 雪天 133.60 / 云顶终战 158.68 FPS · 0 管线增量 / 0 孤立节点；feat/w43-equip-draft-core @ 14b8f89，正由 DeepSeek 执行最终跨模型只读终审）；
-      <b>⑨ <a href="#round-v2-w43-skill-overhaul">Wave 43 第 8 路 · 全 24 动物技能大革命（9 只推翻重做 + 15 只演出精修 · 4K 118.22 FPS · 6 图 + 10s 技能连放秀）</a></b>（Hoshi 6 张实拍 + 10s 短片目检 PASS · 207/207 唯一 PASS；feat/w43-skill-spectacle-overhaul @ 81a260f）；
-      <b>⑩ <a href="#round-v2-w43-clubhouse-gazette">Wave 43 第 7 路 · 动物俱乐部总部 v2（3D 活体主界面 × 《动物体育周刊》头版报纸与剪报馆 × 24 动物 3D 烫金闪卡 × 队徽与 5 套预设 · 5 图 + 8.9s 短片）</a></b>（Hoshi 5 张实拍 + 8.9s 短片目检 PASS · 207/207 唯一 PASS · 1,054 专项断言 · 4K 正式比赛 106.88 FPS；feat/w43-clubhouse-gazette-cards @ 3376e3f）；
-      <b>⑪ <a href="#round-v2-w43-match-atmosphere">Wave 43 第 6 路 · 正式比赛临场感革命 v3（午后→黄金夕阳→夜场高杆开灯 × 球场生命力 × 4 级击球顿帧/战绩签/实况播报 × 经典三区深蓝暖橘 + 全宽 1–9+R 逐局 3D 记分板 · 6 图 + 9s 短片）</a></b>（Hoshi 6 张实拍 + 9s 短片目检 PASS · 一次连续 207/207 唯一 PASS · 4K 173.26 FPS；feat/w43-match-atmosphere-overhaul @ 512af37）；
-      <b>⑫ <a href="#round-v2-w43-online-phase2">Wave 43 第 3 路 · 全 24 动物远程联机 Phase 2 v3（复用本地选人/比赛 + 精修双栏确认 + 休闲匹配练习与 + 确认 · 5 图）</a></b>（Hoshi 5 张实拍目检 PASS · 确认页精修 W75 389 断言全过 · 三局 74 球双端哈希一致；feat/w43-online-phase2-24animals @ 06ce848）；
-      <b>⑬ <a href="#round-v2-w43-derby-broadcast">Wave 43 第 5 路 · 全垒打狂欢大赛 × Statcast 3D 飞行轨迹大屏 × 绝境 P5 分屏演出（原生 Metal 实拍 + 8.8s 高能集锦）</a></b>（Hoshi 5 张实拍 + 8.8s 视频目检 PASS · 207 项通过；feat/w43-wildcard-derby-broadcast @ 97a116d）；
-      <b>⑭ <a href="#round-v2-w43-3d-v5-living-eyes">Wave 43 · 3D 模型 v6 纯净洗净重塑（彻底去脏感与廉价眼 · Tunic 极简豆眼 A vs 任天堂温润眼 B 二选一）</a></b>（Hoshi 4 张实拍 + 7s Metal 短片目检 PASS · 61/61 SHA256 通过；<a href="3d-pilot-v5/?v=w43v6">进入 360° 交互展厅 v6 ↗</a>；仍严格仅做 3 只试点 + 狐狸对照，绝未铺开全员，静待 Kuro 审批）；
-      <b>⑮ <a href="#round-v2-w43-story-equip-40">Wave 43 · 选秀故事《九份夜班》× 40 动物均衡扩军 × 5 特殊地形主场 × 28+12 装备（4 张 16:9 精装审图 + 完整剧本审批）</a></b>（Hoshi 4 张目检 PASS · 8/8 SHA256 校验；<a href="story-40-blueprint/">完整审批阅读页 ↗</a>）；
-      <b>⑯ <a href="#round-v2-w41-all24-real-capture">Wave 41 · 24 动物完全体 12.26 聚会终极候选真实引擎实拍（15 张原生 Metal 1600×900）</a></b>（Hoshi 全量实拍 1:1 对照终审 PASS + DeepSeek 跨模型严格只读终审一次 PASS，feat/w41-all24-1226-party-final @ 789a8751）；
-      <b>⑰ <a href="#round-v2-w39b-party-juice">Wave 39-B · 聚会大场面视听反馈、转场丝滑度与全菜单一致性终检（6 张原生实拍）</a></b>（Hoshi 6/6 实拍目检 PASS + DeepSeek 跨模型严格只读终审一次 PASS，feat/w39b-party-juice-polish @ b5175bb8）。
+    <p><b>当前保留 18 个最新审阅板块（置顶新增 Item 233 真机实装四选一 · A 任天堂精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩（4 套 3D 实机样机 × 24 图 × 4 短片 × 4 套 360° 展厅）+ Wave 45 专班4 路 3 · 球场 D「霓虹屋顶夜景球场」（确定性特殊地形 · 自然建筑天际线 × 高空风 × 玻璃护栏反弹 × 守备 AI 绕行）+ Wave 45 专班4 路 2 · 球场 C「火山熔岩峡谷」（确定性特殊地形 · 自然地貌 × 熔瀑热流 × 黑曜石齿墙反弹 × AI 绕行）+ Wave 44 专班1 · A 风车草原（Item 263）+ B1 古庙石阶 v2·林下草坡与石垣折角（Item 264）+ Item 265 40 动物扩军补齐（v2 方案 2 浮游水环）+ 今日 Wave 43 十板块：Item 233 纠偏重塑 · 100% 动物形象 × 4 套 3D 建模风格对比 + 选秀 v3 世界观三案 + 选秀 Phase 1B 实机 1:1 落地 + 全 24 动物技能大革命 + 动物俱乐部总部 v2 + 正式比赛临场感 v3 + 联机 Phase 2 v3 + 全垒打大赛/Statcast/P5 + 3D 模型 v6 纯净洗净 + 选秀故事/40 动物/28+12 装备）</b>：
+      <b>① <a href="#round-v2-w45-3d-four-prototypes">Item 233 真机实装四选一 · A 任天堂精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩（Godot 4.6.3 Metal 实拍 × 动作短片 × 360°互动展厅）</a></b>（4 套 100% 动物形象 3D 实机样机已全部真机完成并经 Hoshi 逐张总览过目通过：4 张 2×2 总览 + 24 张 1600×900 原图 + 4 段 MP4 + 4 套 360° 实时展厅；4K 2× MSAA 18 人实测 A 108.45 / B 全场 96.83 / C 139.10 / D 158.74 FPS，Draw Calls 852 / 628 / 599 / 953，四路管线增量与孤立节点均 0 / 0；全部 ?v=w453dp4，置顶）；
+      <b>② <a href="#round-w45-stage-rooftop">Wave 45 专班4 路 3 · 球场 D「霓虹屋顶夜景球场」（确定性特殊地形 · 自然建筑天际线 × 高空风 × 玻璃护栏反弹 × 守备 AI 绕行 × 原生 4K 169.76 FPS）</a></b>（8 张图：3840×2160 总览拼图 + 概念图 + 6 张 Metal 实拍；四半局 8 m/s 高空风、30 面 3.2 m 单层钢化玻璃护栏、11 组 12,357 项断言 0 失败；独占 Metal Forward+ 原生 4K MSAA 2× 均帧 169.76 / 1% Low 77.38 / P99 11.035 ms，有并发复测 160.34 / 71.22 FPS；请 Kuro 拍板当前氛围与玻璃护栏是否定版、或加入屋顶错层天桥 / 采光天窗脊等更大胆天然建筑地形，置顶）；
+      <b>③ <a href="#round-w45-stage-volcano">Wave 45 专班4 路 2 · 球场 C「火山熔岩峡谷」（确定性特殊地形 · 自然地貌 × 熔瀑热流 × 黑曜石齿墙反弹 × AI 绕行 × 独占 4K 122.81 FPS）</a></b>（8 张 16:9 图：总览拼图 + 概念图 + 6 张 Metal 实拍；648 条绕障全通、CPU 截球预测误差 0.000034 单位、正式入口 288 项与定向回归全绿；独占锁 4K Metal Forward+ 2× MSAA 平均 122.81 FPS / 1% Low 80.43 / Draw Call 中位 463，末次微调仅实拍未重测帧率；请 Kuro 重点确认左外野 / 右中外野警戒区边缘玄武岩柱与熔沟是否自然，置顶）；
+      <b>④ <a href="#round-w44-stadium-windmill-meadow">Wave 44 专班1 · 球场 A「风车草原」v2 浑然天成（Item 263 · 围墙外山丘风车 × 木墙折角 × 14 风旗 + 112 飘絮 × 确定性风道）</a></b>（按 Kuro 18:09 自然地貌铁律清除场内石基与白色箭头贴花，四座风车全部移至围墙外山坡；3 概念 + 4 Metal 实拍 + 1600×900 总览，全部 ?v=w44w2；专项 500/500 + 核心回归 7688/7688 全绿；原生 4K Metal Forward+ 2× MSAA 无并发首组均帧 113.00 / 最慢 60 帧 102.30 FPS，经典 117.08 / 103.94 FPS，稳过 60 FPS 红线；repeat 并发干扰 88.58 / 51.80 如实单列；DeepSeek v2 终审 PASS WITH MINOR NOTES、零阻断）；
+      <b>⑤ <b>⑤ <a href="#round-w44-stadium-elevation-arena">Wave 44 专班1 · 球场 B「古庙石阶」v2 浑然天成（Item 264 · 林下非对称草坡 × 青苔石阶 × 古庙石垣折角自然折射）</a></b>（响应 Kuro 意见对标「林间 / 冰原」彻底重构，撤销场中对称方块石台与大箭头反弹靶牌，改两翼非对称草坡左 2.36 m / 右 1.28 m 与 -24°/+21° 古庙石垣折角；3 概念 + 4 Metal 实拍 + 1472×878 总览，全部 ?v=w44e2；18 套测试 20,698 断言（专项 910 + 核心 19,788）零失败，独立复算 520/520 墙角滚球通过；4K 两轮合并古庙 73.06 vs 经典 78.29 FPS（−6.69%），最慢 60 帧 55.72 / 49.76，诚实标注 performance_pass:false / target_120:false，空闲独占复测留待后续；DeepSeek v2 终审 PASS WITH MINOR NOTES、零代码/视觉阻断）；
+      <b>⑥ <a href="#round-w44-roster-expand-40">Wave 44 专班1 · 40 动物扩军补齐 · v2 方案 2 浮游水环（Item 265 · 新增 16 只补齐 12P/6C/11IF/11OF · 技能 × 装备 × T2.5 展示板 × 偶遇小剧场）</a></b>（v2 新增 06 浮游水环 Hydro-Halo 专项效果板置顶 + 更新 01/04/05/总览/蝠鲼/旗鱼立绘，共 6 张 1600×900 展示板 + 总览拼图 + 16 张透明立绘、全部 ?v=w44r2；DeepSeek 跨模型只读终审 PASS WITH MINOR NOTES、零阻断 · 零改主仓）；
+      <b>⑦ <a href="#round-v2-w45-3d-animal-styles">Item 233 纠偏重塑 · 100% 保留动物形象 × 4 套主机级 3D 建模风格对比（A 精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩）</a></b>（ImageGen 原创 5 张 1600×900 概念对比图：四风格总览 + 4 套风格独立图；100% 动物棒球原班阵容、零人类 / 零机甲；建议先做 B 三角色动态样片、保留 A 作对照）；
+      <b>⑧ <a href="#round-v2-w43-worldview-core11">Wave 43 选秀 v3 · 酷炫王道世界观三案（主推《星环远征·天穹大满贯》）× 固定 11 人组队期（黑红飞龙 Boss）× 3 张新审图</a></b>（Hoshi 3 张新审图目检 PASS · 6/6 SHA256 校验；<a href="worldview-core11/">完整世界观阅读页 ↗</a>）；
+      <b>⑨ <a href="#round-v2-w43-story-phase1b-real">Wave 43 选秀 Phase 1B · 实机引擎 1:1 落地实拍 · 《岛屿大满贯》正式剧本版（5 图 + 9.13s 偶遇闭环短片）</a></b>（已按 Kuro 拍板方案 1 完成 24 人介绍 + 8 战 + 13 偶遇共 152 拍王道对白与 3 枚新装备独立贴纸；209/209 唯一 PASS · 4K 雪天 133.60 / 云顶终战 158.68 FPS · 0 管线增量 / 0 孤立节点；feat/w43-equip-draft-core @ 14b8f89，正由 DeepSeek 执行最终跨模型只读终审）；
+      <b>⑩ <a href="#round-v2-w43-skill-overhaul">Wave 43 第 8 路 · 全 24 动物技能大革命（9 只推翻重做 + 15 只演出精修 · 4K 118.22 FPS · 6 图 + 10s 技能连放秀）</a></b>（Hoshi 6 张实拍 + 10s 短片目检 PASS · 207/207 唯一 PASS；feat/w43-skill-spectacle-overhaul @ 81a260f）；
+      <b>⑪ <a href="#round-v2-w43-clubhouse-gazette">Wave 43 第 7 路 · 动物俱乐部总部 v2（3D 活体主界面 × 《动物体育周刊》头版报纸与剪报馆 × 24 动物 3D 烫金闪卡 × 队徽与 5 套预设 · 5 图 + 8.9s 短片）</a></b>（Hoshi 5 张实拍 + 8.9s 短片目检 PASS · 207/207 唯一 PASS · 1,054 专项断言 · 4K 正式比赛 106.88 FPS；feat/w43-clubhouse-gazette-cards @ 3376e3f）；
+      <b>⑫ <a href="#round-v2-w43-match-atmosphere">Wave 43 第 6 路 · 正式比赛临场感革命 v3（午后→黄金夕阳→夜场高杆开灯 × 球场生命力 × 4 级击球顿帧/战绩签/实况播报 × 经典三区深蓝暖橘 + 全宽 1–9+R 逐局 3D 记分板 · 6 图 + 9s 短片）</a></b>（Hoshi 6 张实拍 + 9s 短片目检 PASS · 一次连续 207/207 唯一 PASS · 4K 173.26 FPS；feat/w43-match-atmosphere-overhaul @ 512af37）；
+      <b>⑬ <a href="#round-v2-w43-online-phase2">Wave 43 第 3 路 · 全 24 动物远程联机 Phase 2 v3（复用本地选人/比赛 + 精修双栏确认 + 休闲匹配练习与 + 确认 · 5 图）</a></b>（Hoshi 5 张实拍目检 PASS · 确认页精修 W75 389 断言全过 · 三局 74 球双端哈希一致；feat/w43-online-phase2-24animals @ 06ce848）；
+      <b>⑭ <a href="#round-v2-w43-derby-broadcast">Wave 43 第 5 路 · 全垒打狂欢大赛 × Statcast 3D 飞行轨迹大屏 × 绝境 P5 分屏演出（原生 Metal 实拍 + 8.8s 高能集锦）</a></b>（Hoshi 5 张实拍 + 8.8s 视频目检 PASS · 207 项通过；feat/w43-wildcard-derby-broadcast @ 97a116d）；
+      <b>⑮ <a href="#round-v2-w43-3d-v5-living-eyes">Wave 43 · 3D 模型 v6 纯净洗净重塑（彻底去脏感与廉价眼 · Tunic 极简豆眼 A vs 任天堂温润眼 B 二选一）</a></b>（Hoshi 4 张实拍 + 7s Metal 短片目检 PASS · 61/61 SHA256 通过；<a href="3d-pilot-v5/?v=w43v6">进入 360° 交互展厅 v6 ↗</a>；仍严格仅做 3 只试点 + 狐狸对照，绝未铺开全员，静待 Kuro 审批）；
+      <b>⑯ <a href="#round-v2-w43-story-equip-40">Wave 43 · 选秀故事《九份夜班》× 40 动物均衡扩军 × 5 特殊地形主场 × 28+12 装备（4 张 16:9 精装审图 + 完整剧本审批）</a></b>（Hoshi 4 张目检 PASS · 8/8 SHA256 校验；<a href="story-40-blueprint/">完整审批阅读页 ↗</a>）；
+      <b>⑰ <a href="#round-v2-w41-all24-real-capture">Wave 41 · 24 动物完全体 12.26 聚会终极候选真实引擎实拍（15 张原生 Metal 1600×900）</a></b>（Hoshi 全量实拍 1:1 对照终审 PASS + DeepSeek 跨模型严格只读终审一次 PASS，feat/w41-all24-1226-party-final @ 789a8751）；
+      <b>⑱ <a href="#round-v2-w39b-party-juice">Wave 39-B · 聚会大场面视听反馈、转场丝滑度与全菜单一致性终检（6 张原生实拍）</a></b>（Hoshi 6/6 实拍目检 PASS + DeepSeek 跨模型严格只读终审一次 PASS，feat/w39b-party-juice-polish @ b5175bb8）。
       手机可直接点图全屏放大、再点「新标签打开原图」看大图；完整故事、逐句台词、40 动物表与 28+12 装备全表请进 Wave 43 审批阅读页。</p>
     <div class="meta">本轮更新：2026-12-26 20:18（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
   </section>
 
   <nav aria-label="页内快捷锚点" style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 14px;font-size:12px">
+    <a href="#round-v2-w45-3d-four-prototypes" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">Item 233 实机 · 4套3D对比（图+片+360°展厅）</a>
     <span style="color:var(--muted);font-weight:700;padding:4px 2px">Wave 45 专班4</span>
     <a href="#round-w45-stage-rooftop" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">路 3 · 球场 D 霓虹屋顶夜景（8 图）</a>
     <a href="#round-w45-stage-volcano" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">路 2 · 球场 C 火山熔岩峡谷（8 图）</a>
@@ -234,6 +258,490 @@
     <a href="#round-v2-w41-all24-real-capture" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">Wave 41 · 24 动物实拍 15 图</a>
     <a href="#round-v2-w39b-party-juice" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">Wave 39-B 聚会大场面 6 图</a>
   </nav>
+
+  <!-- 第 0 置顶（Item 233 真机实装四选一）：4 套 3D 实机样机 A/B/C/D（handoffs/w45-3d-style{A,B,C,D}-prototype） -->
+  <section class="round" id="round-v2-w45-3d-four-prototypes">
+    <div class="round-head">
+      <h2>Item 233 真机实装四选一 · A 任天堂精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩（Godot 4.6.3 Metal 实拍 × 动作短片 × 360°互动展厅）</h2>
+      <span class="badge">4 套 100% 动物形象主机级 3D 实机样机 · Apple M3 Max + Godot 4.6.3 Forward+ Metal 真机实拍 · Hoshi 逐张总览过目通过</span>
+      <span class="badge">4 张 1600×900 总览 + 24 张 1600×900 原图 + 4 段 MP4 短片 + 4 套 360° 实时交互展厅</span>
+      <span class="badge">全部 ?v=w453dp4 · 零改动游戏仓 / 零启 Godot · 保留旧概念图对比板块</span>
+    </div>
+    <div class="meta-line">
+      <span>来源：<code>handoffs/w45-3d-styleA-prototype</code> / <code>styleB</code> / <code>styleC</code> / <code>styleD</code>（各 6 张 1600×900 PNG + contact_sheet + turntable_and_action.mp4 + viewer/）</span>
+      <span>交付提交：A <code>feat/w45-3d-styleA-figurine @ bfd4c07</code> · B <code>feat/w45-3d-styleB-cel3d @ 8cc53b7</code> · C <code>feat/w45-3d-styleC-vinyl @ f511c619</code> · D <code>feat/w45-3d-styleD-plush @ c7500e10</code></span>
+      <span>更新：2026-12-26 20:17</span>
+    </div>
+    <div class="passbox"><b>状态：Item 233 四套 100% 动物形象主机级 3D 实机样机（A / B / C / D）已全部在 Apple M3 Max + Godot 4.6.3 Forward+ Metal 真机完成，并经 Hoshi 逐张总览过目通过。</b><br>本板集中展示 4 张总览（2×2 同屏）、4 风格实机数据对照表、24 张 1600×900 原图（Lightbox 点开 PNG）、4 段内联动作短片与 4 套 360° 交互展厅；旧概念图对比板块 <a href="#round-v2-w45-3d-animal-styles">Item 233 纠偏重塑 · 4 套 3D 建模风格概念图</a> 原样保留在下方。仅上架博客，零改动游戏仓、零启 Godot。</div>
+    <div class="honest"><b>诚实边界注脚：</b>四路 4K 实测均在 M3 Max 三槽共享 GPU 快车道内与各自同锁基线成对测得，受同机并发波动影响，<b>不可直接跨分支绝对排座次</b>；四路均跑通过各自专项与核心回归，未跑全仓历史回归与真机手机浏览器压测。各套展厅与短片细节边界见下方各子展区说明与折叠块。</div>
+
+    <div class="w45dp-subnav" aria-label="四套风格快速跳转">
+      <a href="#w45dp-styleA">A · 任天堂第一方运动精雕手办</a> <a href="#w45dp-styleB">B · T2.5 粗墨三渲二 3D</a> <a href="#w45dp-styleC">C · Tunic×织梦岛微缩切面软胶手办</a> <a href="#w45dp-styleD">D · 单遍短绒运动潮玩</a>
+    </div>
+
+    <h3 class="cur-h3" id="w45dp-overview">四套风格总览 · 2×2 同屏快对比（1200×675 JPG 预览 + Lightbox 点开 1600×900 总览原图 · 全部 ?v=w453dp4）</h3>
+    <div class="w45dp-grid">
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_a_contact_sheet.jpg?v=w453dp4"
+          data-title="A 总览 · 任天堂第一方运动精雕手办"
+          data-desc="任天堂第一方运动精雕手办：9 骨骼 GLB、精雕曲面与分区粗糙度；4K 2× MSAA 18 人 108.45 FPS，Draw Calls 852，管线增量 / 孤立节点 0 / 0。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-a-contact_sheet.jpg?v=w453dp4" width="1200" height="675" alt="A 总览 · 任天堂第一方运动精雕手办：任天堂第一方运动精雕手办：9 骨骼 GLB、精雕曲面与分区粗糙度；4K 2× MSAA 18 人 108.45 FPS，Draw Calls 852，管线增量 / 孤立节点 0 / 0。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>A 总览 · 任天堂第一方运动精雕手办</b>：任天堂第一方运动精雕手办：9 骨骼 GLB、精雕曲面与分区粗糙度；4K 2× MSAA 18 人 108.45 FPS，Draw Calls 852，管线增量 / 孤立节点 0 / 0。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_b_contact_sheet.jpg?v=w453dp4"
+          data-title="B 总览 · T2.5 粗墨三渲二 3D"
+          data-desc="T2.5 粗墨三渲二：近景反面外扩粗墨边、12 m 外切单遍，三阶明暗;4K 2× MSAA 全场 96.83 FPS、打席 93.40–96.95 FPS、近景 88.72–88.80 FPS，Draw Calls 628（原版 1,026），管线增量 / 孤立节点 0 / 0。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-b-contact_sheet.jpg?v=w453dp4" width="1200" height="675" alt="B 总览 · T2.5 粗墨三渲二 3D：T2.5 粗墨三渲二：近景反面外扩粗墨边、12 m 外切单遍，三阶明暗;4K 2× MSAA 全场 96.83 FPS、打席 93.40–96.95 FPS、近景 88.72–88.80 FPS，Draw Calls 628（原版 1,026），管线增量 / 孤立节点 0 / 0。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>B 总览 · T2.5 粗墨三渲二 3D</b>：T2.5 粗墨三渲二：近景反面外扩粗墨边、12 m 外切单遍，三阶明暗;4K 2× MSAA 全场 96.83 FPS、打席 93.40–96.95 FPS、近景 88.72–88.80 FPS，Draw Calls 628（原版 1,026），管线增量 / 孤立节点 0 / 0。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_c_contact_sheet.jpg?v=w453dp4"
+          data-title="C 总览 · Tunic×织梦岛微缩切面软胶手办"
+          data-desc="Tunic×织梦岛微缩切面软胶手办：硬切面 + 窄倒角 + 单材质 + 高亮纯黑豆豆眼；4K 2× MSAA 18 人 ABBA 同锁 139.10 FPS（原版 131.42），P95/P99 7.98 / 10.18 ms，最慢 60 帧 129.96 FPS，Draw Calls 599（原版 817），管线增量 / 孤立节点 0 / 0。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-c-contact_sheet.jpg?v=w453dp4" width="1200" height="675" alt="C 总览 · Tunic×织梦岛微缩切面软胶手办：Tunic×织梦岛微缩切面软胶手办：硬切面 + 窄倒角 + 单材质 + 高亮纯黑豆豆眼；4K 2× MSAA 18 人 ABBA 同锁 139.10 FPS（原版 131.42），P95/P99 7.98 / 10.18 ms，最慢 60 帧 129.96 FPS，Draw Calls 599（原版 817），管线增量 / 孤立节点 0 / 0。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>C 总览 · Tunic×织梦岛微缩切面软胶手办</b>：Tunic×织梦岛微缩切面软胶手办：硬切面 + 窄倒角 + 单材质 + 高亮纯黑豆豆眼；4K 2× MSAA 18 人 ABBA 同锁 139.10 FPS（原版 131.42），P95/P99 7.98 / 10.18 ms，最慢 60 帧 129.96 FPS，Draw Calls 599（原版 817），管线增量 / 孤立节点 0 / 0。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_d_contact_sheet.jpg?v=w453dp4"
+          data-title="D 总览 · 单遍短绒运动潮玩"
+          data-desc="单遍短绒运动潮玩：零毛壳单遍分区着色器 + 爪徽帽 / 护腕 / 双色钉鞋 / 章鱼光滑皮肤；4K 2× MSAA 18 人 158.74 FPS（原版 146.42），P95/P99 8.94 / 12.64 ms（原版 8.55 / 12.08），最慢 60 帧 145.80 FPS，Draw Calls 953（原版 1,324），管线增量 / 孤立节点 0 / 0。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-d-contact_sheet.jpg?v=w453dp4" width="1200" height="675" alt="D 总览 · 单遍短绒运动潮玩：单遍短绒运动潮玩：零毛壳单遍分区着色器 + 爪徽帽 / 护腕 / 双色钉鞋 / 章鱼光滑皮肤；4K 2× MSAA 18 人 158.74 FPS（原版 146.42），P95/P99 8.94 / 12.64 ms（原版 8.55 / 12.08），最慢 60 帧 145.80 FPS，Draw Calls 953（原版 1,324），管线增量 / 孤立节点 0 / 0。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>D 总览 · 单遍短绒运动潮玩</b>：单遍短绒运动潮玩：零毛壳单遍分区着色器 + 爪徽帽 / 护腕 / 双色钉鞋 / 章鱼光滑皮肤；4K 2× MSAA 18 人 158.74 FPS（原版 146.42），P95/P99 8.94 / 12.64 ms（原版 8.55 / 12.08），最慢 60 帧 145.80 FPS，Draw Calls 953（原版 1,324），管线增量 / 孤立节点 0 / 0。</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="cur-h3" id="w45dp-table">四风格实机数据对照表（Apple M3 Max · Godot 4.6.3 Forward+ Metal · 4K 2× MSAA · 18 人 · 已核验数据）</h3>
+    <div class="cur-wrap">
+      <table class="cur w45dp-table">
+        <thead><tr><th>风格 · 分支 / 提交</th><th>近景三角面</th><th>4K 2× MSAA 实测（同锁基线）</th><th>P95 / P99</th><th>最慢连续 60 帧</th><th>Draw Calls（原版）</th><th>管线增量 / 孤立节点</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>A · 任天堂第一方运动精雕手办</b><br><code>feat/w45-3d-styleA-figurine @ bfd4c07</code></td>
+            <td>27.9k / 29.2k / 26.7k 三角（9 骨骼 GLB）</td>
+            <td>4K 2× MSAA 18 人 <b>108.45 FPS</b>（同锁 RC2 104.53 / 6404552 106.48）</td>
+            <td>10.54 / 11.28 ms</td>
+            <td>104.80 FPS</td>
+            <td>852（原版 1,177）</td>
+            <td>0 / 0</td>
+          </tr>
+          <tr>
+            <td><b>B · T2.5 粗墨三渲二 3D</b><br><code>feat/w45-3d-styleB-cel3d @ 8cc53b7</code></td>
+            <td>19.1k / 22.8k / 22.7k 三角（近景反面外扩粗墨边、12 m 外切单遍）</td>
+            <td>4K 2× MSAA 全场 <b>96.83 FPS</b>（原版 94.77）、打席 <b>93.40–96.95 FPS</b>（原版 89.99）、近景 <b>88.72–88.80 FPS</b>（原版 81.08）</td>
+            <td>全场 15.89 / 18.18 ms（原版 15.78 / 18.46）</td>
+            <td>全场 66.27 FPS（原版 67.87）</td>
+            <td>628（原版 1,026）</td>
+            <td>0 / 0（两档）</td>
+          </tr>
+          <tr>
+            <td><b>C · Tunic×织梦岛微缩切面软胶手办</b><br><code>feat/w45-3d-styleC-vinyl @ f511c619</code></td>
+            <td>12.2k / 12.9k / 12.3k 三角（硬切面 + 窄倒角 + 单材质 + 高亮纯黑豆豆眼，与 A 清晰区分）</td>
+            <td>4K 2× MSAA 18 人 ABBA 同锁 <b>139.10 FPS</b>（原版 131.42）</td>
+            <td>7.98 / 10.18 ms（原版 8.85 / 10.39）</td>
+            <td>129.96 FPS（原版 116.12）</td>
+            <td>599（原版 817）</td>
+            <td>0 / 0</td>
+          </tr>
+          <tr>
+            <td><b>D · 单遍短绒运动潮玩</b><br><code>feat/w45-3d-styleD-plush @ c7500e10</code></td>
+            <td>24.7k / 23.9k / 24.6k 三角（零毛壳单遍分区着色器 + 爪徽帽 / 护腕 / 双色钉鞋 / 章鱼光滑皮肤）</td>
+            <td>4K 2× MSAA 18 人 <b>158.74 FPS</b>（原版 146.42）</td>
+            <td>8.94 / 12.64 ms（原版 8.55 / 12.08）</td>
+            <td>145.80 FPS（原版 132.59）</td>
+            <td>953（原版 1,324）</td>
+            <td>0 / 0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cur-note">口径说明：表中数值严格取自各套交付报告与已核验数据，不美化不编造。A 为同锁顺序测 RC2 / 6404552 原版 / A；B 为单进程轮换原版 / 单遍 / 外扩三模式的三槽共享复测，其中 P95 / P99 15.89 / 18.18 ms、最慢 60 帧 66.27 FPS 取自报告全场外扩（96.83 FPS）同一轮，Draw Calls 628 为全场两档一致值；C 为同一次持锁同进程 ABBA 顺序测（原版 / C / C / 原版）；D 为共享三槽锁内顺序测原版与 D。其余指标均按各报告原值列出。</p>
+
+    <h3 class="cur-h3" id="w45dp-styles">A / B / C / D 四个独立子展区（每套：360° 交互展厅按钮 + 内联动作短片 + 6 张 1600×900 原图 + SHA-256）</h3>
+
+    <div class="w45dp-style" id="w45dp-styleA">
+      <h3>A · 任天堂第一方运动精雕手办 · <code>feat/w45-3d-styleA-figurine @ bfd4c07</code></h3>
+      <p><b>A · 任天堂第一方运动精雕手办</b>：连续精雕曲面 + 挺括球衣缝线、皮革手套高光与立体帽檐/纽扣/鞋钉厚度；无描边，单遍主色，不透明分材质，9 份 GLB 均通过 Khronos 校验与 Godot 重导入。</p>
+      <div class="w45dp-actions">
+        <a class="w45dp-btn" href="viewers/styleA/index.html" target="_blank" rel="noopener">打开风格 A · 360° 实时交互展厅</a>
+        <a class="w45dp-btn w45dp-btn--ghost" href="media/w45-3d-styleA.mp4?v=w453dp4" target="_blank" rel="noopener">新标签打开风格 A 动作短片原片 ↗</a>
+      </div>
+      <h4 class="cur-h3">风格 A 动作短片（7.50 s · 1280×720 · 30 fps · H.264 / yuv420p · 无音轨）</h4>
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="../images/review/preview-w45dp-a-contact_sheet.jpg?v=w453dp4" style="display:block;width:100%;max-width:100%;height:auto;background:#000">
+          <source src="media/w45-3d-styleA.mp4?v=w453dp4" type="video/mp4">
+          您的浏览器不支持视频播放，可<a href="media/w45-3d-styleA.mp4?v=w453dp4" target="_blank" rel="noopener">新标签打开原视频</a>。
+        </video>
+      </div>
+      <p class="vcaption">7.50 秒动作短片：前 4 秒三人同转一周，后 3.5 秒半速展示挥棒、守备与投球；由 Godot Metal 逐帧采集后缩至 1280×720 编码，4× MSAA + 4096 阴影图、特写带景深。</p>
+      <h4 class="cur-h3">风格 A · 6 张 Godot 4.6.3 Metal 1600×900 原图（01 打席 → 02 棕熊 → 03 红熊猫 → 04 章鱼 → 05 18 人全场 → 06 对比 · 1200×675 JPG 预览 + Lightbox 点开 PNG 原图 · 全部 ?v=w453dp4）</h4>
+      <div class="media">
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_a_01_batting_view.png?v=w453dp4"
+          data-title="01 · 打席视角（Godot 4.6.3 Metal 1600×900 实拍）"
+          data-desc="棕熊强打在本垒打席持木棒，章鱼投手举球、红熊猫守备就位；竞技场沿用项目经典球场、灯光与环境，独立入口复用 FieldBuilder 完整球场，展示带骨骼待机与摆姿。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-a-01_batting_view.jpg?v=w453dp4" width="1200" height="675" alt="01 · 打席视角（Godot 4.6.3 Metal 1600×900 实拍）：棕熊强打在本垒打席持木棒，章鱼投手举球、红熊猫守备就位；竞技场沿用项目经典球场、灯光与环境，独立入口复用 FieldBuilder 完整球场，展示带骨骼待机与摆姿。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>01 · 打席视角（Godot 4.6.3 Metal 1600×900 实拍）</b>：棕熊强打在本垒打席持木棒，章鱼投手举球、红熊猫守备就位；竞技场沿用项目经典球场、灯光与环境，独立入口复用 FieldBuilder 完整球场，展示带骨骼待机与摆姿。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_a_02_closeup_bear_batter.png?v=w453dp4"
+          data-title="02 · 棕熊强打近景（LOD 0 · 27,884 三角）"
+          data-desc="九骨骼 GLB，待机与挥棒动作；眼鼻粗糙度 0.20、手套 0.42、针织 0.74、毛面 0.79，手套球窝为反向曲面、穿绳为实体；无毛壳或透明毛片，多个材质分区仍会产生多次绘制。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-a-02_closeup_bear_batter.jpg?v=w453dp4" width="1200" height="675" alt="02 · 棕熊强打近景（LOD 0 · 27,884 三角）：九骨骼 GLB，待机与挥棒动作；眼鼻粗糙度 0.20、手套 0.42、针织 0.74、毛面 0.79，手套球窝为反向曲面、穿绳为实体；无毛壳或透明毛片，多个材质分区仍会产生多次绘制。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>02 · 棕熊强打近景（LOD 0 · 27,884 三角）</b>：九骨骼 GLB，待机与挥棒动作；眼鼻粗糙度 0.20、手套 0.42、针织 0.74、毛面 0.79，手套球窝为反向曲面、穿绳为实体；无毛壳或透明毛片，多个材质分区仍会产生多次绘制。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_a_03_closeup_redpanda_fielder.png?v=w453dp4"
+          data-title="03 · 红熊猫内野手近景（LOD 0 · 29,152 三角）"
+          data-desc="白眉与颊斑、蓝衫、环尾与金棕手套；球窝反向曲面与实体穿绳，近景带压缝法线；红熊猫尾尖和手套控制点全程分处躯干前后。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-a-03_closeup_redpanda_fielder.jpg?v=w453dp4" width="1200" height="675" alt="03 · 红熊猫内野手近景（LOD 0 · 29,152 三角）：白眉与颊斑、蓝衫、环尾与金棕手套；球窝反向曲面与实体穿绳，近景带压缝法线；红熊猫尾尖和手套控制点全程分处躯干前后。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>03 · 红熊猫内野手近景（LOD 0 · 29,152 三角）</b>：白眉与颊斑、蓝衫、环尾与金棕手套；球窝反向曲面与实体穿绳，近景带压缝法线；红熊猫尾尖和手套控制点全程分处躯干前后。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_a_04_closeup_octopus_pitcher.png?v=w453dp4"
+          data-title="04 · 章鱼投手近景（LOD 0 · 26,682 三角）"
+          data-desc="珊瑚色皮肤、浅黄吸盘，六条支撑触手 + 两条执球/执手套触手；扬球至出手只有一颗展示球，投球至 0.8 秒跟随触手后沿抛物线飞行。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-a-04_closeup_octopus_pitcher.jpg?v=w453dp4" width="1200" height="675" alt="04 · 章鱼投手近景（LOD 0 · 26,682 三角）：珊瑚色皮肤、浅黄吸盘，六条支撑触手 + 两条执球/执手套触手；扬球至出手只有一颗展示球，投球至 0.8 秒跟随触手后沿抛物线飞行。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>04 · 章鱼投手近景（LOD 0 · 26,682 三角）</b>：珊瑚色皮肤、浅黄吸盘，六条支撑触手 + 两条执球/执手套触手；扬球至出手只有一颗展示球，投球至 0.8 秒跟随触手后沿抛物线飞行。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_a_05_fullfield_18players.png?v=w453dp4"
+          data-title="05 · 18 人全场（九名红队 + 九名蓝队）"
+          data-desc="九名红队（打者与八名候场）与九名蓝队（一名投手与八名守备）同场；全场角色合计 69,275 三角，按镜头选用近/中/远三级曲面，未做逐帧自动距离切换。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-a-05_fullfield_18players.jpg?v=w453dp4" width="1200" height="675" alt="05 · 18 人全场（九名红队 + 九名蓝队）：九名红队（打者与八名候场）与九名蓝队（一名投手与八名守备）同场；全场角色合计 69,275 三角，按镜头选用近/中/远三级曲面，未做逐帧自动距离切换。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>05 · 18 人全场（九名红队 + 九名蓝队）</b>：九名红队（打者与八名候场）与九名蓝队（一名投手与八名守备）同场；全场角色合计 69,275 三角，按镜头选用近/中/远三级曲面，未做逐帧自动距离切换。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_a_06_wireframe_and_lod.png?v=w453dp4"
+          data-title="06 · 线框、LOD 与粗糙度分区"
+          data-desc="红熊猫 LOD 0 / 1 / 2 线框分别为 29,152 / 12,712 / 4,487 三角；下排展示 FUR 0.79 / KNIT 0.74 / EYES 0.20 / LEATHER 0.42 / METAL 0.32 粗糙度分区；顶点色合入局部遮蔽，不透明分材质单遍主颜色。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-a-06_wireframe_and_lod.jpg?v=w453dp4" width="1200" height="675" alt="06 · 线框、LOD 与粗糙度分区：红熊猫 LOD 0 / 1 / 2 线框分别为 29,152 / 12,712 / 4,487 三角；下排展示 FUR 0.79 / KNIT 0.74 / EYES 0.20 / LEATHER 0.42 / METAL 0.32 粗糙度分区；顶点色合入局部遮蔽，不透明分材质单遍主颜色。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>06 · 线框、LOD 与粗糙度分区</b>：红熊猫 LOD 0 / 1 / 2 线框分别为 29,152 / 12,712 / 4,487 三角；下排展示 FUR 0.79 / KNIT 0.74 / EYES 0.20 / LEATHER 0.42 / METAL 0.32 粗糙度分区；顶点色合入局部遮蔽，不透明分材质单遍主颜色。</figcaption>
+      </figure>
+      </div>
+      <details class="t25-details w45dp-sha">
+        <summary>风格 A 交付文件 SHA-256 摘要（6 张原图 + 总览 + 动作短片 + 展厅文件 · 与包内 SHA256SUMS 校验一致）</summary>
+        <div class="t25-details-body">
+          <ul>
+              <li><code>01_batting_view.png</code>：<code>9fc55e0c0ca85ee39673dd5d5aa6d139b7b359488d98d28131c8ffb65f5d979d</code></li>
+              <li><code>02_closeup_bear_batter.png</code>：<code>44e3296e2b0ad0e9803fe3f869ff67adcaef11b145f684cce05b24ae20915e62</code></li>
+              <li><code>03_closeup_redpanda_fielder.png</code>：<code>04cd68048fd82266ed339604a44b1ad09424df7f8874cefc2a90589bb83f68c0</code></li>
+              <li><code>04_closeup_octopus_pitcher.png</code>：<code>a4e3d495dcbcfac02a3d545c0d9ddcb98aaa9d5eb215760abed97b535208450b</code></li>
+              <li><code>05_fullfield_18players.png</code>：<code>5769626577c0a88ee694f88f0b5872b15657d7d808eefea566cf2e5e3d49398a</code></li>
+              <li><code>06_wireframe_and_lod.png</code>：<code>251cc34d7bf8399023cac7f036494e0316f45113257933c630428ed7aeab21a8</code></li>
+              <li><code>contact_sheet.jpg</code>：<code>11a1b6b5dc07d435aac1ecfeb77e2a56b62cbfe455e8b7192fdd4663fa0c114c</code></li>
+              <li><code>turntable_and_action.mp4</code>：<code>19bb6660e8542ce72e263723f261cb07abf88c28bc524a110d225e2ac427fce9</code></li>
+              <li><code>viewer/THREE-LICENSE.txt</code>：<code>8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc</code></li>
+              <li><code>viewer/index.html</code>：<code>2f6a944efd4df64f399339be26467a7ffcb595a5c010bd36262b6977dd97cf32</code></li>
+              <li><code>viewer/show.js</code>：<code>2fde577e8713080d806915170d789d8a19e9a422f9c9d1d1e120042a6557007e</code></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="w45dp-style" id="w45dp-styleB">
+      <h3>B · T2.5 粗墨三渲二 3D · <code>feat/w45-3d-styleB-cel3d @ 8cc53b7</code></h3>
+      <p><b>B · T2.5 粗墨三渲二</b>：粗炭黑外轮廓 + 三阶明暗 + 冷紫暗部，spatial shader 按方向光、平滑法线与遮蔽分三档；<code>next_pass</code> 反面外扩描边壳在近景启用（小笔触限制外扩，6–12 m 收细，12 m 起解除额外 pass），网格在 9 / 24 m 切档。</p>
+      <div class="w45dp-actions">
+        <a class="w45dp-btn" href="viewers/styleB/index.html" target="_blank" rel="noopener">打开风格 B · 360° 实时交互展厅</a>
+        <a class="w45dp-btn w45dp-btn--ghost" href="media/w45-3d-styleB.mp4?v=w453dp4" target="_blank" rel="noopener">新标签打开风格 B 动作短片原片 ↗</a>
+      </div>
+      <h4 class="cur-h3">风格 B 动作短片（7.50 s · 1600×900 · 30 fps · H.264 / yuv420p · 无音轨）</h4>
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="../images/review/preview-w45dp-b-contact_sheet.jpg?v=w453dp4" style="display:block;width:100%;max-width:100%;height:auto;background:#000">
+          <source src="media/w45-3d-styleB.mp4?v=w453dp4" type="video/mp4">
+          您的浏览器不支持视频播放，可<a href="media/w45-3d-styleB.mp4?v=w453dp4" target="_blank" rel="noopener">新标签打开原视频</a>。
+        </video>
+      </div>
+      <p class="vcaption">7.50 秒动作短片（225 张 Metal 帧，30 fps）：先绕棕熊一周并挥棒，再绕看红熊猫，最后章鱼投球；抽查背面、击球、出手前后未见整片轮廓崩裂，背光时大片暗面较平，球窝等小件交叉仍有局部线宽变化。</p>
+      <h4 class="cur-h3">风格 B · 6 张 Godot 4.6.3 Metal 1600×900 原图（01 打席 → 02 棕熊 → 03 红熊猫 → 04 章鱼 → 05 18 人全场 → 06 对比 · 1200×675 JPG 预览 + Lightbox 点开 PNG 原图 · 全部 ?v=w453dp4）</h4>
+      <div class="media">
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_b_01_batting_view.png?v=w453dp4"
+          data-title="01 · 本垒打席（T2.5 粗墨三渲二 1600×900 实拍）"
+          data-desc="棕熊强打在本垒打席，红帽红衫绿短裤、焦糖毛与奶油口鼻；T2.5 三阶明暗与粗墨外轮廓上场，打席机位启用近景外扩描边，12 米外切单遍；场地沿用项目经典球场，灯光与比例存在可见差异。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-b-01_batting_view.jpg?v=w453dp4" width="1200" height="675" alt="01 · 本垒打席（T2.5 粗墨三渲二 1600×900 实拍）：棕熊强打在本垒打席，红帽红衫绿短裤、焦糖毛与奶油口鼻；T2.5 三阶明暗与粗墨外轮廓上场，打席机位启用近景外扩描边，12 米外切单遍；场地沿用项目经典球场，灯光与比例存在可见差异。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>01 · 本垒打席（T2.5 粗墨三渲二 1600×900 实拍）</b>：棕熊强打在本垒打席，红帽红衫绿短裤、焦糖毛与奶油口鼻；T2.5 三阶明暗与粗墨外轮廓上场，打席机位启用近景外扩描边，12 米外切单遍；场地沿用项目经典球场，灯光与比例存在可见差异。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_b_02_closeup_bear_batter.png?v=w453dp4"
+          data-title="02 · 棕熊强打近景（19,058 三角）"
+          data-desc="焦糖毛、奶油口鼻、三道脸纹、红帽红衫绿短裤；握把与双爪同一变换，肘至腕按握点伸缩；近景反面外扩粗墨边 + 两档描边对照，打席/近景与全场分别记录 4K 数据。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-b-02_closeup_bear_batter.jpg?v=w453dp4" width="1200" height="675" alt="02 · 棕熊强打近景（19,058 三角）：焦糖毛、奶油口鼻、三道脸纹、红帽红衫绿短裤；握把与双爪同一变换，肘至腕按握点伸缩；近景反面外扩粗墨边 + 两档描边对照，打席/近景与全场分别记录 4K 数据。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>02 · 棕熊强打近景（19,058 三角）</b>：焦糖毛、奶油口鼻、三道脸纹、红帽红衫绿短裤；握把与双爪同一变换，肘至腕按握点伸缩；近景反面外扩粗墨边 + 两档描边对照，打席/近景与全场分别记录 4K 数据。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_b_03_closeup_redpanda_fielder.png?v=w453dp4"
+          data-title="03 · 红熊猫内野手近景（22,765 三角）"
+          data-desc="白眉与颊斑、蓝衫、低重心、环尾和金棕手套；近镜可读球窝交叉绳与缝线；近景外扩粗墨边让白耳外侧、手套绳结与尾尖的颜色交界更清晰，画面为同机位 1600×900 原生实拍。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-b-03_closeup_redpanda_fielder.jpg?v=w453dp4" width="1200" height="675" alt="03 · 红熊猫内野手近景（22,765 三角）：白眉与颊斑、蓝衫、低重心、环尾和金棕手套；近镜可读球窝交叉绳与缝线；近景外扩粗墨边让白耳外侧、手套绳结与尾尖的颜色交界更清晰，画面为同机位 1600×900 原生实拍。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>03 · 红熊猫内野手近景（22,765 三角）</b>：白眉与颊斑、蓝衫、低重心、环尾和金棕手套；近镜可读球窝交叉绳与缝线；近景外扩粗墨边让白耳外侧、手套绳结与尾尖的颜色交界更清晰，画面为同机位 1600×900 原生实拍。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_b_04_closeup_octopus_pitcher.png?v=w453dp4"
+          data-title="04 · 章鱼投手近景（22,651 三角）"
+          data-desc="六条支撑触手和两条执球、执手套触手，珊瑚色皮肤与浅黄吸盘；粗墨外轮廓 + 三阶明暗，扬球至出手只有一颗展示球。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-b-04_closeup_octopus_pitcher.jpg?v=w453dp4" width="1200" height="675" alt="04 · 章鱼投手近景（22,651 三角）：六条支撑触手和两条执球、执手套触手，珊瑚色皮肤与浅黄吸盘；粗墨外轮廓 + 三阶明暗，扬球至出手只有一颗展示球。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>04 · 章鱼投手近景（22,651 三角）</b>：六条支撑触手和两条执球、执手套触手，珊瑚色皮肤与浅黄吸盘；粗墨外轮廓 + 三阶明暗，扬球至出手只有一颗展示球。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_b_05_fullfield_18players.png?v=w453dp4"
+          data-title="05 · 18 人全场（两队各九人受控同框）"
+          data-desc="两队各九人的受控同框演示，含候场及跑垒位置；全场两档均关闭额外描边壳、统一单遍，Draw Calls 628（原版 1,026），管线增量与孤立节点均为 0。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-b-05_fullfield_18players.jpg?v=w453dp4" width="1200" height="675" alt="05 · 18 人全场（两队各九人受控同框）：两队各九人的受控同框演示，含候场及跑垒位置；全场两档均关闭额外描边壳、统一单遍，Draw Calls 628（原版 1,026），管线增量与孤立节点均为 0。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>05 · 18 人全场（两队各九人受控同框）</b>：两队各九人的受控同框演示，含候场及跑垒位置；全场两档均关闭额外描边壳、统一单遍，Draw Calls 628（原版 1,026），管线增量与孤立节点均为 0。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_b_06_outline_mode_compare.png?v=w453dp4"
+          data-title="06 · 描边模式对照（单遍内缘 vs 反面外扩壳）"
+          data-desc="红熊猫内野手同角度 1600×900 实拍等比裁切：左单遍内缘 88.80 FPS / 337 draws / P95 12.69 ms，右反面外扩壳 88.72 FPS / 356 draws / P95 12.57 ms；4K 近景均帧差 -0.08 FPS，近景选外扩，远景保留单遍。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-b-06_outline_mode_compare.jpg?v=w453dp4" width="1200" height="675" alt="06 · 描边模式对照（单遍内缘 vs 反面外扩壳）：红熊猫内野手同角度 1600×900 实拍等比裁切：左单遍内缘 88.80 FPS / 337 draws / P95 12.69 ms，右反面外扩壳 88.72 FPS / 356 draws / P95 12.57 ms；4K 近景均帧差 -0.08 FPS，近景选外扩，远景保留单遍。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>06 · 描边模式对照（单遍内缘 vs 反面外扩壳）</b>：红熊猫内野手同角度 1600×900 实拍等比裁切：左单遍内缘 88.80 FPS / 337 draws / P95 12.69 ms，右反面外扩壳 88.72 FPS / 356 draws / P95 12.57 ms；4K 近景均帧差 -0.08 FPS，近景选外扩，远景保留单遍。</figcaption>
+      </figure>
+      </div>
+      <details class="t25-details w45dp-sha">
+        <summary>风格 B 交付文件 SHA-256 摘要（6 张原图 + 总览 + 动作短片 + 展厅文件 · 与包内 SHA256SUMS 校验一致）</summary>
+        <div class="t25-details-body">
+          <ul>
+              <li><code>01_batting_view.png</code>：<code>fc5ecb8024426f31373d3b689025782fec86d27ac9874e7b46a265e805d6deaa</code></li>
+              <li><code>02_closeup_bear_batter.png</code>：<code>f355e22720c398856e3c9ac781d35dff69be1d68c9bb4b5b597d879c376a4d71</code></li>
+              <li><code>03_closeup_redpanda_fielder.png</code>：<code>0cdaf223c10c7867c0847025c12cb797323f8a51115e9063494d687940e1987f</code></li>
+              <li><code>04_closeup_octopus_pitcher.png</code>：<code>034535889ffb45f2c9d8315cec654f57e769a40421eac18c9af796e6b704ef39</code></li>
+              <li><code>05_fullfield_18players.png</code>：<code>33dfde176ce86925a6cb5bd46e9295109401daa6e4b7e20c4c72cda0fb7a8255</code></li>
+              <li><code>06_outline_mode_compare.png</code>：<code>88bda5626d4d9c6c1b5606000725dc7a1932703809fce75c3b2e4bad5d8947bc</code></li>
+              <li><code>contact_sheet.jpg</code>：<code>3be6c4cb166202b0e5ce80d70148a17a6309431813185eddd3b199e1dfddd937</code></li>
+              <li><code>turntable_and_action.mp4</code>：<code>eefdeccf7c3b158aa6726b3fb85fc5d6b438e1f6479a948ac8be1639d27db74e</code></li>
+              <li><code>viewer/LICENSE-three.txt</code>：<code>bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601</code></li>
+              <li><code>viewer/index.html</code>：<code>fc13b1b77efd22945c851155ddcb029c1f7566c363d2d0fef205422556391910</code></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="w45dp-style" id="w45dp-styleC">
+      <h3>C · Tunic×织梦岛微缩切面软胶手办 · <code>feat/w45-3d-styleC-vinyl @ f511c619</code></h3>
+      <p><b>C · Tunic×织梦岛微缩切面软胶手办</b>：先切面再窄倒角的实体几何 + 加权法线，硬切面保留在耳廓、帽冠、尾环与鞋头；单 mesh、单不透明 primitive、单材质，纯黑高亮豆豆眼，蛋壳哑光主体（章鱼脸侧无短装饰线）；打席和全景关闭景深，微缩展示镜头仅虚化身后远景。</p>
+      <div class="w45dp-actions">
+        <a class="w45dp-btn" href="viewers/styleC/index.html" target="_blank" rel="noopener">打开风格 C · 360° 实时交互展厅</a>
+        <a class="w45dp-btn w45dp-btn--ghost" href="media/w45-3d-styleC.mp4?v=w453dp4" target="_blank" rel="noopener">新标签打开风格 C 动作短片原片 ↗</a>
+      </div>
+      <h4 class="cur-h3">风格 C 动作短片（8.00 s · 1600×900 · 30 fps · H.264 / yuv420p · 无音轨）</h4>
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="../images/review/preview-w45dp-c-contact_sheet.jpg?v=w453dp4" style="display:block;width:100%;max-width:100%;height:auto;background:#000">
+          <source src="media/w45-3d-styleC.mp4?v=w453dp4" type="video/mp4">
+          您的浏览器不支持视频播放，可<a href="media/w45-3d-styleC.mp4?v=w453dp4" target="_blank" rel="noopener">新标签打开原视频</a>。
+        </video>
+      </div>
+      <p class="vcaption">8.00 秒动作短片：转台三只同步旋转一周，接着投球、挥棒；动作片段由脚本定时，不能当作一段连续比赛回放；视频逐帧渲染，原生 1600×900。</p>
+      <h4 class="cur-h3">风格 C · 6 张 Godot 4.6.3 Metal 1600×900 原图（01 打席 → 02 棕熊 → 03 红熊猫 → 04 章鱼 → 05 18 人全场 → 06 对比 · 1200×675 JPG 预览 + Lightbox 点开 PNG 原图 · 全部 ?v=w453dp4）</h4>
+      <div class="media">
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_c_01_batting_view.png?v=w453dp4"
+          data-title="01 · 打席视角（微缩切面软胶 1600×900 实拍）"
+          data-desc="棕熊强打在近机位打席持棒，硬切面 + 窄倒角实体几何、蛋壳哑光主体与纯黑豆豆眼；打席与全景关闭景深，暖主光配偏紫环境补光，展示时隐藏界面并暂停规则推进。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-c-01_batting_view.jpg?v=w453dp4" width="1200" height="675" alt="01 · 打席视角（微缩切面软胶 1600×900 实拍）：棕熊强打在近机位打席持棒，硬切面 + 窄倒角实体几何、蛋壳哑光主体与纯黑豆豆眼；打席与全景关闭景深，暖主光配偏紫环境补光，展示时隐藏界面并暂停规则推进。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>01 · 打席视角（微缩切面软胶 1600×900 实拍）</b>：棕熊强打在近机位打席持棒，硬切面 + 窄倒角实体几何、蛋壳哑光主体与纯黑豆豆眼；打席与全景关闭景深，暖主光配偏紫环境补光，展示时隐藏界面并暂停规则推进。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_c_02_closeup_bear_batter.png?v=w453dp4"
+          data-title="02 · 棕熊强打近景（12,160 三角）"
+          data-desc="圆耳内圈、木棒端面与帽冠保留清晰硬切面，转折处窄倒角与加权法线；亮黑豆豆眼与蛋壳哑光漆面，与 A 的精雕曲面清晰区分；每个 GLB 一个 mesh、一个不透明 primitive、一个材质。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-c-02_closeup_bear_batter.jpg?v=w453dp4" width="1200" height="675" alt="02 · 棕熊强打近景（12,160 三角）：圆耳内圈、木棒端面与帽冠保留清晰硬切面，转折处窄倒角与加权法线；亮黑豆豆眼与蛋壳哑光漆面，与 A 的精雕曲面清晰区分；每个 GLB 一个 mesh、一个不透明 primitive、一个材质。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>02 · 棕熊强打近景（12,160 三角）</b>：圆耳内圈、木棒端面与帽冠保留清晰硬切面，转折处窄倒角与加权法线；亮黑豆豆眼与蛋壳哑光漆面，与 A 的精雕曲面清晰区分；每个 GLB 一个 mesh、一个不透明 primitive、一个材质。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_c_03_closeup_redpanda_fielder.png?v=w453dp4"
+          data-title="03 · 红熊猫内野手近景（12,864 三角）"
+          data-desc="环尾转折、白眉与颊斑呈微缩切面软胶质感，窄倒角亮边配单材质；金棕手套球窝低粗糙度，保留 T2.5 招牌环尾轮廓；顶点色为线性色，UV 选择粗糙度与部位编号。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-c-03_closeup_redpanda_fielder.jpg?v=w453dp4" width="1200" height="675" alt="03 · 红熊猫内野手近景（12,864 三角）：环尾转折、白眉与颊斑呈微缩切面软胶质感，窄倒角亮边配单材质；金棕手套球窝低粗糙度，保留 T2.5 招牌环尾轮廓；顶点色为线性色，UV 选择粗糙度与部位编号。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>03 · 红熊猫内野手近景（12,864 三角）</b>：环尾转折、白眉与颊斑呈微缩切面软胶质感，窄倒角亮边配单材质；金棕手套球窝低粗糙度，保留 T2.5 招牌环尾轮廓；顶点色为线性色，UV 选择粗糙度与部位编号。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_c_04_closeup_octopus_pitcher.png?v=w453dp4"
+          data-title="04 · 章鱼投手近景（12,344 三角）"
+          data-desc="帽冠与手套球窝切面清晰，高亮纯黑豆豆眼，章鱼脸侧已按原头像去掉短装饰线；珊瑚软胶与哑光帽衫单材质着色，Godot 端按相机距离 10 / 30 场景单位换档。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-c-04_closeup_octopus_pitcher.jpg?v=w453dp4" width="1200" height="675" alt="04 · 章鱼投手近景（12,344 三角）：帽冠与手套球窝切面清晰，高亮纯黑豆豆眼，章鱼脸侧已按原头像去掉短装饰线；珊瑚软胶与哑光帽衫单材质着色，Godot 端按相机距离 10 / 30 场景单位换档。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>04 · 章鱼投手近景（12,344 三角）</b>：帽冠与手套球窝切面清晰，高亮纯黑豆豆眼，章鱼脸侧已按原头像去掉短装饰线；珊瑚软胶与哑光帽衫单材质着色，Godot 端按相机距离 10 / 30 场景单位换档。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_c_05_fullfield_18players.png?v=w453dp4"
+          data-title="05 · 18 人全场（九守备 + 打者 + 垒位 + 界外队友）"
+          data-desc="九名守备、一名打者、三处垒位与五名界外队友；全场所有角色走远档（每只 1.3k–1.6k 三角），单材质整角只提交一个主颜色表面；为对比三款模型重复了红熊猫，不代表 18 种动物。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-c-05_fullfield_18players.jpg?v=w453dp4" width="1200" height="675" alt="05 · 18 人全场（九守备 + 打者 + 垒位 + 界外队友）：九名守备、一名打者、三处垒位与五名界外队友；全场所有角色走远档（每只 1.3k–1.6k 三角），单材质整角只提交一个主颜色表面；为对比三款模型重复了红熊猫，不代表 18 种动物。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>05 · 18 人全场（九守备 + 打者 + 垒位 + 界外队友）</b>：九名守备、一名打者、三处垒位与五名界外队友；全场所有角色走远档（每只 1.3k–1.6k 三角），单材质整角只提交一个主颜色表面；为对比三款模型重复了红熊猫，不代表 18 种动物。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_c_06_wireframe_and_facets.png?v=w453dp4"
+          data-title="06 · 切面与三角网格对照（BEVEL / WIRE）"
+          data-desc="棕熊同角度实物与三角网格对照：右侧以三角形重心坐标显示实际导入的面，专用于检查切面与窄倒角拓扑；9 份 GLB Khronos 校验与 Godot 实读均为 0 错误、0 警告。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-c-06_wireframe_and_facets.jpg?v=w453dp4" width="1200" height="675" alt="06 · 切面与三角网格对照（BEVEL / WIRE）：棕熊同角度实物与三角网格对照：右侧以三角形重心坐标显示实际导入的面，专用于检查切面与窄倒角拓扑；9 份 GLB Khronos 校验与 Godot 实读均为 0 错误、0 警告。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>06 · 切面与三角网格对照（BEVEL / WIRE）</b>：棕熊同角度实物与三角网格对照：右侧以三角形重心坐标显示实际导入的面，专用于检查切面与窄倒角拓扑；9 份 GLB Khronos 校验与 Godot 实读均为 0 错误、0 警告。</figcaption>
+      </figure>
+      </div>
+      <details class="t25-details w45dp-sha">
+        <summary>风格 C 交付文件 SHA-256 摘要（6 张原图 + 总览 + 动作短片 + 展厅文件 · 与包内 SHA256SUMS 校验一致）</summary>
+        <div class="t25-details-body">
+          <ul>
+              <li><code>01_batting_view.png</code>：<code>4ebbdf1c3852e03252b5cbeface6f3b54f3b6dc12392cfa6c655442557f59d2f</code></li>
+              <li><code>02_closeup_bear_batter.png</code>：<code>a76d534ab51eda74f11f0f5f00aa660c6c2af8aa2c08c23cf197dbff190fe2ec</code></li>
+              <li><code>03_closeup_redpanda_fielder.png</code>：<code>fcb0afe24483dfd6e5a64b0f06daea10441bdc0452ca171e477fae6aa1ad9da4</code></li>
+              <li><code>04_closeup_octopus_pitcher.png</code>：<code>0d66a63427e885bef9e18cb9682abb978bc067824eba2f32ea431c5b7945cf11</code></li>
+              <li><code>05_fullfield_18players.png</code>：<code>7c871b4170e75567a71885915dae684a6dc29072729e3a7ffc4106233925bd36</code></li>
+              <li><code>06_wireframe_and_facets.png</code>：<code>6ba946d5f3b1b929a3f092c935ab0a7a41f3fede3901e37a1b802dc50efbd87f</code></li>
+              <li><code>contact_sheet.jpg</code>：<code>45bbb692f9517b3e201eb4362f31d7ffaa6a9c8c0ce6ef99a6a56342066d7276</code></li>
+              <li><code>turntable_and_action.mp4</code>：<code>af9fa73f74c7c4dfdf9a6eef96052c8b532057c6b6dff70dede71756ca828116</code></li>
+              <li><code>viewer/THREE-LICENSE.txt</code>：<code>8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc</code></li>
+              <li><code>viewer/bear_lod0.glb</code>：<code>f648024779365ce3d62c2c032b8e869a66a1bbee3fa299e481d086f777c71594</code></li>
+              <li><code>viewer/bear_lod1.glb</code>：<code>7e14d2fb3489ee411c99001f78d08e0f5b62574f3882d09979bcc7ecb1bf7bb1</code></li>
+              <li><code>viewer/bear_lod2.glb</code>：<code>92703b322a28d483f658f53e0d63b6c60ab95114833d143c17a9889eb1d543ff</code></li>
+              <li><code>viewer/index.html</code>：<code>593396cc0bbc4cbebfcfa75f16a61809c6adf31886b1deef0e7a30ff0081dbc3</code></li>
+              <li><code>viewer/octopus_lod0.glb</code>：<code>cab146c2fe88fcc2d5b8053771b11cffd5a11420d17dbacb29b591a932ddf484</code></li>
+              <li><code>viewer/octopus_lod1.glb</code>：<code>aa9e40c1632df672830bee90e18b4c7cce0586e4c8c885088f9c5e95bf6650b6</code></li>
+              <li><code>viewer/octopus_lod2.glb</code>：<code>e5a16145cf8ed93e99634db9d13a121c25f2e61843109535b0e89a6d972f4fa5</code></li>
+              <li><code>viewer/red_panda_lod0.glb</code>：<code>78ed692aee19ea2dad5a40594c822139db77e34a112daaa162b93059b2b85a3c</code></li>
+              <li><code>viewer/red_panda_lod1.glb</code>：<code>c98b063a7aa30c97d3252e5c85663eafa1cbd600a72e4e5d90cf8cde9a41217f</code></li>
+              <li><code>viewer/red_panda_lod2.glb</code>：<code>a7987627c6122c8a3905155b6d4acd0d23d265bd96421ce0fea3d74ae9d28743</code></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="w45dp-style" id="w45dp-styleD">
+      <h3>D · 单遍短绒运动潮玩 · <code>feat/w45-3d-styleD-plush @ c7500e10</code></h3>
+      <p><b>D · 单遍短绒运动潮玩</b>：零毛壳、单遍分区着色器，UV2 区分短绒 / 织物 / 皮革 / 光滑皮肤 / 眼鼻 / 帽衫；只有短绒和章鱼帽衫开启 RIM、RIM_TINT 与暖金边缘光，三面投影微法线带 mip 在 3.8–10 m 淡出；无透明毛片、外壳或 <code>next_pass</code>，爪徽帽 / 护腕 / 双色钉鞋 / 章鱼光滑皮肤同套着色。</p>
+      <div class="w45dp-actions">
+        <a class="w45dp-btn" href="viewers/styleD/index.html" target="_blank" rel="noopener">打开风格 D · 360° 实时交互展厅</a>
+        <a class="w45dp-btn w45dp-btn--ghost" href="media/w45-3d-styleD.mp4?v=w453dp4" target="_blank" rel="noopener">新标签打开风格 D 动作短片原片 ↗</a>
+      </div>
+      <h4 class="cur-h3">风格 D 动作短片（7.50 s · 1600×900 · 30 fps · H.264 / yuv420p · 无音轨）</h4>
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="../images/review/preview-w45dp-d-contact_sheet.jpg?v=w453dp4" style="display:block;width:100%;max-width:100%;height:auto;background:#000">
+          <source src="media/w45-3d-styleD.mp4?v=w453dp4" type="video/mp4">
+          您的浏览器不支持视频播放，可<a href="media/w45-3d-styleD.mp4?v=w453dp4" target="_blank" rel="noopener">新标签打开原视频</a>。
+        </video>
+      </div>
+      <p class="vcaption">7.50 秒动作短片（225 张 Metal 帧按 30 fps 编码）：包含 360° 转台、单球出手与双爪挥棒；未利用视频帧率反推性能，原图由 Godot Metal 直接写入 1600×900 PNG。</p>
+      <h4 class="cur-h3">风格 D · 6 张 Godot 4.6.3 Metal 1600×900 原图（01 打席 → 02 棕熊 → 03 红熊猫 → 04 章鱼 → 05 18 人全场 → 06 对比 · 1200×675 JPG 预览 + Lightbox 点开 PNG 原图 · 全部 ?v=w453dp4）</h4>
+      <div class="media">
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_d_01_batting_view.png?v=w453dp4"
+          data-title="01 · 打席视角（单遍短绒运动潮玩 1600×900 实拍）"
+          data-desc="本垒后近机位打席，章鱼面向本垒；零毛壳单遍分区着色器、爪徽帽、护腕与双色钉鞋，背景景深只用于展示；原打席镜头取自 CameraRig 的位置、目标与 44° 视角。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-d-01_batting_view.jpg?v=w453dp4" width="1200" height="675" alt="01 · 打席视角（单遍短绒运动潮玩 1600×900 实拍）：本垒后近机位打席，章鱼面向本垒；零毛壳单遍分区着色器、爪徽帽、护腕与双色钉鞋，背景景深只用于展示；原打席镜头取自 CameraRig 的位置、目标与 44° 视角。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>01 · 打席视角（单遍短绒运动潮玩 1600×900 实拍）</b>：本垒后近机位打席，章鱼面向本垒；零毛壳单遍分区着色器、爪徽帽、护腕与双色钉鞋，背景景深只用于展示；原打席镜头取自 CameraRig 的位置、目标与 44° 视角。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_d_02_closeup_bear_batter.png?v=w453dp4"
+          data-title="02 · 棕熊强打近景（24,736 三角 · d0）"
+          data-desc="耳缘、毛区、抬起的帽檐与立体爪徽共用同一个着色器；UV2 分区短绒 / 织物 / 皮革 / 光滑皮肤，短绒开启暖金 RIM 绒边与织物微法线；针脚和绳结为造型化近似，逆光绒边不会生成伸出表面的真实细毛。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-d-02_closeup_bear_batter.jpg?v=w453dp4" width="1200" height="675" alt="02 · 棕熊强打近景（24,736 三角 · d0）：耳缘、毛区、抬起的帽檐与立体爪徽共用同一个着色器；UV2 分区短绒 / 织物 / 皮革 / 光滑皮肤，短绒开启暖金 RIM 绒边与织物微法线；针脚和绳结为造型化近似，逆光绒边不会生成伸出表面的真实细毛。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>02 · 棕熊强打近景（24,736 三角 · d0）</b>：耳缘、毛区、抬起的帽檐与立体爪徽共用同一个着色器；UV2 分区短绒 / 织物 / 皮革 / 光滑皮肤，短绒开启暖金 RIM 绒边与织物微法线；针脚和绳结为造型化近似，逆光绒边不会生成伸出表面的真实细毛。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_d_03_closeup_redpanda_fielder.png?v=w453dp4"
+          data-title="03 · 红熊猫内野手近景（23,860 三角 · d0）"
+          data-desc="环尾、护腕与深球窝手套；短绒暖光绒边配织物微法线，章鱼皮肤与吸盘关闭绒光；守方共用红熊猫穿绳手套，装配后的面数可以与独立 GLB 不同。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-d-03_closeup_redpanda_fielder.jpg?v=w453dp4" width="1200" height="675" alt="03 · 红熊猫内野手近景（23,860 三角 · d0）：环尾、护腕与深球窝手套；短绒暖光绒边配织物微法线，章鱼皮肤与吸盘关闭绒光；守方共用红熊猫穿绳手套，装配后的面数可以与独立 GLB 不同。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>03 · 红熊猫内野手近景（23,860 三角 · d0）</b>：环尾、护腕与深球窝手套；短绒暖光绒边配织物微法线，章鱼皮肤与吸盘关闭绒光；守方共用红熊猫穿绳手套，装配后的面数可以与独立 GLB 不同。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_d_04_closeup_octopus_pitcher.png?v=w453dp4"
+          data-title="04 · 章鱼投手近景（24,588 三角 · d0）"
+          data-desc="珊瑚皮肤、帽衫与吸盘共用同一单遍分区着色器；章鱼皮肤、吸盘和帽子均无绒光（绒感只留帽衫），符合光滑皮肤设定；单遍指主颜色，不等于整名球员一次 draw。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-d-04_closeup_octopus_pitcher.jpg?v=w453dp4" width="1200" height="675" alt="04 · 章鱼投手近景（24,588 三角 · d0）：珊瑚皮肤、帽衫与吸盘共用同一单遍分区着色器；章鱼皮肤、吸盘和帽子均无绒光（绒感只留帽衫），符合光滑皮肤设定；单遍指主颜色，不等于整名球员一次 draw。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>04 · 章鱼投手近景（24,588 三角 · d0）</b>：珊瑚皮肤、帽衫与吸盘共用同一单遍分区着色器；章鱼皮肤、吸盘和帽子均无绒光（绒感只留帽衫），符合光滑皮肤设定；单遍指主颜色，不等于整名球员一次 draw。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_d_05_fullfield_18players.png?v=w453dp4"
+          data-title="05 · 18 人全场（两队各九人含候场）"
+          data-desc="三名角色各重复六次，两队各九人，包含候场球员；沿用原 FieldBuilder、Animal3D、Ball3D，按固定节奏演示蓄力、投球、挥棒与球路；本场景未执行完整比赛规则、HUD 或网络输入。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-d-05_fullfield_18players.jpg?v=w453dp4" width="1200" height="675" alt="05 · 18 人全场（两队各九人含候场）：三名角色各重复六次，两队各九人，包含候场球员；沿用原 FieldBuilder、Animal3D、Ball3D，按固定节奏演示蓄力、投球、挥棒与球路；本场景未执行完整比赛规则、HUD 或网络输入。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>05 · 18 人全场（两队各九人含候场）</b>：三名角色各重复六次，两队各九人，包含候场球员；沿用原 FieldBuilder、Animal3D、Ball3D，按固定节奏演示蓄力、投球、挥棒与球路；本场景未执行完整比赛规则、HUD 或网络输入。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45dp_d_06_shader_mask_and_lod.png?v=w453dp4"
+          data-title="06 · 材质遮罩分区与 LOD 分档"
+          data-desc="UV2 分区：短绒 / 织物 / 皮革 / 光面 / 其他；01 COLOR PASS / 0 SHELL，无毛壳；近景 0–6.5 m（23.9–24.7k 三角）、中景 6.5–19 m（9.6–10.1k）、远景 19 m+（2.9–3.0k），微法线随 MIP 在 3.8–10 m 平滑淡出。">
+          <img fetchpriority="low" src="../images/review/preview-w45dp-d-06_shader_mask_and_lod.jpg?v=w453dp4" width="1200" height="675" alt="06 · 材质遮罩分区与 LOD 分档：UV2 分区：短绒 / 织物 / 皮革 / 光面 / 其他；01 COLOR PASS / 0 SHELL，无毛壳；近景 0–6.5 m（23.9–24.7k 三角）、中景 6.5–19 m（9.6–10.1k）、远景 19 m+（2.9–3.0k），微法线随 MIP 在 3.8–10 m 平滑淡出。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>06 · 材质遮罩分区与 LOD 分档</b>：UV2 分区：短绒 / 织物 / 皮革 / 光面 / 其他；01 COLOR PASS / 0 SHELL，无毛壳；近景 0–6.5 m（23.9–24.7k 三角）、中景 6.5–19 m（9.6–10.1k）、远景 19 m+（2.9–3.0k），微法线随 MIP 在 3.8–10 m 平滑淡出。</figcaption>
+      </figure>
+      </div>
+      <details class="t25-details w45dp-sha">
+        <summary>风格 D 交付文件 SHA-256 摘要（6 张原图 + 总览 + 动作短片 + 展厅文件 · 与包内 SHA256SUMS 校验一致）</summary>
+        <div class="t25-details-body">
+          <ul>
+              <li><code>01_batting_view.png</code>：<code>b219118e4158982f21dc3ac462afdbd956266ad7393f2489b43c96cc61954669</code></li>
+              <li><code>02_closeup_bear_batter.png</code>：<code>9d6fec77670702b3de5bdbb254ca086ff0b4c5b9aa93af88ccea683e94bf5957</code></li>
+              <li><code>03_closeup_redpanda_fielder.png</code>：<code>b3d6fb6a126ab9c4f5031557f7067699c35c9ec80fa8fb724ec8ba282d87648b</code></li>
+              <li><code>04_closeup_octopus_pitcher.png</code>：<code>256a73e24024c8a817cfcb8ac605684cbb0344c65576eded81a5558f259f2cd6</code></li>
+              <li><code>05_fullfield_18players.png</code>：<code>7b4d8d25b20c26867f24c3bd237f5fba1da30895675885b4a403c7afd1cd3e24</code></li>
+              <li><code>06_shader_mask_and_lod.png</code>：<code>b129b694559e0b73ea43459abd739772395e63a0725a2f25494827a6879d2e64</code></li>
+              <li><code>contact_sheet.jpg</code>：<code>1e783eaaaa78374aa7af46f7ff294e01a7a3b6d06c2dd5c3befd4187354140f2</code></li>
+              <li><code>turntable_and_action.mp4</code>：<code>9d598494bf1c1dfb11e7f48089b9e15a730243d7e78fd50df789ec62481a7a41</code></li>
+              <li><code>viewer/THREE-LICENSE.txt</code>：<code>8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc</code></li>
+              <li><code>viewer/index.html</code>：<code>899f0292bba9b5fce94524826f420419cf255d75a0f814de136b28a4370ab87e</code></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+  </section>
 
   <!-- 第 0 置顶（Wave 45 专班4 路 3）：球场 D「霓虹屋顶夜景球场」（feat/w45-stage-rooftop @ 9ef433a0） -->
   <section class="round" id="round-w45-stage-rooftop">
@@ -2342,7 +2850,7 @@
   </section>
 
   <footer class="foot">
-    本页为临时验收页，不进入官网导航；当前保留 Wave 45 专班4 路 3 · 球场 D「霓虹屋顶夜景球场」（深靛夜景天际线 + 猫头鹰灯牌 + 立杆屋顶风袋 + 30 面 3.2 m 单层钢化玻璃护栏 + 女儿墙嵌入通风机组，界内草皮清爽无箭头 / 风圈 / 方块；四半局 8 m/s 高空风、越顶本垒打 vs 撞面法线镜面反弹、守备 AI 风偏与二次截球及绕障，11 组 12,357 项断言 0 失败；独占 Metal Forward+ 原生 4K MSAA 2× 均帧 169.76 FPS / 1% Low 77.38 / P99 11.035 ms，有并发复测 160.34 / 71.22 FPS；请 Kuro 拍板当前氛围 / 玻璃护栏是否直接定版，或是否加入屋顶错层天桥 / 采光天窗脊等天然建筑地形）、Wave 45 专班4 路 2 · 球场 C「火山熔岩峡谷」（自然地貌零场中圆盘 / 箭头 / 测试块；外围熔瀑热流 + 12 面黑曜石齿墙 + 警戒区边沿熔沟岩柱；648 条绕障全通、CPU 截球预测误差 0.000034、正式入口 288 项与定向回归全绿；独占锁 4K Metal Forward+ 2× MSAA 平均 122.81 FPS / 1% Low 80.43 / Draw Call 中位 463，末次微调仅实拍未重测帧率；请 Kuro 重点确认警戒区边缘玄武岩柱与熔沟是否自然）、Wave 44 专班1 · Item 263 A「风车草原」v2 浑然天成（四座风车移至围墙外山坡、清除场内石基与箭头贴花，木墙折角 + 14 风旗 + 112 飘絮；3 概念 + 4 Metal 实拍 + 1600×900 总览，全部 ?v=w44w2；专项 500/500 + 核心回归 7688/7688 全绿；原生 4K Metal Forward+ 2× MSAA 无并发首组均帧 113.00 / 最慢 60 帧 102.30 FPS，经典 117.08 / 103.94 FPS，repeat 并发干扰 88.58 / 51.80 如实单列；DeepSeek v2 终审 PASS WITH MINOR NOTES、零阻断）、Item 264 B1「古庙石阶」v2 浑然天成（对照林间/冰原重构：撤销场中对称方块石台与大箭头靶牌，改两翼非对称草坡左 2.36 m / 右 1.28 m 与 -24°/+21° 石垣折角；3 概念 + 4 Metal 实拍 + 1472×878 总览，全部 ?v=w44e2；18 套测试 20,698 断言（专项 910 + 核心 19,788）全绿、520/520 墙角滚球通过；4K 两轮合并古庙 73.06 vs 经典 78.29 FPS（−6.69%）、最慢 60 帧 55.72/49.76，外部 7–9 条 Godot 并发干扰如实披露，performance_pass:false / target_120:false，空闲独占复测留待后续；DeepSeek v2 终审 PASS WITH MINOR NOTES、零代码/视觉阻断）、Item 265 40 动物扩军补齐 v2 方案 2 浮游水环（16 新秀补齐 12P/6C/11IF/11OF、16 技能 × 16 装备 × 16 偶遇小剧场，新增 06 Hydro-Halo 专项板 + 6 张 16:9 展示板 + 总览拼图 + 16 张透明立绘、全部 ?v=w44r2；DeepSeek 跨模型只读终审 PASS WITH MINOR NOTES、零阻断）、Wave 43 十板块审批：Item 233 纠偏重塑·100% 保留动物形象 × 4 套主机级 3D 建模风格对比（A 运动精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩，含四风格总览、单角色工时与 Godot 4.6.3 落地要点，静态概念图待真机样机实测）、选秀 v3 酷炫王道世界观三案与固定 11 人组队期（含完整世界观阅读页）、选秀 Phase 1B 实机引擎 1:1 落地实拍 · 《岛屿大满贯》正式剧本版（按 Kuro 方案 1 完成 24 人介绍 + 8 战 + 13 偶遇共 152 拍对白与 3 枚新装备独立贴纸；209/209 PASS，4K 雪天 133.60 / 云顶终战 158.68 FPS，0 管线增量 / 0 孤立节点）、全 24 动物技能大革命（9 只推翻重做 + 15 只精修 + 完整对照表）、动物俱乐部总部 v2（头版全版栅格与 3 枚红章像素对齐 + 先发九人三列对齐修订）、正式比赛临场感革命 v3（回归深蓝暖橘经典三区 + 全宽 1–9+R 逐局 3D 记分板）、全 24 动物远程联机 Phase 2 v3（复用本地选人/比赛 + 精修双栏确认 / 18 守位徽章 / 规则胶囊 + 休闲匹配练习与 + 确认）、全垒打狂欢大赛 × Statcast 3D 飞行轨迹大屏 × 绝境 P5 分屏演出、3D 模型 v6 纯净洗净重塑（含 360° 交互展厅 v6）与选秀故事《九份夜班》× 40 动物 × 5 特殊地形主场 × 28+12 装备（含完整审批阅读页），以及 Wave 41 · 24 动物完全体实拍与 Wave 39-B 聚会大场面终检；已被取代的旧板块及其独占旧图、以及更早的历史验收素材均已清理。历史素材与每日更新见 <a href="../media/">媒体库</a> / <a href="../changelog/">每日更新</a>；看完请回群反馈，下一轮会直接覆盖本页内容。
+    本页为临时验收页，不进入官网导航；当前保留 Item 233 真机实装四选一 · A 任天堂精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩（4 套 100% 动物形象主机级 3D 实机样机，Godot 4.6.3 Metal 实拍 × 4 张 2×2 总览 × 24 张 1600×900 原图 × 4 段动作短片 × 4 套 360° 实时展厅，4K 2× MSAA 18 人实测 A 108.45 / B 全场 96.83 / C 139.10 / D 158.74 FPS，Draw Calls 852 / 628 / 599 / 953，管线增量与孤立节点均 0 / 0；诚实边界见板块注脚，置顶）、Wave 45 专班4 路 3 · 球场 D「霓虹屋顶夜景球场」（深靛夜景天际线 + 猫头鹰灯牌 + 立杆屋顶风袋 + 30 面 3.2 m 单层钢化玻璃护栏 + 女儿墙嵌入通风机组，界内草皮清爽无箭头 / 风圈 / 方块；四半局 8 m/s 高空风、越顶本垒打 vs 撞面法线镜面反弹、守备 AI 风偏与二次截球及绕障，11 组 12,357 项断言 0 失败；独占 Metal Forward+ 原生 4K MSAA 2× 均帧 169.76 FPS / 1% Low 77.38 / P99 11.035 ms，有并发复测 160.34 / 71.22 FPS；请 Kuro 拍板当前氛围 / 玻璃护栏是否直接定版，或是否加入屋顶错层天桥 / 采光天窗脊等天然建筑地形）、Wave 45 专班4 路 2 · 球场 C「火山熔岩峡谷」（自然地貌零场中圆盘 / 箭头 / 测试块；外围熔瀑热流 + 12 面黑曜石齿墙 + 警戒区边沿熔沟岩柱；648 条绕障全通、CPU 截球预测误差 0.000034、正式入口 288 项与定向回归全绿；独占锁 4K Metal Forward+ 2× MSAA 平均 122.81 FPS / 1% Low 80.43 / Draw Call 中位 463，末次微调仅实拍未重测帧率；请 Kuro 重点确认警戒区边缘玄武岩柱与熔沟是否自然）、Wave 44 专班1 · Item 263 A「风车草原」v2 浑然天成（四座风车移至围墙外山坡、清除场内石基与箭头贴花，木墙折角 + 14 风旗 + 112 飘絮；3 概念 + 4 Metal 实拍 + 1600×900 总览，全部 ?v=w44w2；专项 500/500 + 核心回归 7688/7688 全绿；原生 4K Metal Forward+ 2× MSAA 无并发首组均帧 113.00 / 最慢 60 帧 102.30 FPS，经典 117.08 / 103.94 FPS，repeat 并发干扰 88.58 / 51.80 如实单列；DeepSeek v2 终审 PASS WITH MINOR NOTES、零阻断）、Item 264 B1「古庙石阶」v2 浑然天成（对照林间/冰原重构：撤销场中对称方块石台与大箭头靶牌，改两翼非对称草坡左 2.36 m / 右 1.28 m 与 -24°/+21° 石垣折角；3 概念 + 4 Metal 实拍 + 1472×878 总览，全部 ?v=w44e2；18 套测试 20,698 断言（专项 910 + 核心 19,788）全绿、520/520 墙角滚球通过；4K 两轮合并古庙 73.06 vs 经典 78.29 FPS（−6.69%）、最慢 60 帧 55.72/49.76，外部 7–9 条 Godot 并发干扰如实披露，performance_pass:false / target_120:false，空闲独占复测留待后续；DeepSeek v2 终审 PASS WITH MINOR NOTES、零代码/视觉阻断）、Item 265 40 动物扩军补齐 v2 方案 2 浮游水环（16 新秀补齐 12P/6C/11IF/11OF、16 技能 × 16 装备 × 16 偶遇小剧场，新增 06 Hydro-Halo 专项板 + 6 张 16:9 展示板 + 总览拼图 + 16 张透明立绘、全部 ?v=w44r2；DeepSeek 跨模型只读终审 PASS WITH MINOR NOTES、零阻断）、Wave 43 十板块审批：Item 233 纠偏重塑·100% 保留动物形象 × 4 套主机级 3D 建模风格对比（A 运动精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩，含四风格总览、单角色工时与 Godot 4.6.3 落地要点，静态概念图待真机样机实测）、选秀 v3 酷炫王道世界观三案与固定 11 人组队期（含完整世界观阅读页）、选秀 Phase 1B 实机引擎 1:1 落地实拍 · 《岛屿大满贯》正式剧本版（按 Kuro 方案 1 完成 24 人介绍 + 8 战 + 13 偶遇共 152 拍对白与 3 枚新装备独立贴纸；209/209 PASS，4K 雪天 133.60 / 云顶终战 158.68 FPS，0 管线增量 / 0 孤立节点）、全 24 动物技能大革命（9 只推翻重做 + 15 只精修 + 完整对照表）、动物俱乐部总部 v2（头版全版栅格与 3 枚红章像素对齐 + 先发九人三列对齐修订）、正式比赛临场感革命 v3（回归深蓝暖橘经典三区 + 全宽 1–9+R 逐局 3D 记分板）、全 24 动物远程联机 Phase 2 v3（复用本地选人/比赛 + 精修双栏确认 / 18 守位徽章 / 规则胶囊 + 休闲匹配练习与 + 确认）、全垒打狂欢大赛 × Statcast 3D 飞行轨迹大屏 × 绝境 P5 分屏演出、3D 模型 v6 纯净洗净重塑（含 360° 交互展厅 v6）与选秀故事《九份夜班》× 40 动物 × 5 特殊地形主场 × 28+12 装备（含完整审批阅读页），以及 Wave 41 · 24 动物完全体实拍与 Wave 39-B 聚会大场面终检；已被取代的旧板块及其独占旧图、以及更早的历史验收素材均已清理。历史素材与每日更新见 <a href="../media/">媒体库</a> / <a href="../changelog/">每日更新</a>；看完请回群反馈，下一轮会直接覆盖本页内容。
   </footer>
 </div>
 
