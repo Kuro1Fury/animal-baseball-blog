@@ -108,6 +108,12 @@ ${quickLinks.map(([label, href]) => `    <a href="${href}">${label}</a>`).join('
 </html>
 `
 fs.writeFileSync(path.join(dist, 'index.html'), rootHtml)
+// Expose project icons at the domain root too, so browser default /favicon.ico
+// requests (e.g. from standalone /review/viewers/ pages) do not 404.
+for (const icon of ['favicon.ico', 'favicon-32.png', 'favicon-64.png', 'apple-touch-icon.png']) {
+  const src = path.join(projectDir, icon)
+  if (fs.existsSync(src)) fs.copyFileSync(src, path.join(dist, icon))
+}
 
 // 3) Root 404: redirect legacy paths (/changelog/, /animal-baseball-blog/media/, ...)
 // into the prefixed project; unknown paths under /animal-baseball/ show a friendly 404.
