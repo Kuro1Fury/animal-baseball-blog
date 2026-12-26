@@ -238,11 +238,11 @@
 
   <section class="head">
     <h1>临时验收专门页</h1>
-    <p><b>当前保留 21 个最新审阅板块（置顶更新 Wave 45 专班4 路 2 · 球场 C「火山熔岩峡谷」v4 大小错落饱满群落版（6–9 处大中小群落 × 主地貌半径 2.29–2.98 倍 × 大火山口 / 大岩浆湖 × 修复 110% 纵深草坪首扇 P2）+ Wave 44 专班1 · Item 265 40 动物扩军正式实装与双鱼浮游水环 Metal 实拍（12P/6C/11IF/11OF=40 全落地）+ Wave 45 专班 3 · Item 270 全 24 动物 3D 动作流畅度与棒球动力学链精修（Before 6404552 vs After 089eab2 · 11 组 120/60 Hz 慢放对照）+ Wave 45 专班4 路 1 · 关键局面大场面电影级冲击力与丝滑演出（五级力度单调冲击 × 紧绷对峙呼吸 × 再见长打/HR 闪电定格 × 4 秒完整绕垒 × 左右打镜像慢镜 × 近垒 320 ms 回放）+ Item 233 真机实装四选一 · A 任天堂精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩（4 套 3D 实机样机 × 24 图 × 4 短片 × 4 套 360° 展厅）+ Wave 45 专班4 路 3 · 球场 D「霓虹屋顶夜景球场」（确定性特殊地形 · 自然建筑天际线 × 高空风 × 玻璃护栏反弹 × 守备 AI 绕行）+ Wave 44 专班1 · A 风车草原（Item 263）+ B1 古庙石阶 v3·内野石脊与种子凹凸（Item 264）+ Item 265 40 动物扩军补齐（v2 方案 2 浮游水环）+ 今日 Wave 43 十板块：Item 233 纠偏重塑 · 100% 动物形象 × 4 套 3D 建模风格对比 + 选秀 v3 世界观三案 + 选秀 Phase 1B 实机 1:1 落地 + 全 24 动物技能大革命 + 动物俱乐部总部 v2 + 正式比赛临场感 v3 + 联机 Phase 2 v3 + 全垒打大赛/Statcast/P5 + 3D 模型 v6 纯净洗净 + 选秀故事/40 动物/28+12 装备）</b>：
-      <b>① <a href="#round-w45-stage-volcano">Wave 45 专班4 路 2 · 球场 C「火山熔岩峡谷」v4 大小错落饱满群落版（6–9 处大中小群落 × 主地貌半径 2.29–2.98 倍 × 大火山口 / 大岩浆湖 × 热壳弹起零吃球 × 修复 110% 纵深草坪首扇 P2）</a></b>（按 Kuro 审图反馈「稀稀拉拉的，大小也随机生成一下，大的可以比较大」迭代：三档纵深 1,200 组种子均生成 6–9 处地貌，主地貌半径达伴生小号 2.29–2.98 倍，100% 纵深大号半径 2.77–4.99、110% 达 6.28，最小净距 ≥ 3.4 绝不封路；21 套定向回归 311,018 项 0 失败（4,644 条路径 + 4,128 个滚地样本零封路 / 零穿透 / 零二次落池），已修复 110% 纵深内野草坪首扇 P2；4K Forward+ 2× MSAA 单窗均帧 101.36 / 1% Low 65.86，终版双 Metal 窗口并发 81.31 / 53.66 / Draw Call 中位 473（未达均帧 120，诚实标注）；请 Kuro 拍板确认 6–9 处饱满密度与 2.3–3.0× 大小悬殊分化是否定版，置顶）；
-      <b>② <a href="#round-w44-roster-expand-40-impl">Wave 44 专班1 · 40 动物扩军正式实装 + 双鱼浮游水环（Item 265 · feat/w44-roster-expand-40-impl @ 9c9b6af · 真实引擎 Metal 实拍）</a></b>（4 张 1600×900 Metal 实拍 + 1600×900 总览拼图，全部 ?v=w44ri1；12P/6C/11IF/11OF=40 全落地，16 套 3D 模型与招牌技能 + 双鱼单层无投影浮游水环 + 40 人选人/图鉴 + 模块化装备与偶遇配置；B1/B2 修复后 12 套 CPU 锁回归零失败零脚本报错（W44 2871 / W12C 173 / 动物试炼 17073）；4K 在 7–8 条外部 headless 并发下双鱼新秀局均值 68.42 / 最慢 60 帧 64.20 FPS（紧贴经典 73.09 / 64.98，全窗口过 60 红线、节点回落，低负载 120 FPS 待空闲复测）；DeepSeek 复判 PASS WITH MINOR NOTES 零阻断；未合主线，置顶）；
-      <b>③ <a href="#round-w45-anim-kinematics">Wave 45 专班 3 · Item 270 全 24 动物 3D 动作流畅度与棒球动力学链精修（Before 6404552 vs After 089eab2 · 11 组 120/60 Hz 慢放对照）</a></b>（feat/w45-anim-kinematics @ 089eab2，基线 6404552，仅改 6 文件零碰规则 / 模型 / UI；CPU 慢车道全量 210/210 PASS（32m41s），8 场重赛 850/850 PASS，24 动物 27,696 样本 0 失败，60/120 Hz 整体峰值差降约 25%；4K Metal 长测均值 126.30 FPS（60 Hz 步）/ 130.61 FPS（120 Hz 步），P99 帧时 11.23 / 10.61 ms，Draw P50 475 / 465 与基线持平，如实备注 4,320 计时帧中 5 帧低于 60 FPS；DeepSeek 跨模型只读终审 PASS WITH MINOR NOTES（P0/P1 = 0）；11 组慢放对照视频 + 11 张静态分解条 + 总览拼图，全部 ?v=w45ak1，置顶）；
-      <b>④ <a href="#round-w45-clutch-cinematics">Wave 45 专班4 路 1 · 关键局面大场面电影级冲击力与丝滑演出（五级力度单调冲击 × 紧绷对峙呼吸 × 再见长打/HR 闪电定格 × 4 秒完整绕垒 × 左右打镜像慢镜 × 近垒 320 ms 回放）</a></b>（11 张图：3840×2160 九宫格总览 + 10 张 1600×900 Metal 实拍；209 套件 + 主场景冒烟共 210 入口有通过记录，W45 专项 1,415 项 / Metal 实拍 25 项 / 4K 夹具 61 项 0 失败；性能诚实披露：2,800 演出帧均帧 71.45 / 1% Low 41.36 FPS，近垒安全/封杀/触杀 57.52 / 56.90 / 57.23 FPS，暂未达 4K 全程稳 60 红线，已转 DeepSeek 终审与瓶颈定位后再做性能优化收口；请 Kuro 审看拍板氛围、侧拍构图、闪电质感、绕垒节奏、近垒特写排版与 ms 标注，置顶）；
+    <p><b>当前保留 21 个最新审阅板块（置顶更新 Wave 45 专班4 路 1 · 关键局面大场面电影级冲击力与丝滑演出 v2（修复左打反挥物理镜像 × 左右打五帧逐帧对照 × 4K 123.75 FPS）+ Wave 45 专班4 路 2 · 球场 C「火山熔岩峡谷」v4 大小错落饱满群落版（6–9 处大中小群落 × 主地貌半径 2.29–2.98 倍 × 大火山口 / 大岩浆湖 × 修复 110% 纵深草坪首扇 P2）+ Wave 44 专班1 · Item 265 40 动物扩军正式实装与双鱼浮游水环 Metal 实拍（12P/6C/11IF/11OF=40 全落地）+ Wave 45 专班 3 · Item 270 全 24 动物 3D 动作流畅度与棒球动力学链精修（Before 6404552 vs After 089eab2 · 11 组 120/60 Hz 慢放对照）+ Item 233 真机实装四选一 · A 任天堂精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩（4 套 3D 实机样机 × 24 图 × 4 短片 × 4 套 360° 展厅）+ Wave 45 专班4 路 3 · 球场 D「霓虹屋顶夜景球场」（确定性特殊地形 · 自然建筑天际线 × 高空风 × 玻璃护栏反弹 × 守备 AI 绕行）+ Wave 44 专班1 · A 风车草原（Item 263）+ B1 古庙石阶 v3·内野石脊与种子凹凸（Item 264）+ Item 265 40 动物扩军补齐（v2 方案 2 浮游水环）+ 今日 Wave 43 十板块：Item 233 纠偏重塑 · 100% 动物形象 × 4 套 3D 建模风格对比 + 选秀 v3 世界观三案 + 选秀 Phase 1B 实机 1:1 落地 + 全 24 动物技能大革命 + 动物俱乐部总部 v2 + 正式比赛临场感 v3 + 联机 Phase 2 v3 + 全垒打大赛/Statcast/P5 + 3D 模型 v6 纯净洗净 + 选秀故事/40 动物/28+12 装备）</b>：
+      <b>① <a href="#round-w45-clutch-cinematics">Wave 45 专班4 路 1 · 关键局面大场面电影级冲击力与丝滑演出 v2（修复左打反挥物理镜像 × 左右打五帧逐帧对照 × 4K 123.75 FPS）</a></b>（12 张图：更新 3840×2160 九宫格总览 + 修正后 03_left / 05_xbh + 新增左右打同球速五帧逐帧镜像对照图，其余 8 张既有 1600×900 Metal 实拍保留；左打反挥已彻底修复——打者姿态层单次局部横向反射，起棒 / 过板 / 收棒 / 抛棒完整物理镜像，11 套回归 4,250/0 + 24 动物镜像补测 528/0 全过；4K 同口径复测（8891578 交付复测）演出均帧 123.75 / 1% Low 60.07 FPS，近垒安全/封杀/触杀 156.99 / 155.27 / 155.41 FPS，超 16.67 ms 帧 9/2800、最慢 19.824 ms（仍诚实注明未达零帧超预算；左打修复 648854e 未另跑 4K 基准）；请 Kuro 重点一眼核验新增左右打五帧镜像对照图与修正后的 03_left.png 是否完全顺眼可定版，置顶）；
+      <b>② <a href="#round-w45-stage-volcano">Wave 45 专班4 路 2 · 球场 C「火山熔岩峡谷」v4 大小错落饱满群落版（6–9 处大中小群落 × 主地貌半径 2.29–2.98 倍 × 大火山口 / 大岩浆湖 × 热壳弹起零吃球 × 修复 110% 纵深草坪首扇 P2）</a></b>（按 Kuro 审图反馈「稀稀拉拉的，大小也随机生成一下，大的可以比较大」迭代：三档纵深 1,200 组种子均生成 6–9 处地貌，主地貌半径达伴生小号 2.29–2.98 倍，100% 纵深大号半径 2.77–4.99、110% 达 6.28，最小净距 ≥ 3.4 绝不封路；21 套定向回归 311,018 项 0 失败（4,644 条路径 + 4,128 个滚地样本零封路 / 零穿透 / 零二次落池），已修复 110% 纵深内野草坪首扇 P2；4K Forward+ 2× MSAA 单窗均帧 101.36 / 1% Low 65.86，终版双 Metal 窗口并发 81.31 / 53.66 / Draw Call 中位 473（未达均帧 120，诚实标注）；请 Kuro 拍板确认 6–9 处饱满密度与 2.3–3.0× 大小悬殊分化是否定版，置顶）；
+      <b>③ <a href="#round-w44-roster-expand-40-impl">Wave 44 专班1 · 40 动物扩军正式实装 + 双鱼浮游水环（Item 265 · feat/w44-roster-expand-40-impl @ 9c9b6af · 真实引擎 Metal 实拍）</a></b>（4 张 1600×900 Metal 实拍 + 1600×900 总览拼图，全部 ?v=w44ri1；12P/6C/11IF/11OF=40 全落地，16 套 3D 模型与招牌技能 + 双鱼单层无投影浮游水环 + 40 人选人/图鉴 + 模块化装备与偶遇配置；B1/B2 修复后 12 套 CPU 锁回归零失败零脚本报错（W44 2871 / W12C 173 / 动物试炼 17073）；4K 在 7–8 条外部 headless 并发下双鱼新秀局均值 68.42 / 最慢 60 帧 64.20 FPS（紧贴经典 73.09 / 64.98，全窗口过 60 红线、节点回落，低负载 120 FPS 待空闲复测）；DeepSeek 复判 PASS WITH MINOR NOTES 零阻断；未合主线，置顶）；
+      <b>④ <a href="#round-w45-anim-kinematics">Wave 45 专班 3 · Item 270 全 24 动物 3D 动作流畅度与棒球动力学链精修（Before 6404552 vs After 089eab2 · 11 组 120/60 Hz 慢放对照）</a></b>（feat/w45-anim-kinematics @ 089eab2，基线 6404552，仅改 6 文件零碰规则 / 模型 / UI；CPU 慢车道全量 210/210 PASS（32m41s），8 场重赛 850/850 PASS，24 动物 27,696 样本 0 失败，60/120 Hz 整体峰值差降约 25%；4K Metal 长测均值 126.30 FPS（60 Hz 步）/ 130.61 FPS（120 Hz 步），P99 帧时 11.23 / 10.61 ms，Draw P50 475 / 465 与基线持平，如实备注 4,320 计时帧中 5 帧低于 60 FPS；DeepSeek 跨模型只读终审 PASS WITH MINOR NOTES（P0/P1 = 0）；11 组慢放对照视频 + 11 张静态分解条 + 总览拼图，全部 ?v=w45ak1，置顶）；
       <b>⑤ <a href="#round-v2-w45-3d-four-prototypes">Item 233 真机实装四选一 · A 任天堂精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩（Godot 4.6.3 Metal 实拍 × 动作短片 × 360°互动展厅）</a></b>（4 套 100% 动物形象 3D 实机样机已全部真机完成并经 Hoshi 逐张总览过目通过：4 张 2×2 总览 + 24 张 1600×900 原图 + 4 段 MP4 + 4 套 360° 实时展厅 + 置顶新增 5 段真实比赛完整循环实机短片（投球×打击×切镜守备×传球封杀/接杀，A/B/C/D 含 D 纯原生机位版，1600×900 30fps 流式 5–12MB，全部 ?v=w453dgp1）；4K 2× MSAA 18 人实测 A 108.45 / B 全场 96.83 / C 139.10 / D 158.74 FPS，Draw Calls 852 / 628 / 599 / 953，四路管线增量与孤立节点均 0 / 0；原图与动作短片 ?v=w453dp4，置顶）；
       <b>⑥ <a href="#round-w45-stage-rooftop">Wave 45 专班4 路 3 · 球场 D「霓虹屋顶夜景球场」（确定性特殊地形 · 自然建筑天际线 × 高空风 × 玻璃护栏反弹 × 守备 AI 绕行 × 原生 4K 169.76 FPS）</a></b>（8 张图：3840×2160 总览拼图 + 概念图 + 6 张 Metal 实拍；四半局 8 m/s 高空风、30 面 3.2 m 单层钢化玻璃护栏、11 组 12,357 项断言 0 失败；独占 Metal Forward+ 原生 4K MSAA 2× 均帧 169.76 / 1% Low 77.38 / P99 11.035 ms，有并发复测 160.34 / 71.22 FPS；请 Kuro 拍板当前氛围与玻璃护栏是否定版、或加入屋顶错层天桥 / 采光天窗脊等更大胆天然建筑地形，置顶）；
       <b>⑦ <a href="#round-w44-stadium-windmill-meadow">Wave 44 专班1 · 球场 A「风车草原」v2 浑然天成（Item 263 · 围墙外山丘风车 × 木墙折角 × 14 风旗 + 112 飘絮 × 确定性风道）</a></b>（按 Kuro 18:09 自然地貌铁律清除场内石基与白色箭头贴花，四座风车全部移至围墙外山坡；3 概念 + 4 Metal 实拍 + 1600×900 总览，全部 ?v=w44w2；专项 500/500 + 核心回归 7688/7688 全绿；原生 4K Metal Forward+ 2× MSAA 无并发首组均帧 113.00 / 最慢 60 帧 102.30 FPS，经典 117.08 / 103.94 FPS，稳过 60 FPS 红线；repeat 并发干扰 88.58 / 51.80 如实单列；DeepSeek v2 终审 PASS WITH MINOR NOTES、零阻断）；
@@ -261,7 +261,7 @@
       <b>⑳ <a href="#round-v2-w41-all24-real-capture">Wave 41 · 24 动物完全体 12.26 聚会终极候选真实引擎实拍（15 张原生 Metal 1600×900）</a></b>（Hoshi 全量实拍 1:1 对照终审 PASS + DeepSeek 跨模型严格只读终审一次 PASS，feat/w41-all24-1226-party-final @ 789a8751）；
       <b>㉑ <a href="#round-v2-w39b-party-juice">Wave 39-B · 聚会大场面视听反馈、转场丝滑度与全菜单一致性终检（6 张原生实拍）</a></b>（Hoshi 6/6 实拍目检 PASS + DeepSeek 跨模型严格只读终审一次 PASS，feat/w39b-party-juice-polish @ b5175bb8）。
       手机可直接点图全屏放大、再点「新标签打开原图」看大图；完整故事、逐句台词、40 动物表与 28+12 装备全表请进 Wave 43 审批阅读页。</p>
-    <div class="meta">本轮更新：2026-12-26 21:39（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
+    <div class="meta">本轮更新：2026-12-26 22:21（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
   </section>
 
   <nav aria-label="页内快捷锚点" style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 14px;font-size:12px">
@@ -269,8 +269,8 @@
     <a href="#round-w45-anim-kinematics" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">Item 270 · 全 24 动物动作流畅度与动力学链（11 组慢放）</a>
     <a href="#round-v2-w45-3d-four-prototypes" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">Item 233 实机 · 4套实战循环片+展厅</a>
     <span style="color:var(--muted);font-weight:700;padding:4px 2px">Wave 45 专班4</span>
+    <a href="#round-w45-clutch-cinematics" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">路 1 · 关键局面电影级演出 v2（左打修复 · 12 图）</a>
     <a href="#round-w45-stage-volcano" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">路 2 · 球场 C 火山熔岩峡谷 v4（大小错落群落 · 11 图）</a>
-    <a href="#round-w45-clutch-cinematics" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">路 1 · 关键局面电影级大场面演出（11 图）</a>
     <a href="#round-w45-stage-rooftop" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">路 3 · 球场 D 霓虹屋顶夜景（8 图）</a>
     <span style="color:var(--muted);font-weight:700;padding:4px 2px">Wave 44 专班1</span>
     <a href="#round-w44-roster-expand-40-impl" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">Item 265 · 40 动物扩军实装（Metal 实拍）</a>
@@ -295,6 +295,205 @@
     <a href="#round-v2-w41-all24-real-capture" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">Wave 41 · 24 动物实拍 15 图</a>
     <a href="#round-v2-w39b-party-juice" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">Wave 39-B 聚会大场面 6 图</a>
   </nav>
+
+  <!-- 第 0 置顶更新（Wave 45 专班4 路 1）：关键局面大场面电影级冲击力与丝滑演出 v2（左打反挥修复 + 4K 123.75 FPS；feat/w45-clutch-cinematics @ 648854e） -->
+  <section class="round" id="round-w45-clutch-cinematics">
+    <div class="round-head">
+      <h2>Wave 45 专班4 路 1 · 关键局面大场面电影级冲击力与丝滑演出 v2（彻底修复左打反挥物理镜像 × 左右打五帧逐帧对照 × 近垒回放 155+ FPS × 4K 123.75 FPS）</h2>
+      <span class="badge">左打反挥 Bug 彻底修复：打者姿态层单次局部横向反射，起棒 / 过板 / 收棒 / 抛棒完整物理镜像 · 新增左右打五帧逐帧对照 · 11 套回归 4,250/0 + 24 动物镜像 528/0 全过</span>
+      <span class="badge">原有五级力度冲击 × 紧绷对峙呼吸 × 再见长打/HR 闪电定格 × 4 秒完整绕垒 × 近垒 320 ms 回放与只读判决接口全部保留并复验</span>
+      <span class="badge">4K 同口径复测（8891578 交付复测）：后台演出均帧 123.75 FPS / 1% Low 60.07 FPS · 安全 / 封杀 / 触杀 156.99 / 155.27 / 155.41 FPS · 超 16.67 ms 帧 9 / 2800（最慢 19.824 ms）</span>
+      <span class="badge">feat/w45-clutch-cinematics @ 648854e（左打修复；接续 0c91c48 / 8891578 优化）· 基线 6404552 · 未合主线 · 12 张图 · 全部 ?v=w45cc2</span>
+    </div>
+    <div class="meta-line">
+      <span>来源：<code>handoffs/w45-clutch-cinematics</code>（<code>REPORT.md</code>、<code>leftfix/swing_comparison.png</code>、<code>leftfix/regression.log</code>、<code>leftfix/roster.log</code>、<code>leftfix/after.log</code>、<code>complete/metrics.log</code>、<code>recheck/capture.log</code> 等）</span>
+      <span>提交：<code>feat/w45-clutch-cinematics @ 648854e5e01803607fb66684eef0d2bb6c9fae54</code>（左打方向修复，基于 <code>8891578</code>；性能优化提交 <code>0c91c48</code> / <code>8891578</code>；基线 <code>6404552</code>）</span>
+      <span>更新：2026-12-26 22:21</span>
+    </div>
+    <div class="passbox"><b>状态：已彻底修复 Kuro 抓出的「左打反挥」Bug 并刷新 4K 性能卡片；11 套定向 headless 回归 4,250 通过 / 0 失败，24 种动物镜像补测 528 通过 / 0 失败。</b><br>左打从起棒、过板、收棒到抛棒已修正为完整物理镜像（棒头自捕手侧迎向投手挥过本垒板前端），<code>03_left.png</code>、<code>05_xbh.png</code> 与 3840×2160 总览已刷新，新增左右打同球速五帧逐帧上下镜像对照图；<b>经 DeepSeek 源码定位优化后，4K 同口径演出均帧 123.75 FPS、1% Low 60.07 FPS，近垒安全 / 封杀 / 触杀回放 156.99 / 155.27 / 155.41 FPS，超 16.67 ms 帧从 955 骤降至 9 / 2800（最慢 19.824 ms，仍诚实注明未达零帧超预算；W30D 20 次同场回放零增量）。</b><br><b>口径边界：左打修复提交 648854e 本身未另跑全量测试和 4K 帧率基准；123.75 FPS 为同分支接续的 8891578 交付复测成绩，报告注明该数据属于上次提交、不能作为 648854e 重新测帧的结论。</b>未推送远端、未合主线。</div>
+    <div class="honest"><b>请 Kuro 重点一眼核验：</b>本次新增的「左右打五帧镜像对照图」（上排右打 / 下排左打）与修正后的 <code>03_left.png</code> 是否完全顺眼可定版；左打已从起棒、过板、收棒到抛棒完整物理镜像、100% 物理对称不反挥。</div>
+
+    <h3 class="cur-h3" id="w45cc2-summary">三项验收摘要</h3>
+    <div class="w45-cards">
+      <article class="w45-card">
+        <h3>左打反挥 Bug 修复（本次重点）</h3>
+        <p><span class="w45-k">原因</span>原先换到正 X 打击箱后转体 180°，世界 X 和 Z 一起发生反向；接触解算单独换了棒头 X 分量的符号，使两边都能碰到球，但起棒和出棒的前后顺序相反。</p>
+        <p><span class="w45-k">修复</span>只在打者姿态层做一次局部横向反射；相机、内外角、手肘、肩部让位、接触解算和球棒脱手都沿用同一侧。打者开始跑垒时逻辑位置先回到本垒，持棒姿态保持原侧，弃棒后恢复跑者坐标系；右打保留原动作曲线，未改击球判定、时间窗口、输入和全局动作库。</p>
+        <p><span class="w45-k">棒头世界 Z</span>捕手方向为正、投手方向为负：准备 原左打 −1.318 → 修复后 +1.318（右打 +1.318）；击球前 24 ms −1.775 → +1.401（右打 +1.401）；过板击球 −0.250 → −0.250（右打 −0.250）；击球后 17 ms +1.015 → −1.413（右打 −1.413）。</p>
+        <p><span class="w45-k">验证</span><b>11 套定向 headless 回归 4,250 / 0</b>（W45 1,913 项、新增 160 项：两组球路覆盖正中/偏角/提前挥棒，逐项检查准备、蓄力、击球前后、收棒、抛棒三维位置与朝向，棒轴和躯干接触前后绕 Y 轴角速度符号、整条金色弧线真实网格顶点、起跑交接与下一打席复位；W30D、W35、W22F、W1、W25、W10、W16、W6、W19A、W15 同过）；<b>24 种动物镜像补测 528 / 0</b>（各两种挥棒风格、每侧 49 帧，左右对应向量最大差 5.41 × 10⁻⁷）。</p>
+      </article>
+      <article class="w45-card">
+        <h3>既有演出与判决链路（保留复验）</h3>
+        <p><span class="w45-k">演出</span>五级力度单调冲击响应、冷森林色紧绷对峙（已去廉价红边）、再见长打 / 本垒打大乱斗青金闪电与 350 ms 主闪定格、本垒打 4 秒完整绕垒（支持跳过并统一走 <code>home_run</code> / <code>finish_play</code> 结算）、左右打镜像本垒板侧拍慢镜均保留。</p>
+        <p><span class="w45-k">近垒与判决</span>近垒 320 ms 特写回放与精确 ms 差标注、底层只读判决 <code>umpire_call</code> / <code>challenge_review_hook</code> / Variant 二进制落盘接口、全路径严格恢复 <code>Engine.time_scale = 1.0</code> 全部保留；<code>02_right.png</code> 原图保留，替换了 <code>03_left.png</code> 与同一左打的 <code>05_xbh.png</code>；两侧长打配对使用相同球速，正式演出右侧本垒打和左侧长打仍各用原本结果特效。</p>
+        <p><span class="w45-k">实拍复核</span>所有 Metal 拍摄均经 <code>with_godot_gpu_lock.sh w45-clutch-leftfix --lane gpu</code> 与 <code>godot_bg.sh</code> 后台启动；完整演出及追加采帧 36 项通过、同球速长打对照 22 项通过，两次退出孤立节点均为 0；截图是后台 Metal 1600×900 实拍，未翻转画面或 UI。</p>
+      </article>
+      <article class="w45-card">
+        <h3>4K 性能复测与资源边界（最新成绩）</h3>
+        <p><span class="w45-k">4K 同口径</span>经 DeepSeek 源码定位优化后，最终后台 4K 演出均帧 <b>123.75 FPS</b>、1% Low <b>60.07 FPS</b>；近垒安全 / 封杀 / 触杀回放从 ~57 FPS 升至 <b>156.99 / 155.27 / 155.41 FPS</b>；超 16.67 ms 帧从 955 骤降至 <b>9 / 2,800</b>（最慢 <b>19.824 ms</b>，仍诚实注明未达零帧超预算）。</p>
+        <p><span class="w45-k">帧时细分</span>交付复测帧时均值 8.081 ms、中位 7.350 ms、P95 13.983 ms、P99 15.764 ms；含场景生命周期 3,120 帧均值 99.39 FPS、1% Low 4.57 FPS、最慢 353.302 ms、42 帧超预算。分项均帧 / 1% Low / 超预算：安全 156.99/60.18/1、封杀 155.27/63.10/0、触杀 155.41/57.91/2、绕垒 122.78/61.03/3、挥空 86.25/59.05/1、左打 110.06/63.66/0、右打 111.08/63.24/0、HR 闪电 90.68/78.43/0、XBH 闪电 85.98/58.59/2、对峙 123.89/99.45/0。</p>
+        <p><span class="w45-k">资源与边界</span>交付复测四轮卸载后均 5 节点 / 2,913 对象 / 0 孤儿；静态堆 210,369,756 → 210,433,236 → 210,478,476 → 210,871,596 字节，首末 +501,840 字节（490.08 KiB），未解决跨球场重复创建的阶梯增长；同场回放 W30D 20 次节点/对象/静态堆差值均 0；10 套定向回归 7,802 项全过；<b>648854e 未另跑 4K 基准，以上 123.75 FPS 为 8891578 交付复测成绩</b>。</p>
+      </article>
+    </div>
+
+    <h3 class="cur-h3" id="w45cc2-overview">更新后的九宫格实拍总览（3840×2160 原比例 · 等比完整展示 · 1200px JPG 预览 + 点击看 PNG 原图）</h3>
+    <div class="media" style="grid-template-columns:minmax(0,760px);justify-content:start">
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45cc2_00_overview.png?v=w45cc2"
+          data-title="00 · 更新后的九宫格 Metal 实拍总览（3840×2160 原比例等比展示）"
+          data-desc="更新后的九宫格总览：上排对峙 / 右打 / 修正后左打，中排挥空入套 / 修正后可能再见长打 / 再见本垒打，下排一垒绕行 / 封杀 / 触杀；由后台 Metal 1600×900 实拍重拼，未翻转画面或 UI；原图 3840×2160 等比完整展示，不裁切。">
+          <img fetchpriority="low" src="../images/review/preview-w45cc2-00_overview.jpg?v=w45cc2" width="1200" height="675" alt="00 · 更新后的九宫格 Metal 实拍总览（3840×2160 原比例等比展示）：更新后的九宫格总览：上排对峙 / 右打 / 修正后左打，中排挥空入套 / 修正后可能再见长打 / 再见本垒打，下排一垒绕行 / 封杀 / 触杀；由后台 Metal 1600×900 实拍重拼，未翻转画面或 UI；原图 3840×2160 等比完整展示，不裁切。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>00 · 更新后的九宫格 Metal 实拍总览（3840×2160 原比例等比展示）</b>：更新后的九宫格总览：上排对峙 / 右打 / 修正后左打，中排挥空入套 / 修正后可能再见长打 / 再见本垒打，下排一垒绕行 / 封杀 / 触杀；由后台 Metal 1600×900 实拍重拼，未翻转画面或 UI；原图 3840×2160 等比完整展示，不裁切。</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="cur-h3" id="w45cc2-compare">本次修复重点 · 左右打同球速五帧逐帧镜像对照（上排右打 / 下排左打 · 3840×864 原比例完整展示 · 点击看 PNG 原图）</h3>
+    <div class="media" style="grid-template-columns:minmax(0,1040px);justify-content:start">
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w45cc2_swing_comparison.png?v=w45cc2"
+          data-title="重点对照 · 左右打同球速五帧逐帧镜像对照（上排右打 / 下排左打 · 3840×864 原比例完整展示）"
+          data-desc="上排右打、下排左打，同一正中球、相同球速的五个逐帧采样；左右捕手各在画面两端，金色挥棒轨迹都从捕手侧迎向来球，起棒→过板→收棒逐帧上下镜像，一眼确认左右打 100% 物理对称、不再反挥；截图是后台 Metal 1600×900 实拍，未翻转画面或 UI。">
+          <img fetchpriority="high" src="../images/review/preview-w45cc2-swing_comparison.jpg?v=w45cc2" width="1200" height="270" alt="重点对照 · 左右打同球速五帧逐帧镜像对照（上排右打 / 下排左打 · 3840×864 原比例完整展示）：上排右打、下排左打，同一正中球、相同球速的五个逐帧采样；左右捕手各在画面两端，金色挥棒轨迹都从捕手侧迎向来球，起棒→过板→收棒逐帧上下镜像，一眼确认左右打 100% 物理对称、不再反挥；截图是后台 Metal 1600×900 实拍，未翻转画面或 UI。" loading="eager" decoding="async">
+        </button>
+        <figcaption><b>重点对照 · 左右打同球速五帧逐帧镜像对照（上排右打 / 下排左打 · 3840×864 原比例完整展示）</b>：上排右打、下排左打，同一正中球、相同球速的五个逐帧采样；左右捕手各在画面两端，金色挥棒轨迹都从捕手侧迎向来球，起棒→过板→收棒逐帧上下镜像，一眼确认左右打 100% 物理对称、不再反挥；截图是后台 Metal 1600×900 实拍，未翻转画面或 UI。</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="cur-h3" id="w45cc2-tension">对峙呼吸与左右打侧拍慢镜 / 挥空入套（1600×900 Metal 实拍 · 1200×675 JPG 预览 + 点击看 PNG 原图 · 全部 ?v=w45cc2）</h3>
+    <div class="media" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45cc2_01_duel.png?v=w45cc2"
+          data-title="01 · 大场面冷森林色紧绷对峙（已去廉价红边）"
+          data-desc="关键局面投打对峙保留心跳，画面持续紧绷；镜头在同一压力等级保持固定焦角，远焦与冷森林色边缘每五次心跳完成一次微缓变化；红色边框保持禁用，已去廉价红边；暂停和退出立即复原。">
+          <img fetchpriority="low" src="../images/review/preview-w45cc2-01_duel.jpg?v=w45cc2" width="1200" height="675" alt="01 · 大场面冷森林色紧绷对峙（已去廉价红边）：关键局面投打对峙保留心跳，画面持续紧绷；镜头在同一压力等级保持固定焦角，远焦与冷森林色边缘每五次心跳完成一次微缓变化；红色边框保持禁用，已去廉价红边；暂停和退出立即复原。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>01 · 大场面冷森林色紧绷对峙（已去廉价红边）</b>：关键局面投打对峙保留心跳，画面持续紧绷；镜头在同一压力等级保持固定焦角，远焦与冷森林色边缘每五次心跳完成一次微缓变化；红色边框保持禁用，已去廉价红边；暂停和退出立即复原。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45cc2_02_right.png?v=w45cc2"
+          data-title="02 · 右打本垒板侧面挥棒慢镜（原图保留）"
+          data-desc="复用已判定的挥棒，不重算输入、时机和击球；仅在关键打席、已经出手且镜头可用时进入，普通两好球不能独立触发；右打保留原动作曲线。棒头世界 Z 采样（捕手方向为正、投手方向为负）：准备 +1.318 → 击球前 24 ms +1.401 → 过板 −0.250 → 击球后 17 ms −1.413。">
+          <img fetchpriority="low" src="../images/review/preview-w45cc2-02_right.jpg?v=w45cc2" width="1200" height="675" alt="02 · 右打本垒板侧面挥棒慢镜（原图保留）：复用已判定的挥棒，不重算输入、时机和击球；仅在关键打席、已经出手且镜头可用时进入，普通两好球不能独立触发；右打保留原动作曲线。棒头世界 Z 采样（捕手方向为正、投手方向为负）：准备 +1.318 → 击球前 24 ms +1.401 → 过板 −0.250 → 击球后 17 ms −1.413。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>02 · 右打本垒板侧面挥棒慢镜（原图保留）</b>：复用已判定的挥棒，不重算输入、时机和击球；仅在关键打席、已经出手且镜头可用时进入，普通两好球不能独立触发；右打保留原动作曲线。棒头世界 Z 采样（捕手方向为正、投手方向为负）：准备 +1.318 → 击球前 24 ms +1.401 → 过板 −0.250 → 击球后 17 ms −1.413。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45cc2_03_left.png?v=w45cc2"
+          data-title="03 · 左打镜像本垒板侧面挥棒慢镜 · 已修复反挥（正面迎球）"
+          data-desc="原先换到正 X 打击箱后转体 180°，世界 X 和 Z 一起反向，接触解算单独换了棒头 X 分量符号，导致起棒与出棒前后顺序相反；新版本只在打者姿态层做一次局部横向反射，相机、内外角、手肘、肩部让位、接触解算和球棒脱手沿用同一侧，从起棒、过板、收棒到抛棒完整物理镜像。棒头世界 Z：准备 +1.318 → 击球前 24 ms +1.401 → 过板 −0.250 → 击球后 17 ms −1.413，与右打对称；已逐帧检查，左右捕手各在画面两端、金色轨迹都从捕手侧迎向来球。">
+          <img fetchpriority="low" src="../images/review/preview-w45cc2-03_left.jpg?v=w45cc2" width="1200" height="675" alt="03 · 左打镜像本垒板侧面挥棒慢镜 · 已修复反挥（正面迎球）：原先换到正 X 打击箱后转体 180°，世界 X 和 Z 一起反向，接触解算单独换了棒头 X 分量符号，导致起棒与出棒前后顺序相反；新版本只在打者姿态层做一次局部横向反射，相机、内外角、手肘、肩部让位、接触解算和球棒脱手沿用同一侧，从起棒、过板、收棒到抛棒完整物理镜像。棒头世界 Z：准备 +1.318 → 击球前 24 ms +1.401 → 过板 −0.250 → 击球后 17 ms −1.413，与右打对称；已逐帧检查，左右捕手各在画面两端、金色轨迹都从捕手侧迎向来球。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>03 · 左打镜像本垒板侧面挥棒慢镜 · 已修复反挥（正面迎球）</b>：原先换到正 X 打击箱后转体 180°，世界 X 和 Z 一起反向，接触解算单独换了棒头 X 分量符号，导致起棒与出棒前后顺序相反；新版本只在打者姿态层做一次局部横向反射，相机、内外角、手肘、肩部让位、接触解算和球棒脱手沿用同一侧，从起棒、过板、收棒到抛棒完整物理镜像。棒头世界 Z：准备 +1.318 → 击球前 24 ms +1.401 → 过板 −0.250 → 击球后 17 ms −1.413，与右打对称；已逐帧检查，左右捕手各在画面两端、金色轨迹都从捕手侧迎向来球。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45cc2_04_receive.png?v=w45cc2"
+          data-title="04 · 关键挥空过板入套连贯慢镜"
+          data-desc="未击中时按过板、入套、回切顺序完成，再交给原判罚链；捕手动作、缝线旋转与挥棒轨迹使用局部时间；高光慢动作与回放沿用各自开关，全路径严格恢复 Engine.time_scale = 1.0。">
+          <img fetchpriority="low" src="../images/review/preview-w45cc2-04_receive.jpg?v=w45cc2" width="1200" height="675" alt="04 · 关键挥空过板入套连贯慢镜：未击中时按过板、入套、回切顺序完成，再交给原判罚链；捕手动作、缝线旋转与挥棒轨迹使用局部时间；高光慢动作与回放沿用各自开关，全路径严格恢复 Engine.time_scale = 1.0。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>04 · 关键挥空过板入套连贯慢镜</b>：未击中时按过板、入套、回切顺序完成，再交给原判罚链；捕手动作、缝线旋转与挥棒轨迹使用局部时间；高光慢动作与回放沿用各自开关，全路径严格恢复 Engine.time_scale = 1.0。</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="cur-h3" id="w45cc2-clutch">再见长打 / 再见本垒打大乱斗闪电定格与 4 秒完整绕垒（1600×900 Metal 实拍 · 全部 ?v=w45cc2）</h3>
+    <div class="media" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45cc2_05_xbh.png?v=w45cc2"
+          data-title="05 · 修正后的可能再见长打 · 大乱斗青金闪电定格"
+          data-desc="预测到深远界内球且现有跑者足够反超时先给短促的青金闪电（图中「强力平飞！」131 km/h · 预计 61 m）；预闪本身不改变判决，正式记为再见二垒打或三垒打才播放胜利音效与 250 ms 定格，边缘过墙球由确认越墙补发、禁止重复触发；此图为修正后的左打长打（旧 05 已替换，02_right 保留），两侧长打配对使用相同球速便于观察收棒，正式演出左打长打仍用原本结果特效。">
+          <img fetchpriority="low" src="../images/review/preview-w45cc2-05_xbh.jpg?v=w45cc2" width="1200" height="675" alt="05 · 修正后的可能再见长打 · 大乱斗青金闪电定格：预测到深远界内球且现有跑者足够反超时先给短促的青金闪电（图中「强力平飞！」131 km/h · 预计 61 m）；预闪本身不改变判决，正式记为再见二垒打或三垒打才播放胜利音效与 250 ms 定格，边缘过墙球由确认越墙补发、禁止重复触发；此图为修正后的左打长打（旧 05 已替换，02_right 保留），两侧长打配对使用相同球速便于观察收棒，正式演出左打长打仍用原本结果特效。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>05 · 修正后的可能再见长打 · 大乱斗青金闪电定格</b>：预测到深远界内球且现有跑者足够反超时先给短促的青金闪电（图中「强力平飞！」131 km/h · 预计 61 m）；预闪本身不改变判决，正式记为再见二垒打或三垒打才播放胜利音效与 250 ms 定格，边缘过墙球由确认越墙补发、禁止重复触发；此图为修正后的左打长打（旧 05 已替换，02_right 保留），两侧长打配对使用相同球速便于观察收棒，正式演出左打长打仍用原本结果特效。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45cc2_06_hr.png?v=w45cc2"
+          data-title="06 · 再见本垒打 · 大乱斗高潮主闪定格"
+          data-desc="不可拦截的再见本垒打给 350 ms 主闪（图中「直冲外野！」156 km/h · 预计 135 m）；边缘过墙球由确认越墙补发，禁止重复触发；击球沿用球场实际边界、飞行预测和可拦截高度，五级力度共用一个单调响应值。">
+          <img fetchpriority="low" src="../images/review/preview-w45cc2-06_hr.jpg?v=w45cc2" width="1200" height="675" alt="06 · 再见本垒打 · 大乱斗高潮主闪定格：不可拦截的再见本垒打给 350 ms 主闪（图中「直冲外野！」156 km/h · 预计 135 m）；边缘过墙球由确认越墙补发，禁止重复触发；击球沿用球场实际边界、飞行预测和可拦截高度，五级力度共用一个单调响应值。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>06 · 再见本垒打 · 大乱斗高潮主闪定格</b>：不可拦截的再见本垒打给 350 ms 主闪（图中「直冲外野！」156 km/h · 预计 135 m）；边缘过墙球由确认越墙补发，禁止重复触发；击球沿用球场实际边界、飞行预测和可拦截高度，五级力度共用一个单调响应值。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45cc2_07_first.png?v=w45cc2"
+          data-title="07 · 本垒打完整绕垒 · 一垒跟拍与图形键帽跳过"
+          data-desc="本垒打确认后用四秒局部时间跑完四垒，第一段含抛棒，绕垒期间比分仅作显示；固定轴线跟拍，星港湾保留入水和烟花、云顶保留全景；完整播放与跳过都走同一个 home_run 和 finish_play 结算路径；跳过提示沿用随当前设备切换的图形键帽（图中为 SPACE 跳过）；标题演示和全垒打大赛保留独立流程。">
+          <img fetchpriority="low" src="../images/review/preview-w45cc2-07_first.jpg?v=w45cc2" width="1200" height="675" alt="07 · 本垒打完整绕垒 · 一垒跟拍与图形键帽跳过：本垒打确认后用四秒局部时间跑完四垒，第一段含抛棒，绕垒期间比分仅作显示；固定轴线跟拍，星港湾保留入水和烟花、云顶保留全景；完整播放与跳过都走同一个 home_run 和 finish_play 结算路径；跳过提示沿用随当前设备切换的图形键帽（图中为 SPACE 跳过）；标题演示和全垒打大赛保留独立流程。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>07 · 本垒打完整绕垒 · 一垒跟拍与图形键帽跳过</b>：本垒打确认后用四秒局部时间跑完四垒，第一段含抛棒，绕垒期间比分仅作显示；固定轴线跟拍，星港湾保留入水和烟花、云顶保留全景；完整播放与跳过都走同一个 home_run 和 finish_play 结算路径；跳过提示沿用随当前设备切换的图形键帽（图中为 SPACE 跳过）；标题演示和全垒打大赛保留独立流程。</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="cur-h3" id="w45cc2-review">近垒 320 ms 判决特写回放（先踩垒安全 / 差之毫厘封杀 / 触杀出局 · 1600×900 Metal 实拍 · 全部 ?v=w45cc2）</h3>
+    <div class="media" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45cc2_11_safe.png?v=w45cc2"
+          data-title="11 · 近垒先踩垒安全特写回放（先踩垒 · 15 ms）"
+          data-desc="近垒回放使用容量 96 的记录环，取判决前最后 320 ms；压线阈值为 240 ms，关键出局也可入选；镜头从接球手套一侧拍摄，复现跑者、守方和球，标出手套与垒包并在判决处短暂停留；顶部显示精确时间差「先踩垒 · 15 ms」，底部为「回放 1B · 安全」与图形键帽跳过提示。">
+          <img fetchpriority="low" src="../images/review/preview-w45cc2-11_safe.jpg?v=w45cc2" width="1200" height="675" alt="11 · 近垒先踩垒安全特写回放（先踩垒 · 15 ms）：近垒回放使用容量 96 的记录环，取判决前最后 320 ms；压线阈值为 240 ms，关键出局也可入选；镜头从接球手套一侧拍摄，复现跑者、守方和球，标出手套与垒包并在判决处短暂停留；顶部显示精确时间差「先踩垒 · 15 ms」，底部为「回放 1B · 安全」与图形键帽跳过提示。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>11 · 近垒先踩垒安全特写回放（先踩垒 · 15 ms）</b>：近垒回放使用容量 96 的记录环，取判决前最后 320 ms；压线阈值为 240 ms，关键出局也可入选；镜头从接球手套一侧拍摄，复现跑者、守方和球，标出手套与垒包并在判决处短暂停留；顶部显示精确时间差「先踩垒 · 15 ms」，底部为「回放 1B · 安全」与图形键帽跳过提示。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45cc2_12_force.png?v=w45cc2"
+          data-title="12 · 近垒差之毫厘封杀出局特写回放（先封杀 · 约126 ms）"
+          data-desc="顶部显示精确时间差「先封杀 · 约126 ms」，右上为「封杀出局！」横幅，底部「回放 1B · 出局」；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包；判决来自底层只读记录，回放与高光慢动作沿用各自开关。">
+          <img fetchpriority="low" src="../images/review/preview-w45cc2-12_force.jpg?v=w45cc2" width="1200" height="675" alt="12 · 近垒差之毫厘封杀出局特写回放（先封杀 · 约126 ms）：顶部显示精确时间差「先封杀 · 约126 ms」，右上为「封杀出局！」横幅，底部「回放 1B · 出局」；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包；判决来自底层只读记录，回放与高光慢动作沿用各自开关。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>12 · 近垒差之毫厘封杀出局特写回放（先封杀 · 约126 ms）</b>：顶部显示精确时间差「先封杀 · 约126 ms」，右上为「封杀出局！」横幅，底部「回放 1B · 出局」；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包；判决来自底层只读记录，回放与高光慢动作沿用各自开关。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w45cc2_13_tag.png?v=w45cc2"
+          data-title="13 · 近垒差之毫厘触杀出局特写回放（先触杀 · 约158 ms）"
+          data-desc="顶部显示精确时间差「先触杀 · 约158 ms」，右上为「触杀出局！」横幅，底部「回放 2B · 出局」；持球追触可晚于接球，decision_time 与 glove_time 分开记录；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包。">
+          <img fetchpriority="low" src="../images/review/preview-w45cc2-13_tag.jpg?v=w45cc2" width="1200" height="675" alt="13 · 近垒差之毫厘触杀出局特写回放（先触杀 · 约158 ms）：顶部显示精确时间差「先触杀 · 约158 ms」，右上为「触杀出局！」横幅，底部「回放 2B · 出局」；持球追触可晚于接球，decision_time 与 glove_time 分开记录；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>13 · 近垒差之毫厘触杀出局特写回放（先触杀 · 约158 ms）</b>：顶部显示精确时间差「先触杀 · 约158 ms」，右上为「触杀出局！」横幅，底部「回放 2B · 出局」；持球追触可晚于接球，decision_time 与 glove_time 分开记录；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包。</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="cur-h3" id="w45cc2-bench">4K 同口径性能复测（Metal Forward+ · 3840×2160 独立原生渲染目标 · MSAA 2× · 每轮 2,800 演出帧）</h3>
+    <div class="cur-wrap">
+      <table class="cur">
+        <thead><tr><th>提交 / 运行</th><th>演出均帧</th><th>1% Low</th><th>安全</th><th>封杀</th><th>触杀</th><th>超预算帧</th><th>最慢 ms</th><th>Godot / Metal 数</th><th>1 分钟负载</th></tr></thead>
+        <tbody>
+          <tr><td><code>1967b8e</code> 原始</td><td>71.45</td><td>41.36</td><td>57.52</td><td>56.90</td><td>57.23</td><td>955</td><td>40.054</td><td>5–7 / 未分列</td><td>10.30–12.40</td></tr>
+          <tr><td><code>0c91c48</code> 21:29</td><td>137.91</td><td>65.27</td><td>171.36</td><td>167.97</td><td>172.20</td><td>1</td><td>17.298</td><td>1–3 / 1–2</td><td>3.10–3.78</td></tr>
+          <tr><td><code>8891578</code> 21:31</td><td>125.78</td><td>27.81</td><td>153.06</td><td>151.15</td><td>152.82</td><td>11</td><td>549.747</td><td>1–2 / 1</td><td>2.50–4.36</td></tr>
+          <tr><td><code>8891578</code> 21:32</td><td>110.39</td><td>55.03</td><td>117.26</td><td>117.24</td><td>117.25</td><td>13</td><td>40.751</td><td>2–4 / 1–2</td><td>5.27–7.48</td></tr>
+          <tr><td><code>8891578</code> 21:33（CPU 回归并行）</td><td>101.96</td><td>50.12</td><td>133.48</td><td>128.52</td><td>135.55</td><td>126</td><td>23.139</td><td>2–3 / 1</td><td>7.88–8.85</td></tr>
+          <tr><td><b><code>8891578</code> 21:36 交付复测</b></td><td><b>123.75</b></td><td><b>60.07</b></td><td><b>156.99</b></td><td><b>155.27</b></td><td><b>155.41</b></td><td><b>9</b></td><td><b>19.824</b></td><td>1–4 / 1</td><td>6.61–9.13</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cur-note">口径：Apple M3 Max / Godot 4.6.3 / Metal 4.0 Forward+；5K 显示器全屏呈现 3,840×2,160 独立原生渲染目标，3D 比例 1.0、MSAA 2×、关闭垂直同步；每进程先预热一次再跑四轮，每次 2,800 演出帧，另有 320 帧装卸和准备全部保留在原始记录；均帧按总帧数除以总用时，1% Low 取最慢 28 帧平均耗时的倒数，预算按 1/60 秒（16.67 ms）；所有演出帧都计入，包括后台窗口在 Metal 提交时的长等待；每轮独立进程共 61 项功能和目标规格断言，不代表 61 次 FPS 达标。由共享三槽 <code>with_godot_gpu_lock.sh w45-clutch-perf-v2 --lane gpu</code> 串行启动、统一 <code>godot_bg.sh</code>，无独占参数，未阻止睡眠（实测 <code>keep_awake false</code>）。交付复测 1 / 5 / 15 分钟负载 6.61–9.13 / 6.70–7.12 / 6.65–6.79，进程 99848 峰值 RSS 1,070,896 KiB，采样时只有本次一个 Metal 窗口。<b>严格逐帧稳 60 尚未达标（9 帧超 16.67 ms，最慢 19.824 ms）；左打修复提交 648854e 本身未另跑 4K 帧率基准，以上成绩来自同分支接续的 8891578 交付复测，不能作为 648854e 重新测帧的结论。</b>其余完整运行负载范围与早期过渡版本样本均保留在原始日志中；负载各异，不能把差值全归因于一次改动。</p>
+
+    <details class="t25-details" style="margin-top:14px">
+      <summary>左打修复验证、4K 复测分项、资源对照与诚实边界</summary>
+      <div class="t25-details-body">
+        <ul>
+          <li>源文件：<code>handoffs/w45-clutch-cinematics</code>（<code>REPORT.md</code>、<code>leftfix/swing_comparison.png</code> 3840×864、<code>leftfix/regression.log</code>、<code>leftfix/roster.log</code>、<code>leftfix/before.log</code>、<code>leftfix/after.log</code>、<code>leftfix/pair.log</code>、<code>complete/metrics.log</code>、<code>recheck/capture.log</code> 等）。本页按 Hoshi 指定上架 12 张图（更新 00_overview / 03_left / 05_xbh 并新增 swing_comparison，其余 8 张既有图保留），统一 <code>?v=w45cc2</code> 并采用既有 <code>../images/review/</code> 相对路径与灯箱加载器，替换本板块旧版内容并置顶，未覆盖或改动其他专班既有区块。</li>
+          <li><b>左打方向复核（棒头世界 Z，单位米；捕手方向为正、投手方向为负）</b>：准备 原左打 −1.318 / 修复后 +1.318 / 右打 +1.318；击球前 24 ms −1.775 / +1.401 / +1.401；过板击球 −0.250 / −0.250 / −0.250；击球后 17 ms +1.015 / −1.413 / −1.413。修复只在打者姿态层做一次局部横向反射，相机、内外角、手肘、肩部让位、接触解算和球棒脱手同一侧；跑垒时逻辑位置先回本垒，持棒姿态保持原侧，弃棒后恢复跑者坐标系；右打保留原动作曲线；未改击球判定、时间窗口、输入和全局动作库。</li>
+          <li><b>左打修复验证</b>：11 套定向 headless 回归 4,250 通过 / 0 失败，其中 W45 1,913 项（新增 160 项），W30D、W35、W22F、W1、W25、W10、W16、W6、W19A、W15 同过；W15 首次调用漏传旧版自动结算参数，已按仓库测试入口补传 <code>--legacy-auto-settle</code>，以复跑 45 项计数。24 种动物各两种挥棒风格、每侧 49 帧 528 通过 / 0 失败，左右对应向量最大差 5.41 × 10⁻⁷。完整演出及追加采帧 36 项、同球速长打对照 22 项通过，两次退出孤立节点均为 0。<b>本次左打修复交付为本地分支和 handoff 文件，未部署审阅站（由本页代发），未另跑全量测试和 4K 帧率基准。</b></li>
+          <li><b>性能优化与复测</b>：DeepSeek 源码定位优化包括：<code>close_play.gd</code> 投球准备期预建打者与一垒守备两套展示用骨架、回放后隐藏并停止自动更新；遮蔽时分别保存可见性和处理状态、回切按镜头拉远进度逐批恢复背景守备；近垒回放采用深焦、UHD 移动近景取消全帧远景模糊、手套与脚部提示用缓存轮廓变换、判决卡位置移动并收回被覆盖的场地波纹；本垒打复用打者展示角色、在场跑者原位庆祝；预建隐藏结算页与记分格、全屏不透明记分页暂停当前比赛视口 3D 绘制；打席冷却改用已完成打席数、投球/牵制/常规传球及盗垒出手清除上次接球标记。10 套定向回归 7,802 项全过（W45 1,753、W30D 221、W16 111、W6 844、W19A 273、W18C 301、DS 61、W32A 961、W39A 308、W36 2,969）；未重跑全仓 <code>run_tests.sh</code>。</li>
+          <li><b>资源与堆对照</b>：交付复测四轮卸载后均 5 节点、2,913 对象、0 孤儿；静态堆依次 210,369,756 → 210,433,236 → 210,478,476 → 210,871,596 字节，轮间 +63,480 / +45,240 / +393,120，首末 +501,840 字节（490.08 KiB）；其余三个完整进程首末差 +502,568 / +502,048 / +502,672 字节，<b>未解决跨球场重复创建时的阶梯增长</b>。同场回放 W30D 每次 36 轮取后 20 轮，节点、对象和静态堆差值均为 0。仅加载和销毁球场的 Metal 对照每轮 6 个球场，四轮静态堆增长 456,376 字节；headless 对照连续装卸 54 个球场后对象数恒定、堆在约 195–196 MiB 形成平台，该现象不依赖回放、不只发生在 Metal，仍未定位到具体分配点，不能承诺长期静态堆零增长。</li>
+          <li><b>诚实边界</b>：严格逐帧稳 60 FPS 尚未达标（交付复测 9 帧超预算、最慢 19.824 ms，早期运行曾出现整秒级 Metal 提交等待，最长 549.747 ms；含场景生命周期 3,120 帧均值为 99.39 FPS、1% Low 4.57、最慢 353.302 ms）；123.75 FPS 为 8891578 交付复测成绩，<b>左打修复 648854e 未另跑 4K 基准</b>；不同轮次负载不同，不能把 FPS 变化全归因于某次改动；跨场景静态堆仍有约 490 KiB 阶梯增长，未定位分配点；左打修复仅涉及打者姿态层镜像，未改击球判定、时间窗口、输入和全局动作库；挑战机制仅提供只读事件与注入接口；开发与验收在独立工作树完成，<b>未推送远端、未合主线</b>。</li>
+        </ul>
+      </div>
+    </details>
+  </section>
 
   <!-- 第 0 置顶更新（Wave 45 专班4 路 2）：球场 C「火山熔岩峡谷」v4 大小错落饱满群落版（feat/w45-stage-volcano @ 7685e95f） -->
   <section class="round" id="round-w45-stage-volcano">
@@ -942,191 +1141,6 @@
           <li><b>实拍口径</b>：11 组各以两档时间步实拍并取六个关键时刻；主目录每侧 1,500 帧，互补步频 <code>paired/</code> 每侧 1,560 帧，共 6,120 张源帧；主组和互补组均从基线归档与最终提交重新采集，采集脚本通过 <code>--path</code> 切换项目。原始 960×720，视频 1920×1080 H.264 30 fps；60 Hz 为 2 倍慢放、120 Hz 为 4 倍慢放。两组视频均完整解码，每段抽五个时点对照左右源帧；单张图上下对应 Before / After，视频与总览左右对应。本页按指定上架 11 组代表，另 11 组互补步频与其余素材保留在交接目录。</li>
           <li><b>4K 与终审</b>：持续采样新版 60 / 120 Hz 步长平均 <b>126.30 / 130.61 FPS</b>，P99 帧时 <b>11.23 / 10.61 ms</b>，Draw P50 475 / 465 与基线相同；但 4,320 统计时帧中有 <b>5 帧低于 60 FPS</b>，短测 60 Hz 两次平均吞吐均低于基线且最高单帧 68.06 ms，<b>未满足逐帧稳定 60 FPS、120 FPS 目标</b>。旧测试阈值未调低；W16 曾测时间斜率未达标已按保留日志如实处理。DeepSeek 跨模型只读终审 <b>PASS WITH MINOR NOTES</b>（P0 = 0，P1 = 0，P2 = 6，均为非阻塞文档精度 / 边角防御 / 覆盖建议），未修改 worktree、未重启 Godot、未重跑全量，直接核验 089eab2 生成的原始日志。</li>
           <li><b>诚实边界</b>：两轮内存净增为零，尚不能确认引擎内部完全无临时分配；稳定存储与净增零不能证明引擎从未临时分配，球棒拖尾对外取样接口仍返回独立快照。45° 等 60/120 Hz 时间步位姿差反映采样一致性，不能直接当作逐帧抖动；投球动作因新增头颈动态目标跟踪偏差有所增加。整条分支未推送远端、未合主线（本页仅上架博客验收页，零改动游戏仓）。</li>
-        </ul>
-      </div>
-    </details>
-  </section>
-
-  <!-- 第 0 置顶（Wave 45 专班4 路 1）：关键局面大场面电影级冲击力与丝滑演出（feat/w45-clutch-cinematics @ 1967b8ec） -->
-  <section class="round" id="round-w45-clutch-cinematics">
-    <div class="round-head">
-      <h2>Wave 45 专班4 路 1 · 关键局面大场面电影级冲击力与丝滑演出（五级力度单调冲击 × 紧绷对峙呼吸 × 再见长打 / HR 大乱斗闪电定格 × 4 秒完整绕垒 × 左右打镜像慢镜 × 近垒 320 ms 回放）</h2>
-      <span class="badge">逐条落实 clutch_impact_and_cinematics.md · 五级响应 × 冷森林色对峙 × 青金闪电 / 350 ms 主闪 × 4 秒完整绕垒 · Engine.time_scale 严格恢复 1.0</span>
-      <span class="badge">回归：209 套件 + 主场景冒烟共 210 入口有通过记录 · W45 专项 1,415 项 / Metal 实拍 25 项 / 4K 夹具 61 项 0 失败</span>
-      <span class="badge">性能诚实披露：暂未达 4K 全程稳 60 红线 · 2,800 演出帧均帧 71.45 / 1% Low 41.36 FPS（近垒回放 57.52 / 56.90 / 57.23）</span>
-      <span class="badge">feat/w45-clutch-cinematics @ 1967b8ec · 基线 6404552 · 未合主线 · 11 张图（3840×2160 总览 + 10 张 1600×900 Metal 实拍）· 全部 ?v=w45cc1</span>
-    </div>
-    <div class="meta-line">
-      <span>来源：<code>handoffs/w45-clutch-cinematics</code>（<code>REPORT.md</code>、<code>COVERAGE.txt</code>、<code>00_overview.png</code> 3840×2160、<code>01–13</code> 共 13 张 1600×900 Metal 原图、<code>tip/</code> 最终 4K 数据与逐帧记录）</span>
-      <span>提交：<code>feat/w45-clutch-cinematics @ 1967b8ec3c2e54a12707fde906191c1cea9fb4b6</code>（制作提交 <code>00eb6db</code>，实拍对应 <code>7d79165</code>，后续 <code>5d8a515</code> 与 <code>1967b8e</code>；基线 <code>6404552</code>）</span>
-      <span>更新：2026-12-26 20:31</span>
-    </div>
-    <div class="passbox"><b>状态：已逐条落实 clutch_impact_and_cinematics.md，电影级大场面演出与判决录像链路已实机验证；209 套件 + 主场景冒烟共 210 入口均有通过记录，W45 专项 1,415 项、Metal 实拍 25 项、最终测帧夹具 61 项 0 失败。</b><br>五级力度单调冲击响应、冷森林色紧绷对峙（已去廉价红边）、再见长打 / 本垒打大乱斗青金闪电与 350 ms 主闪定格、本垒打 4 秒完整绕垒（支持跳过并统一走 <code>home_run</code> / <code>finish_play</code> 结算）、左右打自动镜像本垒板侧拍慢镜、近垒 320 ms 特写回放与精确 ms 差标注、底层只读判决与未来挑战事件接口（<code>umpire_call</code> / <code>challenge_review_hook</code> / Variant 二进制落盘）均已落地，全路径严格恢复 <code>Engine.time_scale = 1.0</code>。<b>性能诚实披露：暂未达到 4K 全程稳定 60 FPS 红线</b>——20:27 有 5–7 个 Godot 并发时 2,800 演出帧均帧 71.45 FPS、1% Low 41.36 FPS，其中近垒安全 / 封杀 / 触杀回放为 57.52 / 56.90 / 57.23 FPS；四轮回收节点与孤儿归零但静态堆增约 492 KiB。现已转 DeepSeek 跨模型只读终审与瓶颈定位，随后按 Kuro 视觉反馈一并做性能优化收口；未推送远端、未合主线。</div>
-    <div class="honest"><b>请 Kuro 审看拍板：</b>大场面呼吸氛围、左右打侧拍构图、大乱斗闪电质感、本垒打绕垒节奏、近垒封杀 / 触杀特写排版与 ms 标注是否满意，后续优化完近垒 4K 稳 60 后即可定版。</div>
-
-    <h3 class="cur-h3" id="w45cc-summary">三项验收摘要</h3>
-    <div class="w45-cards">
-      <article class="w45-card">
-        <h3>电影级冲击与演出</h3>
-        <p><span class="w45-k">五级响应</span>击球沿用球场实际边界、飞行预测和可拦截高度；五级力度共用一个单调响应值，档内随初速增加，强打、完美击球和关键深远球增加权重；顿帧、震幅、光学推近、挥棒随动和粒子数量由同一响应驱动。</p>
-        <p><span class="w45-k">对峙与慢镜</span>投打对峙保留心跳，同一压力等级保持固定焦角，远焦与冷森林色边缘每 5 次心跳微缓变化，红色边框禁用（已去廉价红边）；左右打镜像本垒板侧拍仅在关键打席、已出手且镜头可用时进入，按站位镜像相机与棒头方向。</p>
-        <p><span class="w45-k">再见与绕垒</span>预测深远界内球且跑者足够反超时先给短促青金闪电（不改判决），正式再见二垒/三垒打播胜利音效与 250 ms 定格；不可拦截再见本垒打给 350 ms 主闪、越墙补发不重复；本垒打确认后 4 秒完整绕垒，支持图形键帽跳过，完整播放与跳过都走同一结算路径。</p>
-        <p><span class="w45-k">近垒回放</span>容量 96 的记录环取判决前最后 320 ms，压线阈值 240 ms、关键出局也可入选；从手套一侧复现跑者/守方/球，标出手套与垒包并短暂停留，显示精确 ms 差；出局后未实际发生脚步以「约」标示、不虚构踩包。</p>
-      </article>
-      <article class="w45-card">
-        <h3>判决接口与回归覆盖</h3>
-        <p><span class="w45-k">只读事件</span><code>TrainingField3D</code> 依次发出 <code>umpire_call(event)</code>、<code>challenge_review_hook(event)</code>，二者接收同一只读事件，当前订阅者无权改写赛果；每场保留最近 16 条，<code>close_play_record</code> / <code>close_play_history</code> 读取；<code>save_close_play_history(path)</code> 以 Godot Variant 二进制导出版本 1，不自动写盘。</p>
-        <p><span class="w45-k">字段</span>含 <code>play_id</code>、<code>serial</code>、<code>runner_id</code>、<code>receiver</code>、<code>base</code>、<code>kind</code>、<code>ruling</code>、<code>glove_time/position/observed</code>、<code>decision_time/position</code>、<code>runner_touch_time/position/runner_at_decision</code>、<code>margin</code>、<code>delta_sec</code>、<code>arrival_projected</code>、<code>touch_projected</code>、<code>snap_frames</code>、<code>camera_focus</code>、<code>camera_offset</code>。</p>
-        <p><span class="w45-k">回归</span>209 测试套件 + 主场景冒烟共 <b>210 入口</b>均有通过记录；<b>W45 专项 1,415 项、Metal 实拍 25 项、最终测帧夹具 61 项 0 失败</b>；全量回归分批完成，3 个失败套件修正后复跑通过（W16 仅延长普通短顿帧光学缓动下限，W16 复跑 111 项、W45 复跑 1,415 项通过）。</p>
-      </article>
-      <article class="w45-card">
-        <h3>性能诚实披露</h3>
-        <p><span class="w45-k">4K 复测</span>Apple M3 Max · Godot 4.6.3 · Metal 4.0 Forward+ · 3840×2160 视口 · MSAA 2× · 关垂直同步与限帧；20:27 最终提交 <code>1967b8e</code>：2,800 演出帧平均 <b>71.45 FPS</b>、1% Low <b>41.36 FPS</b>，均时 13.996 ms、中位 13.699、P95 19.693、P99 20.851、最大 40.054 ms，<b>955 帧超过 16.67 ms</b>；计入场景重载的 3,120 帧平均 63.84 FPS、1% Low 4.07 FPS、最大 354.868 ms。</p>
-        <p><span class="w45-k">分段</span>左右打 73.37 / 72.85，挥空 59.37，再见本垒打闪电 74.62，绕垒 87.41；近垒安全 / 封杀 / 触杀 <b>57.52 / 56.90 / 57.23 FPS</b>，仍应优先优化。</p>
-        <p><span class="w45-k">回收与边界</span>预热后四次回收均为 5 节点、2910 对象、0 孤儿节点；静态堆 209,764,938 → 210,268,642 字节（<b>+约 492 KiB</b>），未见节点累积但不能证明长期内存零增长；<b>暂未达 4K 全程稳 60 红线</b>，已转 DeepSeek 跨模型只读终审与瓶颈定位，随后按 Kuro 视觉反馈一并做性能优化收口。</p>
-      </article>
-    </div>
-
-    <h3 class="cur-h3" id="w45cc-overview">九宫格实拍总览（3840×2160 原比例 · 等比完整展示 · 1200px JPG 预览 + 点击看 PNG 原图）</h3>
-    <div class="media" style="grid-template-columns:minmax(0,760px);justify-content:start">
-      <figure class="shot-card">
-        <button class="shot" type="button"
-          data-full="../images/review/w45cc_00_overview.png?v=w45cc1"
-          data-title="00 · 九宫格 Metal 实拍总览（3840×2160 原比例等比展示）"
-          data-desc="一页总览：上排对峙 / 右打 / 左打，中排挥空入套 / 可能再见长打 / 再见本垒打，下排一垒绕行 / 封杀 / 触杀；原图 3840×2160 的 16:9 九宫格等比完整展示，不裁切。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc-00_overview.jpg?v=w45cc1" width="1200" height="675" alt="00 · 九宫格 Metal 实拍总览（3840×2160 原比例等比展示）：一页总览：上排对峙 / 右打 / 左打，中排挥空入套 / 可能再见长打 / 再见本垒打，下排一垒绕行 / 封杀 / 触杀；原图 3840×2160 的 16:9 九宫格等比完整展示，不裁切。" loading="lazy" decoding="async">
-        </button>
-        <figcaption><b>00 · 九宫格 Metal 实拍总览（3840×2160 原比例等比展示）</b>：一页总览：上排对峙 / 右打 / 左打，中排挥空入套 / 可能再见长打 / 再见本垒打，下排一垒绕行 / 封杀 / 触杀；原图 3840×2160 的 16:9 九宫格等比完整展示，不裁切。</figcaption>
-      </figure>
-    </div>
-
-    <h3 class="cur-h3" id="w45cc-tension">对峙呼吸与左右打侧拍慢镜 / 挥空入套（1600×900 Metal 实拍 · 1200×675 JPG 预览 + 点击看 PNG 原图 · 全部 ?v=w45cc1）</h3>
-    <div class="media" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
-      <figure class="shot-card">
-        <button class="shot" type="button"
-          data-full="../images/review/w45cc_01_duel.png?v=w45cc1"
-          data-title="01 · 大场面冷森林色紧绷对峙（已去廉价红边）"
-          data-desc="关键局面投打对峙保留心跳，画面持续紧绷；镜头在同一压力等级保持固定焦角，远焦与冷森林色边缘每五次心跳完成一次微缓变化；红色边框保持禁用，已去廉价红边；暂停和退出立即复原。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc-01_duel.jpg?v=w45cc1" width="1200" height="675" alt="01 · 大场面冷森林色紧绷对峙（已去廉价红边）：关键局面投打对峙保留心跳，画面持续紧绷；镜头在同一压力等级保持固定焦角，远焦与冷森林色边缘每五次心跳完成一次微缓变化；红色边框保持禁用，已去廉价红边；暂停和退出立即复原。" loading="lazy" decoding="async">
-        </button>
-        <figcaption><b>01 · 大场面冷森林色紧绷对峙（已去廉价红边）</b>：关键局面投打对峙保留心跳，画面持续紧绷；镜头在同一压力等级保持固定焦角，远焦与冷森林色边缘每五次心跳完成一次微缓变化；红色边框保持禁用，已去廉价红边；暂停和退出立即复原。</figcaption>
-      </figure>
-      <figure class="shot-card">
-        <button class="shot" type="button"
-          data-full="../images/review/w45cc_02_right.png?v=w45cc1"
-          data-title="02 · 右打本垒板侧面挥棒慢镜"
-          data-desc="复用已判定的挥棒，不重算输入、时机和击球；仅在关键打席、已经出手且镜头可用时进入，普通两好球不能独立触发；按打者站位镜像相机和棒头方向，捕手动作、缝线旋转与挥棒轨迹使用局部时间。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc-02_right.jpg?v=w45cc1" width="1200" height="675" alt="02 · 右打本垒板侧面挥棒慢镜：复用已判定的挥棒，不重算输入、时机和击球；仅在关键打席、已经出手且镜头可用时进入，普通两好球不能独立触发；按打者站位镜像相机和棒头方向，捕手动作、缝线旋转与挥棒轨迹使用局部时间。" loading="lazy" decoding="async">
-        </button>
-        <figcaption><b>02 · 右打本垒板侧面挥棒慢镜</b>：复用已判定的挥棒，不重算输入、时机和击球；仅在关键打席、已经出手且镜头可用时进入，普通两好球不能独立触发；按打者站位镜像相机和棒头方向，捕手动作、缝线旋转与挥棒轨迹使用局部时间。</figcaption>
-      </figure>
-      <figure class="shot-card">
-        <button class="shot" type="button"
-          data-full="../images/review/w45cc_03_left.png?v=w45cc1"
-          data-title="03 · 左打镜像本垒板侧面挥棒慢镜"
-          data-desc="与右打镜像的相机和棒头方向；现有名单默认打击箱位于负 X，正 X 左打由镜像站位测试和实拍覆盖，未改动球员名单。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc-03_left.jpg?v=w45cc1" width="1200" height="675" alt="03 · 左打镜像本垒板侧面挥棒慢镜：与右打镜像的相机和棒头方向；现有名单默认打击箱位于负 X，正 X 左打由镜像站位测试和实拍覆盖，未改动球员名单。" loading="lazy" decoding="async">
-        </button>
-        <figcaption><b>03 · 左打镜像本垒板侧面挥棒慢镜</b>：与右打镜像的相机和棒头方向；现有名单默认打击箱位于负 X，正 X 左打由镜像站位测试和实拍覆盖，未改动球员名单。</figcaption>
-      </figure>
-      <figure class="shot-card">
-        <button class="shot" type="button"
-          data-full="../images/review/w45cc_04_receive.png?v=w45cc1"
-          data-title="04 · 关键挥空过板入套连贯慢镜"
-          data-desc="未击中时按过板、入套、回切顺序完成，再交给原判罚链；捕手动作、缝线旋转与挥棒轨迹使用局部时间；高光慢动作与回放沿用各自开关，全路径严格恢复 Engine.time_scale = 1.0。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc-04_receive.jpg?v=w45cc1" width="1200" height="675" alt="04 · 关键挥空过板入套连贯慢镜：未击中时按过板、入套、回切顺序完成，再交给原判罚链；捕手动作、缝线旋转与挥棒轨迹使用局部时间；高光慢动作与回放沿用各自开关，全路径严格恢复 Engine.time_scale = 1.0。" loading="lazy" decoding="async">
-        </button>
-        <figcaption><b>04 · 关键挥空过板入套连贯慢镜</b>：未击中时按过板、入套、回切顺序完成，再交给原判罚链；捕手动作、缝线旋转与挥棒轨迹使用局部时间；高光慢动作与回放沿用各自开关，全路径严格恢复 Engine.time_scale = 1.0。</figcaption>
-      </figure>
-    </div>
-
-    <h3 class="cur-h3" id="w45cc-clutch">再见长打 / 再见本垒打大乱斗闪电定格与 4 秒完整绕垒（1600×900 Metal 实拍 · 全部 ?v=w45cc1）</h3>
-    <div class="media" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
-      <figure class="shot-card">
-        <button class="shot" type="button"
-          data-full="../images/review/w45cc_05_xbh.png?v=w45cc1"
-          data-title="05 · 可能再见长打 · 大乱斗青金闪电定格"
-          data-desc="预测到深远界内球且现有跑者足够反超时先给短促的青金闪电（图中「强力平飞！」131 km/h · 预计 61 m）；预闪本身不改变判决，正式记为再见二垒打或三垒打才播放胜利音效与 250 ms 定格，边缘过墙球由确认越墙补发、禁止重复触发。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc-05_xbh.jpg?v=w45cc1" width="1200" height="675" alt="05 · 可能再见长打 · 大乱斗青金闪电定格：预测到深远界内球且现有跑者足够反超时先给短促的青金闪电（图中「强力平飞！」131 km/h · 预计 61 m）；预闪本身不改变判决，正式记为再见二垒打或三垒打才播放胜利音效与 250 ms 定格，边缘过墙球由确认越墙补发、禁止重复触发。" loading="lazy" decoding="async">
-        </button>
-        <figcaption><b>05 · 可能再见长打 · 大乱斗青金闪电定格</b>：预测到深远界内球且现有跑者足够反超时先给短促的青金闪电（图中「强力平飞！」131 km/h · 预计 61 m）；预闪本身不改变判决，正式记为再见二垒打或三垒打才播放胜利音效与 250 ms 定格，边缘过墙球由确认越墙补发、禁止重复触发。</figcaption>
-      </figure>
-      <figure class="shot-card">
-        <button class="shot" type="button"
-          data-full="../images/review/w45cc_06_hr.png?v=w45cc1"
-          data-title="06 · 再见本垒打 · 大乱斗高潮主闪定格"
-          data-desc="不可拦截的再见本垒打给 350 ms 主闪（图中「直冲外野！」156 km/h · 预计 135 m）；边缘过墙球由确认越墙补发，禁止重复触发；击球沿用球场实际边界、飞行预测和可拦截高度，五级力度共用一个单调响应值。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc-06_hr.jpg?v=w45cc1" width="1200" height="675" alt="06 · 再见本垒打 · 大乱斗高潮主闪定格：不可拦截的再见本垒打给 350 ms 主闪（图中「直冲外野！」156 km/h · 预计 135 m）；边缘过墙球由确认越墙补发，禁止重复触发；击球沿用球场实际边界、飞行预测和可拦截高度，五级力度共用一个单调响应值。" loading="lazy" decoding="async">
-        </button>
-        <figcaption><b>06 · 再见本垒打 · 大乱斗高潮主闪定格</b>：不可拦截的再见本垒打给 350 ms 主闪（图中「直冲外野！」156 km/h · 预计 135 m）；边缘过墙球由确认越墙补发，禁止重复触发；击球沿用球场实际边界、飞行预测和可拦截高度，五级力度共用一个单调响应值。</figcaption>
-      </figure>
-      <figure class="shot-card">
-        <button class="shot" type="button"
-          data-full="../images/review/w45cc_07_first.png?v=w45cc1"
-          data-title="07 · 本垒打完整绕垒 · 一垒跟拍与图形键帽跳过"
-          data-desc="本垒打确认后用四秒局部时间跑完四垒，第一段含抛棒，绕垒期间比分仅作显示；固定轴线跟拍，星港湾保留入水和烟花、云顶保留全景；完整播放与跳过都走同一个 home_run 和 finish_play 结算路径；跳过提示沿用随当前设备切换的图形键帽（图中为 SPACE 跳过）；标题演示和全垒打大赛保留独立流程。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc-07_first.jpg?v=w45cc1" width="1200" height="675" alt="07 · 本垒打完整绕垒 · 一垒跟拍与图形键帽跳过：本垒打确认后用四秒局部时间跑完四垒，第一段含抛棒，绕垒期间比分仅作显示；固定轴线跟拍，星港湾保留入水和烟花、云顶保留全景；完整播放与跳过都走同一个 home_run 和 finish_play 结算路径；跳过提示沿用随当前设备切换的图形键帽（图中为 SPACE 跳过）；标题演示和全垒打大赛保留独立流程。" loading="lazy" decoding="async">
-        </button>
-        <figcaption><b>07 · 本垒打完整绕垒 · 一垒跟拍与图形键帽跳过</b>：本垒打确认后用四秒局部时间跑完四垒，第一段含抛棒，绕垒期间比分仅作显示；固定轴线跟拍，星港湾保留入水和烟花、云顶保留全景；完整播放与跳过都走同一个 home_run 和 finish_play 结算路径；跳过提示沿用随当前设备切换的图形键帽（图中为 SPACE 跳过）；标题演示和全垒打大赛保留独立流程。</figcaption>
-      </figure>
-    </div>
-
-    <h3 class="cur-h3" id="w45cc-review">近垒 320 ms 判决特写回放（先踩垒安全 / 差之毫厘封杀 / 触杀出局 · 1600×900 Metal 实拍 · 全部 ?v=w45cc1）</h3>
-    <div class="media" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
-      <figure class="shot-card">
-        <button class="shot" type="button"
-          data-full="../images/review/w45cc_11_safe.png?v=w45cc1"
-          data-title="11 · 近垒先踩垒安全特写回放（先踩垒 · 15 ms）"
-          data-desc="近垒回放使用容量 96 的记录环，取判决前最后 320 ms；压线阈值为 240 ms，关键出局也可入选；镜头从接球手套一侧拍摄，复现跑者、守方和球，标出手套与垒包并在判决处短暂停留；顶部显示精确时间差「先踩垒 · 15 ms」，底部为「回放 1B · 安全」与图形键帽跳过提示。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc-11_safe.jpg?v=w45cc1" width="1200" height="675" alt="11 · 近垒先踩垒安全特写回放（先踩垒 · 15 ms）：近垒回放使用容量 96 的记录环，取判决前最后 320 ms；压线阈值为 240 ms，关键出局也可入选；镜头从接球手套一侧拍摄，复现跑者、守方和球，标出手套与垒包并在判决处短暂停留；顶部显示精确时间差「先踩垒 · 15 ms」，底部为「回放 1B · 安全」与图形键帽跳过提示。" loading="lazy" decoding="async">
-        </button>
-        <figcaption><b>11 · 近垒先踩垒安全特写回放（先踩垒 · 15 ms）</b>：近垒回放使用容量 96 的记录环，取判决前最后 320 ms；压线阈值为 240 ms，关键出局也可入选；镜头从接球手套一侧拍摄，复现跑者、守方和球，标出手套与垒包并在判决处短暂停留；顶部显示精确时间差「先踩垒 · 15 ms」，底部为「回放 1B · 安全」与图形键帽跳过提示。</figcaption>
-      </figure>
-      <figure class="shot-card">
-        <button class="shot" type="button"
-          data-full="../images/review/w45cc_12_force.png?v=w45cc1"
-          data-title="12 · 近垒差之毫厘封杀出局特写回放（先封杀 · 约126 ms）"
-          data-desc="顶部显示精确时间差「先封杀 · 约126 ms」，右上为「封杀出局！」横幅，底部「回放 1B · 出局」；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包；判决来自底层只读记录，回放与高光慢动作沿用各自开关。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc-12_force.jpg?v=w45cc1" width="1200" height="675" alt="12 · 近垒差之毫厘封杀出局特写回放（先封杀 · 约126 ms）：顶部显示精确时间差「先封杀 · 约126 ms」，右上为「封杀出局！」横幅，底部「回放 1B · 出局」；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包；判决来自底层只读记录，回放与高光慢动作沿用各自开关。" loading="lazy" decoding="async">
-        </button>
-        <figcaption><b>12 · 近垒差之毫厘封杀出局特写回放（先封杀 · 约126 ms）</b>：顶部显示精确时间差「先封杀 · 约126 ms」，右上为「封杀出局！」横幅，底部「回放 1B · 出局」；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包；判决来自底层只读记录，回放与高光慢动作沿用各自开关。</figcaption>
-      </figure>
-      <figure class="shot-card">
-        <button class="shot" type="button"
-          data-full="../images/review/w45cc_13_tag.png?v=w45cc1"
-          data-title="13 · 近垒差之毫厘触杀出局特写回放（先触杀 · 约158 ms）"
-          data-desc="顶部显示精确时间差「先触杀 · 约158 ms」，右上为「触杀出局！」横幅，底部「回放 2B · 出局」；持球追触可晚于接球，decision_time 与 glove_time 分开记录；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc-13_tag.jpg?v=w45cc1" width="1200" height="675" alt="13 · 近垒差之毫厘触杀出局特写回放（先触杀 · 约158 ms）：顶部显示精确时间差「先触杀 · 约158 ms」，右上为「触杀出局！」横幅，底部「回放 2B · 出局」；持球追触可晚于接球，decision_time 与 glove_time 分开记录；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包。" loading="lazy" decoding="async">
-        </button>
-        <figcaption><b>13 · 近垒差之毫厘触杀出局特写回放（先触杀 · 约158 ms）</b>：顶部显示精确时间差「先触杀 · 约158 ms」，右上为「触杀出局！」横幅，底部「回放 2B · 出局」；持球追触可晚于接球，decision_time 与 glove_time 分开记录；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包。</figcaption>
-      </figure>
-    </div>
-
-    <h3 class="cur-h3" id="w45cc-bench">4K 性能轨迹（Metal Forward+ · 3840×2160 视口 · MSAA 2× · 每轮 2,800 演出帧）</h3>
-    <div class="cur-wrap">
-      <table class="cur">
-        <thead><tr><th>版本</th><th>演出帧</th><th>平均 FPS</th><th>1% Low</th><th>P95 ms</th><th>P99 ms</th><th>&gt; 16.67 ms</th></tr></thead>
-        <tbody>
-          <tr><td>第一轮</td><td>2,800</td><td>78.90</td><td>41.09</td><td>17.408</td><td>19.672</td><td>315</td></tr>
-          <tr><td>调整景深形状与质量</td><td>2,800</td><td>87.62</td><td>46.44</td><td>15.082</td><td>16.646</td><td>27</td></tr>
-          <tr><td><code>7d79165</code>，三槽并发</td><td>2,800</td><td>74.73</td><td>42.94</td><td>18.607</td><td>20.386</td><td>767</td></tr>
-          <tr><td><code>5d8a515</code>，双队列</td><td>2,800</td><td>66.27</td><td>37.30</td><td>21.602</td><td>22.899</td><td>1139</td></tr>
-          <tr><td><b><code>1967b8e</code>，最终提交</b></td><td><b>2,800</b></td><td><b>71.45</b></td><td><b>41.36</b></td><td><b>19.693</b></td><td><b>20.851</b></td><td><b>955</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="cur-note">口径：Apple M3 Max / Godot 4.6.3 / Metal 4.0 Forward+ / 5K 主屏 5120×2880 144 Hz；全屏模式 3 下显示 3840×2160 视口，3D 比例 1.0、MSAA 2×，关闭垂直同步、不限帧、keep_awake=false；禁用默认循环，每个 1/60 秒模拟步调用一次 <code>RenderingServer.force_draw(true, DT)</code>；先完整预热再测四轮，每轮六次构建比赛场景，计时期间不读回截图；每帧按墙钟取间隔（含 CPU 与提交开销，不是纯 GPU 时间）。最终提交复测时间 20:27，GPU 快车道第 2 槽，采样共 5–7 个 Godot，1 / 5 / 15 分钟负载 10.30–12.40、11.45–11.95、19.88–20.65，进程 62206 RSS 峰值 1,081,040 KiB；没有阻止熄屏。各轮机器负载不同，无法仅凭这些数据分离代码调整的净效果。<b>请勿用平均值替代稳定性：实测未达到 4K 全程稳定 60 FPS，近垒回放仍应优先优化。</b></p>
-
-    <details class="t25-details" style="margin-top:14px">
-      <summary>判决事件字段、测试覆盖、复现与诚实边界</summary>
-      <div class="t25-details-body">
-        <ul>
-          <li>源文件：<code>handoffs/w45-clutch-cinematics</code>（<code>REPORT.md</code>、<code>COVERAGE.txt</code>、<code>00_overview.png</code> 3840×2160 九宫格总览、<code>01–13</code> 共 13 张 1600×900 Metal 原始截图，本页按 Hoshi 指定上架其中 11 张重点图，另附二垒/三垒/回本垒 3 张原图保留在交接目录；未重绘角色或特效）。本页统一 <code>?v=w45cc1</code> 并采用既有 <code>../images/review/</code> 相对路径与灯箱加载器，未覆盖或改动其他专班既有区块。</li>
-          <li><b>判决只读事件与接口</b>：<code>TrainingField3D</code> 依次发出 <code>umpire_call(event)</code>、<code>challenge_review_hook(event)</code>，二者接收同一只读事件，当前订阅者无权改写赛果；每场保留最近 16 条；<code>close_play_record</code> 读取最后一条、<code>close_play_history</code> 读取历史；显式调用 <code>save_close_play_history(path)</code> 以 Godot Variant 二进制导出版本 1（字段为 <code>version</code>、<code>events</code>），不会在每次判决时自动写盘；测试会导出、重读、比对并删除临时文件。挑战机制目前仅提供事件与注入接口。</li>
-          <li><b>事件字段口径</b>：<code>glove_time</code> / <code>glove_position</code> / <code>glove_observed</code>（无独立接球采样时使用判定时刻和位置，observed 为 false）；<code>decision_time</code> / <code>decision_position</code>（封杀或触杀的防守事件，持球追触可晚于接球）；<code>runner_touch_time</code> / <code>runner_touch_position</code> / <code>runner_at_decision</code>（出局跑者不会被伪造为已踩包，未来脚步按剩余距离和速度推算）；<code>margin</code> / <code>delta_sec</code>（防守判定时间减跑者触垒时间，负数表示防守先到；既有 <code>ball_arrival_time</code> 保留原判决时钟语义）；<code>arrival_projected</code> / <code>touch_projected</code>（盗垒时尚在空中的传球和出局后未完成的脚步均明确标记为估算）；<code>snap_frames</code> / <code>camera_focus</code> / <code>camera_offset</code>（只读帧按时间、跑者位置、守方位置、球位置排序；关闭回放仍采集事件，不存镜头帧）。</li>
-          <li><b>测试覆盖</b>：<code>tests/integration/w45_clutch_cinematics.gd</code> 单跑 <b>1,415 项通过、0 失败</b>，覆盖三档质量各 21 个速度采样、五种响应单调性、再见球分差与跑者门槛、普通两好球排除、左右站位各 56 次弧线采样、球棒和球接触位置、冷却、暂停 / 跳过 / 重赛 / 离页 / 焦点丢失 / 开关、事件回调、带正负号时间差、只读回放帧、落盘回读、持球后延迟触杀、满垒完整绕垒及五个跳过时刻的下一打席一致性、结算前重赛清理；Metal 实拍 25 项、最终测帧夹具 61 项均为 0 失败；W30D 另测 20 次同场回放节点、对象、静态堆增量均为 0（221 项通过）。全量回归按入口路径核对 209 个脚本 + 主场景 12 帧冒烟共 210 个入口均有通过证据（含 W19-A 273、W30-D 221、W23-F 7984 项），<b>结论来自分批运行与定向复跑，未在最终提交上一次性重跑全部入口</b>。W16 普通深飞球 60 / 120 Hz 视角变化峰值原为 48.45° / 48.61°（限值 48°），最终提交只延长普通短顿帧后的镜头光学缓动下限，W16 复跑 111 项通过（降至 45.29° / 45.36°），W45 复跑 1,415 项通过。</li>
-          <li><b>制作与实拍口径</b>：制作提交 <code>00eb6db</code>，实拍与首轮并发测量对应 <code>7d79165</code>，随后 <code>5d8a515</code> 更新两套回归脚本、<code>1967b8e</code> 延长普通击球短顿帧后的镜头缓动；实拍所用两种再见球均高于新缓动时长下限，未受最后调整影响。视觉用例在真实场景中布置确定性输入，侧拍夹具使用已判定挥棒及固定 36.40 / 43.42 m/s 出球；判决夹具将接近垒包的多次采样压入同一帧。未修改比赛引擎的得分、出局、投打判定和输入映射；运行时优化把各跑者庆祝模型生成移到回本垒前 0.5 秒，再见球绕垒途中提前创建隐藏面板外壳（未踩回本垒前不抢焦点、不写赛果）。</li>
-          <li><b>诚实边界</b>：<b>性能仍未达到稳定 60 FPS</b>，近垒安全 / 封杀 / 触杀回放 57.52 / 56.90 / 57.23 FPS 仍应优先优化；最终提交复测有 5–7 个 Godot 并发、各轮机器负载不同，无法仅凭数据分离代码调整的净效果；回收静态堆首末差约 492 KiB，节点与孤儿归零但短时间测量不能排除长期内存增长；单张图片只能展示构图，连贯性由逐帧相机、球棒与角色位置断言补充；挑战机制仅提供只读事件和注入接口，不改赛果；出局后未实际发生的脚步以「约」标示；整条分支未推送远端、未合主线；脚本模式禁用常亮，未阻止熄屏；复现依赖共享 GPU 锁与三槽 / 双队列规则，完整命令见交接 <code>REPORT.md</code>。</li>
         </ul>
       </div>
     </details>
@@ -3793,7 +3807,7 @@
   </section>
 
   <footer class="foot">
-    本页为临时验收页，不进入官网导航；当前保留 Wave 45 专班4 路 2 · 球场 C「火山熔岩峡谷」v4 大小错落饱满群落版（按 Kuro 审图反馈「稀稀拉拉的，大小也随机生成一下，大的可以比较大」迭代：三档纵深 1,200 组种子均生成 6–9 处大中小群落，主地貌半径达伴生小号 2.29–2.98 倍，100% 纵深大号半径 2.77–4.99、110% 达 6.28，最小净距 ≥ 3.4 绝不封路；局部热柱 r+min(1.6, 0.54r) 与升力 min(8.1, 4.8+0.72r)、外围熔瀑 8.5 取强，热壳弹起安全落草地零吃球，修复 110% 纵深内野草坪首扇 P2；21 套定向回归 311,018 项 0 失败，4,644 条路径 + 4,128 个滚地样本零封路 / 零穿透 / 零二次落池；4K Forward+ 2× MSAA 单窗均帧 101.36 FPS / 1% Low 65.86，终版双 Metal 窗口并发 81.31 / 53.66 / Draw Call 中位 473（未达均帧 120，诚实标注）；请 Kuro 拍板确认 6–9 处饱满密度与 2.3–3.0× 大小悬殊分化是否满意定版）、Wave 44 专班1 · Item 265 40 动物扩军正式实装与双鱼浮游水环 Metal 实拍（4 张 1600×900 实拍 + 1600×900 总览，全部 ?v=w44ri1；12P/6C/11IF/11OF=40 全落地，16 套 3D 模型与招牌技能 + 双鱼单层无投影浮游水环 + 40 人选人/图鉴 + 模块化装备与偶遇配置；B1/B2 修复后 12 套 CPU 锁回归零失败 W44 2871 / W12C 173 / 动物试炼 17073；4K 在 7–8 条外部 headless 并发下双鱼新秀局 68.42 / 最慢 60 帧 64.20 FPS，经典 73.09 / 64.98 FPS，全窗口过 60 红线、低负载 120 FPS 待空闲复测；DeepSeek 复判 REVIEW_DSH_V2.md PASS WITH MINOR NOTES 零阻断）、Wave 45 专班 3 · Item 270 全 24 动物 3D 动作流畅度与棒球动力学链精修（Before 6404552 vs After 089eab2；feat/w45-anim-kinematics @ 089eab2，仅改 6 文件零碰规则 / 模型 / UI；CPU 慢车道全量 210/210 PASS（32m41s），8 场重赛 850/850 PASS，24 动物 27,696 样本 0 失败，60/120 Hz 整体峰值差降约 25%；4K Metal 长测均值 126.30 FPS（60 Hz 步）/ 130.61 FPS（120 Hz 步），P99 帧时 11.23 / 10.61 ms，Draw P50 475 / 465 与基线持平，如实备注 4,320 计时帧中 5 帧低于 60 FPS，未达逐帧稳定 60 FPS 严格要求；DeepSeek 跨模型只读终审 PASS WITH MINOR NOTES（P0/P1 = 0，6 项 P2 非阻塞建议）；11 组 120/60 Hz 慢放对照视频与静态分解条 + 总览拼图）、Wave 45 专班4 路 1「关键局面大场面电影级冲击力与丝滑演出」（五级力度单调冲击响应、电影紧绷对峙呼吸已去廉价红边、再见长打/HR 大乱斗青金与高潮主闪定格、4 秒完整绕垒支持跳过并统一结算、左右打自动镜像本垒板侧拍慢镜、近垒 320 ms 回放与精确 ms 差标注、底层只读判决与未来挑战事件接口，全路径严格恢复 Engine.time_scale = 1.0；209 套件 + 主场景冒烟共 210 入口有通过记录，W45 专项 1,415 / Metal 实拍 25 / 4K 夹具 61 项 0 失败；性能暂未达 4K 全程稳 60 红线：2,800 演出帧均帧 71.45 / 1% Low 41.36 FPS，近垒安全/封杀/触杀 57.52/56.90/57.23 FPS，已转 DeepSeek 终审与瓶颈定位后再做性能优化收口；请 Kuro 审看拍板氛围、侧拍构图、闪电质感、绕垒节奏、近垒特写排版与 ms 标注）、Item 233 真机实装四选一 · A 任天堂精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩（4 套 100% 动物形象主机级 3D 实机样机，Godot 4.6.3 Metal 实拍 × 4 张 2×2 总览 × 24 张 1600×900 原图 × 4 段动作短片 × 4 套 360° 实时展厅，4K 2× MSAA 18 人实测 A 108.45 / B 全场 96.83 / C 139.10 / D 158.74 FPS，Draw Calls 852 / 628 / 599 / 953，管线增量与孤立节点均 0 / 0；诚实边界见板块注脚，置顶）、Wave 45 专班4 路 3 · 球场 D「霓虹屋顶夜景球场」（深靛夜景天际线 + 猫头鹰灯牌 + 立杆屋顶风袋 + 30 面 3.2 m 单层钢化玻璃护栏 + 女儿墙嵌入通风机组，界内草皮清爽无箭头 / 风圈 / 方块；四半局 8 m/s 高空风、越顶本垒打 vs 撞面法线镜面反弹、守备 AI 风偏与二次截球及绕障，11 组 12,357 项断言 0 失败；独占 Metal Forward+ 原生 4K MSAA 2× 均帧 169.76 FPS / 1% Low 77.38 / P99 11.035 ms，有并发复测 160.34 / 71.22 FPS；请 Kuro 拍板当前氛围 / 玻璃护栏是否直接定版，或是否加入屋顶错层天桥 / 采光天窗脊等天然建筑地形）、Wave 44 专班1 · Item 263 A「风车草原」v2 浑然天成（四座风车移至围墙外山坡、清除场内石基与箭头贴花，木墙折角 + 14 风旗 + 112 飘絮；3 概念 + 4 Metal 实拍 + 1600×900 总览，全部 ?v=w44w2；专项 500/500 + 核心回归 7688/7688 全绿；原生 4K Metal Forward+ 2× MSAA 无并发首组均帧 113.00 / 最慢 60 帧 102.30 FPS，经典 117.08 / 103.94 FPS，repeat 并发干扰 88.58 / 51.80 如实单列；DeepSeek v2 终审 PASS WITH MINOR NOTES、零阻断）、Item 264 B1「古庙石阶」v3 内野凹凸增强 + 种子化全场随机凹凸（响应 Kuro 20:33 在 1b8a3ac 种子凹凸上增强：32 种子内野高差 0.701–0.892 m / 外野 2.186–2.564 m、四道风化石脊与浅洼、石脊实拍小跳离地 0.283 m，投手丘/本垒/四垒锚点恒 0；3 概念 + 5 Metal 实拍 + 10 张 441 vs 264 多种子五机位对照 + 1960×842 总览，全部 ?v=w44e3；18 套测试 21,747 断言（专项 1,949 + 核心 19,798，含 7 个 STAGE_IDS 套件）零失败；4K 无其他窗口正反序合并 98.46 vs 经典 107.51 FPS（−8.42%）、最慢 60 帧 74.24/66.06 稳过 60 底线，120 FPS 与零回退未达、压力轮数据单列如实披露；DeepSeek v3 终审 REVIEW_DSH_V3.md PASS WITH MINOR NOTES、零代码/视觉阻断）、Item 265 40 动物扩军补齐 v2 方案 2 浮游水环（16 新秀补齐 12P/6C/11IF/11OF、16 技能 × 16 装备 × 16 偶遇小剧场，新增 06 Hydro-Halo 专项板 + 6 张 16:9 展示板 + 总览拼图 + 16 张透明立绘、全部 ?v=w44r2；DeepSeek 跨模型只读终审 PASS WITH MINOR NOTES、零阻断）、Wave 43 十板块审批：Item 233 纠偏重塑·100% 保留动物形象 × 4 套主机级 3D 建模风格对比（A 运动精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩，含四风格总览、单角色工时与 Godot 4.6.3 落地要点，静态概念图待真机样机实测）、选秀 v3 酷炫王道世界观三案与固定 11 人组队期（含完整世界观阅读页）、选秀 Phase 1B 实机引擎 1:1 落地实拍 · 《岛屿大满贯》正式剧本版（按 Kuro 方案 1 完成 24 人介绍 + 8 战 + 13 偶遇共 152 拍对白与 3 枚新装备独立贴纸；209/209 PASS，4K 雪天 133.60 / 云顶终战 158.68 FPS，0 管线增量 / 0 孤立节点）、全 24 动物技能大革命（9 只推翻重做 + 15 只精修 + 完整对照表）、动物俱乐部总部 v2（头版全版栅格与 3 枚红章像素对齐 + 先发九人三列对齐修订）、正式比赛临场感革命 v3（回归深蓝暖橘经典三区 + 全宽 1–9+R 逐局 3D 记分板）、全 24 动物远程联机 Phase 2 v3（复用本地选人/比赛 + 精修双栏确认 / 18 守位徽章 / 规则胶囊 + 休闲匹配练习与 + 确认）、全垒打狂欢大赛 × Statcast 3D 飞行轨迹大屏 × 绝境 P5 分屏演出、3D 模型 v6 纯净洗净重塑（含 360° 交互展厅 v6）与选秀故事《九份夜班》× 40 动物 × 5 特殊地形主场 × 28+12 装备（含完整审批阅读页），以及 Wave 41 · 24 动物完全体实拍与 Wave 39-B 聚会大场面终检；已被取代的旧板块及其独占旧图、以及更早的历史验收素材均已清理。历史素材与每日更新见 <a href="../media/">媒体库</a> / <a href="../changelog/">每日更新</a>；看完请回群反馈，下一轮会直接覆盖本页内容。
+    本页为临时验收页，不进入官网导航；当前保留 Wave 45 专班4 路 1「关键局面大场面电影级冲击力与丝滑演出」v2（彻底修复左打反挥：打者姿态层单次局部横向反射，起棒 / 过板 / 收棒 / 抛棒完整物理镜像，棒头世界 Z 与右打对称；新增左右打同球速五帧逐帧对照图，更新 03_left / 05_xbh 与 3840×2160 总览；11 套回归 4,250/0 + 24 动物镜像补测 528/0 全过；4K 同口径复测（8891578 交付复测）演出均帧 123.75 FPS / 1% Low 60.07 FPS，近垒安全/封杀/触杀 156.99/155.27/155.41 FPS，超 16.67 ms 帧 9/2800、最慢 19.824 ms（仍诚实注明未达零帧超预算；左打修复 648854e 未另跑 4K 基准）；请 Kuro 重点一眼核验左右打五帧镜像对照图与修正后的 03_left.png 是否顺眼可定版）、Wave 45 专班4 路 2 · 球场 C「火山熔岩峡谷」v4 大小错落饱满群落版（按 Kuro 审图反馈「稀稀拉拉的，大小也随机生成一下，大的可以比较大」迭代：三档纵深 1,200 组种子均生成 6–9 处大中小群落，主地貌半径达伴生小号 2.29–2.98 倍，100% 纵深大号半径 2.77–4.99、110% 达 6.28，最小净距 ≥ 3.4 绝不封路；局部热柱 r+min(1.6, 0.54r) 与升力 min(8.1, 4.8+0.72r)、外围熔瀑 8.5 取强，热壳弹起安全落草地零吃球，修复 110% 纵深内野草坪首扇 P2；21 套定向回归 311,018 项 0 失败，4,644 条路径 + 4,128 个滚地样本零封路 / 零穿透 / 零二次落池；4K Forward+ 2× MSAA 单窗均帧 101.36 FPS / 1% Low 65.86，终版双 Metal 窗口并发 81.31 / 53.66 / Draw Call 中位 473（未达均帧 120，诚实标注）；请 Kuro 拍板确认 6–9 处饱满密度与 2.3–3.0× 大小悬殊分化是否满意定版）、Wave 44 专班1 · Item 265 40 动物扩军正式实装与双鱼浮游水环 Metal 实拍（4 张 1600×900 实拍 + 1600×900 总览，全部 ?v=w44ri1；12P/6C/11IF/11OF=40 全落地，16 套 3D 模型与招牌技能 + 双鱼单层无投影浮游水环 + 40 人选人/图鉴 + 模块化装备与偶遇配置；B1/B2 修复后 12 套 CPU 锁回归零失败 W44 2871 / W12C 173 / 动物试炼 17073；4K 在 7–8 条外部 headless 并发下双鱼新秀局 68.42 / 最慢 60 帧 64.20 FPS，经典 73.09 / 64.98 FPS，全窗口过 60 红线、低负载 120 FPS 待空闲复测；DeepSeek 复判 REVIEW_DSH_V2.md PASS WITH MINOR NOTES 零阻断）、Wave 45 专班 3 · Item 270 全 24 动物 3D 动作流畅度与棒球动力学链精修（Before 6404552 vs After 089eab2；feat/w45-anim-kinematics @ 089eab2，仅改 6 文件零碰规则 / 模型 / UI；CPU 慢车道全量 210/210 PASS（32m41s），8 场重赛 850/850 PASS，24 动物 27,696 样本 0 失败，60/120 Hz 整体峰值差降约 25%；4K Metal 长测均值 126.30 FPS（60 Hz 步）/ 130.61 FPS（120 Hz 步），P99 帧时 11.23 / 10.61 ms，Draw P50 475 / 465 与基线持平，如实备注 4,320 计时帧中 5 帧低于 60 FPS，未达逐帧稳定 60 FPS 严格要求；DeepSeek 跨模型只读终审 PASS WITH MINOR NOTES（P0/P1 = 0，6 项 P2 非阻塞建议）；11 组 120/60 Hz 慢放对照视频与静态分解条 + 总览拼图）、Item 233 真机实装四选一 · A 任天堂精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩（4 套 100% 动物形象主机级 3D 实机样机，Godot 4.6.3 Metal 实拍 × 4 张 2×2 总览 × 24 张 1600×900 原图 × 4 段动作短片 × 4 套 360° 实时展厅，4K 2× MSAA 18 人实测 A 108.45 / B 全场 96.83 / C 139.10 / D 158.74 FPS，Draw Calls 852 / 628 / 599 / 953，管线增量与孤立节点均 0 / 0；诚实边界见板块注脚，置顶）、Wave 45 专班4 路 3 · 球场 D「霓虹屋顶夜景球场」（深靛夜景天际线 + 猫头鹰灯牌 + 立杆屋顶风袋 + 30 面 3.2 m 单层钢化玻璃护栏 + 女儿墙嵌入通风机组，界内草皮清爽无箭头 / 风圈 / 方块；四半局 8 m/s 高空风、越顶本垒打 vs 撞面法线镜面反弹、守备 AI 风偏与二次截球及绕障，11 组 12,357 项断言 0 失败；独占 Metal Forward+ 原生 4K MSAA 2× 均帧 169.76 FPS / 1% Low 77.38 / P99 11.035 ms，有并发复测 160.34 / 71.22 FPS；请 Kuro 拍板当前氛围 / 玻璃护栏是否直接定版，或是否加入屋顶错层天桥 / 采光天窗脊等天然建筑地形）、Wave 44 专班1 · Item 263 A「风车草原」v2 浑然天成（四座风车移至围墙外山坡、清除场内石基与箭头贴花，木墙折角 + 14 风旗 + 112 飘絮；3 概念 + 4 Metal 实拍 + 1600×900 总览，全部 ?v=w44w2；专项 500/500 + 核心回归 7688/7688 全绿；原生 4K Metal Forward+ 2× MSAA 无并发首组均帧 113.00 / 最慢 60 帧 102.30 FPS，经典 117.08 / 103.94 FPS，repeat 并发干扰 88.58 / 51.80 如实单列；DeepSeek v2 终审 PASS WITH MINOR NOTES、零阻断）、Item 264 B1「古庙石阶」v3 内野凹凸增强 + 种子化全场随机凹凸（响应 Kuro 20:33 在 1b8a3ac 种子凹凸上增强：32 种子内野高差 0.701–0.892 m / 外野 2.186–2.564 m、四道风化石脊与浅洼、石脊实拍小跳离地 0.283 m，投手丘/本垒/四垒锚点恒 0；3 概念 + 5 Metal 实拍 + 10 张 441 vs 264 多种子五机位对照 + 1960×842 总览，全部 ?v=w44e3；18 套测试 21,747 断言（专项 1,949 + 核心 19,798，含 7 个 STAGE_IDS 套件）零失败；4K 无其他窗口正反序合并 98.46 vs 经典 107.51 FPS（−8.42%）、最慢 60 帧 74.24/66.06 稳过 60 底线，120 FPS 与零回退未达、压力轮数据单列如实披露；DeepSeek v3 终审 REVIEW_DSH_V3.md PASS WITH MINOR NOTES、零代码/视觉阻断）、Item 265 40 动物扩军补齐 v2 方案 2 浮游水环（16 新秀补齐 12P/6C/11IF/11OF、16 技能 × 16 装备 × 16 偶遇小剧场，新增 06 Hydro-Halo 专项板 + 6 张 16:9 展示板 + 总览拼图 + 16 张透明立绘、全部 ?v=w44r2；DeepSeek 跨模型只读终审 PASS WITH MINOR NOTES、零阻断）、Wave 43 十板块审批：Item 233 纠偏重塑·100% 保留动物形象 × 4 套主机级 3D 建模风格对比（A 运动精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩，含四风格总览、单角色工时与 Godot 4.6.3 落地要点，静态概念图待真机样机实测）、选秀 v3 酷炫王道世界观三案与固定 11 人组队期（含完整世界观阅读页）、选秀 Phase 1B 实机引擎 1:1 落地实拍 · 《岛屿大满贯》正式剧本版（按 Kuro 方案 1 完成 24 人介绍 + 8 战 + 13 偶遇共 152 拍对白与 3 枚新装备独立贴纸；209/209 PASS，4K 雪天 133.60 / 云顶终战 158.68 FPS，0 管线增量 / 0 孤立节点）、全 24 动物技能大革命（9 只推翻重做 + 15 只精修 + 完整对照表）、动物俱乐部总部 v2（头版全版栅格与 3 枚红章像素对齐 + 先发九人三列对齐修订）、正式比赛临场感革命 v3（回归深蓝暖橘经典三区 + 全宽 1–9+R 逐局 3D 记分板）、全 24 动物远程联机 Phase 2 v3（复用本地选人/比赛 + 精修双栏确认 / 18 守位徽章 / 规则胶囊 + 休闲匹配练习与 + 确认）、全垒打狂欢大赛 × Statcast 3D 飞行轨迹大屏 × 绝境 P5 分屏演出、3D 模型 v6 纯净洗净重塑（含 360° 交互展厅 v6）与选秀故事《九份夜班》× 40 动物 × 5 特殊地形主场 × 28+12 装备（含完整审批阅读页），以及 Wave 41 · 24 动物完全体实拍与 Wave 39-B 聚会大场面终检；已被取代的旧板块及其独占旧图、以及更早的历史验收素材均已清理。历史素材与每日更新见 <a href="../media/">媒体库</a> / <a href="../changelog/">每日更新</a>；看完请回群反馈，下一轮会直接覆盖本页内容。
   </footer>
 </div>
 
