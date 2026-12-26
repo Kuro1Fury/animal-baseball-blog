@@ -227,6 +227,16 @@
   .w45ak-pair figure.shot-card { min-width: 0; }
   .w45ak-group .video-box { margin: 0 0 6px; }
   .w45ak-group .vcaption { margin: 0 0 6px; }
+  .w46-subnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+  .w46-subnav a { color: var(--gold-soft); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; text-decoration: none; }
+  .w46-subnav a:hover { border-color: var(--gold); text-decoration: none; }
+  .w46-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 12px; }
+  .w46-grid figure.shot-card { min-width: 0; }
+  .w46-json { margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #0b1712; color: #dce7dc; font: 500 11.5px/1.55 ui-monospace, Menlo, monospace; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: pre; }
+  @media (max-width: 720px) {
+    .w46-grid { grid-template-columns: 1fr; gap: 10px; }
+    .w46-grid figcaption { font-size: 11px; line-height: 1.5; }
+  }
 </style>
 </head>
 <body>
@@ -238,33 +248,38 @@
 
   <section class="head">
     <h1>临时验收专门页</h1>
-    <p><b>当前保留 21 个最新审阅板块（置顶更新 Wave 45 专班4 路 1 · 关键局面大场面电影级冲击力与丝滑演出 v2（修复左打反挥物理镜像 × 左右打五帧逐帧对照 × 4K 123.75 FPS）+ Wave 45 专班4 路 2 · 球场 C「火山熔岩峡谷」v4 大小错落饱满群落版（6–9 处大中小群落 × 主地貌半径 2.29–2.98 倍 × 大火山口 / 大岩浆湖 × 修复 110% 纵深草坪首扇 P2）+ Wave 44 专班1 · Item 265 40 动物扩军正式实装与双鱼浮游水环 Metal 实拍（12P/6C/11IF/11OF=40 全落地）+ Wave 45 专班 3 · Item 270 全 24 动物 3D 动作流畅度与棒球动力学链精修（Before 6404552 vs After 089eab2 · 11 组 120/60 Hz 慢放对照）+ Item 233 真机实装四选一 · A 任天堂精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩（4 套 3D 实机样机 × 24 图 × 4 短片 × 4 套 360° 展厅）+ Wave 45 专班4 路 3 · 球场 D「霓虹屋顶夜景球场」（确定性特殊地形 · 自然建筑天际线 × 高空风 × 玻璃护栏反弹 × 守备 AI 绕行）+ Wave 44 专班1 · A 风车草原（Item 263）+ B1 古庙石阶 v3·内野石脊与种子凹凸（Item 264）+ Item 265 40 动物扩军补齐（v2 方案 2 浮游水环）+ 今日 Wave 43 十板块：Item 233 纠偏重塑 · 100% 动物形象 × 4 套 3D 建模风格对比 + 选秀 v3 世界观三案 + 选秀 Phase 1B 实机 1:1 落地 + 全 24 动物技能大革命 + 动物俱乐部总部 v2 + 正式比赛临场感 v3 + 联机 Phase 2 v3 + 全垒打大赛/Statcast/P5 + 3D 模型 v6 纯净洗净 + 选秀故事/40 动物/28+12 装备）</b>：
-      <b>① <a href="#round-w45-clutch-cinematics">Wave 45 专班4 路 1 · 关键局面大场面电影级冲击力与丝滑演出 v2（修复左打反挥物理镜像 × 左右打五帧逐帧对照 × 4K 123.75 FPS）</a></b>（12 张图：更新 3840×2160 九宫格总览 + 修正后 03_left / 05_xbh + 新增左右打同球速五帧逐帧镜像对照图，其余 8 张既有 1600×900 Metal 实拍保留；左打反挥已彻底修复——打者姿态层单次局部横向反射，起棒 / 过板 / 收棒 / 抛棒完整物理镜像，11 套回归 4,250/0 + 24 动物镜像补测 528/0 全过；4K 同口径复测（8891578 交付复测）演出均帧 123.75 / 1% Low 60.07 FPS，近垒安全/封杀/触杀 156.99 / 155.27 / 155.41 FPS，超 16.67 ms 帧 9/2800、最慢 19.824 ms（仍诚实注明未达零帧超预算；左打修复 648854e 未另跑 4K 基准）；请 Kuro 重点一眼核验新增左右打五帧镜像对照图与修正后的 03_left.png 是否完全顺眼可定版，置顶）；
-      <b>② <a href="#round-w45-stage-volcano">Wave 45 专班4 路 2 · 球场 C「火山熔岩峡谷」v4 大小错落饱满群落版（6–9 处大中小群落 × 主地貌半径 2.29–2.98 倍 × 大火山口 / 大岩浆湖 × 热壳弹起零吃球 × 修复 110% 纵深草坪首扇 P2）</a></b>（按 Kuro 审图反馈「稀稀拉拉的，大小也随机生成一下，大的可以比较大」迭代：三档纵深 1,200 组种子均生成 6–9 处地貌，主地貌半径达伴生小号 2.29–2.98 倍，100% 纵深大号半径 2.77–4.99、110% 达 6.28，最小净距 ≥ 3.4 绝不封路；21 套定向回归 311,018 项 0 失败（4,644 条路径 + 4,128 个滚地样本零封路 / 零穿透 / 零二次落池），已修复 110% 纵深内野草坪首扇 P2；4K Forward+ 2× MSAA 单窗均帧 101.36 / 1% Low 65.86，终版双 Metal 窗口并发 81.31 / 53.66 / Draw Call 中位 473（未达均帧 120，诚实标注）；请 Kuro 拍板确认 6–9 处饱满密度与 2.3–3.0× 大小悬殊分化是否定版，置顶）；
-      <b>③ <a href="#round-w44-roster-expand-40-impl">Wave 44 专班1 · 40 动物扩军正式实装 + 双鱼浮游水环（Item 265 · feat/w44-roster-expand-40-impl @ 9c9b6af · 真实引擎 Metal 实拍）</a></b>（4 张 1600×900 Metal 实拍 + 1600×900 总览拼图，全部 ?v=w44ri1；12P/6C/11IF/11OF=40 全落地，16 套 3D 模型与招牌技能 + 双鱼单层无投影浮游水环 + 40 人选人/图鉴 + 模块化装备与偶遇配置；B1/B2 修复后 12 套 CPU 锁回归零失败零脚本报错（W44 2871 / W12C 173 / 动物试炼 17073）；4K 在 7–8 条外部 headless 并发下双鱼新秀局均值 68.42 / 最慢 60 帧 64.20 FPS（紧贴经典 73.09 / 64.98，全窗口过 60 红线、节点回落，低负载 120 FPS 待空闲复测）；DeepSeek 复判 PASS WITH MINOR NOTES 零阻断；未合主线，置顶）；
-      <b>④ <a href="#round-w45-anim-kinematics">Wave 45 专班 3 · Item 270 全 24 动物 3D 动作流畅度与棒球动力学链精修（Before 6404552 vs After 089eab2 · 11 组 120/60 Hz 慢放对照）</a></b>（feat/w45-anim-kinematics @ 089eab2，基线 6404552，仅改 6 文件零碰规则 / 模型 / UI；CPU 慢车道全量 210/210 PASS（32m41s），8 场重赛 850/850 PASS，24 动物 27,696 样本 0 失败，60/120 Hz 整体峰值差降约 25%；4K Metal 长测均值 126.30 FPS（60 Hz 步）/ 130.61 FPS（120 Hz 步），P99 帧时 11.23 / 10.61 ms，Draw P50 475 / 465 与基线持平，如实备注 4,320 计时帧中 5 帧低于 60 FPS；DeepSeek 跨模型只读终审 PASS WITH MINOR NOTES（P0/P1 = 0）；11 组慢放对照视频 + 11 张静态分解条 + 总览拼图，全部 ?v=w45ak1，置顶）；
-      <b>⑤ <a href="#round-v2-w45-3d-four-prototypes">Item 233 真机实装四选一 · A 任天堂精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩（Godot 4.6.3 Metal 实拍 × 动作短片 × 360°互动展厅）</a></b>（4 套 100% 动物形象 3D 实机样机已全部真机完成并经 Hoshi 逐张总览过目通过：4 张 2×2 总览 + 24 张 1600×900 原图 + 4 段 MP4 + 4 套 360° 实时展厅 + 置顶新增 5 段真实比赛完整循环实机短片（投球×打击×切镜守备×传球封杀/接杀，A/B/C/D 含 D 纯原生机位版，1600×900 30fps 流式 5–12MB，全部 ?v=w453dgp1）；4K 2× MSAA 18 人实测 A 108.45 / B 全场 96.83 / C 139.10 / D 158.74 FPS，Draw Calls 852 / 628 / 599 / 953，四路管线增量与孤立节点均 0 / 0；原图与动作短片 ?v=w453dp4，置顶）；
-      <b>⑥ <a href="#round-w45-stage-rooftop">Wave 45 专班4 路 3 · 球场 D「霓虹屋顶夜景球场」（确定性特殊地形 · 自然建筑天际线 × 高空风 × 玻璃护栏反弹 × 守备 AI 绕行 × 原生 4K 169.76 FPS）</a></b>（8 张图：3840×2160 总览拼图 + 概念图 + 6 张 Metal 实拍；四半局 8 m/s 高空风、30 面 3.2 m 单层钢化玻璃护栏、11 组 12,357 项断言 0 失败；独占 Metal Forward+ 原生 4K MSAA 2× 均帧 169.76 / 1% Low 77.38 / P99 11.035 ms，有并发复测 160.34 / 71.22 FPS；请 Kuro 拍板当前氛围与玻璃护栏是否定版、或加入屋顶错层天桥 / 采光天窗脊等更大胆天然建筑地形，置顶）；
-      <b>⑦ <a href="#round-w44-stadium-windmill-meadow">Wave 44 专班1 · 球场 A「风车草原」v2 浑然天成（Item 263 · 围墙外山丘风车 × 木墙折角 × 14 风旗 + 112 飘絮 × 确定性风道）</a></b>（按 Kuro 18:09 自然地貌铁律清除场内石基与白色箭头贴花，四座风车全部移至围墙外山坡；3 概念 + 4 Metal 实拍 + 1600×900 总览，全部 ?v=w44w2；专项 500/500 + 核心回归 7688/7688 全绿；原生 4K Metal Forward+ 2× MSAA 无并发首组均帧 113.00 / 最慢 60 帧 102.30 FPS，经典 117.08 / 103.94 FPS，稳过 60 FPS 红线；repeat 并发干扰 88.58 / 51.80 如实单列；DeepSeek v2 终审 PASS WITH MINOR NOTES、零阻断）；
-      <b>⑧ <a href="#round-w44-stadium-elevation-arena">Wave 44 专班1 · 球场 B「古庙石阶」v3 内野凹凸增强 + 种子化全场随机凹凸（Item 264 · 四道风化石脊与浅洼 × 石脊小跳 0.283 m）</a></b>（响应 Kuro 20:33「内野再凹凸不平一点」在 1b8a3ac 种子凹凸上增强：32 种子内野高差 0.701–0.892 m / 外野 2.186–2.564 m、四道风化石脊与浅洼、石脊实拍小跳离地 0.283 m，投手丘/本垒/四垒锚点恒 0；3 概念 + 5 Metal 实拍 + 10 张 441 vs 264 多种子五机位对照 + 1960×842 总览，全部 ?v=w44e3；18 套测试 21,747 断言（专项 1,949 + 核心 19,798，含 7 个 STAGE_IDS 套件）零失败；4K 无其他窗口正反序合并 98.46 vs 经典 107.51 FPS（−8.42%），最慢 60 帧 74.24 / 66.06 FPS 稳过 60 底线（低经典与 120 FPS 未达、压力轮单列如实标注）；DeepSeek v3 终审 PASS WITH MINOR NOTES、零代码/视觉阻断；未合主线）；
-      <b>⑨ <a href="#round-w44-roster-expand-40">Wave 44 专班1 · 40 动物扩军补齐 · v2 方案 2 浮游水环（Item 265 · 新增 16 只补齐 12P/6C/11IF/11OF · 技能 × 装备 × T2.5 展示板 × 偶遇小剧场）</a></b>（v2 新增 06 浮游水环 Hydro-Halo 专项效果板置顶 + 更新 01/04/05/总览/蝠鲼/旗鱼立绘，共 6 张 1600×900 展示板 + 总览拼图 + 16 张透明立绘、全部 ?v=w44r2；DeepSeek 跨模型只读终审 PASS WITH MINOR NOTES、零阻断 · 零改主仓）；
-      <b>⑩ <a href="#round-v2-w45-3d-animal-styles">Item 233 纠偏重塑 · 100% 保留动物形象 × 4 套主机级 3D 建模风格对比（A 精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩）</a></b>（ImageGen 原创 5 张 1600×900 概念对比图：四风格总览 + 4 套风格独立图；100% 动物棒球原班阵容、零人类 / 零机甲；建议先做 B 三角色动态样片、保留 A 作对照）；
-      <b>⑪ <a href="#round-v2-w43-worldview-core11">Wave 43 选秀 v3 · 酷炫王道世界观三案（主推《星环远征·天穹大满贯》）× 固定 11 人组队期（黑红飞龙 Boss）× 3 张新审图</a></b>（Hoshi 3 张新审图目检 PASS · 6/6 SHA256 校验；<a href="worldview-core11/">完整世界观阅读页 ↗</a>）；
-      <b>⑫ <a href="#round-v2-w43-story-phase1b-real">Wave 43 选秀 Phase 1B · 实机引擎 1:1 落地实拍 · 《岛屿大满贯》正式剧本版（5 图 + 9.13s 偶遇闭环短片）</a></b>（已按 Kuro 拍板方案 1 完成 24 人介绍 + 8 战 + 13 偶遇共 152 拍王道对白与 3 枚新装备独立贴纸；209/209 唯一 PASS · 4K 雪天 133.60 / 云顶终战 158.68 FPS · 0 管线增量 / 0 孤立节点；feat/w43-equip-draft-core @ 14b8f89，正由 DeepSeek 执行最终跨模型只读终审）；
-      <b>⑬ <a href="#round-v2-w43-skill-overhaul">Wave 43 第 8 路 · 全 24 动物技能大革命（9 只推翻重做 + 15 只演出精修 · 4K 118.22 FPS · 6 图 + 10s 技能连放秀）</a></b>（Hoshi 6 张实拍 + 10s 短片目检 PASS · 207/207 唯一 PASS；feat/w43-skill-spectacle-overhaul @ 81a260f）；
-      <b>⑭ <a href="#round-v2-w43-clubhouse-gazette">Wave 43 第 7 路 · 动物俱乐部总部 v2（3D 活体主界面 × 《动物体育周刊》头版报纸与剪报馆 × 24 动物 3D 烫金闪卡 × 队徽与 5 套预设 · 5 图 + 8.9s 短片）</a></b>（Hoshi 5 张实拍 + 8.9s 短片目检 PASS · 207/207 唯一 PASS · 1,054 专项断言 · 4K 正式比赛 106.88 FPS；feat/w43-clubhouse-gazette-cards @ 3376e3f）；
-      <b>⑮ <a href="#round-v2-w43-match-atmosphere">Wave 43 第 6 路 · 正式比赛临场感革命 v3（午后→黄金夕阳→夜场高杆开灯 × 球场生命力 × 4 级击球顿帧/战绩签/实况播报 × 经典三区深蓝暖橘 + 全宽 1–9+R 逐局 3D 记分板 · 6 图 + 9s 短片）</a></b>（Hoshi 6 张实拍 + 9s 短片目检 PASS · 一次连续 207/207 唯一 PASS · 4K 173.26 FPS；feat/w43-match-atmosphere-overhaul @ 512af37）；
-      <b>⑯ <a href="#round-v2-w43-online-phase2">Wave 43 第 3 路 · 全 24 动物远程联机 Phase 2 v3（复用本地选人/比赛 + 精修双栏确认 + 休闲匹配练习与 + 确认 · 5 图）</a></b>（Hoshi 5 张实拍目检 PASS · 确认页精修 W75 389 断言全过 · 三局 74 球双端哈希一致；feat/w43-online-phase2-24animals @ 06ce848）；
-      <b>⑰ <a href="#round-v2-w43-derby-broadcast">Wave 43 第 5 路 · 全垒打狂欢大赛 × Statcast 3D 飞行轨迹大屏 × 绝境 P5 分屏演出（原生 Metal 实拍 + 8.8s 高能集锦）</a></b>（Hoshi 5 张实拍 + 8.8s 视频目检 PASS · 207 项通过；feat/w43-wildcard-derby-broadcast @ 97a116d）；
-      <b>⑱ <a href="#round-v2-w43-3d-v5-living-eyes">Wave 43 · 3D 模型 v6 纯净洗净重塑（彻底去脏感与廉价眼 · Tunic 极简豆眼 A vs 任天堂温润眼 B 二选一）</a></b>（Hoshi 4 张实拍 + 7s Metal 短片目检 PASS · 61/61 SHA256 通过；<a href="3d-pilot-v5/?v=w43v6">进入 360° 交互展厅 v6 ↗</a>；仍严格仅做 3 只试点 + 狐狸对照，绝未铺开全员，静待 Kuro 审批）；
-      <b>⑲ <a href="#round-v2-w43-story-equip-40">Wave 43 · 选秀故事《九份夜班》× 40 动物均衡扩军 × 5 特殊地形主场 × 28+12 装备（4 张 16:9 精装审图 + 完整剧本审批）</a></b>（Hoshi 4 张目检 PASS · 8/8 SHA256 校验；<a href="story-40-blueprint/">完整审批阅读页 ↗</a>）；
-      <b>⑳ <a href="#round-v2-w41-all24-real-capture">Wave 41 · 24 动物完全体 12.26 聚会终极候选真实引擎实拍（15 张原生 Metal 1600×900）</a></b>（Hoshi 全量实拍 1:1 对照终审 PASS + DeepSeek 跨模型严格只读终审一次 PASS，feat/w41-all24-1226-party-final @ 789a8751）；
-      <b>㉑ <a href="#round-v2-w39b-party-juice">Wave 39-B · 聚会大场面视听反馈、转场丝滑度与全菜单一致性终检（6 张原生实拍）</a></b>（Hoshi 6/6 实拍目检 PASS + DeepSeek 跨模型严格只读终审一次 PASS，feat/w39b-party-juice-polish @ b5175bb8）。
+    <p><b>当前保留 23 个最新审阅板块（置顶新增 Item 275 · 挑战者拓展篇 16:9 实机级 UI 审图提案与单文件挑战者热插拔契约 v1（5 图）+ Item 235 · 选秀故事《岛屿大满贯》三项精修 · 群岛×云顶空岛大地图 + 正式排阵复用 + 空岛终战（11 张原生 Metal 实拍）+ Wave 45 专班4 路 1 · 关键局面大场面电影级冲击力与丝滑演出 v2（修复左打反挥物理镜像 × 左右打五帧逐帧对照 × 4K 123.75 FPS）+ Wave 45 专班4 路 2 · 球场 C「火山熔岩峡谷」v4 大小错落饱满群落版（6–9 处大中小群落 × 主地貌半径 2.29–2.98 倍 × 大火山口 / 大岩浆湖 × 修复 110% 纵深草坪首扇 P2）+ Wave 44 专班1 · Item 265 40 动物扩军正式实装与双鱼浮游水环 Metal 实拍（12P/6C/11IF/11OF=40 全落地）+ Wave 45 专班 3 · Item 270 全 24 动物 3D 动作流畅度与棒球动力学链精修（Before 6404552 vs After 089eab2 · 11 组 120/60 Hz 慢放对照）+ Item 233 真机实装四选一 · A 任天堂精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩（4 套 3D 实机样机 × 24 图 × 4 短片 × 4 套 360° 展厅）+ Wave 45 专班4 路 3 · 球场 D「霓虹屋顶夜景球场」（确定性特殊地形 · 自然建筑天际线 × 高空风 × 玻璃护栏反弹 × 守备 AI 绕行）+ Wave 44 专班1 · A 风车草原（Item 263）+ B1 古庙石阶 v3·内野石脊与种子凹凸（Item 264）+ Item 265 40 动物扩军补齐（v2 方案 2 浮游水环）+ 今日 Wave 43 十板块：Item 233 纠偏重塑 · 100% 动物形象 × 4 套 3D 建模风格对比 + 选秀 v3 世界观三案 + 选秀 Phase 1B 实机 1:1 落地 + 全 24 动物技能大革命 + 动物俱乐部总部 v2 + 正式比赛临场感 v3 + 联机 Phase 2 v3 + 全垒打大赛/Statcast/P5 + 3D 模型 v6 纯净洗净 + 选秀故事/40 动物/28+12 装备）</b>：
+      <b>① <a href="#round-w46-challenger-arc-preview">Item 275 · 挑战者拓展篇 16:9 实机级 UI 审图提案与单文件挑战者热插拔契约 v1（《岛屿大满贯》通关后 29 人挑战者图鉴）</a></b>（纯静态审图提案，零改游戏代码、零启动 Godot；5 张 1600×900 全幅原图 + 1920×1080 总览拼图，覆盖通关后群岛航图与踢馆信号 / 挑战者情报与返潮航线技能 / 风帆海湾纸片剧场与贴地水环 / 赢球入队与装备结算 / 29 人挑战者图鉴与热插拔拓展池；附核心审图要点与单文件挑战者契约 v1 说明；Hoshi 已目检 contact_sheet.jpg 通过，全部 ?v=w46ca，置顶）；
+      <b>② <a href="#round-v2-w43-story-skyisland-ux">Item 235 · 选秀故事《岛屿大满贯》三项精修（群岛×云顶空岛大地图 + 正式排阵复用 + 空岛终战）</a></b>（按 Kuro e4237 三项意见重做，feat/w43-story-skyisland-ux @ 53004d9：11 张 1600×900 原生 Metal 实拍 + 2024×1719 总览拼图，八岛×云顶空岛大地图 / 复用正式 Squad Strike 排阵与双设备键帽 / 黑红飞龙云顶空岛终战剧场与浮空圣殿日食球场 / 装备分享与通关后偶遇循环；19,465 项断言全过，终战 4K 157.01 FPS / 0 管线增量 / 0 孤立节点；Hoshi 已目检通过，DeepSeek 跨模型只读终审同步进行中，全部 ?v=w43sky，置顶）；
+      <b>③ <a href="#round-w45-clutch-cinematics">Wave 45 专班4 路 1 · 关键局面大场面电影级冲击力与丝滑演出 v2（修复左打反挥物理镜像 × 左右打五帧逐帧对照 × 4K 123.75 FPS）</a></b>（12 张图：更新 3840×2160 九宫格总览 + 修正后 03_left / 05_xbh + 新增左右打同球速五帧逐帧镜像对照图，其余 8 张既有 1600×900 Metal 实拍保留；左打反挥已彻底修复——打者姿态层单次局部横向反射，起棒 / 过板 / 收棒 / 抛棒完整物理镜像，11 套回归 4,250/0 + 24 动物镜像补测 528/0 全过；4K 同口径复测（8891578 交付复测）演出均帧 123.75 / 1% Low 60.07 FPS，近垒安全/封杀/触杀 156.99 / 155.27 / 155.41 FPS，超 16.67 ms 帧 9/2800、最慢 19.824 ms（仍诚实注明未达零帧超预算；左打修复 648854e 未另跑 4K 基准）；请 Kuro 重点一眼核验新增左右打五帧镜像对照图与修正后的 03_left.png 是否完全顺眼可定版，置顶）；
+      <b>④ <a href="#round-w45-stage-volcano">Wave 45 专班4 路 2 · 球场 C「火山熔岩峡谷」v4 大小错落饱满群落版（6–9 处大中小群落 × 主地貌半径 2.29–2.98 倍 × 大火山口 / 大岩浆湖 × 热壳弹起零吃球 × 修复 110% 纵深草坪首扇 P2）</a></b>（按 Kuro 审图反馈「稀稀拉拉的，大小也随机生成一下，大的可以比较大」迭代：三档纵深 1,200 组种子均生成 6–9 处地貌，主地貌半径达伴生小号 2.29–2.98 倍，100% 纵深大号半径 2.77–4.99、110% 达 6.28，最小净距 ≥ 3.4 绝不封路；21 套定向回归 311,018 项 0 失败（4,644 条路径 + 4,128 个滚地样本零封路 / 零穿透 / 零二次落池），已修复 110% 纵深内野草坪首扇 P2；4K Forward+ 2× MSAA 单窗均帧 101.36 / 1% Low 65.86，终版双 Metal 窗口并发 81.31 / 53.66 / Draw Call 中位 473（未达均帧 120，诚实标注）；请 Kuro 拍板确认 6–9 处饱满密度与 2.3–3.0× 大小悬殊分化是否定版，置顶）；
+      <b>⑤ <a href="#round-w44-roster-expand-40-impl">Wave 44 专班1 · 40 动物扩军正式实装 + 双鱼浮游水环（Item 265 · feat/w44-roster-expand-40-impl @ 9c9b6af · 真实引擎 Metal 实拍）</a></b>（4 张 1600×900 Metal 实拍 + 1600×900 总览拼图，全部 ?v=w44ri1；12P/6C/11IF/11OF=40 全落地，16 套 3D 模型与招牌技能 + 双鱼单层无投影浮游水环 + 40 人选人/图鉴 + 模块化装备与偶遇配置；B1/B2 修复后 12 套 CPU 锁回归零失败零脚本报错（W44 2871 / W12C 173 / 动物试炼 17073）；4K 在 7–8 条外部 headless 并发下双鱼新秀局均值 68.42 / 最慢 60 帧 64.20 FPS（紧贴经典 73.09 / 64.98，全窗口过 60 红线、节点回落，低负载 120 FPS 待空闲复测）；DeepSeek 复判 PASS WITH MINOR NOTES 零阻断；未合主线，置顶）；
+      <b>⑥ <a href="#round-w45-anim-kinematics">Wave 45 专班 3 · Item 270 全 24 动物 3D 动作流畅度与棒球动力学链精修（Before 6404552 vs After 089eab2 · 11 组 120/60 Hz 慢放对照）</a></b>（feat/w45-anim-kinematics @ 089eab2，基线 6404552，仅改 6 文件零碰规则 / 模型 / UI；CPU 慢车道全量 210/210 PASS（32m41s），8 场重赛 850/850 PASS，24 动物 27,696 样本 0 失败，60/120 Hz 整体峰值差降约 25%；4K Metal 长测均值 126.30 FPS（60 Hz 步）/ 130.61 FPS（120 Hz 步），P99 帧时 11.23 / 10.61 ms，Draw P50 475 / 465 与基线持平，如实备注 4,320 计时帧中 5 帧低于 60 FPS；DeepSeek 跨模型只读终审 PASS WITH MINOR NOTES（P0/P1 = 0）；11 组慢放对照视频 + 11 张静态分解条 + 总览拼图，全部 ?v=w45ak1，置顶）；
+      <b>⑦ <a href="#round-v2-w45-3d-four-prototypes">Item 233 真机实装四选一 · A 任天堂精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩（Godot 4.6.3 Metal 实拍 × 动作短片 × 360°互动展厅）</a></b>（4 套 100% 动物形象 3D 实机样机已全部真机完成并经 Hoshi 逐张总览过目通过：4 张 2×2 总览 + 24 张 1600×900 原图 + 4 段 MP4 + 4 套 360° 实时展厅 + 置顶新增 5 段真实比赛完整循环实机短片（投球×打击×切镜守备×传球封杀/接杀，A/B/C/D 含 D 纯原生机位版，1600×900 30fps 流式 5–12MB，全部 ?v=w453dgp1）；4K 2× MSAA 18 人实测 A 108.45 / B 全场 96.83 / C 139.10 / D 158.74 FPS，Draw Calls 852 / 628 / 599 / 953，四路管线增量与孤立节点均 0 / 0；原图与动作短片 ?v=w453dp4，置顶）；
+      <b>⑧ <a href="#round-w45-stage-rooftop">Wave 45 专班4 路 3 · 球场 D「霓虹屋顶夜景球场」（确定性特殊地形 · 自然建筑天际线 × 高空风 × 玻璃护栏反弹 × 守备 AI 绕行 × 原生 4K 169.76 FPS）</a></b>（8 张图：3840×2160 总览拼图 + 概念图 + 6 张 Metal 实拍；四半局 8 m/s 高空风、30 面 3.2 m 单层钢化玻璃护栏、11 组 12,357 项断言 0 失败；独占 Metal Forward+ 原生 4K MSAA 2× 均帧 169.76 / 1% Low 77.38 / P99 11.035 ms，有并发复测 160.34 / 71.22 FPS；请 Kuro 拍板当前氛围与玻璃护栏是否定版、或加入屋顶错层天桥 / 采光天窗脊等更大胆天然建筑地形，置顶）；
+      <b>⑨ <a href="#round-w44-stadium-windmill-meadow">Wave 44 专班1 · 球场 A「风车草原」v2 浑然天成（Item 263 · 围墙外山丘风车 × 木墙折角 × 14 风旗 + 112 飘絮 × 确定性风道）</a></b>（按 Kuro 18:09 自然地貌铁律清除场内石基与白色箭头贴花，四座风车全部移至围墙外山坡；3 概念 + 4 Metal 实拍 + 1600×900 总览，全部 ?v=w44w2；专项 500/500 + 核心回归 7688/7688 全绿；原生 4K Metal Forward+ 2× MSAA 无并发首组均帧 113.00 / 最慢 60 帧 102.30 FPS，经典 117.08 / 103.94 FPS，稳过 60 FPS 红线；repeat 并发干扰 88.58 / 51.80 如实单列；DeepSeek v2 终审 PASS WITH MINOR NOTES、零阻断）；
+      <b>⑩ <a href="#round-w44-stadium-elevation-arena">Wave 44 专班1 · 球场 B「古庙石阶」v3 内野凹凸增强 + 种子化全场随机凹凸（Item 264 · 四道风化石脊与浅洼 × 石脊小跳 0.283 m）</a></b>（响应 Kuro 20:33「内野再凹凸不平一点」在 1b8a3ac 种子凹凸上增强：32 种子内野高差 0.701–0.892 m / 外野 2.186–2.564 m、四道风化石脊与浅洼、石脊实拍小跳离地 0.283 m，投手丘/本垒/四垒锚点恒 0；3 概念 + 5 Metal 实拍 + 10 张 441 vs 264 多种子五机位对照 + 1960×842 总览，全部 ?v=w44e3；18 套测试 21,747 断言（专项 1,949 + 核心 19,798，含 7 个 STAGE_IDS 套件）零失败；4K 无其他窗口正反序合并 98.46 vs 经典 107.51 FPS（−8.42%），最慢 60 帧 74.24 / 66.06 FPS 稳过 60 底线（低经典与 120 FPS 未达、压力轮单列如实标注）；DeepSeek v3 终审 PASS WITH MINOR NOTES、零代码/视觉阻断；未合主线）；
+      <b>⑪ <a href="#round-w44-roster-expand-40">Wave 44 专班1 · 40 动物扩军补齐 · v2 方案 2 浮游水环（Item 265 · 新增 16 只补齐 12P/6C/11IF/11OF · 技能 × 装备 × T2.5 展示板 × 偶遇小剧场）</a></b>（v2 新增 06 浮游水环 Hydro-Halo 专项效果板置顶 + 更新 01/04/05/总览/蝠鲼/旗鱼立绘，共 6 张 1600×900 展示板 + 总览拼图 + 16 张透明立绘、全部 ?v=w44r2；DeepSeek 跨模型只读终审 PASS WITH MINOR NOTES、零阻断 · 零改主仓）；
+      <b>⑫ <a href="#round-v2-w45-3d-animal-styles">Item 233 纠偏重塑 · 100% 保留动物形象 × 4 套主机级 3D 建模风格对比（A 精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩）</a></b>（ImageGen 原创 5 张 1600×900 概念对比图：四风格总览 + 4 套风格独立图；100% 动物棒球原班阵容、零人类 / 零机甲；建议先做 B 三角色动态样片、保留 A 作对照）；
+      <b>⑬ <a href="#round-v2-w43-worldview-core11">Wave 43 选秀 v3 · 酷炫王道世界观三案（主推《星环远征·天穹大满贯》）× 固定 11 人组队期（黑红飞龙 Boss）× 3 张新审图</a></b>（Hoshi 3 张新审图目检 PASS · 6/6 SHA256 校验；<a href="worldview-core11/">完整世界观阅读页 ↗</a>）；
+      <b>⑭ <a href="#round-v2-w43-story-phase1b-real">Wave 43 选秀 Phase 1B · 实机引擎 1:1 落地实拍 · 《岛屿大满贯》正式剧本版（5 图 + 9.13s 偶遇闭环短片）</a></b>（已按 Kuro 拍板方案 1 完成 24 人介绍 + 8 战 + 13 偶遇共 152 拍王道对白与 3 枚新装备独立贴纸；209/209 唯一 PASS · 4K 雪天 133.60 / 云顶终战 158.68 FPS · 0 管线增量 / 0 孤立节点；feat/w43-equip-draft-core @ 14b8f89，正由 DeepSeek 执行最终跨模型只读终审）；
+      <b>⑮ <a href="#round-v2-w43-skill-overhaul">Wave 43 第 8 路 · 全 24 动物技能大革命（9 只推翻重做 + 15 只演出精修 · 4K 118.22 FPS · 6 图 + 10s 技能连放秀）</a></b>（Hoshi 6 张实拍 + 10s 短片目检 PASS · 207/207 唯一 PASS；feat/w43-skill-spectacle-overhaul @ 81a260f）；
+      <b>⑯ <a href="#round-v2-w43-clubhouse-gazette">Wave 43 第 7 路 · 动物俱乐部总部 v2（3D 活体主界面 × 《动物体育周刊》头版报纸与剪报馆 × 24 动物 3D 烫金闪卡 × 队徽与 5 套预设 · 5 图 + 8.9s 短片）</a></b>（Hoshi 5 张实拍 + 8.9s 短片目检 PASS · 207/207 唯一 PASS · 1,054 专项断言 · 4K 正式比赛 106.88 FPS；feat/w43-clubhouse-gazette-cards @ 3376e3f）；
+      <b>⑰ <a href="#round-v2-w43-match-atmosphere">Wave 43 第 6 路 · 正式比赛临场感革命 v3（午后→黄金夕阳→夜场高杆开灯 × 球场生命力 × 4 级击球顿帧/战绩签/实况播报 × 经典三区深蓝暖橘 + 全宽 1–9+R 逐局 3D 记分板 · 6 图 + 9s 短片）</a></b>（Hoshi 6 张实拍 + 9s 短片目检 PASS · 一次连续 207/207 唯一 PASS · 4K 173.26 FPS；feat/w43-match-atmosphere-overhaul @ 512af37）；
+      <b>⑱ <a href="#round-v2-w43-online-phase2">Wave 43 第 3 路 · 全 24 动物远程联机 Phase 2 v3（复用本地选人/比赛 + 精修双栏确认 + 休闲匹配练习与 + 确认 · 5 图）</a></b>（Hoshi 5 张实拍目检 PASS · 确认页精修 W75 389 断言全过 · 三局 74 球双端哈希一致；feat/w43-online-phase2-24animals @ 06ce848）；
+      <b>⑲ <a href="#round-v2-w43-derby-broadcast">Wave 43 第 5 路 · 全垒打狂欢大赛 × Statcast 3D 飞行轨迹大屏 × 绝境 P5 分屏演出（原生 Metal 实拍 + 8.8s 高能集锦）</a></b>（Hoshi 5 张实拍 + 8.8s 视频目检 PASS · 207 项通过；feat/w43-wildcard-derby-broadcast @ 97a116d）；
+      <b>⑳ <a href="#round-v2-w43-3d-v5-living-eyes">Wave 43 · 3D 模型 v6 纯净洗净重塑（彻底去脏感与廉价眼 · Tunic 极简豆眼 A vs 任天堂温润眼 B 二选一）</a></b>（Hoshi 4 张实拍 + 7s Metal 短片目检 PASS · 61/61 SHA256 通过；<a href="3d-pilot-v5/?v=w43v6">进入 360° 交互展厅 v6 ↗</a>；仍严格仅做 3 只试点 + 狐狸对照，绝未铺开全员，静待 Kuro 审批）；
+      <b>㉑ <a href="#round-v2-w43-story-equip-40">Wave 43 · 选秀故事《九份夜班》× 40 动物均衡扩军 × 5 特殊地形主场 × 28+12 装备（4 张 16:9 精装审图 + 完整剧本审批）</a></b>（Hoshi 4 张目检 PASS · 8/8 SHA256 校验；<a href="story-40-blueprint/">完整审批阅读页 ↗</a>）；
+      <b>㉒ <a href="#round-v2-w41-all24-real-capture">Wave 41 · 24 动物完全体 12.26 聚会终极候选真实引擎实拍（15 张原生 Metal 1600×900）</a></b>（Hoshi 全量实拍 1:1 对照终审 PASS + DeepSeek 跨模型严格只读终审一次 PASS，feat/w41-all24-1226-party-final @ 789a8751）；
+      <b>㉓ <a href="#round-v2-w39b-party-juice">Wave 39-B · 聚会大场面视听反馈、转场丝滑度与全菜单一致性终检（6 张原生实拍）</a></b>（Hoshi 6/6 实拍目检 PASS + DeepSeek 跨模型严格只读终审一次 PASS，feat/w39b-party-juice-polish @ b5175bb8）。
       手机可直接点图全屏放大、再点「新标签打开原图」看大图；完整故事、逐句台词、40 动物表与 28+12 装备全表请进 Wave 43 审批阅读页。</p>
-    <div class="meta">本轮更新：2026-12-26 22:21（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
+    <div class="meta">本轮更新：2026-12-26 23:27（北京时间） · 页面不进入官网导航，仅通过直链访问</div>
   </section>
 
   <nav aria-label="页内快捷锚点" style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 14px;font-size:12px">
+    <span style="color:var(--muted);font-weight:700;padding:4px 2px">本轮置顶</span>
+    <a href="#round-w46-challenger-arc-preview" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">Item 275 · 挑战者拓展篇 UI 审图提案（5 图）</a>
+    <a href="#round-v2-w43-story-skyisland-ux" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">Item 235 · 岛屿大满贯三项精修（11 图）</a>
     <span style="color:var(--muted);font-weight:700;padding:4px 2px">Wave 45 专班3</span>
     <a href="#round-w45-anim-kinematics" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">Item 270 · 全 24 动物动作流畅度与动力学链（11 组慢放）</a>
     <a href="#round-v2-w45-3d-four-prototypes" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">Item 233 实机 · 4套实战循环片+展厅</a>
@@ -295,6 +310,412 @@
     <a href="#round-v2-w41-all24-real-capture" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">Wave 41 · 24 动物实拍 15 图</a>
     <a href="#round-v2-w39b-party-juice" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">Wave 39-B 聚会大场面 6 图</a>
   </nav>
+
+  <!-- 第 0 置顶（Item 275 · 挑战者拓展篇 16:9 实机级 UI 审图提案，纯静态零改游戏代码；handoffs/w46-challenger-arc-preview） -->
+  <section class="round" id="round-w46-challenger-arc-preview">
+    <div class="round-head">
+      <h2>Item 275 · 挑战者拓展篇 16:9 实机级 UI 审图提案与单文件挑战者热插拔契约 v1（《岛屿大满贯》通关后 29 人挑战者图鉴）</h2>
+      <span class="badge">纯静态 16:9 实机级 UI 审图提案 · 先审图再开工 · 零改游戏代码 / 零启动 Godot / 未改分支</span>
+      <span class="badge">5 张 1600×900 全幅原图 + 1920×1080 总览拼图 · Hoshi 已目检 contact_sheet.jpg 通过</span>
+      <span class="badge">全部 ?v=w46ca · 1200px JPG 预览 + Lightbox 点击看原图</span>
+    </div>
+    <div class="meta-line">
+      <span>来源：<code>handoffs/w46-challenger-arc-preview</code>（<code>CHALLENGER_ARC_PROPOSAL.md</code>、<code>contact_sheet.jpg</code>、5 张 1600×900 PNG、<code>SHA256SUMS</code>）</span>
+      <span>相关基线：Item 235 <code>core10_campaign.json @ 14b8f89</code> · Item 265 挑战者包 <code>challenger_pack.gd @ 9c9b6af7</code></span>
+      <span>上架：2026-12-26 23:27</span>
+    </div>
+    <div class="passbox"><b>状态：纯静态审图提案，待 Kuro 双站 /review/ 审批；Hoshi 已目检 <code>contact_sheet.jpg</code> 通过。</b><br>本包只包含版面和数据设计，未启动 Godot、未改动游戏代码或分支；先看下方五图总览，再逐张核对 5 张 16:9 全幅原图与核心审图要点、单文件挑战者热插拔契约 v1 说明。</div>
+    <div class="honest"><b>请 Kuro 审图重点：</b>① 是否保留「通关后先回航图、再看情报」的两步入口？② 情报页把反制和装备代价都放在开赛前，结算页仅报结果，是否合适？③ 图鉴用灰色立绘保留未遇动物的线索，是否清楚？④ 示例存档、比分、航点选址、结算短句与罗盘图标均为排版提案，契约相关旧档 / 重试 / 缺包 / 第 41 人等均<strong>尚未在引擎中验证</strong>。</div>
+    <div class="w46-subnav" aria-label="本板块快捷跳转">
+      <a href="#w46ca-overview">总览拼图</a>
+      <a href="#w46ca-gallery">5 张 16:9 原图</a>
+      <a href="#w46ca-flow">页面流程与审图要点</a>
+      <a href="#w46ca-contract">单文件挑战者契约 v1</a>
+      <a href="#w46ca-boundary">数据边界与诚实边界</a>
+    </div>
+
+    <h3 class="cur-h3" id="w46ca-overview">总览拼图 · 挑战者拓展篇五图（1920×1080 原比例 · 1200×675 JPG 预览 + Lightbox 看原图）</h3>
+    <div class="media" style="grid-template-columns:minmax(0,760px);justify-content:start">
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w46ca_00_contact_sheet.jpg?v=w46ca"
+          data-title="00 · 挑战者拓展篇五图总览（1920×1080）"
+          data-desc="左上：通关后的群岛航图与踢馆信号；右上：挑战者情报、返潮航线技能与归港罗盘；左下三格：风帆海湾纸片剧场、赢球入队与装备奖励结算、29 人挑战者图鉴与热插拔拓展池。本板为纯静态 16:9 实机级 UI 审图提案，先审图再开工，零改游戏代码；Hoshi 已目检 contact_sheet.jpg 通过。">
+          <img fetchpriority="high" src="../images/review/preview-w46ca-00_contact_sheet.jpg?v=w46ca" width="1200" height="675" alt="00 · 挑战者拓展篇五图总览（1920×1080）：左上：通关后的群岛航图与踢馆信号；右上：挑战者情报、返潮航线技能与归港罗盘；左下三格：风帆海湾纸片剧场、赢球入队与装备奖励结算、29 人挑战者图鉴与热插拔拓展池。本板为纯静态 16:9 实机级 UI 审图提案，先审图再开工，零改游戏代码；Hoshi 已目检 contact_sheet.jpg 通过。" loading="eager" decoding="async">
+        </button>
+        <figcaption><b>00 · 挑战者拓展篇五图总览（1920×1080）</b>：左上：通关后的群岛航图与踢馆信号；右上：挑战者情报、返潮航线技能与归港罗盘；左下三格：风帆海湾纸片剧场、赢球入队与装备奖励结算、29 人挑战者图鉴与热插拔拓展池。本板为纯静态 16:9 实机级 UI 审图提案，先审图再开工，零改游戏代码；Hoshi 已目检 contact_sheet.jpg 通过。</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="cur-h3" id="w46ca-gallery">5 张 16:9 全幅原图（1600×900 · 1200×675 JPG 预览 + 点击看 PNG 原图 · 全部 ?v=w46ca）</h3>
+    <div class="w46-grid">
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w46ca_01_postgame_worldmap_challengers.png?v=w46ca"
+          data-title="01 · 通关后群岛航图与踢馆信号"
+          data-desc="八岛全通过，风帆海湾亮起唯一的红色踢馆信号：8 已收编、1 踢馆中、20 待偶遇。A 看情报，X 查图鉴，Y 切回主线；切页保留当前对手，不重抽。保留通关后先回航图、再看情报的两步入口是本次审图重点之一。">
+          <img fetchpriority="low" src="../images/review/preview-w46ca-01_postgame_worldmap_challengers.jpg?v=w46ca" width="1200" height="675" alt="01 · 通关后群岛航图与踢馆信号：八岛全通过，风帆海湾亮起唯一的红色踢馆信号：8 已收编、1 踢馆中、20 待偶遇。A 看情报，X 查图鉴，Y 切回主线；切页保留当前对手，不重抽。保留通关后先回航图、再看情报的两步入口是本次审图重点之一。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>01 · 通关后群岛航图与踢馆信号</b>：八岛全通过，风帆海湾亮起唯一的红色踢馆信号：8 已收编、1 踢馆中、20 待偶遇。A 看情报，X 查图鉴，Y 切回主线；切页保留当前对手，不重抽。保留通关后先回航图、再看情报的两步入口是本次审图重点之一。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w46ca_02_challenger_dossier_and_skill.png?v=w46ca"
+          data-title="02 · 挑战者情报、返潮航线技能与归港罗盘装备"
+          data-desc="逆潮领航员蝠鲼先发：力量 6、守备 8、速度 6。招牌技能「返潮航线」先外偏 0.32 米，飞程 75% 回原线；首次接球能找到最近本垒的可用中继，跑方也看得到线路（球路图只在情报页出现）。装备「归港罗盘」为全员可用路线标记；X 调整阵容与装备，B 回航图，A 接战。反制与装备代价都在开赛前给出。">
+          <img fetchpriority="low" src="../images/review/preview-w46ca-02_challenger_dossier_and_skill.jpg?v=w46ca" width="1200" height="675" alt="02 · 挑战者情报、返潮航线技能与归港罗盘装备：逆潮领航员蝠鲼先发：力量 6、守备 8、速度 6。招牌技能「返潮航线」先外偏 0.32 米，飞程 75% 回原线；首次接球能找到最近本垒的可用中继，跑方也看得到线路（球路图只在情报页出现）。装备「归港罗盘」为全员可用路线标记；X 调整阵容与装备，B 回航图，A 接战。反制与装备代价都在开赛前给出。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>02 · 挑战者情报、返潮航线技能与归港罗盘装备</b>：逆潮领航员蝠鲼先发：力量 6、守备 8、速度 6。招牌技能「返潮航线」先外偏 0.32 米，飞程 75% 回原线；首次接球能找到最近本垒的可用中继，跑方也看得到线路（球路图只在情报页出现）。装备「归港罗盘」为全员可用路线标记；X 调整阵容与装备，B 回航图，A 接战。反制与装备代价都在开赛前给出。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w46ca_03_challenger_paper_theater.png?v=w46ca"
+          data-title="03 · 风帆海湾纸片马里奥小剧场（蝠鲼贴地水环）"
+          data-desc="海港码头，熊、猫头鹰、蝠鲼、蜘蛛同台，说话者提亮；贴地水环与纸片影子分开绘制（水环沿用方案 2，悬停 20–25 厘米，纯视觉、零槽位，不改碰撞）。A 翻页且每拍至少 300 毫秒，保留原有回看和长按跳过能力，本页只显示 A。">
+          <img fetchpriority="low" src="../images/review/preview-w46ca-03_challenger_paper_theater.jpg?v=w46ca" width="1200" height="675" alt="03 · 风帆海湾纸片马里奥小剧场（蝠鲼贴地水环）：海港码头，熊、猫头鹰、蝠鲼、蜘蛛同台，说话者提亮；贴地水环与纸片影子分开绘制（水环沿用方案 2，悬停 20–25 厘米，纯视觉、零槽位，不改碰撞）。A 翻页且每拍至少 300 毫秒，保留原有回看和长按跳过能力，本页只显示 A。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>03 · 风帆海湾纸片马里奥小剧场（蝠鲼贴地水环）</b>：海港码头，熊、猫头鹰、蝠鲼、蜘蛛同台，说话者提亮；贴地水环与纸片影子分开绘制（水环沿用方案 2，悬停 20–25 厘米，纯视觉、零槽位，不改碰撞）。A 翻页且每拍至少 300 毫秒，保留原有回看和长按跳过能力，本页只显示 A。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w46ca_04_challenger_recruit_and_equip.png?v=w46ca"
+          data-title="04 · 赢球入队与装备奖励结算"
+          data-desc="示例比分 4 比 2：蝠鲼入队、归港罗盘到账、图鉴由 8 升到 9，同屏确认选人排阵和自由对战可用。X 看图鉴，A 经胜后剧场回航图；胜后对白可跳过，奖励不依赖播放。结算页仅报结果，不重复复述反制细节。">
+          <img fetchpriority="low" src="../images/review/preview-w46ca-04_challenger_recruit_and_equip.jpg?v=w46ca" width="1200" height="675" alt="04 · 赢球入队与装备奖励结算：示例比分 4 比 2：蝠鲼入队、归港罗盘到账、图鉴由 8 升到 9，同屏确认选人排阵和自由对战可用。X 看图鉴，A 经胜后剧场回航图；胜后对白可跳过，奖励不依赖播放。结算页仅报结果，不重复复述反制细节。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>04 · 赢球入队与装备奖励结算</b>：示例比分 4 比 2：蝠鲼入队、归港罗盘到账、图鉴由 8 升到 9，同屏确认选人排阵和自由对战可用。X 看图鉴，A 经胜后剧场回航图；胜后对白可跳过，奖励不依赖播放。结算页仅报结果，不重复复述反制细节。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w46ca_05_roster40_challenger_pool_overview.png?v=w46ca"
+          data-title="05 · 29 人挑战者图鉴与热插拔拓展池"
+          data-desc="4/10 投手、1/4 捕手、2/7 内野、2/8 外野；横向按每组人数等分，捕手横排图文。黄框是刚入队，绿勾是已收编，灰锁是未偶遇（灰色立绘保留未遇动物的线索）。方向选人，A 看详情，B 原路返回；扩展说明仅供审图，出货时移除。">
+          <img fetchpriority="low" src="../images/review/preview-w46ca-05_roster40_challenger_pool_overview.jpg?v=w46ca" width="1200" height="675" alt="05 · 29 人挑战者图鉴与热插拔拓展池：4/10 投手、1/4 捕手、2/7 内野、2/8 外野；横向按每组人数等分，捕手横排图文。黄框是刚入队，绿勾是已收编，灰锁是未偶遇（灰色立绘保留未遇动物的线索）。方向选人，A 看详情，B 原路返回；扩展说明仅供审图，出货时移除。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>05 · 29 人挑战者图鉴与热插拔拓展池</b>：4/10 投手、1/4 捕手、2/7 内野、2/8 外野；横向按每组人数等分，捕手横排图文。黄框是刚入队，绿勾是已收编，灰锁是未偶遇（灰色立绘保留未遇动物的线索）。方向选人，A 看详情，B 原路返回；扩展说明仅供审图，出货时移除。</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="cur-h3" id="w46ca-flow">页面流程与核心审图要点（从云顶回到球场）</h3>
+    <div class="w45-cards">
+      <article class="w45-card">
+        <h3>① 页 01 · 群岛航图（通关后入口）</h3>
+        <p><span class="w45-k">预览</span>八岛全通过，风帆海湾亮起唯一的红色踢馆信号：8 已收编、1 踢馆中、20 待偶遇。</p>
+        <p><span class="w45-k">操作</span>A 看情报，X 查图鉴，Y 切回主线；切页保留当前对手，不重抽。</p>
+        <p><span class="w45-k">审图</span>是否保留「通关后先回航图、再看情报」的两步入口？</p>
+      </article>
+      <article class="w45-card">
+        <h3>② 页 02 · 挑战者情报（开赛前）</h3>
+        <p><span class="w45-k">预览</span>逆潮领航员蝠鲼先发：力量 6、守备 8、速度 6；返潮航线先外偏 0.32 米，飞程 75% 回原线。</p>
+        <p><span class="w45-k">反制</span>首次接球能找到最近本垒的可用中继，跑方也看得到线路；球路图只在情报页出现。</p>
+        <p><span class="w45-k">操作</span>X 调整阵容与装备，B 回航图，A 接战；装备「归港罗盘」为全员可用路线标记。</p>
+      </article>
+      <article class="w45-card">
+        <h3>③ 页 03 · 赛前小剧场（纸片马里奥风）</h3>
+        <p><span class="w45-k">预览</span>海港码头，熊、猫头鹰、蝠鲼、蜘蛛同台，说话者提亮；贴地水环与纸片影子分开。</p>
+        <p><span class="w45-k">操作</span>A 翻页，每拍至少 300 毫秒；保留原有回看和长按跳过能力，本页只显示 A。</p>
+        <p><span class="w45-k">美术</span>水环沿用方案 2：悬停 20–25 厘米、纯视觉、零槽位，不改碰撞。</p>
+      </article>
+      <article class="w45-card">
+        <h3>④ 页 04 · 结算（赢球入队与装备奖励）</h3>
+        <p><span class="w45-k">预览</span>示例比分 4 比 2：蝠鲼入队、归港罗盘到账、图鉴由 8 升到 9，同屏确认选人排阵和自由对战可用。</p>
+        <p><span class="w45-k">操作</span>X 看图鉴，A 经胜后剧场回航图；胜后对白可跳过，奖励不依赖播放。</p>
+        <p><span class="w45-k">审图</span>结算页仅报结果，不重复复述反制细节；示例比分与短句均为提案。</p>
+      </article>
+      <article class="w45-card">
+        <h3>⑤ 页 05 · 挑战者图鉴（29 人拓展池）</h3>
+        <p><span class="w45-k">预览</span>4/10 投手、1/4 捕手、2/7 内野、2/8 外野；横向按每组人数等分，捕手横排图文。</p>
+        <p><span class="w45-k">状态</span>黄框是刚入队，绿勾是已收编，灰锁是未偶遇（灰色立绘保留未遇动物的线索）。</p>
+        <p><span class="w45-k">操作</span>方向选人，A 看详情，B 原路返回；扩展说明仅供审图，出货时移除。</p>
+      </article>
+      <article class="w45-card">
+        <h3>⑥ 审图后的实施边界</h3>
+        <p><span class="w45-k">范围</span>图鉴与航图基于既有 13 人偶遇池 + Item 265 的 16 名新秀，共 29 名挑战者；新增第 41 只动物若复用已注册资源，一份 JSON 即可扩展。</p>
+        <p><span class="w45-k">待办</span>批准后再进入实现与引擎验证（旧档 0/7/8 胜、29 种强制先发、失败重试、重复结算、断写恢复、缺包重装、第 41 人后重进、分享码往返与全手柄导航）。</p>
+        <p><span class="w45-k">现状</span>本包只完成静态审图与字段核对，<b>以上均未在引擎中验证</b>。</p>
+      </article>
+    </div>
+
+    <h3 class="cur-h3" id="w46ca-contract">单文件挑战者热插拔契约 v1（拟议）</h3>
+    <div class="w45-cards">
+      <article class="w45-card">
+        <h3>目标与形态</h3>
+        <p>完成一次性适配后，在挑战者资源目录每人提供一份 <code>&lt;species&gt;.json</code>（如 <code>manta.json</code>，<code>schema_version: 1</code>）；既有三表由适配器直接生成等价记录，后续新角色可将同结构的 <code>player / equipment / encounter</code> 内嵌在 <code>bundle</code>，无需回写三表；<b>引用与内嵌二选一</b>，所有引用限本地已注册资源。</p>
+        <p>第 41 只的边界：复用已注册模型、贴纸、动作、技能和装备机制时，一份 JSON 即可扩展偶遇，无需改主线；<b>全新模型与机制仍需本体资源和事件支持</b>。目录纳入导出与字体覆盖检查，发行包需重新打包；禁用坏包并显示具体缺项，禁止悄悄替换阵容。</p>
+      </article>
+      <article class="w45-card">
+        <h3>字段映射（Item 265 → Item 235）</h3>
+        <p><span class="w45-k">ID</span><code>challenger_id / species</code> 非空字符串，v1 两者相同，映射 <code>entries[].id</code>、<code>draft_target</code> 与 <code>wins[]</code>；不得命中主线或已有 ID。</p>
+        <p><span class="w45-k">卡片</span><code>name / title / position / skill / effect</code>；力量、守备、速度取三维，控球另列；短版 <code>intro + scout</code> 合计 ≤20 字；主动名写 <code>active</code>，无被动不虚构 <code>trait</code>。</p>
+        <p><span class="w45-k">强制规则</span><code>forced_match_rules</code>：<code>park / island / position / order_first / innings / template</code>；按 <code>Gear.POSITIONS</code> 对齐 <code>book.slots</code> 前九人，替换目标位置、目标移首棒，余人按 <code>book.batting</code> 补齐；九名不同球员，先发投手合法，局数等于 <code>book.innings</code>；原 13 人保留原阵容。</p>
+        <p><span class="w45-k">技能特写</span><code>skill_closeup_trigger</code> 仅对方目标的真实技能成功事件触发 <code>SkillCloseup.play(actor, caption, half)</code>，原镜头 0.66 秒、半局去重，新增每场一次门控，不停表、不吃输入，减动只亮技能名。</p>
+        <p><span class="w45-k">奖励</span><code>row.equipment</code> 必须转正整数，禁止直接转换 <code>eq</code> 字符串；一人一槽 <code>compatible=all</code>；图标按 <code>icon</code> 注册；装备号段建议固定 25–40（保留原 1–24），动物索引为装备号减一，绝不按目录枚举重排；AB2V2 动物 6 位（63 留给小柴犬）、装备 7 位，超编码容量须另升协议。</p>
+      </article>
+      <article class="w45-card">
+        <h3>剧场与文本约束</h3>
+        <p><span class="w45-k">结构</span><code>theater_beats</code>：<code>before / after</code> 与各自四人 <code>cast / victory_cast</code>；先替换队长别名，再校验演员；输出 <code>actor / text / motion / gate_ms</code>，由 <code>present()</code> 生成首次 enter、后续 pose；舞台说明不进对白。</p>
+        <p><span class="w45-k">动作</span>flip_in → flip；lean_in / tilt / bow → lean；hop / nod → bounce；sweat_drop → shake；dramatic_zoom / offer_item / team_pose → none，并把镜头、道具、合影独立交给演出层。</p>
+        <p><span class="w45-k">字数</span>每拍 ≤20 字，超长拒绝入包；原稿两句各 21 字，建议美西螈胜后改为「珊瑚信袋送你，我来当捕手！」、蝙蝠赛前改为「打上来，我能听出球往哪儿弹！」。</p>
+      </article>
+      <article class="w45-card">
+        <h3>插拔、存档与验收</h3>
+        <p><span class="w45-k">接入</span>隔离适配器进入模式时合并原 13 人与新包、用稳定 ID 建索引；保留 <code>DraftJourney.available()</code> 八战逻辑；外层增加航图和图鉴视图；按权重 1 从未收编池等概率选一人，败北保留重试也可放回池，见过未赢标「待再战」，不混入未遇数；集齐后可回看或重赛，无重复奖励；新包下次进入重建池，比赛中锁定快照。</p>
+        <p><span class="w45-k">结算</span>沿用 <code>journey_pages.gd::settle</code> 完赛、非借用、目标与守位检查，复核 <code>teams[1].defense[position] == draft_target</code> 后由 <code>DraftJourney.settle</code> 先原子写 <code>user://draft_journey_v1.json</code>（<code>version:1, wins[]</code>），成功才展示奖励；按胜利 ID 还原队员与装备，跨模式按 <code>reward_key</code> 幂等补发，写失败留在重试态；自由对战已有开放角色只点亮收集，不反向加锁；回放遇缺失 ID 保留主线严格顺序，对卸载的通关后 ID 留档跳过，重装恢复。</p>
+        <p><span class="w45-k">待测</span>批准后再测：旧档 0、7、8 胜及已通关的 13 人存档，29 种强制先发，失败重试、重复结算、断写恢复、缺包重装、加第 41 人后重进、分享码往返与全手柄导航。</p>
+      </article>
+    </div>
+    <details class="t25-details">
+      <summary>单文件挑战者契约 v1 · 蝠鲼引用式 JSON 样例（摘自 CHALLENGER_ARC_PROPOSAL.md）</summary>
+      <div class="t25-details-body">
+        <pre class="w46-json">{
+  &quot;schema_version&quot;: 1,
+  &quot;challenger_id&quot;: &quot;manta&quot;,
+  &quot;species&quot;: &quot;manta&quot;,
+  &quot;bundle_ref&quot;: &quot;manta&quot;,
+  &quot;requires&quot;: &quot;main_cleared&quot;,
+  &quot;weight&quot;: 1,
+  &quot;theater_beats&quot;: {
+    &quot;before&quot;: &quot;encounter.pre&quot;,
+    &quot;after&quot;: &quot;encounter.post_win&quot;,
+    &quot;cast&quot;: [&quot;bear&quot;, &quot;owl&quot;, &quot;manta&quot;, &quot;spider&quot;],
+    &quot;victory_cast&quot;: [&quot;bear&quot;, &quot;owl&quot;, &quot;manta&quot;, &quot;spider&quot;],
+    &quot;aliases&quot;: {&quot;captain&quot;: &quot;bear&quot;},
+    &quot;gate_ms&quot;: 300
+  },
+  &quot;forced_match_rules&quot;: {
+    &quot;park&quot;: &quot;harbor&quot;,
+    &quot;island&quot;: &quot;风帆海湾&quot;,
+    &quot;position&quot;: &quot;P&quot;,
+    &quot;order_first&quot;: true,
+    &quot;innings&quot;: 3,
+    &quot;template&quot;: &quot;book.slots&quot;
+  },
+  &quot;skill_closeup_trigger&quot;: {
+    &quot;event&quot;: &quot;signature_activated&quot;,
+    &quot;actor&quot;: &quot;manta&quot;,
+    &quot;team&quot;: 1,
+    &quot;limit&quot;: &quot;once_per_match&quot;,
+    &quot;cue&quot;: &quot;encounter.cutin&quot;
+  },
+  &quot;reward_equipment_id&quot;: &quot;eq_manta&quot;,
+  &quot;reward_key&quot;: &quot;first_win_manta&quot;,
+  &quot;wire_equipment_id&quot;: 25
+}</pre>
+        <ul>
+          <li>引用式样例：<code>bundle_ref</code> 指向既有三表生成的等价记录；也可将同结构的 <code>player / equipment / encounter</code> 内嵌在 <code>bundle</code>，二者选一。</li>
+          <li><code>forced_match_rules.park = harbor</code>、<code>island = 风帆海湾</code>（不新增球场）；<code>reward_equipment_id = eq_manta</code>、<code>wire_equipment_id = 25</code> 为建议固定号段的首个编号。</li>
+          <li>示例存档、比分、航点选址、结算短句与罗盘图标均为排版提案；图 02 技能特写采用 <code>w44-roster-expand-40-impl</code> 的客队实拍局部，球路曲线是独立示意图。</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="t25-details" id="w46ca-boundary">
+      <summary>数据边界、交付文件与诚实边界</summary>
+      <div class="t25-details-body">
+        <ul>
+          <li><b>数据边界</b>：Item 235 以 <code>14b8f89</code> 的 <code>assets/data/core10_campaign.json</code> 为准——开局 <code>owl / spider / bear</code> 加前七战 <code>croc / monkey / lizard / mole / stoat / kangaroo / penguin</code>，终战只招 <code>dragon</code>，通关条件为 <code>book.boss in recruited</code>；勿从旧六战兼容表 <code>story_campaign_v2.json</code> 取人。八岛名称与航图沿用 <code>w43-story-skyisland-ux/01_archipelago.png</code> 对应的 <code>archipelago.png</code>，区分剧情岛名与实际球场，风帆海湾落到 <code>harbor</code>、不新增球场。</li>
+          <li><b>原有 13 人</b>：读 <code>assets/data/challenger_encounter.json.entries[]</code>，按本场强制守位归组——P 长臂猿、章鱼、海獭、大熊猫、火焰旋转仓鼠；C 考拉；IF 犀牛、红熊猫、河马；OF 老鹰、猎豹、变色龙、长颈鹿。保留犀牛本场 3B、猎豹本场 CF（球员默认位分别为 1B、RF）。</li>
+          <li><b>Item 265 来源</b>：读 <code>w44-roster-expand-40</code> 三表并核对 <code>9c9b6af7</code> 的 <code>scripts/core/challenger_pack.gd</code>——<code>bundle(id)</code> 从 <code>assets/challengers/</code> 返回 <code>player / equipment / encounter</code> 深拷贝，缺任一项返回空字典；此接口不负责招募或写档。图 02 特写采用 <code>w44-roster-expand-40-impl</code> 的客队实拍局部，主图与剧场用原版红衣概念贴纸；实拍仅示意机位。</li>
+          <li><b>交付与校验</b>：源目录 <code>handoffs/w46-challenger-arc-preview</code>，含 <code>CHALLENGER_ARC_PROPOSAL.md</code>、<code>contact_sheet.jpg</code>、5 张 1600×900 PNG 与 <code>SHA256SUMS</code>（7 项）。页面配图：1200px JPG 预览 + 原图 PNG（总览为 1920×1080 JPG），全部带 <code>?v=w46ca</code>，图片 <code>loading="lazy"</code> + <code>decoding="async"</code>，点击按需加载原图。</li>
+          <li><b>诚实边界</b>：本包只包含版面和数据设计；未启动 Godot、改动游戏代码或分支，也未发布审图；当前仅完成静态审图和字段核对，契约涉及的旧档、失败重试、重复结算、断写恢复、缺包重装、第 41 人等均未在引擎中验证；示例存档、比分、比分 4 比 2、航点选址、结算短句与罗盘图标均为排版提案。</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- 第 0 置顶（Item 235 · 选秀故事《岛屿大满贯》三项精修：群岛×云顶空岛大地图 + 正式排阵复用 + 空岛终战；feat/w43-story-skyisland-ux @ 53004d9） -->
+  <section class="round" id="round-v2-w43-story-skyisland-ux">
+    <div class="round-head">
+      <h2>Item 235 · 选秀故事《岛屿大满贯》三项精修（群岛×云顶空岛世界大地图 + 复用正式排阵与双设备键帽 + 黑红飞龙云顶空岛终战）</h2>
+      <span class="badge">按 Kuro e4237 三项意见重做 · Godot 4.6.3 Metal Forward+ 原生 1600×900 实拍</span>
+      <span class="badge">feat/w43-story-skyisland-ux @ 53004d9 · 19,465 项断言全过 · 终战 4K 157.01 FPS / 0 管线增量 / 0 孤立节点</span>
+      <span class="badge">11 张实拍原图 + 2024×1719 总览拼图 · Hoshi 已目检通过 · DeepSeek 跨模型只读终审同步进行中 · 全部 ?v=w43sky</span>
+    </div>
+    <div class="meta-line">
+      <span>来源：<code>handoffs/w43-story-skyisland-ux</code>（<code>REPORT.md</code>、<code>contact_sheet.jpg</code>、11 张 1600×900 PNG、<code>SHA256SUMS</code>、<code>logs/</code>）</span>
+      <span>提交：<code>feat/w43-story-skyisland-ux @ 53004d9d4271ffbf52fd2233bbe7b47558e149ba</code>（基于 <code>14b8f89a5c4895dff56c8fb39ff7241ef19bb9d3</code>；隔离工作树，未合并、未推送）</span>
+      <span>上架：2026-12-26 23:27</span>
+    </div>
+    <div class="passbox"><b>状态：已按 Kuro <code>e4237</code> 三项意见重做并完成原生 Metal 1600×900 实拍；专项及核心回归 19,465 项断言全过；终战 4K 均帧 157.01 FPS / 0 管线增量 / 0 孤立节点；Hoshi 已目检 <code>contact_sheet.jpg</code> 通过，DeepSeek 跨模型只读终审同步进行中。</b><br>本板 11 张原图 + 总览覆盖：八岛 × 云顶空岛大地图（01–02）、复用正式 Squad Strike 排阵与双设备键帽（03 / 04 / 09）、黑红飞龙云顶空岛终战剧场与浮空圣殿日食球场（05 / 06 / 08 / 10）、装备分享与通关后偶遇循环（07 / 11）。</div>
+    <div class="honest"><b>诚实边界：</b>未手打八场，未进行实体手柄人工验收；键鼠与 Switch Pro 图标分别锁定验证，按键路由另用模拟输入测试；胜利画面通过置入胜局比分走结算流程；终战 4K 指标只覆盖该段实机投球及特写，不能代表整场、冷启动或前台显示刷新率；未跑仓库全量套件，未运行浏览器版。仅使用指定隔离工作树，未合并、未推送。</div>
+    <div class="w46-subnav" aria-label="本板块快捷跳转">
+      <a href="#w43sky-overview">总览拼图</a>
+      <a href="#w43sky-map">八岛×云顶空岛大地图</a>
+      <a href="#w43sky-squad">正式排阵与双设备键帽</a>
+      <a href="#w43sky-boss">云顶空岛终战</a>
+      <a href="#w43sky-loop">装备分享与偶遇循环</a>
+      <a href="#w43sky-report">测试、性能与交付说明</a>
+    </div>
+
+    <h3 class="cur-h3" id="w43sky-overview">总览拼图 · 2×3 六格总览（2024×1719 原比例 · 1200×1019 JPG 预览 + Lightbox 看原图）</h3>
+    <div class="media" style="grid-template-columns:minmax(0,760px);justify-content:start">
+      <figure class="shot-card">
+        <button class="shot natural" type="button"
+          data-full="../images/review/w43sky_00_contact_sheet.jpg?v=w43sky"
+          data-title="00 · 选秀故事《岛屿大满贯》三项精修总览（2024×1719 · 2×3 总览）"
+          data-desc="总览包含 01 群岛航图、02 云顶空岛、03 故事排阵、04 属性技能、05 赛前剧场、06 实机打击视角（2×3 六格）；其余 07 装备、08 飞龙特写、09 键鼠排阵、10 胜利剧场、11 随机偶遇见下方原图。本板为按 Kuro e4237 三项意见重做后的原生 Metal 1600×900 实拍；Hoshi 已目检 contact_sheet.jpg 通过，DeepSeek 跨模型只读终审同步进行中。">
+          <img fetchpriority="high" src="../images/review/preview-w43sky-00_contact_sheet.jpg?v=w43sky" width="1200" height="1019" alt="00 · 选秀故事《岛屿大满贯》三项精修总览（2024×1719 · 2×3 总览）：总览包含 01 群岛航图、02 云顶空岛、03 故事排阵、04 属性技能、05 赛前剧场、06 实机打击视角（2×3 六格）；其余 07 装备、08 飞龙特写、09 键鼠排阵、10 胜利剧场、11 随机偶遇见下方原图。本板为按 Kuro e4237 三项意见重做后的原生 Metal 1600×900 实拍；Hoshi 已目检 contact_sheet.jpg 通过，DeepSeek 跨模型只读终审同步进行中。" loading="eager" decoding="async">
+        </button>
+        <figcaption><b>00 · 选秀故事《岛屿大满贯》三项精修总览（2024×1719 · 2×3 总览）</b>：总览包含 01 群岛航图、02 云顶空岛、03 故事排阵、04 属性技能、05 赛前剧场、06 实机打击视角（2×3 六格）；其余 07 装备、08 飞龙特写、09 键鼠排阵、10 胜利剧场、11 随机偶遇见下方原图。本板为按 Kuro e4237 三项意见重做后的原生 Metal 1600×900 实拍；Hoshi 已目检 contact_sheet.jpg 通过，DeepSeek 跨模型只读终审同步进行中。</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="cur-h3" id="w43sky-map">世界大地图 · 八岛 × 云顶空岛（开关卡、通关印章、锁、当前航标、守位与招募情报）（1600×900 原生 Metal 实拍 · 点击看原图 · 全部 ?v=w43sky）</h3>
+    <div class="w46-grid">
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w43sky_01_archipelago.png?v=w43sky"
+          data-title="01 · 群岛航图（风帆海湾）· 八岛 × 云顶空岛世界大地图"
+          data-desc="八岛一屏：风车草原、巨树古林、风帆海湾、矿车峡谷、极地雪岭、樱花山谷、冰桥灯塔、云顶空岛；带已通关印章、锁、当前航标、守位及招募情报。地图上用方向键、摇杆或肩键浏览，鼠标可悬停并点击；当前岛可直接开战，其他岛可查看详细情报。">
+          <img fetchpriority="high" src="../images/review/preview-w43sky-01_archipelago.jpg?v=w43sky" width="1200" height="675" alt="01 · 群岛航图（风帆海湾）· 八岛 × 云顶空岛世界大地图：八岛一屏：风车草原、巨树古林、风帆海湾、矿车峡谷、极地雪岭、樱花山谷、冰桥灯塔、云顶空岛；带已通关印章、锁、当前航标、守位及招募情报。地图上用方向键、摇杆或肩键浏览，鼠标可悬停并点击；当前岛可直接开战，其他岛可查看详细情报。" loading="eager" decoding="async">
+        </button>
+        <figcaption><b>01 · 群岛航图（风帆海湾）· 八岛 × 云顶空岛世界大地图</b>：八岛一屏：风车草原、巨树古林、风帆海湾、矿车峡谷、极地雪岭、樱花山谷、冰桥灯塔、云顶空岛；带已通关印章、锁、当前航标、守位及招募情报。地图上用方向键、摇杆或肩键浏览，鼠标可悬停并点击；当前岛可直接开战，其他岛可查看详细情报。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w43sky_02_summit.png?v=w43sky"
+          data-title="02 · 云顶空岛（终战）· 黑红飞龙最终对手情报"
+          data-desc="已通关 07/08、当前指向第 08 岛云顶空岛最终战（捕手 C · 黑红飞龙）；岛屿情报说明「龙翼腾空 · 疾风掠球，展翼接高球、快传狙击」，通关后开启随机偶遇挑战者。云顶终战保留九名首发和一名替补投手，可调换先发；开赛前再检查实际双方十人名单零交集。">
+          <img fetchpriority="low" src="../images/review/preview-w43sky-02_summit.jpg?v=w43sky" width="1200" height="675" alt="02 · 云顶空岛（终战）· 黑红飞龙最终对手情报：已通关 07/08、当前指向第 08 岛云顶空岛最终战（捕手 C · 黑红飞龙）；岛屿情报说明「龙翼腾空 · 疾风掠球，展翼接高球、快传狙击」，通关后开启随机偶遇挑战者。云顶终战保留九名首发和一名替补投手，可调换先发；开赛前再检查实际双方十人名单零交集。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>02 · 云顶空岛（终战）· 黑红飞龙最终对手情报</b>：已通关 07/08、当前指向第 08 岛云顶空岛最终战（捕手 C · 黑红飞龙）；岛屿情报说明「龙翼腾空 · 疾风掠球，展翼接高球、快传狙击」，通关后开启随机偶遇挑战者。云顶终战保留九名首发和一名替补投手，可调换先发；开赛前再检查实际双方十人名单零交集。</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="cur-h3" id="w43sky-squad">正式排阵复用 × 双设备键帽（复用正式 Squad Strike 排阵、属性面板与键鼠 / Switch Pro 键帽）（1600×900 原生 Metal 实拍 · 点击看原图 · 全部 ?v=w43sky）</h3>
+    <div class="w46-grid">
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w43sky_03_story_squad.png?v=w43sky"
+          data-title="03 · 故事排阵界面（复用正式 Squad Strike 排阵）"
+          data-desc="单队布局复用正式比赛的 FighterTileWidget、实体筹码、白手套与属性计算：显示擅长守位看色标、上场守位看筹码、已招募 08/24（见习小柴犬可重复补位）与首发九人分工。故事排阵通过 X 进入，支持方向 / 摇杆 / 鼠标拖动换位。">
+          <img fetchpriority="low" src="../images/review/preview-w43sky-03_story_squad.jpg?v=w43sky" width="1200" height="675" alt="03 · 故事排阵界面（复用正式 Squad Strike 排阵）：单队布局复用正式比赛的 FighterTileWidget、实体筹码、白手套与属性计算：显示擅长守位看色标、上场守位看筹码、已招募 08/24（见习小柴犬可重复补位）与首发九人分工。故事排阵通过 X 进入，支持方向 / 摇杆 / 鼠标拖动换位。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>03 · 故事排阵界面（复用正式 Squad Strike 排阵）</b>：单队布局复用正式比赛的 FighterTileWidget、实体筹码、白手套与属性计算：显示擅长守位看色标、上场守位看筹码、已招募 08/24（见习小柴犬可重复补位）与首发九人分工。故事排阵通过 X 进入，支持方向 / 摇杆 / 鼠标拖动换位。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w43sky_04_attributes.png?v=w43sky"
+          data-title="04 · 属性与招牌技能面板（StatsSkillOverlay 复用）"
+          data-desc="复用正式比赛的 StatsSkillOverlay：鳄鱼（默认一垒手 1B）力量 40 / 速度 33 / 守备 78 / 控球 53，招牌技能「甩尾咬合」落地前可预约、推杆翻滚飞扑，55° 尾弓 2 倍横扫近垒；键盘 I 或手柄 Y 查看属性，Tab 或按下左摇杆切换守位。">
+          <img fetchpriority="low" src="../images/review/preview-w43sky-04_attributes.jpg?v=w43sky" width="1200" height="675" alt="04 · 属性与招牌技能面板（StatsSkillOverlay 复用）：复用正式比赛的 StatsSkillOverlay：鳄鱼（默认一垒手 1B）力量 40 / 速度 33 / 守备 78 / 控球 53，招牌技能「甩尾咬合」落地前可预约、推杆翻滚飞扑，55° 尾弓 2 倍横扫近垒；键盘 I 或手柄 Y 查看属性，Tab 或按下左摇杆切换守位。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>04 · 属性与招牌技能面板（StatsSkillOverlay 复用）</b>：复用正式比赛的 StatsSkillOverlay：鳄鱼（默认一垒手 1B）力量 40 / 速度 33 / 守备 78 / 控球 53，招牌技能「甩尾咬合」落地前可预约、推杆翻滚飞扑，55° 尾弓 2 倍横扫近垒；键盘 I 或手柄 Y 查看属性，Tab 或按下左摇杆切换守位。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w43sky_09_keyboard.png?v=w43sky"
+          data-title="09 · 键鼠排阵与键帽解锁提示"
+          data-desc="键鼠与 Switch Pro 图标分别锁定验证：本图为键鼠键帽版排阵界面（与 03 的 Switch Pro 键帽对应），含解锁提示与当前设备键帽切换。按键路由另用模拟输入测试，未进行实体手柄人工验收。">
+          <img fetchpriority="low" src="../images/review/preview-w43sky-09_keyboard.jpg?v=w43sky" width="1200" height="675" alt="09 · 键鼠排阵与键帽解锁提示：键鼠与 Switch Pro 图标分别锁定验证：本图为键鼠键帽版排阵界面（与 03 的 Switch Pro 键帽对应），含解锁提示与当前设备键帽切换。按键路由另用模拟输入测试，未进行实体手柄人工验收。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>09 · 键鼠排阵与键帽解锁提示</b>：键鼠与 Switch Pro 图标分别锁定验证：本图为键鼠键帽版排阵界面（与 03 的 Switch Pro 键帽对应），含解锁提示与当前设备键帽切换。按键路由另用模拟输入测试，未进行实体手柄人工验收。</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="cur-h3" id="w43sky-boss">黑红飞龙云顶空岛终战（剧场、浮空圣殿日食球场、飞龙特写与胜利剧场）（1600×900 原生 Metal 实拍 · 点击看原图 · 全部 ?v=w43sky）</h3>
+    <div class="w46-grid">
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w43sky_05_paper.png?v=w43sky"
+          data-title="05 · 赛前纸片剧场（第一幕 · 决战云顶空岛）"
+          data-desc="黑红飞龙对话剧场：熊、猴、黑红飞龙、章鱼纸片角色同台，背景为浮空圣殿、日食、云海与空岛记分牌；「追到云顶空岛，就为重开联赛？」。胜利只签黑红飞龙为第 11 人，另九名对手仍在 13 人偶遇池。">
+          <img fetchpriority="low" src="../images/review/preview-w43sky-05_paper.jpg?v=w43sky" width="1200" height="675" alt="05 · 赛前纸片剧场（第一幕 · 决战云顶空岛）：黑红飞龙对话剧场：熊、猴、黑红飞龙、章鱼纸片角色同台，背景为浮空圣殿、日食、云海与空岛记分牌；「追到云顶空岛，就为重开联赛？」。胜利只签黑红飞龙为第 11 人，另九名对手仍在 13 人偶遇池。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>05 · 赛前纸片剧场（第一幕 · 决战云顶空岛）</b>：黑红飞龙对话剧场：熊、猴、黑红飞龙、章鱼纸片角色同台，背景为浮空圣殿、日食、云海与空岛记分牌；「追到云顶空岛，就为重开联赛？」。胜利只签黑红飞龙为第 11 人，另九名对手仍在 13 人偶遇池。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w43sky_06_batting.png?v=w43sky"
+          data-title="06 · 实机打击视角（浮空圣殿日食球场）"
+          data-desc="仅飞龙剧情终战将云顶球场的庭园网格与日出圆盘替换为合批圣殿和日食，隐藏热气球、调整照明塔位置并沿用原云海；没有新增全屏透明层、动态灯光或比赛视口。图中为第 9 球 · 体力充足的正式打击视角，空岛记分牌、守备与跑者就位。">
+          <img fetchpriority="low" src="../images/review/preview-w43sky-06_batting.jpg?v=w43sky" width="1200" height="675" alt="06 · 实机打击视角（浮空圣殿日食球场）：仅飞龙剧情终战将云顶球场的庭园网格与日出圆盘替换为合批圣殿和日食，隐藏热气球、调整照明塔位置并沿用原云海；没有新增全屏透明层、动态灯光或比赛视口。图中为第 9 球 · 体力充足的正式打击视角，空岛记分牌、守备与跑者就位。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>06 · 实机打击视角（浮空圣殿日食球场）</b>：仅飞龙剧情终战将云顶球场的庭园网格与日出圆盘替换为合批圣殿和日食，隐藏热气球、调整照明塔位置并沿用原云海；没有新增全屏透明层、动态灯光或比赛视口。图中为第 9 球 · 体力充足的正式打击视角，空岛记分牌、守备与跑者就位。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w43sky_08_dragon.png?v=w43sky"
+          data-title="08 · 黑红飞龙终战捕手特写（实机）"
+          data-desc="终战黑红飞龙捕手实机特写：龙翼、角与球衣细节在 Metal 实拍下可见；终战保留九名首发和一名替补投手、可调换先发，开赛前检查实际双方十人名单零交集。">
+          <img fetchpriority="low" src="../images/review/preview-w43sky-08_dragon.jpg?v=w43sky" width="1200" height="675" alt="08 · 黑红飞龙终战捕手特写（实机）：终战黑红飞龙捕手实机特写：龙翼、角与球衣细节在 Metal 实拍下可见；终战保留九名首发和一名替补投手、可调换先发，开赛前检查实际双方十人名单零交集。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>08 · 黑红飞龙终战捕手特写（实机）</b>：终战黑红飞龙捕手实机特写：龙翼、角与球衣细节在 Metal 实拍下可见；终战保留九名首发和一名替补投手、可调换先发，开赛前检查实际双方十人名单零交集。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w43sky_10_victory.png?v=w43sky"
+          data-title="10 · 胜利剧场（通关结算后）"
+          data-desc="胜利剧场对白：只签黑红飞龙为第 11 人，另九名对手留在 13 人偶遇池；随后进入通关后的挑战者偶遇循环。胜利画面通过置入胜局比分走结算流程（未手打八场），奖杯与解锁提示对应剧情终战。">
+          <img fetchpriority="low" src="../images/review/preview-w43sky-10_victory.jpg?v=w43sky" width="1200" height="675" alt="10 · 胜利剧场（通关结算后）：胜利剧场对白：只签黑红飞龙为第 11 人，另九名对手留在 13 人偶遇池；随后进入通关后的挑战者偶遇循环。胜利画面通过置入胜局比分走结算流程（未手打八场），奖杯与解锁提示对应剧情终战。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>10 · 胜利剧场（通关结算后）</b>：胜利剧场对白：只签黑红飞龙为第 11 人，另九名对手留在 13 人偶遇池；随后进入通关后的挑战者偶遇循环。胜利画面通过置入胜局比分走结算流程（未手打八场），奖杯与解锁提示对应剧情终战。</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="cur-h3" id="w43sky-loop">装备分享与通关后偶遇循环（1600×900 原生 Metal 实拍 · 点击看原图 · 全部 ?v=w43sky）</h3>
+    <div class="w46-grid">
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w43sky_07_equipment.png?v=w43sky"
+          data-title="07 · 装备界面（穿戴、分享入口与 AB2V2 导出）"
+          data-desc="装备页展示已穿戴装备与分享入口；故事排阵再次按 X 进入装备和 AB2V2 导出。原 24 件装备和分享码格式未变，新增 3 枚装备独立贴纸。">
+          <img fetchpriority="low" src="../images/review/preview-w43sky-07_equipment.jpg?v=w43sky" width="1200" height="675" alt="07 · 装备界面（穿戴、分享入口与 AB2V2 导出）：装备页展示已穿戴装备与分享入口；故事排阵再次按 X 进入装备和 AB2V2 导出。原 24 件装备和分享码格式未变，新增 3 枚装备独立贴纸。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>07 · 装备界面（穿戴、分享入口与 AB2V2 导出）</b>：装备页展示已穿戴装备与分享入口；故事排阵再次按 X 进入装备和 AB2V2 导出。原 24 件装备和分享码格式未变，新增 3 枚装备独立贴纸。</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <button class="shot" type="button"
+          data-full="../images/review/w43sky_11_encounter.png?v=w43sky"
+          data-title="11 · 通关后随机偶遇循环"
+          data-desc="角色收集 10/11、已通关 07/08 后进入挑战者随机偶遇循环：通关后开启随机偶遇挑战者，另九名对手仍在 13 人偶遇池；已通关印章、锁、当前航标与招募情报持续显示。">
+          <img fetchpriority="low" src="../images/review/preview-w43sky-11_encounter.jpg?v=w43sky" width="1200" height="675" alt="11 · 通关后随机偶遇循环：角色收集 10/11、已通关 07/08 后进入挑战者随机偶遇循环：通关后开启随机偶遇挑战者，另九名对手仍在 13 人偶遇池；已通关印章、锁、当前航标与招募情报持续显示。" loading="lazy" decoding="async">
+        </button>
+        <figcaption><b>11 · 通关后随机偶遇循环</b>：角色收集 10/11、已通关 07/08 后进入挑战者随机偶遇循环：通关后开启随机偶遇挑战者，另九名对手仍在 13 人偶遇池；已通关印章、锁、当前航标与招募情报持续显示。</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="cur-h3" id="w43sky-report">三项精修摘要、测试与性能（摘自 REPORT.md）</h3>
+    <div class="w45-cards">
+      <article class="w45-card">
+        <h3>① 群岛 × 云顶空岛世界大地图</h3>
+        <p>查阅 <code>w43-story-worldbuilding-v3</code> 六岛原稿并对照旧章节页，依六岛稿生成新的八岛插画及终战剧场背景；航线、船、焦点、印章、锁与情报卡由游戏动态绘制。沿用原六种场地，八个章节各有独立地标（矿车峡谷与风车草原共用经典场，冰桥灯塔与极地雪岭共用冰川场）。</p>
+        <p>地图上用方向键、摇杆或肩键浏览，鼠标可悬停并点击；当前岛可直接开战，其他岛可查看详细情报。首次专项初测发现地图上下排点击反转，已修正八岛点击映射。</p>
+        <p>普通章节空位由独立编号的见习小柴犬补齐；终战保留九名首发和一名替补投手，可调换先发；开赛再检查实际双方十人名单零交集；胜利只签黑红飞龙为第 11 人。</p>
+      </article>
+      <article class="w45-card">
+        <h3>② 复用正式排阵与双设备键帽</h3>
+        <p>故事排阵通过 X 进入，采用单队布局，复用正式比赛的 <code>FighterTileWidget</code>、实体筹码、白手套、<code>StatsSkillOverlay</code> 和属性计算；键盘 I 或手柄 Y 查看属性，Tab 或按下左摇杆切换守位，支持鼠标拖动换位；再次按 X 进入装备和 AB2V2 导出。</p>
+        <p>键鼠与 Switch Pro 图标分别锁定验证（09 键鼠 vs 03 Switch Pro），按键路由另用模拟输入测试；原 24 件装备和分享码格式未变，新增 3 枚装备独立贴纸。</p>
+        <p>测试：专项及核心回归 19,465 项断言（新专项 341、剧情 733、装备 1,225、24 种招牌技 7,658、W36 基线 2,978 等）；另有字体 1,670 个码位、键帽 0 未分类、着色器扫描、Web 导出预设。</p>
+      </article>
+      <article class="w45-card">
+        <h3>③ 黑红飞龙云顶空岛终战与性能</h3>
+        <p>仅飞龙剧情终战将云顶球场的庭园网格与日出圆盘替换为合批圣殿和日食，隐藏热气球、调整照明塔位置并沿用原云海；没有新增全屏透明层、动态灯光或比赛视口。</p>
+        <p>终战 4K（原生 3840×2160 SubViewport，缩放 1.0，2× MSAA，1600×900 后台预览；预热 150 帧、种子 147、三球固定步进）：最终版 590 模拟帧，平均 <b>157.01 FPS</b>，P95 10.410 ms，P99 13.527 ms，最长帧 18.420 ms；首轮 174.03 FPS。最终 114 项断言通过，697 次绘制回调，零漏绘、零孤儿节点、采样期管线编译计数无增长；一次特写持续 39 帧，接受挥棒输入。</p>
+        <p>W36 首轮末段 P95 2,041 µs 超出 2,004.56 µs 限值两项断言失败，未改阈值、种子或工作量，独立复测 2,978 项通过（最终整组复跑前段 2,113 µs、末段 2,066 µs、限值 2,237.52 µs）。</p>
+      </article>
+      <article class="w45-card">
+        <h3>交付、复核与约束</h3>
+        <p><span class="w45-k">提交</span><code>feat/w43-story-skyisland-ux @ 53004d9d4271ffbf52fd2233bbe7b47558e149ba</code>，基于 <code>14b8f89a5c4895dff56c8fb39ff7241ef19bb9d3</code>；可在隔离工作树运行 <code>shasum -a 256 -c ../../handoffs/w43-story-skyisland-ux/logs/source.sha256</code> 核对 16 个变更文件。</p>
+        <p><span class="w45-k">复核</span>在隔离工作树执行 <code>logs/core.sh</code>（CPU 慢车道）与 <code>logs/metal.sh capture</code> / <code>boss</code>（GPU 快车道及 <code>godot_bg.sh</code> 后台屏下窗口）；未使用全屏或独占启动。首次冷导入遇到未生成的字体缓存，后续导入正常。</p>
+        <p><span class="w45-k">边界</span>未手打八场、未实体手柄人工验收、未跑仓库全量套件、未运行浏览器版；4K 指标仅覆盖该段实机投球及特写；仅隔离工作树，未合并、未推送。DeepSeek 跨模型只读终审同步进行中。</p>
+      </article>
+    </div>
+
+    <details class="t25-details">
+      <summary>素材来源、压缩规格、SHA-256 与复核命令</summary>
+      <div class="t25-details-body">
+        <ul>
+          <li>源文件：<code>handoffs/w43-story-skyisland-ux/</code>（<code>01_archipelago.png</code> ~ <code>11_encounter.png</code> 原生 1600×900、<code>contact_sheet.jpg</code> 2024×1719、<code>REPORT.md</code>、<code>SHA256SUMS</code>、<code>logs/</code>）。本页按 Hoshi 指定上架 11 张原图 + 总览拼图，统一 <code>?v=w43sky</code>，沿用既有 <code>../images/review/</code> 相对路径与灯箱加载器；置顶新增本板块，未覆盖或改动其他既有板块。</li>
+          <li>页面配图：1200px JPG 预览 + 原图 PNG（总览为 1200×1019 JPG 预览 + 原尺寸 JPG），全部带 <code>?v=w43sky</code>；图片 <code>loading="lazy"</code> + <code>decoding="async"</code>，点击按需加载原图。</li>
+          <li>交付校验：原图与总览 SHA-256 见源目录 <code>SHA256SUMS</code>；全部 PNG 为 Godot 4.6.3 Metal Forward+ 的 1600×900 原生视口读回，脚本进入真实主菜单、故事页和比赛，使用内存旅程推进章节，固定镜头时暂停模拟；胜利画面通过置入胜局比分走结算流程。</li>
+          <li>复核命令（隔离工作树）：<code>(cd "$D" &amp;&amp; shasum -a 256 -c SHA256SUMS)</code>；<code>../../tools/with_godot_cpu_lock.sh w43-story-skyisland-ux-cpu -- bash "$D/logs/core.sh"</code>；<code>bash "$D/logs/metal.sh" capture</code>；<code>bash "$D/logs/metal.sh" boss</code>（<code>D=../../handoffs/w43-story-skyisland-ux</code>）。</li>
+          <li>诚实边界：未手打八场、未进行实体手柄人工验收；键鼠与 Switch Pro 图标分别锁定验证，按键路由另用模拟输入测试；终战 4K 均帧 157.01 FPS 只覆盖该段实机投球及特写，不代表整场、冷启动或前台显示刷新率；未跑仓库全量套件，未运行浏览器版；<b>DeepSeek 跨模型只读终审同步进行中</b>；未合并、未推送。</li>
+        </ul>
+      </div>
+    </details>
+  </section>
 
   <!-- 第 0 置顶更新（Wave 45 专班4 路 1）：关键局面大场面电影级冲击力与丝滑演出 v2（左打反挥修复 + 4K 123.75 FPS；feat/w45-clutch-cinematics @ 648854e） -->
   <section class="round" id="round-w45-clutch-cinematics">
@@ -3807,7 +4228,7 @@
   </section>
 
   <footer class="foot">
-    本页为临时验收页，不进入官网导航；当前保留 Wave 45 专班4 路 1「关键局面大场面电影级冲击力与丝滑演出」v2（彻底修复左打反挥：打者姿态层单次局部横向反射，起棒 / 过板 / 收棒 / 抛棒完整物理镜像，棒头世界 Z 与右打对称；新增左右打同球速五帧逐帧对照图，更新 03_left / 05_xbh 与 3840×2160 总览；11 套回归 4,250/0 + 24 动物镜像补测 528/0 全过；4K 同口径复测（8891578 交付复测）演出均帧 123.75 FPS / 1% Low 60.07 FPS，近垒安全/封杀/触杀 156.99/155.27/155.41 FPS，超 16.67 ms 帧 9/2800、最慢 19.824 ms（仍诚实注明未达零帧超预算；左打修复 648854e 未另跑 4K 基准）；请 Kuro 重点一眼核验左右打五帧镜像对照图与修正后的 03_left.png 是否顺眼可定版）、Wave 45 专班4 路 2 · 球场 C「火山熔岩峡谷」v4 大小错落饱满群落版（按 Kuro 审图反馈「稀稀拉拉的，大小也随机生成一下，大的可以比较大」迭代：三档纵深 1,200 组种子均生成 6–9 处大中小群落，主地貌半径达伴生小号 2.29–2.98 倍，100% 纵深大号半径 2.77–4.99、110% 达 6.28，最小净距 ≥ 3.4 绝不封路；局部热柱 r+min(1.6, 0.54r) 与升力 min(8.1, 4.8+0.72r)、外围熔瀑 8.5 取强，热壳弹起安全落草地零吃球，修复 110% 纵深内野草坪首扇 P2；21 套定向回归 311,018 项 0 失败，4,644 条路径 + 4,128 个滚地样本零封路 / 零穿透 / 零二次落池；4K Forward+ 2× MSAA 单窗均帧 101.36 FPS / 1% Low 65.86，终版双 Metal 窗口并发 81.31 / 53.66 / Draw Call 中位 473（未达均帧 120，诚实标注）；请 Kuro 拍板确认 6–9 处饱满密度与 2.3–3.0× 大小悬殊分化是否满意定版）、Wave 44 专班1 · Item 265 40 动物扩军正式实装与双鱼浮游水环 Metal 实拍（4 张 1600×900 实拍 + 1600×900 总览，全部 ?v=w44ri1；12P/6C/11IF/11OF=40 全落地，16 套 3D 模型与招牌技能 + 双鱼单层无投影浮游水环 + 40 人选人/图鉴 + 模块化装备与偶遇配置；B1/B2 修复后 12 套 CPU 锁回归零失败 W44 2871 / W12C 173 / 动物试炼 17073；4K 在 7–8 条外部 headless 并发下双鱼新秀局 68.42 / 最慢 60 帧 64.20 FPS，经典 73.09 / 64.98 FPS，全窗口过 60 红线、低负载 120 FPS 待空闲复测；DeepSeek 复判 REVIEW_DSH_V2.md PASS WITH MINOR NOTES 零阻断）、Wave 45 专班 3 · Item 270 全 24 动物 3D 动作流畅度与棒球动力学链精修（Before 6404552 vs After 089eab2；feat/w45-anim-kinematics @ 089eab2，仅改 6 文件零碰规则 / 模型 / UI；CPU 慢车道全量 210/210 PASS（32m41s），8 场重赛 850/850 PASS，24 动物 27,696 样本 0 失败，60/120 Hz 整体峰值差降约 25%；4K Metal 长测均值 126.30 FPS（60 Hz 步）/ 130.61 FPS（120 Hz 步），P99 帧时 11.23 / 10.61 ms，Draw P50 475 / 465 与基线持平，如实备注 4,320 计时帧中 5 帧低于 60 FPS，未达逐帧稳定 60 FPS 严格要求；DeepSeek 跨模型只读终审 PASS WITH MINOR NOTES（P0/P1 = 0，6 项 P2 非阻塞建议）；11 组 120/60 Hz 慢放对照视频与静态分解条 + 总览拼图）、Item 233 真机实装四选一 · A 任天堂精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩（4 套 100% 动物形象主机级 3D 实机样机，Godot 4.6.3 Metal 实拍 × 4 张 2×2 总览 × 24 张 1600×900 原图 × 4 段动作短片 × 4 套 360° 实时展厅，4K 2× MSAA 18 人实测 A 108.45 / B 全场 96.83 / C 139.10 / D 158.74 FPS，Draw Calls 852 / 628 / 599 / 953，管线增量与孤立节点均 0 / 0；诚实边界见板块注脚，置顶）、Wave 45 专班4 路 3 · 球场 D「霓虹屋顶夜景球场」（深靛夜景天际线 + 猫头鹰灯牌 + 立杆屋顶风袋 + 30 面 3.2 m 单层钢化玻璃护栏 + 女儿墙嵌入通风机组，界内草皮清爽无箭头 / 风圈 / 方块；四半局 8 m/s 高空风、越顶本垒打 vs 撞面法线镜面反弹、守备 AI 风偏与二次截球及绕障，11 组 12,357 项断言 0 失败；独占 Metal Forward+ 原生 4K MSAA 2× 均帧 169.76 FPS / 1% Low 77.38 / P99 11.035 ms，有并发复测 160.34 / 71.22 FPS；请 Kuro 拍板当前氛围 / 玻璃护栏是否直接定版，或是否加入屋顶错层天桥 / 采光天窗脊等天然建筑地形）、Wave 44 专班1 · Item 263 A「风车草原」v2 浑然天成（四座风车移至围墙外山坡、清除场内石基与箭头贴花，木墙折角 + 14 风旗 + 112 飘絮；3 概念 + 4 Metal 实拍 + 1600×900 总览，全部 ?v=w44w2；专项 500/500 + 核心回归 7688/7688 全绿；原生 4K Metal Forward+ 2× MSAA 无并发首组均帧 113.00 / 最慢 60 帧 102.30 FPS，经典 117.08 / 103.94 FPS，repeat 并发干扰 88.58 / 51.80 如实单列；DeepSeek v2 终审 PASS WITH MINOR NOTES、零阻断）、Item 264 B1「古庙石阶」v3 内野凹凸增强 + 种子化全场随机凹凸（响应 Kuro 20:33 在 1b8a3ac 种子凹凸上增强：32 种子内野高差 0.701–0.892 m / 外野 2.186–2.564 m、四道风化石脊与浅洼、石脊实拍小跳离地 0.283 m，投手丘/本垒/四垒锚点恒 0；3 概念 + 5 Metal 实拍 + 10 张 441 vs 264 多种子五机位对照 + 1960×842 总览，全部 ?v=w44e3；18 套测试 21,747 断言（专项 1,949 + 核心 19,798，含 7 个 STAGE_IDS 套件）零失败；4K 无其他窗口正反序合并 98.46 vs 经典 107.51 FPS（−8.42%）、最慢 60 帧 74.24/66.06 稳过 60 底线，120 FPS 与零回退未达、压力轮数据单列如实披露；DeepSeek v3 终审 REVIEW_DSH_V3.md PASS WITH MINOR NOTES、零代码/视觉阻断）、Item 265 40 动物扩军补齐 v2 方案 2 浮游水环（16 新秀补齐 12P/6C/11IF/11OF、16 技能 × 16 装备 × 16 偶遇小剧场，新增 06 Hydro-Halo 专项板 + 6 张 16:9 展示板 + 总览拼图 + 16 张透明立绘、全部 ?v=w44r2；DeepSeek 跨模型只读终审 PASS WITH MINOR NOTES、零阻断）、Wave 43 十板块审批：Item 233 纠偏重塑·100% 保留动物形象 × 4 套主机级 3D 建模风格对比（A 运动精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩，含四风格总览、单角色工时与 Godot 4.6.3 落地要点，静态概念图待真机样机实测）、选秀 v3 酷炫王道世界观三案与固定 11 人组队期（含完整世界观阅读页）、选秀 Phase 1B 实机引擎 1:1 落地实拍 · 《岛屿大满贯》正式剧本版（按 Kuro 方案 1 完成 24 人介绍 + 8 战 + 13 偶遇共 152 拍对白与 3 枚新装备独立贴纸；209/209 PASS，4K 雪天 133.60 / 云顶终战 158.68 FPS，0 管线增量 / 0 孤立节点）、全 24 动物技能大革命（9 只推翻重做 + 15 只精修 + 完整对照表）、动物俱乐部总部 v2（头版全版栅格与 3 枚红章像素对齐 + 先发九人三列对齐修订）、正式比赛临场感革命 v3（回归深蓝暖橘经典三区 + 全宽 1–9+R 逐局 3D 记分板）、全 24 动物远程联机 Phase 2 v3（复用本地选人/比赛 + 精修双栏确认 / 18 守位徽章 / 规则胶囊 + 休闲匹配练习与 + 确认）、全垒打狂欢大赛 × Statcast 3D 飞行轨迹大屏 × 绝境 P5 分屏演出、3D 模型 v6 纯净洗净重塑（含 360° 交互展厅 v6）与选秀故事《九份夜班》× 40 动物 × 5 特殊地形主场 × 28+12 装备（含完整审批阅读页），以及 Wave 41 · 24 动物完全体实拍与 Wave 39-B 聚会大场面终检；已被取代的旧板块及其独占旧图、以及更早的历史验收素材均已清理。历史素材与每日更新见 <a href="../media/">媒体库</a> / <a href="../changelog/">每日更新</a>；看完请回群反馈，下一轮会直接覆盖本页内容。
+    本页为临时验收页，不进入官网导航；当前保留 Item 275 · 挑战者拓展篇 16:9 实机级 UI 审图提案与单文件挑战者热插拔契约 v1（《岛屿大满贯》通关后 29 人挑战者图鉴：5 张 1600×900 全幅原图 + 1920×1080 总览拼图，通关后群岛航图与踢馆信号 / 挑战者情报与返潮航线技能 / 风帆海湾纸片剧场与贴地水环 / 赢球入队与装备结算 / 29 人挑战者图鉴与热插拔拓展池，附核心审图要点与单文件挑战者契约 v1 说明；纯静态提案零改游戏代码，Hoshi 已目检 contact_sheet.jpg 通过，全部 ?v=w46ca，置顶）、Item 235 · 选秀故事《岛屿大满贯》三项精修（按 Kuro e4237 三项意见重做，feat/w43-story-skyisland-ux @ 53004d9：11 张 1600×900 原生 Metal 实拍 + 2024×1719 总览拼图，群岛×云顶空岛大地图 / 复用正式 Squad Strike 排阵与双设备键帽 / 黑红飞龙云顶空岛终战剧场与浮空圣殿日食球场 / 装备分享与通关后偶遇循环；19,465 项断言全过，终战 4K 157.01 FPS / 0 管线增量 / 0 孤立节点；Hoshi 已目检通过，DeepSeek 跨模型只读终审同步进行中，全部 ?v=w43sky，置顶）、当前保留 Wave 45 专班4 路 1「关键局面大场面电影级冲击力与丝滑演出」v2（彻底修复左打反挥：打者姿态层单次局部横向反射，起棒 / 过板 / 收棒 / 抛棒完整物理镜像，棒头世界 Z 与右打对称；新增左右打同球速五帧逐帧对照图，更新 03_left / 05_xbh 与 3840×2160 总览；11 套回归 4,250/0 + 24 动物镜像补测 528/0 全过；4K 同口径复测（8891578 交付复测）演出均帧 123.75 FPS / 1% Low 60.07 FPS，近垒安全/封杀/触杀 156.99/155.27/155.41 FPS，超 16.67 ms 帧 9/2800、最慢 19.824 ms（仍诚实注明未达零帧超预算；左打修复 648854e 未另跑 4K 基准）；请 Kuro 重点一眼核验左右打五帧镜像对照图与修正后的 03_left.png 是否顺眼可定版）、Wave 45 专班4 路 2 · 球场 C「火山熔岩峡谷」v4 大小错落饱满群落版（按 Kuro 审图反馈「稀稀拉拉的，大小也随机生成一下，大的可以比较大」迭代：三档纵深 1,200 组种子均生成 6–9 处大中小群落，主地貌半径达伴生小号 2.29–2.98 倍，100% 纵深大号半径 2.77–4.99、110% 达 6.28，最小净距 ≥ 3.4 绝不封路；局部热柱 r+min(1.6, 0.54r) 与升力 min(8.1, 4.8+0.72r)、外围熔瀑 8.5 取强，热壳弹起安全落草地零吃球，修复 110% 纵深内野草坪首扇 P2；21 套定向回归 311,018 项 0 失败，4,644 条路径 + 4,128 个滚地样本零封路 / 零穿透 / 零二次落池；4K Forward+ 2× MSAA 单窗均帧 101.36 FPS / 1% Low 65.86，终版双 Metal 窗口并发 81.31 / 53.66 / Draw Call 中位 473（未达均帧 120，诚实标注）；请 Kuro 拍板确认 6–9 处饱满密度与 2.3–3.0× 大小悬殊分化是否满意定版）、Wave 44 专班1 · Item 265 40 动物扩军正式实装与双鱼浮游水环 Metal 实拍（4 张 1600×900 实拍 + 1600×900 总览，全部 ?v=w44ri1；12P/6C/11IF/11OF=40 全落地，16 套 3D 模型与招牌技能 + 双鱼单层无投影浮游水环 + 40 人选人/图鉴 + 模块化装备与偶遇配置；B1/B2 修复后 12 套 CPU 锁回归零失败 W44 2871 / W12C 173 / 动物试炼 17073；4K 在 7–8 条外部 headless 并发下双鱼新秀局 68.42 / 最慢 60 帧 64.20 FPS，经典 73.09 / 64.98 FPS，全窗口过 60 红线、低负载 120 FPS 待空闲复测；DeepSeek 复判 REVIEW_DSH_V2.md PASS WITH MINOR NOTES 零阻断）、Wave 45 专班 3 · Item 270 全 24 动物 3D 动作流畅度与棒球动力学链精修（Before 6404552 vs After 089eab2；feat/w45-anim-kinematics @ 089eab2，仅改 6 文件零碰规则 / 模型 / UI；CPU 慢车道全量 210/210 PASS（32m41s），8 场重赛 850/850 PASS，24 动物 27,696 样本 0 失败，60/120 Hz 整体峰值差降约 25%；4K Metal 长测均值 126.30 FPS（60 Hz 步）/ 130.61 FPS（120 Hz 步），P99 帧时 11.23 / 10.61 ms，Draw P50 475 / 465 与基线持平，如实备注 4,320 计时帧中 5 帧低于 60 FPS，未达逐帧稳定 60 FPS 严格要求；DeepSeek 跨模型只读终审 PASS WITH MINOR NOTES（P0/P1 = 0，6 项 P2 非阻塞建议）；11 组 120/60 Hz 慢放对照视频与静态分解条 + 总览拼图）、Item 233 真机实装四选一 · A 任天堂精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩（4 套 100% 动物形象主机级 3D 实机样机，Godot 4.6.3 Metal 实拍 × 4 张 2×2 总览 × 24 张 1600×900 原图 × 4 段动作短片 × 4 套 360° 实时展厅，4K 2× MSAA 18 人实测 A 108.45 / B 全场 96.83 / C 139.10 / D 158.74 FPS，Draw Calls 852 / 628 / 599 / 953，管线增量与孤立节点均 0 / 0；诚实边界见板块注脚，置顶）、Wave 45 专班4 路 3 · 球场 D「霓虹屋顶夜景球场」（深靛夜景天际线 + 猫头鹰灯牌 + 立杆屋顶风袋 + 30 面 3.2 m 单层钢化玻璃护栏 + 女儿墙嵌入通风机组，界内草皮清爽无箭头 / 风圈 / 方块；四半局 8 m/s 高空风、越顶本垒打 vs 撞面法线镜面反弹、守备 AI 风偏与二次截球及绕障，11 组 12,357 项断言 0 失败；独占 Metal Forward+ 原生 4K MSAA 2× 均帧 169.76 FPS / 1% Low 77.38 / P99 11.035 ms，有并发复测 160.34 / 71.22 FPS；请 Kuro 拍板当前氛围 / 玻璃护栏是否直接定版，或是否加入屋顶错层天桥 / 采光天窗脊等天然建筑地形）、Wave 44 专班1 · Item 263 A「风车草原」v2 浑然天成（四座风车移至围墙外山坡、清除场内石基与箭头贴花，木墙折角 + 14 风旗 + 112 飘絮；3 概念 + 4 Metal 实拍 + 1600×900 总览，全部 ?v=w44w2；专项 500/500 + 核心回归 7688/7688 全绿；原生 4K Metal Forward+ 2× MSAA 无并发首组均帧 113.00 / 最慢 60 帧 102.30 FPS，经典 117.08 / 103.94 FPS，repeat 并发干扰 88.58 / 51.80 如实单列；DeepSeek v2 终审 PASS WITH MINOR NOTES、零阻断）、Item 264 B1「古庙石阶」v3 内野凹凸增强 + 种子化全场随机凹凸（响应 Kuro 20:33 在 1b8a3ac 种子凹凸上增强：32 种子内野高差 0.701–0.892 m / 外野 2.186–2.564 m、四道风化石脊与浅洼、石脊实拍小跳离地 0.283 m，投手丘/本垒/四垒锚点恒 0；3 概念 + 5 Metal 实拍 + 10 张 441 vs 264 多种子五机位对照 + 1960×842 总览，全部 ?v=w44e3；18 套测试 21,747 断言（专项 1,949 + 核心 19,798，含 7 个 STAGE_IDS 套件）零失败；4K 无其他窗口正反序合并 98.46 vs 经典 107.51 FPS（−8.42%）、最慢 60 帧 74.24/66.06 稳过 60 底线，120 FPS 与零回退未达、压力轮数据单列如实披露；DeepSeek v3 终审 REVIEW_DSH_V3.md PASS WITH MINOR NOTES、零代码/视觉阻断）、Item 265 40 动物扩军补齐 v2 方案 2 浮游水环（16 新秀补齐 12P/6C/11IF/11OF、16 技能 × 16 装备 × 16 偶遇小剧场，新增 06 Hydro-Halo 专项板 + 6 张 16:9 展示板 + 总览拼图 + 16 张透明立绘、全部 ?v=w44r2；DeepSeek 跨模型只读终审 PASS WITH MINOR NOTES、零阻断）、Wave 43 十板块审批：Item 233 纠偏重塑·100% 保留动物形象 × 4 套主机级 3D 建模风格对比（A 运动精雕手办 / B T2.5 粗墨三渲二 / C 微缩切面软胶 / D 短绒运动潮玩，含四风格总览、单角色工时与 Godot 4.6.3 落地要点，静态概念图待真机样机实测）、选秀 v3 酷炫王道世界观三案与固定 11 人组队期（含完整世界观阅读页）、选秀 Phase 1B 实机引擎 1:1 落地实拍 · 《岛屿大满贯》正式剧本版（按 Kuro 方案 1 完成 24 人介绍 + 8 战 + 13 偶遇共 152 拍对白与 3 枚新装备独立贴纸；209/209 PASS，4K 雪天 133.60 / 云顶终战 158.68 FPS，0 管线增量 / 0 孤立节点）、全 24 动物技能大革命（9 只推翻重做 + 15 只精修 + 完整对照表）、动物俱乐部总部 v2（头版全版栅格与 3 枚红章像素对齐 + 先发九人三列对齐修订）、正式比赛临场感革命 v3（回归深蓝暖橘经典三区 + 全宽 1–9+R 逐局 3D 记分板）、全 24 动物远程联机 Phase 2 v3（复用本地选人/比赛 + 精修双栏确认 / 18 守位徽章 / 规则胶囊 + 休闲匹配练习与 + 确认）、全垒打狂欢大赛 × Statcast 3D 飞行轨迹大屏 × 绝境 P5 分屏演出、3D 模型 v6 纯净洗净重塑（含 360° 交互展厅 v6）与选秀故事《九份夜班》× 40 动物 × 5 特殊地形主场 × 28+12 装备（含完整审批阅读页），以及 Wave 41 · 24 动物完全体实拍与 Wave 39-B 聚会大场面终检；已被取代的旧板块及其独占旧图、以及更早的历史验收素材均已清理。历史素材与每日更新见 <a href="../media/">媒体库</a> / <a href="../changelog/">每日更新</a>；看完请回群反馈，下一轮会直接覆盖本页内容。
   </footer>
 </div>
 
