@@ -54,13 +54,13 @@
   .meta-line { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 2px 0 8px; color: var(--muted); font-size: 12px; }
   .meta-line code { font: 600 11.5px/1.4 ui-monospace, Menlo, monospace; color: var(--gold-soft); }
   .checks { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 5px; }
-  .checks li { position: relative; padding-left: 19px; color: #dce7dc; font-size: 13.5px; line-height: 1.65; }
+  .checks li { position: relative; padding-left: 19px; color: #dce7dc; font-size: 13.5px; line-height: 1.65; overflow-wrap: anywhere; }
   .checks li::before {
     content: ""; position: absolute; left: 3px; top: .55em; width: 7px; height: 7px;
     border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 18%, transparent);
   }
   .checks li b { color: var(--ink); }
-  .checks code { font: 600 12px/1.4 ui-monospace, Menlo, monospace; color: var(--gold-soft); }
+  .checks code { font: 600 12px/1.4 ui-monospace, Menlo, monospace; color: var(--gold-soft); overflow-wrap: anywhere; word-break: break-all; }
   .t25-details code { word-break: break-all; overflow-wrap: anywhere; }
   .t25-details li { overflow-wrap: anywhere; }
   .video-box {
@@ -125,13 +125,13 @@
   .honest { margin: 0 0 12px; padding: 11px 13px; border: 1px solid var(--orange); border-radius: 12px; background: color-mix(in srgb, var(--orange) 9%, transparent); color: #f6e3d2; font-size: 13px; line-height: 1.7; }
   .honest b { color: var(--orange); }
   .honest code { font: 600 11.5px/1.4 ui-monospace, Menlo, monospace; color: var(--gold-soft); }
-  .cur-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 6px 0 12px; }
+  .cur-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 6px 0 12px; }
   table.cur { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 12.5px; line-height: 1.55; }
   table.cur th, table.cur td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
   table.cur th { background: var(--panel2); color: var(--gold-soft); font-weight: 700; white-space: nowrap; }
   table.cur td b { color: var(--ink); }
   table.cur code { font: 600 11.5px/1.4 ui-monospace, Menlo, monospace; color: var(--gold-soft); }
-  details.ep { margin: 8px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(16,30,24,.35); }
+  details.ep { margin: 8px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(16,30,24,.35); max-width: 100%; overflow: hidden; }
   details.ep summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--gold-soft); outline: none; }
   details.ep summary:hover { color: var(--ink); }
   details.ep .beats { margin: 8px 0 2px; padding-left: 18px; display: grid; gap: 4px; }
@@ -178,13 +178,13 @@
 
   <section class="head">
     <h1>临时验收专门页</h1>
-    <p><b>当前保留 9 个最新审阅板块（今日 Wave 43 七路可审视觉交付全部齐活：全 24 动物技能大革命 + 动物俱乐部总部 + 正式比赛临场感 + 联机 Phase 2 + 全垒打大赛/Statcast/P5 + 3D 模型 v5 活眼试点 + 选秀故事/40 动物/28+12 装备）</b>：
+    <p><b>当前保留 9 个最新审阅板块（今日 Wave 43 七路可审视觉交付全部齐活：全 24 动物技能大革命 + 动物俱乐部总部 + 正式比赛临场感 + 联机 Phase 2 + 全垒打大赛/Statcast/P5 + 3D 模型 v6 纯净洗净重塑（A/B 眼型） + 选秀故事/40 动物/28+12 装备）</b>：
       <b>① <a href="#round-v2-w43-skill-overhaul">Wave 43 第 8 路 · 全 24 动物技能大革命（9 只推翻重做 + 15 只演出精修 · 4K 118.22 FPS · 6 图 + 10s 技能连放秀）</a></b>（Hoshi 6 张实拍 + 10s 短片目检 PASS · 207/207 唯一 PASS；feat/w43-skill-spectacle-overhaul @ 81a260f，置顶）；
       <b>② <a href="#round-v2-w43-clubhouse-gazette">Wave 43 第 7 路 · 动物俱乐部总部（3D 活体主界面 × 《动物体育周刊》头版报纸与剪报馆 × 24 动物 3D 烫金闪卡 × 队徽与 5 套预设 · 5 图 + 8.9s 短片）</a></b>（Hoshi 5 张实拍 + 8.9s 短片目检 PASS · 207/207 唯一 PASS；feat/w43-clubhouse-gazette-cards @ b56407c）；
       <b>③ <a href="#round-v2-w43-match-atmosphere">Wave 43 第 6 路 · 正式比赛临场感革命（午后→黄金夕阳→夜场高杆开灯 × 球场生命力 × 4 级击球顿帧/战绩签/实况播报 · 5 图 + 9s 短片）</a></b>（Hoshi 5 张实拍 + 9s 短片目检 PASS · 207/207 唯一 PASS；feat/w43-match-atmosphere-overhaul @ 7e2a1e2）；
       <b>④ <a href="#round-v2-w43-online-phase2">Wave 43 第 3 路 · 全 24 动物远程联机 Phase 2（Steamworks SDR 适配 + 选人/棒次同步 + 飞行中重连 · 原生 Metal 4 图）</a></b>（Hoshi 4 张实拍目检 PASS · 212/212 唯一 PASS；feat/w43-online-phase2-24animals @ d0c07df）；
       <b>⑤ <a href="#round-v2-w43-derby-broadcast">Wave 43 第 5 路 · 全垒打狂欢大赛 × Statcast 3D 飞行轨迹大屏 × 绝境 P5 分屏演出（原生 Metal 实拍 + 8.8s 高能集锦）</a></b>（Hoshi 5 张实拍 + 8.8s 视频目检 PASS · 207 项通过；feat/w43-wildcard-derby-broadcast @ 97a116d）；
-      <b>⑥ <a href="#round-v2-w43-3d-v5-living-eyes">Wave 43 · 3D 模型 v5 活眼试点（根治空洞眼 · 贴面温暖双高光卡通眼 + 眨眼/5 表情/实时盯球）</a></b>（Hoshi 4 张实拍 + 7.2s Metal 短片目检 PASS · 61/61 SHA256 校验；<a href="3d-pilot-v5/">进入 360° 交互展厅 v5 ↗</a>；仅 3 只试点动物 + 狐狸泛化对照，静待 Kuro 审批拍板）；
+      <b>⑥ <a href="#round-v2-w43-3d-v5-living-eyes">Wave 43 · 3D 模型 v6 纯净洗净重塑（彻底去脏感与廉价眼 · Tunic 极简豆眼 A vs 任天堂温润眼 B 二选一）</a></b>（Hoshi 4 张实拍 + 7s Metal 短片目检 PASS · 61/61 SHA256 通过；<a href="3d-pilot-v5/?v=w43v6">进入 360° 交互展厅 v6 ↗</a>；仍严格仅做 3 只试点 + 狐狸对照，绝未铺开全员，静待 Kuro 审批）；
       <b>⑦ <a href="#round-v2-w43-story-equip-40">Wave 43 · 选秀故事《九份夜班》× 40 动物均衡扩军 × 5 特殊地形主场 × 28+12 装备（4 张 16:9 精装审图 + 完整剧本审批）</a></b>（Hoshi 4 张目检 PASS · 8/8 SHA256 校验；<a href="story-40-blueprint/">完整审批阅读页 ↗</a>）；
       <b>⑧ <a href="#round-v2-w41-all24-real-capture">Wave 41 · 24 动物完全体 12.26 聚会终极候选真实引擎实拍（15 张原生 Metal 1600×900）</a></b>（Hoshi 全量实拍 1:1 对照终审 PASS + DeepSeek 跨模型严格只读终审一次 PASS，feat/w41-all24-1226-party-final @ 789a8751）；
       <b>⑨ <a href="#round-v2-w39b-party-juice">Wave 39-B · 聚会大场面视听反馈、转场丝滑度与全菜单一致性终检（6 张原生实拍）</a></b>（Hoshi 6/6 实拍目检 PASS + DeepSeek 跨模型严格只读终审一次 PASS，feat/w39b-party-juice-polish @ b5175bb8）。
@@ -199,9 +199,9 @@
     <a href="#round-v2-w43-match-atmosphere" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">第 6 路 · 正式比赛临场感</a>
     <a href="#round-v2-w43-online-phase2" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">第 3 路 · 全 24 动物远程联机 Phase 2</a>
     <a href="#round-v2-w43-derby-broadcast" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">第 5 路 · 全垒打大赛 / Statcast / P5</a>
-    <a href="#round-v2-w43-3d-v5-living-eyes" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">3D 模型 v5 活眼试点</a>
+    <a href="#round-v2-w43-3d-v5-living-eyes" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">3D 模型 v6 纯净洗净（A/B 眼型）</a>
     <a href="#round-v2-w43-story-equip-40" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">选秀故事 × 40 动物 × 装备</a>
-    <a href="3d-pilot-v5/" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">360° 展厅 v5 ↗</a>
+    <a href="3d-pilot-v5/" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">360° 展厅 v6 ↗</a>
     <a href="story-40-blueprint/" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">完整审批阅读页 ↗</a>
     <span style="color:var(--muted);font-weight:700;padding:4px 2px">其他实拍</span>
     <a href="#round-v2-w41-all24-real-capture" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">Wave 41 · 24 动物实拍 15 图</a>
@@ -712,88 +712,87 @@
     </details>
   </section>
 
-  <!-- 第 0 置顶：Wave 43 · 3D 模型 v5 活眼试点（feat/w43-3d-v5-living-eyes @ 283fa5a） -->
+  <!-- 第 0 置顶：Wave 43 · 3D 模型 v6 纯净洗净重塑（feat/w43-3d-v5-living-eyes @ d11917e） -->
   <section class="round" id="round-v2-w43-3d-v5-living-eyes">
     <div class="round-head">
-      <h2>Wave 43 · 3D 模型 v5 活眼试点（根治空洞眼 · 贴面温暖双高光卡通眼 + 眨眼/5 表情/实时盯球）</h2>
-      <span class="badge">Hoshi 4 张 1600×900 实拍 + 7.2s Metal 短片逐张目检 PASS · 61/61 SHA256 校验</span>
-      <span class="badge">feat/w43-3d-v5-living-eyes @ 283fa5a · 仅 3 只试点动物（棕熊 / 红熊猫 / 章鱼）+ 狐狸泛化对照 · 未全员量产</span>
-      <span class="badge">静待 Kuro 审批拍板 · ?v=w43v5</span>
+      <h2>Wave 43 · 3D 模型 v6 纯净洗净重塑（彻底去脏感与廉价眼 · Tunic 极简豆眼 A vs 任天堂温润眼 B 二选一）</h2>
+      <span class="badge">Hoshi 4 张 1600×900 实拍 + 7s Metal 短片高分辨率目检 PASS · 61/61 SHA256 通过</span>
+      <span class="badge">feat/w43-3d-v5-living-eyes @ d11917e · 原生 4K 三局 v6-A 102.45 / v6-B 107.34 FPS（基线 7be8a37 97.69 FPS）· 18 人同框 137.23 FPS</span>
+      <span class="badge">仍仅 3 只试点动物（棕熊 / 红熊猫 / 章鱼）+ 狐狸对照 · 绝未铺开全员，静待 Kuro 审批拍板 · ?v=w43v6</span>
     </div>
     <div class="meta-line">
-      <span>来源：handoffs/w43-3d-v5-living-eyes（4 张 1600×900 PNG + living_eyes_v5.mp4 7.2s + web_showcase_v5 360° 展厅 + REPORT.md）</span>
-      <span>提交：feat/w43-3d-v5-living-eyes @ 283fa5ab419aa9c6f1eb14f4c7bc88d7fd4c963c（起点 e244d23）</span>
-      <span>更新：2026-12-26 13:30</span>
+      <span>来源：handoffs/w43-3d-v5-living-eyes（v6 复审：4 张 1600×900 PNG + living_eyes_v6.mp4 7s + web_showcase_v5 + REPORT.md）</span>
+      <span>提交：feat/w43-3d-v5-living-eyes @ d11917efb4d50519c63e692ce19859c03b1cafd5（v5 起点 283fa5a；同机基线 7be8a37）</span>
+      <span>原位刷新：2026-12-26 14:59</span>
     </div>
-    <div class="passbox"><b>状态：Hoshi 已完成全部 4 张 1600×900 实拍与 7.2s Metal 短片的高分辨率目检 PASS，61/61 SHA256 校验通过。</b><br><b>诚实边界：仅做 3 只试点动物（棕熊 / 红熊猫 / 章鱼）+ 狐狸泛化对照，未铺开全员量产，静待 Kuro 审批拍板。</b> 18 人场景重复使用这四种外观，比赛规则仍由原阵容驱动；没有改建其余动物。</div>
+    <div class="passbox"><b>状态：Hoshi 已完成全部 4 张 1600×900 实拍与 7s Metal 短片高分辨率目检 PASS，61/61 SHA256 通过；本轮已原位刷新该板块与 360° 交互展厅（保留原锚点 #round-v2-w43-3d-v5-living-eyes）。</b><br><b>诚实边界：仍严格仅做 3 只试点动物（棕熊 / 红熊猫 / 章鱼）+ 狐狸泛化对照，绝未铺开全员；全员建模仍待 Kuro 审批。</b> 砍掉全部随机污渍噪点与发灰黑 AO，改用纯净透亮焦糖棕 / 暖奶白 / 珊瑚粉 / 蓝红专色球衣 + 冷蓝淡紫环境阴影；去掉廉价棕色大虹膜圈与横杠眉，提供 <b>A 版极简豆眼（推荐）</b> 与 <b>B 版任天堂温润眼</b> 供展厅一键同姿切换。</div>
     <p style="margin:12px 0 10px">
-      <a href="3d-pilot-v5/" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:100%;padding:12px 16px;border-radius:14px;background:var(--gold);color:#14251e;font-weight:800;font-size:14.5px;line-height:1.5;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22)">→ 进入 360° 交互展厅 v5：切换 v4.1 旧眼 vs v5 新眼 · 5 种表情 · 拖动棒球测试实时盯球 · 切换 S3/S1</a>
+      <a href="3d-pilot-v5/?v=w43v6" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:100%;padding:12px 16px;border-radius:14px;background:var(--gold);color:#14251e;font-weight:800;font-size:14.5px;line-height:1.5;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22)">→ 进入 360° 交互展厅 v6：A 极简豆眼（推荐）vs B 任天堂温润眼 vs v5 原版一键同姿切换 · 5 表情 · 拖动棒球测实时盯球 · 切换 S3/S1</a>
     </p>
     <ul class="checks">
-      <li><b>硬指标</b>：单角色 <b>1 次可见绘制</b> / <b>0 毛壳</b> / <b>比赛期管线增量 0</b>（进入结算时 Canvas 增加 1 次，与基线一致） / <b>孤立节点 0</b> / <b>换肤复原误差 0</b>（暂停状态 30×3 次切换后原角色局部变换原点及三个基向量最大复原误差 0）。</li>
-      <li><b>性能实测与边界</b>：当前 8 路并发初测 4K 三局 <b>97.88 FPS</b>、P95 14.079 ms、P99 19.632 ms、最慢连续 60 帧 83.84 FPS；P99 与换边尖峰尚未达标，低负载单机终测待本轮收口后统一补测（不能与历史约 118 FPS 或高负载首轮直接比较）。</li>
-      <li><b>实现口径</b>：从 v4.1 雕塑源保留身高、头身比例、握把定位和手套造型，去除凹槽、独立眼球、高光球及悬眉；第二套 UV 存储绑定姿势的脸面坐标；眼睑、眉弧、虹膜、双高光、脸颊色与旋涡在原不透明材质内计算，蒙皮后仍贴合。只有 1 个表面和 6 根骨骼，无毛壳、无 alpha 裁剪、无额外眼部节点；球棒由顶点阶段按角色收起，棒球只用比赛球。</li>
-      <li><b>展厅玩法</b>：可旋转缩放、切换全身与面部特写、比较 S3 手绘与 S1 丝绒；开启「盯球测试」后拖动棒球或按方向键测试实时盯球；可切换 5 种表情。v4.1 旧眼仅三只试点有旧模型，狐狸没有旧模型；选旧眼时表情与追踪自动禁用。</li>
+      <li><b>彻底去脏感与廉价眼的材质重塑</b>：去掉底色随机噪声、斑驳刷纹、斜向腮红条纹、绒面法线噪声和大范围灰黑 AO；改用纯净透亮焦糖棕、暖奶白、珊瑚粉、蓝红专色球衣 + 冷蓝淡紫环境阴影；使用无损 PNG，接触区只采两个近距离，最强时 RGB 分别保留 97.5% / 94.6% / 96.2%，不混入灰黑色；球衣与帽缝边缘采用子像素采样，鼻头、帽徽和章鱼口部适度加密；沿用球场现有光源（法线朝向决定淡紫到冷蓝环境补光，暖色主光柔化明暗交界，边缘只加少量暖色反射），<b>未增加灯、毛壳、透明绘制、裁切或每帧视口</b>；S1 只保留柔和的造型法线与手套缝线细节，取消绒毛噪点。</li>
+      <li><b>A 极简豆眼（推荐）vs B 任天堂温润眼：一键同姿切换</b>：两种方案都去掉棕色大虹膜环、硬白边、双白点和条形眉；A 版宽高相对 v5 分别缩小约 37% 和 35%，眼形接近小幅竖长的炭黑椭圆，瞳面上端留一层宽而淡的柔光；B 版竖椭圆更长、上眼睑有一点暖色过渡、高光收成一粒；两版使用相同造型、底色、球衣、灯光与动画，切换 A/B 时保留相机、动作相位与视线；注视直接移动眼形，眨眼、专注、用力、开心、晕眩用眼形与弧线插值；保留 2.5–4.8 秒随机间隔、0.12 秒眨眼和双眨；嘴线在表面坐标中抗锯齿绘制；Godot 实机按 Shift+F9 切换 A/B，F9 保留 S3 / 原程序角色 / S1 循环；展厅初始显示 S3 哑光、A、棕熊特写，可切换 A / B / v5 并旋转缩放、切全身、5 表情、拖棒球盯球（V5 按原展厅加载原始 GLB、眼部代码和原生服色）。</li>
+      <li><b>硬指标</b>：每只 <b>1 次可见绘制</b> / <b>0 毛壳</b> / <b>比赛期管线增量 0</b>（A、B 三局开场到结算前五项计数均为 9 / 1 / 89 / 19 / 101，第 1809 帧进入结算时 Canvas +1 与基线一致；18 人同框全程增量 0） / <b>孤立节点 0</b> / <b>换肤复原误差 0</b>（暂停状态 30×3 次切换后原角色局部原点及三个基向量最大复原误差 0）。A/B 绘制计数一致：0/1/2/3/4/18/0 人主颜色通道依次 214/215/216/217/218/232/214，每只增量恰好 1 次，回退归零；既有方向光级联阴影独立统计，18 人另增加 35 次阴影提交（含阴影合计增加 53 次，不能宣称含阴影总数 ≤36）。</li>
+      <li><b>原生 4K Metal 三局复测与诚实边界</b>：同机基线 7be8a37 <b>97.69 FPS</b>（P95 13.690 / P99 19.823 / 最慢 60 帧 75.31）；v6-A <b>102.45 FPS</b> / P95 13.225 / P99 18.508 / 最慢 60 帧 83.19 / 超 16.67ms 28 帧；v6-B <b>107.34 FPS</b> / P95 12.106 / P99 17.908 / 最慢 60 帧 91.60 / 超 16.67ms 26 帧；18 人同框 <b>137.23 FPS</b> / P95 13.344 / P99 16.118 / 最慢 60 帧 123.72 / 超 16.67ms 4 帧。两版均超 100 FPS 平均，但三局 P99 为 <b>17.908–18.508 ms，仍未达到 16.67 ms</b>，换边仍有尖峰（A/B 最慢换边 48.127 / 54.862 ms）；现有数据不能承诺稳定 60 FPS 或换边无尖峰；A/B 共用程序且独立样本受系统负载/温度/场景时序影响，不能据此判断哪套眼型更快；本轮开测负载约 10.1 / 9.5 / 8.2，远低于上轮峰值但并非独占整机；18 人同框属另一种负载，不能替代比赛三局数据。</li>
     </ul>
 
-    <h3 class="cur-h3" id="w43v5-video">7.2 秒无声 Metal 实机短片 living_eyes_v5.mp4（1600×900 · H.264 · 30 FPS · 216 帧）</h3>
+    <h3 class="cur-h3" id="w43v6-video">7 秒无声 Metal 实机短片 living_eyes_v6.mp4（1600×900 · 30 FPS · 210 帧）</h3>
     <div class="video-box">
-      <video controls playsinline muted loop preload="metadata" poster="../images/review/preview-w43v5-03_live_stadium_match_v5.jpg?v=w43v5" style="display:block;width:100%;max-width:100%;height:auto;background:#000">
-        <source src="../images/review/living_eyes_v5.mp4?v=w43v5" type="video/mp4">
-        您的浏览器不支持视频播放，可<a href="../images/review/living_eyes_v5.mp4?v=w43v5">直接下载观看</a>。
+      <video controls playsinline muted loop preload="metadata" poster="../images/review/preview-w43v6-03_live_stadium_match_v6.jpg?v=w43v6" style="display:block;width:100%;max-width:100%;height:auto;background:#000">
+        <source src="../images/review/living_eyes_v6.mp4?v=w43v6" type="video/mp4">
+        您的浏览器不支持视频播放，可<a href="../images/review/living_eyes_v6.mp4?v=w43v6">直接下载观看</a>。
       </video>
     </div>
-    <p class="cur-note">短片前段在球场中指定表情与目标球，随后由比赛驱动投手蓄力出手、打者跟球挥棒，最后为 18 人；镜头与击出球速度由验收脚本指定，不计入性能采样。规格：1600×900 H.264 / 30 FPS / 216 帧 / 7.2 秒 / 3,350,756 字节，仅视频轨道。</p>
+    <p class="cur-note">living_eyes_v6.mp4：H.264、1600×900、30 FPS、210 帧、7 秒、3,204,202 字节，无音轨；首遍被操作说明遮挡已作废并重拍，交付片禁用录制期间菜单快捷键并逐帧断言操作说明未打开、完整解码通过。视频开头在球场内以脚本设定目标和情绪，随后由比赛驱动投手出手、打者挥棒，最后为 18 人同框；镜头与击出球速度由验收脚本指定，媒体采集独立于性能测量。</p>
 
-    <h3 class="cur-h3" id="w43v5-shots">4 张 1600×900 原生 Metal 实拍（1200px JPG 预览 + 点击 1600px PNG 原图 · 全部 ?v=w43v5）</h3>
+    <h3 class="cur-h3" id="w43v6-shots">4 张 1600×900 原生 Metal 实拍（1200px JPG 预览 + 点击 1600px PNG 原图 · 全部 ?v=w43v6）</h3>
     <div class="media" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
       <figure class="shot-card">
         <button class="shot" type="button"
-          data-full="../images/review/w43v5_01_v41_vs_v5_eyes_closeup.png?v=w43v5"
-          data-title="01 · 旧眼（v4.1）与新眼（v5）面部特写对比"
-          data-desc="根治空洞眼：去除凹槽、独立眼球、高光球与悬眉；贴面温暖双高光卡通眼 + 眉弧 / 眼睑 / 虹膜 / 脸颊色 / 旋涡在原不透明材质内计算，蒙皮后仍贴合；旧版保留原生服色，新版为比赛队色。">
-          <img fetchpriority="low" src="../images/review/preview-w43v5-01_v41_vs_v5_eyes_closeup.jpg?v=w43v5" width="1200" height="675" alt="01 · 旧眼（v4.1）与新眼（v5）面部特写对比：根治空洞眼：去除凹槽、独立眼球、高光球与悬眉；贴面温暖双高光卡通眼 + 眉弧 / 眼睑 / 虹膜 / 脸颊色 / 旋涡在原不透明材质内计算，蒙皮后仍贴合；旧版保留原生服色，新版为比赛队色。" loading="lazy" decoding="async">
+          data-full="../images/review/w43v6_01_v5_vs_v6_A_B_eyes_closeup.png?v=w43v6"
+          data-title="01 · v5 脏旧廉价眼 vs v6-A 极简豆眼 vs v6-B 温润眼三连同机位大特写对照"
+          data-desc="图 01 左列沿用 v5 归档原始 Metal 帧，A 与 B 是本轮相同相机、姿态与光源采集的 Metal 帧；图板只做裁切、排版和加字。A 版极简豆眼（推荐）宽高相对 v5 分别缩小约 37% 和 35%，接近小幅竖长的炭黑椭圆，瞳面上端留一层宽而淡的柔光；B 版任天堂温润眼竖椭圆更长，上眼睑有一点暖色过渡，高光收成一粒；Metal 图 01 采用统一比赛队色。">
+          <img fetchpriority="low" src="../images/review/preview-w43v6-01_v5_vs_v6_A_B_eyes_closeup.jpg?v=w43v6" width="1200" height="675" alt="01 · v5 脏旧廉价眼 vs v6-A 极简豆眼 vs v6-B 温润眼三连同机位大特写对照：图 01 左列沿用 v5 归档原始 Metal 帧，A 与 B 是本轮相同相机、姿态与光源采集的 Metal 帧；图板只做裁切、排版和加字。A 版极简豆眼（推荐）宽高相对 v5 分别缩小约 37% 和 35%，接近小幅竖长的炭黑椭圆，瞳面上端留一层宽而淡的柔光；B 版任天堂温润眼竖椭圆更长，上眼睑有一点暖色过渡，高光收成一粒；Metal 图 01 采用统一比赛队色。" loading="lazy" decoding="async">
         </button>
-        <figcaption><b>01 · 旧眼（v4.1）与新眼（v5）面部特写对比</b>：根治空洞眼：去除凹槽、独立眼球、高光球与悬眉；贴面温暖双高光卡通眼 + 眉弧 / 眼睑 / 虹膜 / 脸颊色 / 旋涡在原不透明材质内计算，蒙皮后仍贴合；旧版保留原生服色，新版为比赛队色。</figcaption>
+        <figcaption><b>01 · v5 脏旧廉价眼 vs v6-A 极简豆眼 vs v6-B 温润眼三连同机位大特写对照</b>：图 01 左列沿用 v5 归档原始 Metal 帧，A 与 B 是本轮相同相机、姿态与光源采集的 Metal 帧；图板只做裁切、排版和加字。A 版极简豆眼（推荐）宽高相对 v5 分别缩小约 37% 和 35%，接近小幅竖长的炭黑椭圆，瞳面上端留一层宽而淡的柔光；B 版任天堂温润眼竖椭圆更长，上眼睑有一点暖色过渡，高光收成一粒；Metal 图 01 采用统一比赛队色。</figcaption>
       </figure>
       <figure class="shot-card">
         <button class="shot" type="button"
-          data-full="../images/review/w43v5_02_five_expressions_sheet.png?v=w43v5"
-          data-title="02 · 五种表情一览：待机 / 专注 / 用力 / 开心 / 晕眩"
-          data-desc="每实例独立随机眨眼（2.5–4.8 秒间隔、0.12 秒闭眼、有概率追加一次快眨）；局内依据投球阶段、挥棒、飞扑、接球、三振及本垒打等状态切换表情；展厅复用同一套表情数学。">
-          <img fetchpriority="low" src="../images/review/preview-w43v5-02_five_expressions_sheet.jpg?v=w43v5" width="1200" height="675" alt="02 · 五种表情一览：待机 / 专注 / 用力 / 开心 / 晕眩：每实例独立随机眨眼（2.5–4.8 秒间隔、0.12 秒闭眼、有概率追加一次快眨）；局内依据投球阶段、挥棒、飞扑、接球、三振及本垒打等状态切换表情；展厅复用同一套表情数学。" loading="lazy" decoding="async">
+          data-full="../images/review/w43v6_02_five_expressions_sheet.png?v=w43v6"
+          data-title="02 · A/B 五表情与眨眼 + 狐狸泛化对照"
+          data-desc="A/B 均提供待机 / 专注 / 用力 / 开心 / 晕眩五表情；注视直接移动眼形，眨眼、专注、用力、开心、晕眩用眼形与弧线插值；保留 2.5–4.8 秒随机间隔、0.12 秒眨眼和双眨。仍只做棕熊打者、红熊猫游击手、章鱼投手，狐狸仅作对照；18 人场景重复使用这四种造型，规则和阵容仍由原系统处理。">
+          <img fetchpriority="low" src="../images/review/preview-w43v6-02_five_expressions_sheet.jpg?v=w43v6" width="1200" height="675" alt="02 · A/B 五表情与眨眼 + 狐狸泛化对照：A/B 均提供待机 / 专注 / 用力 / 开心 / 晕眩五表情；注视直接移动眼形，眨眼、专注、用力、开心、晕眩用眼形与弧线插值；保留 2.5–4.8 秒随机间隔、0.12 秒眨眼和双眨。仍只做棕熊打者、红熊猫游击手、章鱼投手，狐狸仅作对照；18 人场景重复使用这四种造型，规则和阵容仍由原系统处理。" loading="lazy" decoding="async">
         </button>
-        <figcaption><b>02 · 五种表情一览：待机 / 专注 / 用力 / 开心 / 晕眩</b>：每实例独立随机眨眼（2.5–4.8 秒间隔、0.12 秒闭眼、有概率追加一次快眨）；局内依据投球阶段、挥棒、飞扑、接球、三振及本垒打等状态切换表情；展厅复用同一套表情数学。</figcaption>
+        <figcaption><b>02 · A/B 五表情与眨眼 + 狐狸泛化对照</b>：A/B 均提供待机 / 专注 / 用力 / 开心 / 晕眩五表情；注视直接移动眼形，眨眼、专注、用力、开心、晕眩用眼形与弧线插值；保留 2.5–4.8 秒随机间隔、0.12 秒眨眼和双眨。仍只做棕熊打者、红熊猫游击手、章鱼投手，狐狸仅作对照；18 人场景重复使用这四种造型，规则和阵容仍由原系统处理。</figcaption>
       </figure>
       <figure class="shot-card">
         <button class="shot" type="button"
-          data-full="../images/review/w43v5_03_live_stadium_match_v5.png?v=w43v5"
-          data-title="03 · 实战投打对决：棕熊打者 vs 章鱼投手 v5"
-          data-desc="18 人场景重复使用棕熊 / 章鱼 / 红熊猫 / 狐狸四种外观，比赛规则仍由原阵容驱动；眼睛在头部之前响应，头骨按临界阻尼跟随局部目标；控球与判定均沿用原系统。">
-          <img fetchpriority="low" src="../images/review/preview-w43v5-03_live_stadium_match_v5.jpg?v=w43v5" width="1200" height="675" alt="03 · 实战投打对决：棕熊打者 vs 章鱼投手 v5：18 人场景重复使用棕熊 / 章鱼 / 红熊猫 / 狐狸四种外观，比赛规则仍由原阵容驱动；眼睛在头部之前响应，头骨按临界阻尼跟随局部目标；控球与判定均沿用原系统。" loading="lazy" decoding="async">
+          data-full="../images/review/w43v6_03_live_stadium_match_v6.png?v=w43v6"
+          data-title="03 · 真实球场投打与实时盯球实拍 v6"
+          data-desc="真实球场 Metal 投打实拍：眼睛在头部之前响应，头骨按临界阻尼跟随局部目标；控球与判定沿用原系统；视频开头在球场内以脚本设定目标和情绪，随后由比赛驱动投手出手、打者挥棒，最后为 18 人同框；镜头与击出球速度由验收脚本指定，媒体采集独立于性能测量。">
+          <img fetchpriority="low" src="../images/review/preview-w43v6-03_live_stadium_match_v6.jpg?v=w43v6" width="1200" height="675" alt="03 · 真实球场投打与实时盯球实拍 v6：真实球场 Metal 投打实拍：眼睛在头部之前响应，头骨按临界阻尼跟随局部目标；控球与判定沿用原系统；视频开头在球场内以脚本设定目标和情绪，随后由比赛驱动投手出手、打者挥棒，最后为 18 人同框；镜头与击出球速度由验收脚本指定，媒体采集独立于性能测量。" loading="lazy" decoding="async">
         </button>
-        <figcaption><b>03 · 实战投打对决：棕熊打者 vs 章鱼投手 v5</b>：18 人场景重复使用棕熊 / 章鱼 / 红熊猫 / 狐狸四种外观，比赛规则仍由原阵容驱动；眼睛在头部之前响应，头骨按临界阻尼跟随局部目标；控球与判定均沿用原系统。</figcaption>
+        <figcaption><b>03 · 真实球场投打与实时盯球实拍 v6</b>：真实球场 Metal 投打实拍：眼睛在头部之前响应，头骨按临界阻尼跟随局部目标；控球与判定沿用原系统；视频开头在球场内以脚本设定目标和情绪，随后由比赛驱动投手出手、打者挥棒，最后为 18 人同框；镜头与击出球速度由验收脚本指定，媒体采集独立于性能测量。</figcaption>
       </figure>
       <figure class="shot-card">
         <button class="shot" type="button"
-          data-full="../images/review/w43v5_04_4k_18player_perf_and_kinetics.png?v=w43v5"
-          data-title="04 · 4K 18 人性能与动作动力学记录"
-          data-desc="当前 8 路并发初测 4K 三局 97.88 FPS / P95 14.079 ms / P99 19.632 ms / 最慢连续 60 帧 83.84 FPS（低负载单机终测待本轮收口后统一补测）；比赛期管线增量 0、孤立节点 0、换肤复原误差 0；单角色可见绘制恰好 1 次，S3 5,012–5,954 三角面 / S1 5,942–6,624。">
-          <img fetchpriority="low" src="../images/review/preview-w43v5-04_4k_18player_perf_and_kinetics.jpg?v=w43v5" width="1200" height="675" alt="04 · 4K 18 人性能与动作动力学记录：当前 8 路并发初测 4K 三局 97.88 FPS / P95 14.079 ms / P99 19.632 ms / 最慢连续 60 帧 83.84 FPS（低负载单机终测待本轮收口后统一补测）；比赛期管线增量 0、孤立节点 0、换肤复原误差 0；单角色可见绘制恰好 1 次，S3 5,012–5,954 三角面 / S1 5,942–6,624。" loading="lazy" decoding="async">
+          data-full="../images/review/w43v6_04_4k_18player_perf_and_kinetics.png?v=w43v6"
+          data-title="04 · 18 人同场动作与原生 4K 帧时间表"
+          data-desc="18 人同框 137.23 FPS / P95 13.344 ms / P99 16.118 ms / 最慢连续 60 帧 123.72 FPS，全程管线增量 0、孤立节点 0；三局 v6-A 102.45 FPS / v6-B 107.34 FPS（同机基线 97.69 FPS），但三局 P99 为 17.908–18.508 ms，换边仍有尖峰。八份 v6 GLB 均为单表面、六骨骼、零错误零警告；S3 每只 5,508–6,370 三角形、S1 为 6,438–7,040 三角形；4,951 项回归通过。">
+          <img fetchpriority="low" src="../images/review/preview-w43v6-04_4k_18player_perf_and_kinetics.jpg?v=w43v6" width="1200" height="675" alt="04 · 18 人同场动作与原生 4K 帧时间表：18 人同框 137.23 FPS / P95 13.344 ms / P99 16.118 ms / 最慢连续 60 帧 123.72 FPS，全程管线增量 0、孤立节点 0；三局 v6-A 102.45 FPS / v6-B 107.34 FPS（同机基线 97.69 FPS），但三局 P99 为 17.908–18.508 ms，换边仍有尖峰。八份 v6 GLB 均为单表面、六骨骼、零错误零警告；S3 每只 5,508–6,370 三角形、S1 为 6,438–7,040 三角形；4,951 项回归通过。" loading="lazy" decoding="async">
         </button>
-        <figcaption><b>04 · 4K 18 人性能与动作动力学记录</b>：当前 8 路并发初测 4K 三局 97.88 FPS / P95 14.079 ms / P99 19.632 ms / 最慢连续 60 帧 83.84 FPS（低负载单机终测待本轮收口后统一补测）；比赛期管线增量 0、孤立节点 0、换肤复原误差 0；单角色可见绘制恰好 1 次，S3 5,012–5,954 三角面 / S1 5,942–6,624。</figcaption>
+        <figcaption><b>04 · 18 人同场动作与原生 4K 帧时间表</b>：18 人同框 137.23 FPS / P95 13.344 ms / P99 16.118 ms / 最慢连续 60 帧 123.72 FPS，全程管线增量 0、孤立节点 0；三局 v6-A 102.45 FPS / v6-B 107.34 FPS（同机基线 97.69 FPS），但三局 P99 为 17.908–18.508 ms，换边仍有尖峰。八份 v6 GLB 均为单表面、六骨骼、零错误零警告；S3 每只 5,508–6,370 三角形、S1 为 6,438–7,040 三角形；4,951 项回归通过。</figcaption>
       </figure>
     </div>
 
     <details class="t25-details" style="margin-top:14px">
-      <summary>素材来源、性能与诚实边界、展厅验证记录</summary>
+      <summary>素材来源、展厅刷新与验证记录、诚实边界</summary>
       <div class="t25-details-body">
         <ul>
-          <li>源文件：<code>handoffs/w43-3d-v5-living-eyes</code>（4 张 1600×900 PNG、<code>living_eyes_v5.mp4</code>、<code>web_showcase_v5/</code>、<code>REPORT.md</code>、<code>SHA256SUMS</code> 61/61 校验通过）；代码分支 <code>feat/w43-3d-v5-living-eyes @ 283fa5ab419aa9c6f1eb14f4c7bc88d7fd4c963c</code>（起点 <code>e244d23</code>）。</li>
-          <li>外观与边界：从 v4.1 雕塑源保留身高、头身比例、握把定位和手套造型，去除凹槽、独立眼球、高光球及悬眉；第二套 UV 存储绑定姿势的脸面坐标；眼睑、眉弧、虹膜、双高光、脸颊色与旋涡在原不透明材质内计算，蒙皮后贴合。只有 1 个表面、6 根骨骼，无毛壳、无 alpha 裁剪、无额外眼部节点。每实例独立随机眨眼（2.5–4.8 秒间隔、0.12 秒闭眼，有概率追加一次快眨）；姿势用指数融合（约 0.11 秒达 95%，耳尾/触手滞后）。</li>
-          <li>诚实边界：单一蒙皮不会改变判定骨架，四款模型不能逐一匹配原阵容全部特殊动作；握把与手套按原型检查，未穷举每个角度和所有比赛分支的碰撞，不能据此承诺全动作绝无穿插。本轮仅 3 只试点动物 + 狐狸泛化对照，未铺开全员量产，静待 Kuro 审批拍板；性能签核待低负载单机复测。</li>
-          <li>展厅与素材：360° 展厅静态目录完整发布到 <code>/review/3d-pilot-v5/</code>，全部 GLB 与 JS/GLSL 资源采用相对路径；视频以 HTML5 video（controls / playsinline / muted / loop / preload=metadata）嵌入，4 张实拍提供 1200px JPG 预览 + 1600px PNG 原图，全部带 <code>?v=w43v5</code>。</li>
-          <li>本轮验证：主站与阿里云镜像 /review/、/review/3d-pilot-v5/、全部 GLB/JS、living_eyes_v5.mp4、4 张预览图与原图均 HTTP 200；展厅 390×844 视口页面宽度等于视口宽度，无页面级横向溢出；既有 #round-v2-w43-story-equip-40、Wave 41 与 Wave 39-B 板块内部未改动。</li>
+          <li>源文件：<code>handoffs/w43-3d-v5-living-eyes</code>（4 张 1600×900 PNG、<code>living_eyes_v6.mp4</code> 7s / 210 帧 / 30fps / H.264 / 3,204,202 字节 / 无音轨、<code>web_showcase_v5/</code>、<code>REPORT.md</code>、<code>SHA256SUMS</code> 61/61）；代码分支 <code>feat/w43-3d-v5-living-eyes @ d11917efb4d50519c63e692ce19859c03b1cafd5</code>（v5 起点 <code>283fa5a</code>；v6 同机基线 <code>7be8a37</code>）。</li>
+          <li>360° 展厅刷新：<code>/review/3d-pilot-v5/</code> 已完整覆盖为 v6 版（含 v6-A 极简豆眼 / v6-B 温润眼 / v5 原版一键切换 + 4 只动物 + 5 表情 + 拖棒球盯球 + S3/S1），并清除旧 v4 GLB 等残留；全部资源使用相对路径（index.html、app.js、face.glsl、v5.glsl、vendor/three.js、16 个 v5/v6 GLB）。展厅初始显示 S3 哑光、A、棕熊特写；Hoshi 已在 390×844 手机模拟视口与 1440×900 桌面视口完成三版本/四动物/五表情/盯球/材质/同场切换验证，页面无横溢、控制台无报错（未在实体手机测试）；本页双站另已核验全部 GLB/JS/GLSL HTTP 200 与 390px 零页面级横向溢出。</li>
+          <li>审计与回归：八份 v6 GLB 均通过 glTF Validator，零错误、零警告，单表面、六骨骼、一个不透明 primitive；S3 每只 5,508–6,370 三角形、S1 6,438–7,040；4,951 项回归通过（含 60/120 Hz 追踪、表情过渡、双眨、Shift+F9 复用、30×3 换肤、重赛释放、六局 60 球）；29 条保护引用前后逐字节一致；A/B 两版共用程序，绘制计数一致（每只恰好 1 次可见绘制，回退归零）。</li>
+          <li>诚实边界：仍严格仅做棕熊打者、红熊猫游击手、章鱼投手 3 只试点，狐狸仅作泛化对照，未扩到 24 只、绝未铺开全员，全员建模仍待 Kuro 审批；主表只列标准窗口且全程没有遮挡的样本；三局 P99 17.908–18.508 ms 仍未达 16.67 ms、换边仍有尖峰，不能承诺稳定 60 FPS 或换边无尖峰；历史遮挡/小预览诊断样本单列未混入主表；本轮未改动游戏仓库，仅原位刷新博客审阅与展厅。</li>
         </ul>
       </div>
     </details>
@@ -1159,7 +1158,7 @@
   </section>
 
   <footer class="foot">
-    本页为临时验收页，不进入官网导航；当前保留 Wave 43 七路审批：全 24 动物技能大革命（9 只推翻重做 + 15 只精修 + 完整对照表）、动物俱乐部总部（3D 活体主界面 / 头版报纸与剪报馆 / 24 动物烫金闪卡 / 队徽与预设）、正式比赛临场感革命、全 24 动物远程联机 Phase 2、全垒打狂欢大赛 × Statcast 3D 飞行轨迹大屏 × 绝境 P5 分屏演出、3D 模型 v5 活眼试点（含 360° 交互展厅 v5）与选秀故事《九份夜班》× 40 动物 × 5 特殊地形主场 × 28+12 装备（含完整审批阅读页），以及 Wave 41 · 24 动物完全体实拍与 Wave 39-B 聚会大场面终检；已被取代的旧板块及其独占旧图、以及更早的历史验收素材均已清理。历史素材与每日更新见 <a href="../media/">媒体库</a> / <a href="../changelog/">每日更新</a>；看完请回群反馈，下一轮会直接覆盖本页内容。
+    本页为临时验收页，不进入官网导航；当前保留 Wave 43 七路审批：全 24 动物技能大革命（9 只推翻重做 + 15 只精修 + 完整对照表）、动物俱乐部总部（3D 活体主界面 / 头版报纸与剪报馆 / 24 动物烫金闪卡 / 队徽与预设）、正式比赛临场感革命、全 24 动物远程联机 Phase 2、全垒打狂欢大赛 × Statcast 3D 飞行轨迹大屏 × 绝境 P5 分屏演出、3D 模型 v6 纯净洗净重塑（含 360° 交互展厅 v6）与选秀故事《九份夜班》× 40 动物 × 5 特殊地形主场 × 28+12 装备（含完整审批阅读页），以及 Wave 41 · 24 动物完全体实拍与 Wave 39-B 聚会大场面终检；已被取代的旧板块及其独占旧图、以及更早的历史验收素材均已清理。历史素材与每日更新见 <a href="../media/">媒体库</a> / <a href="../changelog/">每日更新</a>；看完请回群反馈，下一轮会直接覆盖本页内容。
   </footer>
 </div>
 

@@ -1,48 +1,48 @@
-// Rest-space face projection, linear color. One unit is an iris radius.
-float fill_edge(float d, float aa) {
-	return 1.0-smoothstep(-aa,aa,d);
+// Shared with the stadium. Rest-space lengths use the old eye radius as one unit.
+float fill_edge(float distance_px, float aa) {
+	return 1.0-smoothstep(-aa,aa,distance_px);
 }
-vec3 portrait(vec3 base, vec2 coord, bool octo, vec4 look, float blink) {
-	float scale = octo ? 1.33 : 1.0;
-	float x = coord.x-1.0;
-	vec2 q = vec2(abs(x)-.097*scale,coord.y-(octo?.673:.773))/(.037*scale);
-	float aa = clamp(fwidth(q.y)*.62,.018,.28);
-	if (abs(q.x)>2.65 || abs(q.y)>2.45) return base;
-	float side = sign(x);
-	vec3 ink = vec3(.025,.009,.014);
-	vec3 cream = vec3(1.,.884,.643);
-	float focus = look.z;
-	float mood = look.w;
-	float smile = float(mood==3.);
-	float effort = float(mood==2.);
-	float shock = float(mood==4.);
-	vec2 cheek = (q-vec2(1.23,-1.38))*vec2(.92,1.8);
-	vec3 col = mix(base,vec3(1.,.206,.122),(.22+.51*smile)*exp(-dot(cheek,cheek)));
-	vec2 p = q*vec2(side,1.);
-	vec2 gaze = look.xy*vec2(.24,.21)-vec2(side*.085*focus,0.);
-	float open_eye = 1.-max(blink,max(smile,effort));
-	float y = (p.y-.15*focus*q.x)/max(.055,open_eye*(1.-.26*focus));
-	float rim = length(vec2(p.x,y*.83))-(1.02+.09*shock);
-	float iris = length((vec2(p.x,y)-gaze)*vec2(1.,.84));
-	vec3 amber = mix(vec3(.035,.011,.012),vec3(.53,.169,.038),smoothstep(.03,.92,-y));
-	vec3 eye = mix(cream,amber,fill_edge(iris-.89+.075*focus,aa));
-	eye = mix(eye,vec3(.016,.006,.01),fill_edge(iris-.68+.055*focus,aa));
-	eye = mix(eye,ink,1.-fill_edge(rim+.105+.10*smoothstep(.2,.9,y),aa));
-	// Use an inner mask so the upper eyelid encloses both reflections.
-	vec2 h = vec2(p.x,y)-gaze*.5;
-	float glint = min(length(h-vec2(-.29,.39))-.243,length(h-vec2(.285,-.225))-.102);
-	if (shock>.5) {
-		float radius = length(h);
-		float curl = cos(11.6*radius-atan(h.y,h.x+.0001));
-		eye = mix(cream,ink,max(smoothstep(.77,.89,radius),max(fill_edge(radius-.13,aa),smoothstep(-.05,.43,curl))));
-	} else {
-		eye = mix(eye,vec3(1.,.937,.795),fill_edge(glint,aa+.025)*fill_edge(rim+.10,aa));
+vec3 portrait(vec3 base, vec2 coord, bool octo, vec4 eye_data, float lid, vec3 feelings, float variant) {
+	float size_factor = octo ? 1.33 : 1.;
+	float x = coord.x-1.;
+	vec2 q = vec2(abs(x)-.097*size_factor, coord.y-(octo?.673:.773))/(.037*size_factor);
+	float aa = clamp(max(fwidth(q.x),fwidth(q.y))*.59,.012,.33);
+	if (abs(q.x)>2.7 || abs(q.y)>2.9) return base;
+	float focus = eye_data.z;
+	float effort = feelings.x;
+	float smile = feelings.y;
+	float surprise = feelings.z;
+	vec3 ink = vec3(.010,.006,.011);
+	// A single smooth split smile, replacing alias-prone baked strokes.
+	if (!octo && q.y < -1.6) {
+		vec2 m = vec2(abs(x),coord.y-.689)/.037;
+		float u = min(m.x,.96);
+		float mouth = length(vec2(m.x-u,m.y+(.115+.15*smile)*4.*u*(.96-u)-.10*smile*u));
+		base = mix(base,vec3(.084,.034,.028),fill_edge(mouth-.056,aa));
 	}
-	col = mix(col,eye,fill_edge(rim,aa)*smoothstep(.03,.24,open_eye));
-	float curve = mix(-.19+.21*q.x*q.x,.32-.61*q.x*q.x,smile);
-	float arc = length(vec2(max(abs(q.x)-.85,0.),q.y-curve));
-	float angle_eye = length(vec2(max(abs(q.x)-.76,0.),abs(q.y)-.53*(q.x+.76)));
-	col = mix(col,ink,fill_edge(mix(arc,angle_eye,effort)-.148,aa)*(1.-open_eye));
-	float brow = q.y-(1.53+.19*shock-.28*focus-.26*effort-.16*q.x*q.x+(.38*focus+.31*effort-.12)*q.x);
-	return mix(col,ink,fill_edge(length(vec2(max(abs(q.x)-.66,0.),brow))-.112,aa));
+	vec2 cheek = (q-vec2(1.07,-1.10))*vec2(1.04,1.87);
+	vec3 col = mix(base,vec3(1.,.225,.15),(.095+.35*smile)*exp(-dot(cheek,cheek)));
+	if (abs(q.x)>1.55 || abs(q.y)>1.72) return col;
+	vec2 p = q-eye_data.xy*vec2(sign(x)*.225,.19);
+	p.x += focus*.08;
+	float close_amount = max(lid,smile+effort);
+	// Adjust the silhouette itself. No separate brow or outline.
+	vec2 radii = mix(vec2(.643,.804),vec2(.556,.963),variant);
+	radii *= 1.-.26*surprise;
+	radii.y *= max(.05,(1.-close_amount)*(1.-.35*focus));
+	vec2 e = vec2(p.x,p.y-focus*(.28*p.x-.10*p.x*p.x))/radii;
+	float r = length(e);
+	float edge = aa/radii.x;
+	vec2 gleam = (e-vec2(-.28*sign(x),.48))*vec2(1.26,1.9);
+	vec3 bean = ink+vec3(.044,.041,.040)*exp(-1.48*dot(gleam,gleam));
+	vec3 oval = ink*.70+vec3(.018,.013,.011)*smoothstep(.1,.93,e.y);
+	oval += vec3(.83,.765,.66)*exp(-22.*dot(gleam,gleam));
+	float upper = variant*smoothstep(.2,.95,e.y)*exp(-36.*(r-1.)*(r-1.));
+	col = mix(col,col*vec3(.92,.77,.73),upper);
+	col = mix(col,mix(bean,oval,variant),fill_edge(r-1.,edge)*(1.-smoothstep(.72,.98,close_amount)));
+	float t = min(abs(p.x),.61);
+	float curve = mix(-.12+.36*t*t,.24-1.14*t*t,smile);
+	float arc = length(vec2(abs(p.x)-t,p.y-curve));
+	float force_line = length(vec2(max(abs(p.x)-.54,0.),abs(p.y)-.48*(p.x+.53)));
+	return mix(col,ink,fill_edge(mix(arc,force_line,effort)-.105,aa)*smoothstep(.48,.95,close_amount));
 }

@@ -31,26 +31,46 @@ const loader=new T.GLTFLoader(),cache=new Map()
 const species=['bear','octopus','red_panda','fox'],heights=[2.329,1.486,1.512,1.512]
 const names=['棕熊 · 强打者','章鱼 · 投手','红熊猫 · 游击手','狐狸 · 对照模型']
 const ball=$('#ball'),pointer=new T.Vector2(.62,.46)
-let a=0,style=0,modern=true,team=false,portrait=false,tracking=false,emotion=0,serial=0
+let a=0,style=0,version=0,team=false,portrait=true,tracking=false,emotion=0,serial=0
 let actors=[],last=0
 function load(kind){
- const url='./models/s'+(style?1:3)+'_v'+(modern?5:4)+'_'+species[kind]+'.glb'
+ const url='./models/s'+(style?1:3)+'_v'+(version===2?5:6)+'_'+species[kind]+'.glb'
  if(!cache.has(url))cache.set(url,loader.loadAsync(url))
  return cache.get(url)
 }
-function bind(mesh,kind){
- const uniforms={look:{value:new T.Vector4()},lid:{value:0},octo:{value:kind===1}}
+function bind(mesh,kind,home){
+ const archive=version===2
+ const uniforms={look:{value:new T.Vector4()},lid:{value:0},octo:{value:kind===1},feelings:{value:new T.Vector3()},variant:{value:version},home:{value:home}}
  const m=mesh.material=mesh.material.clone()
+ m.customProgramCacheKey=()=>archive?'v5':'v6'
  m.onBeforeCompile=shader=>{
   Object.assign(shader.uniforms,uniforms)
   shader.vertexShader='attribute vec2 uv1; varying vec2 surface;\n'+shader.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nsurface=uv1;')
-  shader.fragmentShader='varying vec2 surface; uniform vec4 look; uniform float lid; uniform bool octo;\n'+face+shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=portrait(diffuseColor.rgb,surface,octo,look,lid);')
+  const paint=archive?'portrait(diffuseColor.rgb,surface,octo,look,lid)':`
+    vec3 dye=diffuseColor.rgb;
+    float key=smoothstep(.02,.14,dye.b-max(dye.r,dye.g));
+    if(home) dye=mix(dye,vec3(.86,.039,.061)*min(1.,dye.b/.87),key);
+    diffuseColor.rgb=portrait(dye,surface,octo,look,lid,feelings,variant);`
+  shader.fragmentShader=`varying vec2 surface; uniform vec4 look; uniform float lid;
+    uniform bool octo,home; uniform vec3 feelings; uniform float variant;
+    ${archive?oldFace:face}
+  `+shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+    ${archive?'diffuseColor.rgb='+paint+';':paint}`)
+  if(!archive)shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+    vec3 n=inverseTransformDirection(normal,viewMatrix);
+    vec3 sky=mix(vec3(.335,.315,.465),vec3(.575,.561,.665),smoothstep(-.82,.77,n.y));
+    float wrap=smoothstep(-.25,1.,dot(n,normalize(vec3(-.58,.83,.51))));
+    float grazing=1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.);
+    outgoingLight=diffuseColor.rgb*(sky+vec3(.81,.75,.68)*wrap)+vec3(.021,.018,.032)*sqrt(diffuseColor.rgb)
+      +vec3(.095,.068,.049)*grazing*grazing*grazing+.35*reflectedLight.directSpecular;
+    #include <opaque_fragment>`)
+
  }
  return uniforms
 }
-function fit(angle=-.14){
+function fit(angle=0){
  const h=heights[a],w=cam.aspect
- const d=team?Math.max(22,34/w):portrait?Math.max(1.16,1.21/w)*h*(a===1?1.32:1):Math.max(w<.8?2.9:2.38,(a===1?2.72:2.01)/w)*h
+ const d=team?Math.max(22,34/w):portrait?Math.max(1.07,1.13/w)*h*(a===1?1.36:1):Math.max(w<.8?2.9:2.38,(a===1?2.72:2.01)/w)*h
  controls.target.set(0,team?.83:h*(portrait?(a===1?.67:.77):.48),0)
  const tilt=team?.54:portrait?.02:.09
  cam.position.set(d*Math.sin(angle)*Math.cos(tilt),d*Math.sin(tilt),d*Math.cos(angle)*Math.cos(tilt)).add(controls.target)
@@ -62,23 +82,23 @@ function resize(){
  fit(team?0:undefined)
 }
 function buttons(){
- for(const [id,val] of [['styles',style],['animals',team?4:a],['versions',+modern],['emotions',modern?emotion:-1]]){
+ for(const [id,val] of [['styles',style],['animals',team?4:a],['versions',version],['emotions',emotion]]){
   Array.from($('#'+id).children).forEach((o,i)=>{o.classList.toggle('on',i===val);o.setAttribute('aria-pressed',String(i===val))})
  }
  $('#track').classList.toggle('on',tracking)
  $('#portrait').classList.toggle('on',portrait)
  $('#portrait').textContent=portrait?'全身视图':'面部特写'
  $('#portrait').disabled=team
- $('#versions button').disabled=a===3&&!team
- for(const el of document.querySelectorAll('#emotions button,#track'))el.disabled=!modern
+ $('#finish').textContent=['A　极简豆眼','B　温润眼','05　旧版'][version]
  $('#stats').textContent=team?'双队训练 · 18 人':names[a]
  $('#hint').textContent=tracking?'拖动棒球 · 观察视线和转头':a===3&&!team?'仅作造型对照 · 拖动旋转':'拖动旋转 · 双指或滚轮缩放'
  ball.hidden=!tracking
  ball.style.left=(50+pointer.x*50)+'%';ball.style.top=(50-pointer.y*50)+'%'
 }
-async function show(){
+async function show(keepCamera=false){
  const ticket=++serial
- const kinds=team?Array.from({length:18},(_,j)=>(j+Math.floor(j/3))%(modern?4:3)):[a]
+ $('#versions').setAttribute('aria-busy','true')
+ const kinds=team?Array.from({length:18},(_,j)=>(j+Math.floor(j/3))%4):[a]
  const models=await Promise.all(kinds.map(load))
  if(ticket!==serial)return
  for(const actor of actors){
@@ -90,17 +110,24 @@ async function show(){
   const kind=kinds[j],g=T.clone(asset.scene),mixer=new T.AnimationMixer(g)
   const actor={g,kind,mixer,head:g.getObjectByName('Head'),yaw:0,pitch:0,next:Math.random()*4+.5,double:false}
   if(team){g.position.set((j<9?-5:5)+(j%3-1)*2.42,.02,(Math.floor(j/3)%3-1)*3.06);g.rotation.y=j<9?.19:-.19}
-  g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;if(modern)actor.uniforms=bind(o,kind)}})
+  g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;actor.uniforms=bind(o,kind,team?j<9:kind!==0)}})
   mixer.clipAction(asset.animations[0]).play();mixer.setTime(j*.317);roster.add(g)
   return actor
  })
  const l=team?13:2;Object.assign(sun.shadow.camera,{left:-l,right:l,top:l,bottom:-l});sun.shadow.camera.updateProjectionMatrix()
- buttons();resize()
+ $('#versions').setAttribute('aria-busy','false')
+ buttons();if(!keepCamera)resize()
 }
 function choices(id,cb){$('#'+id).onclick=e=>{if(e.target.tagName==='BUTTON')cb([...e.currentTarget.children].indexOf(e.target))}}
-choices('animals',i=>{team=i===4;if(!team)a=i;if(i===3)modern=true;if(team)portrait=false;show()})
-choices('styles',i=>{style=i;show()})
-choices('versions',i=>{modern=!!i;if(!modern)tracking=false;show()})
+choices('animals',i=>{team=i===4;if(!team)a=i;if(team)portrait=false;show()})
+choices('styles',i=>{style=i;show(true)})
+choices('versions',i=>{
+ const reload=version===2||i===2||$('#versions').getAttribute('aria-busy')==='true'
+ version=i
+ if(reload){show(true);return}
+ for(const o of actors)o.uniforms.variant.value=i
+ buttons()
+})
 choices('emotions',i=>{emotion=i;buttons()})
 $('#portrait').onclick=()=>{portrait=!portrait;buttons();fit(0)}
 $('#track').onclick=()=>{tracking=!tracking;if(tracking){emotion=0;fit(0)}buttons()}
@@ -135,11 +162,13 @@ function render(t){
   o.next-=dt
   if(o.next<-.12){o.next=o.double?.075:2.5+Math.random()*2.3;o.double=!o.double&&Math.random()<.29}
   o.uniforms.lid.value=emotion===0?T.MathUtils.smoothstep(-o.next,0,.045)*(1-T.MathUtils.smoothstep(-o.next,.063,.12)):0
+  const f=o.uniforms.feelings.value, mix=1-Math.exp(-29*dt)
+  f.x+=(Number(emotion===2)-f.x)*mix;f.y+=(Number(emotion===3)-f.y)*mix;f.z+=(Number(emotion===4)-f.z)*mix
   const v=o.uniforms.look.value
   v.x+=(yaw*1.47-v.x)*blend;v.y+=(pitch*2.42-v.y)*blend;v.z+=(Number(emotion===1)-v.z)*blend;v.w=emotion
  }
  r.info.reset();r.render(scene,cam);requestAnimationFrame(render)
 }
 window.addEventListener('resize',resize)
-const face=await fetch('./face.glsl').then(r=>r.text())
+const [face,oldFace]=await Promise.all(['face','v5'].map(name=>fetch('./'+name+'.glsl').then(r=>r.text())))
 await show();requestAnimationFrame(render)
