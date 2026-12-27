@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动物全档案审批 Mega 页 · Animal Baseball v2</title>
+<style>
+:root{--ink:#142e39;--deep:#183b31;--deep2:#0f2d27;--cream:#fff6de;--paper:#fffdf7;--bg:#f5f2ea;--line:#d8d2bf;--muted:#5a6865;--gold:#ffd65a;--gold-deep:#c9971c;--red:#e0644a;--blue:#3d7fc9;--green:#2e9a76;--purple:#8367c7;--teal:#1f8f8a;--orange:#d9822b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--deep);text-decoration-thickness:1px;text-underline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1px 5px;border-radius:5px}
+.wrap{max-width:1420px;margin:0 auto;padding:18px 20px 54px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;font-size:13px}
+.back{font-weight:700;color:var(--deep);text-decoration:none}
+.top-tag{font:800 11px/1 ui-monospace,monospace;letter-spacing:.12em;padding:6px 10px;border-radius:999px;background:var(--deep);color:var(--cream)}
+.hero{background:linear-gradient(135deg,#0d2b25 0%,#1a463a 55%,#2a5b47 100%);color:#f7f3e3;border-radius:24px;padding:26px 28px 24px;position:relative;overflow:hidden;box-shadow:0 16px 40px rgba(15,45,39,.18)}
+.hero::after{content:"40";position:absolute;right:-12px;bottom:-48px;font:900 190px/1 system-ui;color:rgba(255,214,90,.09);pointer-events:none}
+.hero .kicker{font:800 11px/1 ui-monospace,monospace;letter-spacing:.18em;color:var(--gold);margin-bottom:8px}
+.hero h1{margin:0 0 8px;font-size:clamp(25px,3.4vw,42px);line-height:1.18;letter-spacing:-.01em}
+.hero .sub{margin:0;max-width:920px;color:#dfe9d9;font-size:14px}
+.hero .meta-line{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:12px;color:#c7d8c9}
+.hero .meta-line code{background:rgba(255,255,255,.12);color:var(--gold)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.stat-tile{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat-tile .n{font:800 26px/1.1 ui-monospace,Menlo,monospace;color:var(--deep)}
+.stat-tile .n.gold{color:var(--gold-deep)}
+.stat-tile .l{font-size:12px;color:var(--muted);font-weight:700}
+.stat-tile .s{font-size:11px;color:#7b867f}
+.jumpbar{position:sticky;top:0;z-index:20;background:rgba(245,242,234,.94);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:0 6px 18px rgba(20,46,57,.06)}
+.jumpbar .label{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.08em;padding:0 4px}
+.filter-btn{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700}
+.filter-btn.on{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 11px;font-size:12px;text-decoration:none;color:var(--ink);font-weight:700}
+.chip:hover{border-color:var(--gold-deep);background:#fff9e8}
+.chip-sep{width:1px;height:20px;background:var(--line);margin:0 2px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin:14px 0;box-shadow:0 8px 24px rgba(20,46,57,.04)}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.panel h2{margin:0;font-size:clamp(19px,2vw,25px)}
+.panel .hint{font-size:12px;color:var(--muted)}
+.rules-list{margin:0;padding-left:20px;display:grid;gap:7px;font-size:13.5px}
+.rules-list li::marker{color:var(--gold-deep);font-weight:800}
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:12px}
+.rule-card{background:#fbf7e9;border:1px solid #e7dfc7;border-radius:14px;padding:11px 13px;font-size:13px}
+.rule-card b{color:var(--deep)}
+.gear-group{margin:12px 0 16px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);border-left:5px solid var(--line);background:#fdfbf4}
+.gear-group-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.cat-pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;color:#fff}
+.cat-sub{font-size:11.5px;color:var(--muted)}
+.gear-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:9px}
+.gear-card{background:var(--paper);border:1px solid #e4ddc8;border-radius:13px;padding:10px 12px;min-width:0}
+.gear-top{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.gear-id{font-family:ui-monospace,Menlo,monospace;font-weight:800}
+.gear-card h4{margin:4px 0 5px;font-size:14.5px}
+.gear-card p{margin:3px 0;font-size:12.5px;line-height:1.55;color:#344a4d}
+.gear-card p b{color:var(--deep)}
+.gear-effect{font-weight:700;color:var(--ink)!important}
+.gear-red{border-left-color:var(--red)}.cat-pill.gear-red{background:var(--red)}
+.gear-blue{border-left-color:var(--blue)}.cat-pill.gear-blue{background:var(--blue)}
+.gear-green{border-left-color:var(--green)}.cat-pill.gear-green{background:var(--green)}
+.gear-gold{border-left-color:var(--gold-deep)}.cat-pill.gear-gold{background:#b78714}
+.gear-purple{border-left-color:var(--purple)}.cat-pill.gear-purple{background:var(--purple)}
+.matchup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px}
+.matchup-card{background:#fbf7e9;border:1px solid #e7dfc7;border-radius:16px;padding:13px 15px;min-width:0}
+.matchup-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.matchup-top .num{font:800 10.5px/1 ui-monospace,monospace;letter-spacing:.08em;color:var(--gold-deep)}
+.matchup-card h4{margin:0;font-size:15px}
+.matchup-card dl{margin:0;display:grid;gap:5px}
+.matchup-card dl div{display:grid;grid-template-columns:64px 1fr;gap:8px;font-size:12.5px}
+.matchup-card dt{font-weight:800;color:var(--deep)}
+.matchup-card dd{margin:0;color:#3b4e4e}
+.matchup-card .review-point{font-weight:700;color:var(--deep)}
+.section-title{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-size:clamp(20px,2.4vw,28px)}
+.section-title .count{font:800 12px/1 ui-monospace,monospace;padding:5px 9px;border-radius:999px;background:var(--deep);color:var(--cream)}
+.empty-state{border:2px dashed #cfc6ad;border-radius:18px;background:#fbf7e9;padding:24px 18px;text-align:center;color:#405455}
+.empty-state .empty-icon{font-size:28px;margin-bottom:4px}
+.empty-state h3{margin:0 0 6px;font-size:18px;color:var(--deep)}
+.empty-state p{margin:4px 0;font-size:13px}
+.empty-state .empty-sub{max-width:820px;margin:8px auto 0;color:var(--muted);font-size:12px}
+.animal-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;margin:18px 0;box-shadow:0 10px 30px rgba(20,46,57,.06);overflow:hidden;scroll-margin-top:76px}
+.animal-head{padding:14px 18px 12px;background:linear-gradient(180deg,#fffaf0,#fffdf7);border-bottom:1px solid #e8e1ce}
+.animal-title{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.animal-title .order{font:800 11px/1 ui-monospace,monospace;letter-spacing:.08em;color:var(--gold-deep)}
+.animal-title h3{margin:0;font-size:clamp(21px,2.4vw,29px);line-height:1.2}
+.animal-title h3 em{font:600 .52em/1 ui-monospace,Menlo,monospace;font-style:normal;color:var(--muted);letter-spacing:.02em;margin-left:4px}
+.pos-tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.tag.pos{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.tag.body{background:#f3ecd7}
+.tag.role{background:#eaf2ee}
+.badge-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;line-height:1.35;padding:4px 9px;border-radius:999px;border:1px solid transparent;max-width:100%}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.b-2d{background:#e3f4ef;color:#13685e;border-color:#b7e0d7}
+.b-3d{background:#fff1c7;color:#76540c;border-color:#ecd58f}
+.b-3d-old{background:#f0ece2;color:#6a6253;border-color:#d9d0ba}
+.b-motion{background:#e3eefb;color:#225b9f;border-color:#b9d4f2}
+.b-skill{background:#efe8fb;color:#5b3f9c;border-color:#d6c6ef}
+.b-anim{background:#e9edf0;color:#54646b;border-color:#cbd4d9}
+.animal-body{display:grid;grid-template-columns:minmax(0,410px) minmax(0,1fr);gap:0}
+.visual-col{padding:14px;border-right:1px solid #e8e1ce;background:linear-gradient(180deg,#fbf7eb,#f7f2e3);display:grid;gap:12px;align-content:start}
+.design-col{padding:14px 18px 16px;display:grid;gap:11px;min-width:0}
+.visual-block{background:var(--paper);border:1px solid #e3dcc8;border-radius:16px;padding:10px;min-width:0}
+.visual-label{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;font-weight:800;color:var(--deep);margin-bottom:7px}
+.visual-label a{font-weight:700;color:#0d6b62}
+.visual-status{color:var(--muted);font-weight:700}
+.img-btn{display:block;width:100%;padding:0;border:1px solid #ded6c1;border-radius:12px;overflow:hidden;background:#f2ecdd;line-height:0}
+.img-btn img{display:block;width:100%;height:auto;object-fit:cover}
+.img-btn:hover{box-shadow:0 0 0 2px var(--gold)}
+.img-btn.portrait img{aspect-ratio:1/1;object-fit:cover}
+.img-btn.main3d img{aspect-ratio:16/9;object-fit:cover}
+.visual-mini-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.img-btn.mini{display:flex;flex-direction:column;line-height:1.35}
+.img-btn.mini img{aspect-ratio:16/9;object-fit:cover}
+.img-btn.mini span{display:block;padding:5px 7px;font-size:11px;font-weight:800;color:var(--deep);background:#fbf7e9;text-align:center}
+.visual-note{margin-top:8px;font-size:11.5px;line-height:1.6;color:#4a5d5f}
+.visual-note a{font-weight:700}
+.motion-row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:9px;align-items:start}
+.img-btn.mini2{border-radius:10px}
+.img-btn.mini2 img{aspect-ratio:16/9;object-fit:cover}
+.motion-links{display:flex;flex-direction:column;gap:5px;min-width:0}
+.mini-btn{display:inline-block;font-size:11.5px;font-weight:800;text-decoration:none;padding:5px 8px;border-radius:9px;background:var(--deep);color:var(--cream);line-height:1.35}
+.mini-btn.ghost{background:#fff;color:var(--deep);border:1px solid var(--line)}
+.motion-note{font-size:11px;color:var(--muted);line-height:1.5}
+.design-sec{border:1px solid #e9e3d2;border-radius:15px;padding:11px 13px;background:#fffefa;min-width:0}
+.sec-title{margin:0 0 7px;font-size:13.5px;color:var(--deep);display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.sec-title small{font-size:10.5px;font-weight:600;color:var(--muted)}
+.stat-bars{display:grid;gap:5px;margin-bottom:7px}
+.stat-bar{display:grid;grid-template-columns:38px 1fr 20px 24px;gap:7px;align-items:center;font-size:12px}
+.stat-name{font-weight:800;color:var(--deep)}
+.stat-bar .bar{height:9px;border-radius:99px;background:#eee7d3;overflow:hidden}
+.stat-bar .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e6b838,#ffd65a)}
+.stat-bar b{font:800 13px/1 ui-monospace,monospace;text-align:right}
+.stat-max{font-size:10px;color:var(--muted)}
+.caps{display:flex;flex-wrap:wrap;gap:5px}
+.cap{font-size:11px;padding:3px 8px;border-radius:8px;background:#f3edda;border:1px solid #e5dcc2;color:#3e5152}
+.cap b{color:var(--ink)}
+.calc-note{margin-top:7px;font-size:10.5px;line-height:1.55;color:#7a837b}
+.qualitative{margin:0;padding:9px 12px;border-left:4px solid var(--gold);background:#fff8e3;border-radius:0 10px 10px 0;font-size:14px;font-weight:800;color:var(--deep)}
+.baseline{margin-top:6px;font-size:11px;color:var(--muted);line-height:1.55}
+.skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.skill-card{border:1px solid #e3dcc8;border-radius:13px;padding:10px 11px;background:#fff;min-width:0}
+.skill-head{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:3px}
+.slot{font:800 10.5px/1 ui-monospace,monospace;color:var(--gold-deep);letter-spacing:.05em}
+.type{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px}
+.type-active{background:#ffe8dd;color:#a43f20}
+.type-passive{background:#e5f1ec;color:#1c6e5b}
+.phase{font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;background:#edf0f3;color:#4f6068}
+.skill-card h4{margin:4px 0 4px;font-size:15px}
+.skill-effect{margin:0 0 5px;font-size:12.5px;font-weight:700;color:#2d4446;line-height:1.55}
+.skill-notes{margin:0;padding-left:16px;display:grid;gap:3px;font-size:11.5px;line-height:1.55;color:#405456}
+.skill-notes b{color:var(--deep)}
+.skill-anim{margin-top:6px;padding:5px 7px;border-radius:8px;background:#f4f0e4;font-size:10.5px;color:#5e6c67;line-height:1.5}
+.skill-anim b{color:#7a621f}
+.builds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.build-card{border:1px solid #e3dcc8;border-radius:13px;padding:10px 11px;background:#fff;min-width:0}
+.build-a{border-top:3px solid var(--gold-deep)}
+.build-b{border-top:3px solid var(--teal)}
+.build-head{display:flex;justify-content:space-between;gap:6px;align-items:center}
+.build-tag{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#f4edda;color:#76540c}
+.build-b .build-tag{background:#e3f4ef;color:#13685e}
+.build-card h4{margin:5px 0 4px;font-size:15px}
+.build-reason{margin:0 0 5px;font-size:12.5px;font-weight:700;color:#2d4446;line-height:1.55}
+.build-gear{margin:3px 0;font-size:11px;line-height:1.55;color:#53615f}
+.build-gear b{color:var(--deep)}
+.advantage{margin:0;font-size:13px;line-height:1.65;color:#2d4446;background:#f8f4e7;border-radius:10px;padding:8px 10px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.link-list{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.link-list li{display:grid;grid-template-columns:76px 1fr;gap:7px;font-size:11.5px;line-height:1.55;color:#405456;padding:5px 7px;border-radius:8px;background:#f8f5ea}
+.link-list li b{color:var(--deep)}
+.foot{margin-top:22px;padding:16px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.7}
+.foot a{font-weight:700}
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(8,20,18,.88);display:flex;align-items:center;justify-content:center;padding:16px}
+.lightbox[hidden]{display:none}
+.lb-panel{background:#10241f;color:#f5f1e3;border-radius:18px;max-width:min(1200px,96vw);max-height:94vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
+.lb-title{font-size:13px;font-weight:800;color:var(--gold)}
+.lb-actions{display:flex;gap:8px;align-items:center}
+.lb-actions a,.lb-close{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:#f5f1e3;text-decoration:none;background:transparent}
+.lb-close:hover,.lb-actions a:hover{background:rgba(255,255,255,.12)}
+.lb-scroll{overflow:auto;display:flex;align-items:center;justify-content:center;background:#081512;min-height:120px}
+.lb-scroll img{max-width:92vw;max-height:78vh;display:block}
+.lb-desc{margin:0;padding:9px 14px;font-size:12px;line-height:1.6;color:#cfdcd3;max-height:120px;overflow:auto}
+@media(max-width:1050px){.animal-body{grid-template-columns:1fr}.visual-col{border-right:0;border-bottom:1px solid #e8e1ce;grid-template-columns:repeat(2,minmax(0,1fr))}.visual-col>.visual-block:first-child{grid-column:1/-1}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.wrap{padding:12px 10px 36px}.hero{padding:18px 16px;border-radius:18px}.stats-grid{grid-template-columns:1fr 1fr;gap:8px}.stat-tile .n{font-size:21px}.jumpbar{padding:8px;position:static}.animal-body{grid-template-columns:1fr}.visual-col{grid-template-columns:1fr;padding:10px}.skills-grid,.builds-grid,.two-col{grid-template-columns:1fr}.motion-row{grid-template-columns:110px 1fr}.panel{padding:14px 12px}.animal-head{padding:12px}.design-col{padding:11px}.link-list li{grid-template-columns:66px 1fr}.matchup-card dl div{grid-template-columns:58px 1fr}}
+@media(max-width:400px){.visual-mini-row{grid-template-columns:1fr}.motion-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="../">← 返回 <b>审图主页面 /review/</b></a>
+    <span class="top-tag">ANIMALS · APPROVAL MEGA</span>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="kicker">POLISH-04 v2 · 常驻动物逐只审批总控页</div>
+    <h1>动物全档案审批 Mega 页</h1>
+    <p class="sub">$30 Polish 阶段的常驻动物逐只审批总控页：<b>2D 立绘 / 3D 建模 / 3D 核心动作 / 技能与装备 / 技能 3D 动画</b> 五枚异步状态徽章分别拍板；每只固定双技能槽 + 流派 A 特化 / 流派 B 补短两套宝可梦式装备方向，清晰呈现定位、数值、优势局面与阵容化学反应。</p>
+    <div class="meta-line">
+      <span>数据版本：<code>Polish-04 v2</code></span>
+      <span>数据日期：<code>2026-12-27</code></span>
+      <span>基线：<code>feat/w52z-convergence-baseline @ 8ecd3c2</code></span>
+      <span>核验：40 只逐一比对三维与主立绘 · 全部 67 处源路径有效</span>
+      <span>状态：设计提案（所有技能与装备为试调提案，未做对局平衡验证）</span>
+    </div>
+  </header>
+
+  <div class="stats-grid" aria-label="审批进度统计">
+    <div class="stat-tile"><span class="n">0 <small style="font-size:12px">只</small></span><span class="l">已定稿动物 · Approved</span><span class="s">审批通过后逐只迁入并锁定</span></div>
+    <div class="stat-tile"><span class="n gold">8 <small style="font-size:12px">只</small></span><span class="l">待审批动物 · Batch 1</span><span class="s">猫头鹰 / 鳄鱼 / 棕熊 / 猎豹 / 红熊猫 / 蜘蛛 / 章鱼 / 黑红飞龙</span></div>
+    <div class="stat-tile"><span class="n">40 <small style="font-size:12px">只</small></span><span class="l">动物总池</span><span class="s">当前批次 8 只 · 后续批次按同版式追加</span></div>
+    <div class="stat-tile"><span class="n">5 <small style="font-size:12px">项</small></span><span class="l">异步独立审批徽章</span><span class="s">2D 立绘 · 3D 建模 · 核心动作 · 技能装备 · 技能动画</span></div>
+  </div>
+
+  <nav class="jumpbar" aria-label="快捷过滤与跳转">
+    <span class="label">分区</span>
+    <button class="filter-btn on" type="button" data-filter="all">全部</button>
+    <button class="filter-btn" type="button" data-filter="approved">已定稿动物（0）</button>
+    <button class="filter-btn" type="button" data-filter="pending">待审批动物（8）</button>
+    <span class="chip-sep" aria-hidden="true"></span>
+    <span class="label">按动物跳转</span>
+    <a class="chip" href="#owl" data-chip="dragon">猫头鹰</a><a class="chip" href="#croc" data-chip="dragon">鳄鱼</a><a class="chip" href="#bear" data-chip="dragon">棕熊</a><a class="chip" href="#cheetah" data-chip="dragon">猎豹</a><a class="chip" href="#red_panda" data-chip="dragon">红熊猫</a><a class="chip" href="#spider" data-chip="dragon">蜘蛛</a><a class="chip" href="#octopus" data-chip="dragon">章鱼</a><a class="chip" href="#dragon" data-chip="dragon">黑红飞龙</a>
+    <span class="chip-sep" aria-hidden="true"></span>
+    <a class="chip" href="#gear-pool">16 件装备池</a>
+    <a class="chip" href="#matchups">4 套阵容演练</a>
+  </nav>
+
+  <section class="panel" id="philosophy">
+    <div class="panel-head"><h2>核心理念速览</h2><span class="hint">每只固定两技能 · 数值为试调提案 · 不做对局平衡验证</span></div>
+    <div class="rule-grid">
+      <div class="rule-card"><b>① 固定双技能槽</b><br>每只固定两技能：双主动、主被各一、双被动都可；普通投打、接传、跑垒全程可独立完成，被动自动生效。</div>
+      <div class="rule-card"><b>② 主动使用口径</b><br>每项主动每打席一次；投打转活球不刷新，跑者随下一打席刷新；空放也消耗；技能不改变出局判定。</div>
+      <div class="rule-card"><b>③ 宝可梦式装备</b><br>每只任选一件（可空着，同队可重复）；所有动物都可带，只有实际参与对应阶段才受益；投球装备不解锁投手资格；A / B 二选一。</div>
+      <div class="rule-card"><b>④ 结算顺序与边界</b><br>装备先改基础值，技能再作用于修正值；时间最低为零；接球装备只改常规接区、不放大独立网面；数值为试调提案，未做对局平衡验证。</div>
+    </div>
+    <ol class="rules-list" style="margin-top:12px"><li>每只固定两技能。双主动、主被各一、双被动都可。普通投打、接传、跑垒全程可独立完成，被动自动生效。</li><li>试调口径为每项主动每打席一次，投打转活球不刷新，跑者随下一打席刷新。空放也消耗，技能不改变出局判定。</li><li>暂按每只任选一件，可空着，同队可重复。所有动物都可带，只有实际参与对应阶段才受益，投球装备不解锁投手资格。A 与 B 二选一。</li><li>装备先改基础值，技能再作用于修正值。时间最低为零，接球装备只改常规接区，不放大独立网面。数值为试调提案，未做对局平衡验证。</li></ol>
+  </section>
+
+  <section class="panel" id="gear-pool">
+    <div class="panel-head"><h2>16 件宝可梦式直观装备池总表</h2><span class="hint">5 大方向分色 · 一眼看清编号 / 名称 / 一句话效果 / 权衡代价 / 适配思路</span></div>
+    <div class="gear-group gear-red">
+      <div class="gear-group-head"><span class="cat-pill gear-red">打击特化</span><span class="cat-sub">伤害 / 挥棒 · 3 件</span></div>
+      <div class="gear-grid"><article class="gear-card gear-red">
+      <div class="gear-top"><span class="gear-id">G01</span><span class="gear-cat">打击特化</span></div>
+      <h4>重芯棒</h4>
+      <p class="gear-effect">击球初速提高 8%。</p>
+      <p class="gear-trade"><b>权衡</b>　甜区宽度缩小 10%</p>
+      <p class="gear-fit"><b>适配</b>　棕熊押中一球争长打</p>
+    </article><article class="gear-card gear-red">
+      <div class="gear-top"><span class="gear-id">G02</span><span class="gear-cat">打击特化</span></div>
+      <h4>宽面棒</h4>
+      <p class="gear-effect">甜区宽度增加 18%。</p>
+      <p class="gear-trade"><b>权衡</b>　击球初速降低 4%</p>
+      <p class="gear-fit"><b>适配</b>　猎豹把球送进场再拼脚程</p>
+    </article><article class="gear-card gear-red">
+      <div class="gear-top"><span class="gear-id">G03</span><span class="gear-cat">打击特化</span></div>
+      <h4>软木短棒</h4>
+      <p class="gear-effect">短打出球速度降低 25%。</p>
+      <p class="gear-trade"><b>权衡</b>　全挥初速降低 5%</p>
+      <p class="gear-fit"><b>适配</b>　走蜥点向离捕手更远的边线</p>
+    </article></div>
+    </div><div class="gear-group gear-blue">
+      <div class="gear-group-head"><span class="cat-pill gear-blue">投球压制</span><span class="cat-sub">投球 / 控球 · 3 件</span></div>
+      <div class="gear-grid"><article class="gear-card gear-blue">
+      <div class="gear-top"><span class="gear-id">G04</span><span class="gear-cat">投球压制</span></div>
+      <h4>定心手套</h4>
+      <p class="gear-effect">投球散布半径缩小 20%。</p>
+      <p class="gear-trade"><b>权衡</b>　球速降低 3%</p>
+      <p class="gear-fit"><b>适配</b>　章鱼把变球起点压到边角</p>
+    </article><article class="gear-card gear-blue">
+      <div class="gear-top"><span class="gear-id">G05</span><span class="gear-cat">投球压制</span></div>
+      <h4>风切指套</h4>
+      <p class="gear-effect">投球初速提高 6%。</p>
+      <p class="gear-trade"><b>权衡</b>　散布半径增加 15%</p>
+      <p class="gear-fit"><b>适配</b>　控球好的投手抢内角</p>
+    </article><article class="gear-card gear-blue">
+      <div class="gear-top"><span class="gear-id">G06</span><span class="gear-cat">投球压制</span></div>
+      <h4>旋纹球套</h4>
+      <p class="gear-effect">变化球的弯幅增加 15%。</p>
+      <p class="gear-trade"><b>权衡</b>　直球慢 4%</p>
+      <p class="gear-fit"><b>适配</b>　猫头鹰从好球带内拐出</p>
+    </article></div>
+    </div><div class="gear-group gear-green">
+      <div class="gear-group-head"><span class="cat-pill gear-green">守备覆盖</span><span class="cat-sub">守备 / 接传 · 4 件</span></div>
+      <div class="gear-grid"><article class="gear-card gear-green">
+      <div class="gear-top"><span class="gear-id">G07</span><span class="gear-cat">守备覆盖</span></div>
+      <h4>大口袋</h4>
+      <p class="gear-effect">水平接球半径增加 0.25 米。</p>
+      <p class="gear-trade"><b>权衡</b>　换手多用 0.05 秒</p>
+      <p class="gear-fit"><b>适配</b>　蜘蛛兜住更偏的回传</p>
+    </article><article class="gear-card gear-green">
+      <div class="gear-top"><span class="gear-id">G08</span><span class="gear-cat">守备覆盖</span></div>
+      <h4>弹簧鞋</h4>
+      <p class="gear-effect">接球高度增加 0.4 米。</p>
+      <p class="gear-trade"><b>权衡</b>　横移速度降低 5%</p>
+      <p class="gear-fit"><b>适配</b>　飞龙拦高传或给鳄鱼补高度</p>
+    </article><article class="gear-card gear-green">
+      <div class="gear-top"><span class="gear-id">G09</span><span class="gear-cat">守备覆盖</span></div>
+      <h4>追风钉鞋</h4>
+      <p class="gear-effect">守备移速提高 10%。</p>
+      <p class="gear-trade"><b>权衡</b>　接球半径减少 0.1 米</p>
+      <p class="gear-fit"><b>适配</b>　大外野抢落点</p>
+    </article><article class="gear-card gear-green">
+      <div class="gear-top"><span class="gear-id">G10</span><span class="gear-cat">守备覆盖</span></div>
+      <h4>薄皮手套</h4>
+      <p class="gear-effect">接球到出手的准备缩短 0.08 秒。</p>
+      <p class="gear-trade"><b>权衡</b>　接球半径减少 0.12 米</p>
+      <p class="gear-fit"><b>适配</b>　红熊猫抢双杀第二传</p>
+    </article></div>
+    </div><div class="gear-group gear-gold">
+      <div class="gear-group-head"><span class="cat-pill gear-gold">跑垒压迫</span><span class="cat-sub">跑垒 / 机动 · 3 件</span></div>
+      <div class="gear-grid"><article class="gear-card gear-gold">
+      <div class="gear-top"><span class="gear-id">G11</span><span class="gear-cat">跑垒压迫</span></div>
+      <h4>离垒钉</h4>
+      <p class="gear-effect">跑垒前 3 米提速 20%。</p>
+      <p class="gear-trade"><b>权衡</b>　后程无加成</p>
+      <p class="gear-fit"><b>适配</b>　猎豹读投手抬腿抢起步</p>
+    </article><article class="gear-card gear-gold">
+      <div class="gear-top"><span class="gear-id">G12</span><span class="gear-cat">跑垒压迫</span></div>
+      <h4>长跑袜</h4>
+      <p class="gear-effect">跑垒速度提高 7%。</p>
+      <p class="gear-trade"><b>权衡</b>　滑垒距离缩短 10%</p>
+      <p class="gear-fit"><b>适配</b>　一垒直奔三垒</p>
+    </article><article class="gear-card gear-gold">
+      <div class="gear-top"><span class="gear-id">G13</span><span class="gear-cat">跑垒压迫</span></div>
+      <h4>滑垒护膝</h4>
+      <p class="gear-effect">滑垒距离增加 20%。</p>
+      <p class="gear-trade"><b>权衡</b>　起身慢 0.1 秒</p>
+      <p class="gear-fit"><b>适配</b>　绕触抢末端，封杀仍有效</p>
+    </article></div>
+    </div><div class="gear-group gear-purple">
+      <div class="gear-group-head"><span class="cat-pill gear-purple">补短板泛用</span><span class="cat-sub">补短 / 泛用 · 3 件</span></div>
+      <div class="gear-grid"><article class="gear-card gear-purple">
+      <div class="gear-top"><span class="gear-id">G14</span><span class="gear-cat">补短板泛用</span></div>
+      <h4>助力护肘</h4>
+      <p class="gear-effect">传球速度增加 3 米/秒。</p>
+      <p class="gear-trade"><b>权衡</b>　只加传速，不缩短换手</p>
+      <p class="gear-fit"><b>适配</b>　猎豹从深远处回传</p>
+    </article><article class="gear-card gear-purple">
+      <div class="gear-top"><span class="gear-id">G15</span><span class="gear-cat">补短板泛用</span></div>
+      <h4>起步绑腿</h4>
+      <p class="gear-effect">守备和跑垒起步的前 2 米提速 15%。</p>
+      <p class="gear-trade"><b>权衡</b>　长距离收益小</p>
+      <p class="gear-fit"><b>适配</b>　棕熊抢短打也能冲一垒</p>
+    </article><article class="gear-card gear-purple">
+      <div class="gear-top"><span class="gear-id">G16</span><span class="gear-cat">补短板泛用</span></div>
+      <h4>握力带</h4>
+      <p class="gear-effect">击球初速和传球速度各提高 4%。</p>
+      <p class="gear-trade"><b>权衡</b>　单项收益低于专用装备</p>
+      <p class="gear-fit"><b>适配</b>　红熊猫同时补火力和臂力</p>
+    </article></div>
+    </div>
+  </section>
+
+  <section class="panel" id="matchups">
+    <div class="panel-head"><h2>4 套典型阵容对策演练</h2><span class="hint">检验双技能 + 装备 + 队友 + 球场是否形成可读的临场决策</span></div>
+    <div class="matchup-grid"><article class="matchup-card">
+      <div class="matchup-top"><span class="num">演练 01</span><h4>短打快腿 vs 蜘蛛强二游</h4></div>
+      <dl>
+        <div><dt>场面</dt><dd>平分，无人出局，一垒猎豹，走蜥 0 好 0 坏。</dd></div>
+        <div><dt>我方打法</dt><dd>猎豹配离垒钉，走蜥持软木短棒点三垒线，下一棒红熊猫打跑。</dd></div>
+        <div><dt>对手反制</dt><dd>蜘蛛守盘，红熊猫 SS 接二垒阻杀，犰狳 2B 补右侧，鳄鱼留袋。把快腿集中内野，接受外野覆盖偏弱。</dd></div>
+        <div><dt>临场调整</dt><dd>蜘蛛前扑就撤短打改推过二游头顶，若网留在本垒则推深到一垒线。</dd></div>
+        <div><dt>复核点</dt><dd class="review-point">先看能否阻止一垒跑者到三垒，再看是否拿到出局。</dd></div>
+      </dl>
+    </article><article class="matchup-card">
+      <div class="matchup-top"><span class="num">演练 02</span><h4>重炮 vs 强投大外野</h4></div>
+      <dl>
+        <div><dt>场面</dt><dd>落后两分，一出局，一垒有人，棕熊 2 坏 0 好。</dd></div>
+        <div><dt>我方打法</dt><dd>棕熊重芯棒等直球，犀牛下一棒低平穿防，逼外野决定站深还是前压。</dd></div>
+        <div><dt>对手反制</dt><dd>猫头鹰晚折压边，老鹰守中外野俯冲，袋鼠移到侧翼盯墙跃接，猴子收低球。</dd></div>
+        <div><dt>临场调整</dt><dd>两翼都后退就放弃高抛，犀牛打穿内野，迫使老鹰放弃贴墙路线。</dd></div>
+        <div><dt>复核点</dt><dd class="review-point">比较墙前接杀与落在前方的安打，已越界判定的球不能追回。</dd></div>
+      </dl>
+    </article><article class="matchup-card">
+      <div class="matchup-top"><span class="num">演练 03</span><h4>高压投捕 vs 耐心选球</h4></div>
+      <dl>
+        <div><dt>场面</dt><dd>领先一分，一出局，一三垒有人，1 好 1 坏。</dd></div>
+        <div><dt>我方打法</dt><dd>章鱼定心手套同姿先直后坠，飞龙助力护肘压盗垒，红熊猫守二，鳄鱼守一。</dd></div>
+        <div><dt>对手反制</dt><dd>猎豹假起跑试探，猴子缩短挥棒只碰带内球，三垒跑者等飞龙真传才动。</dd></div>
+        <div><dt>临场调整</dt><dd>飞龙扣住球先看三垒，章鱼改投带内横滑，诱滚地争双杀，避免把球数送满。</dd></div>
+        <div><dt>复核点</dt><dd class="review-point">记录丢分、保送与阻杀，不能只看三振。</dd></div>
+      </dl>
+    </article><article class="matchup-card">
+      <div class="matchup-top"><span class="num">演练 04</span><h4>林谷溪流特化 vs 跨溪长打</h4></div>
+      <dl>
+        <div><dt>场面</dt><dd>平分，末局一出局，二垒有人，1 好 0 坏。</dd></div>
+        <div><dt>我方打法</dt><dd>猎豹穿追风钉鞋走桥，红熊猫卡桥头中继，蜘蛛留网接最后一跳，组成铁桶回传线。</dd></div>
+        <div><dt>对手反制</dt><dd>棕熊瞄溪后斜线打深，二垒的袋鼠见球落地就冲本垒，逼中继离桥。</dd></div>
+        <div><dt>临场调整</dt><dd>球碰苔岩就由猎豹改追反弹点，游击不跟球跑，守住回本垒的直线。</dd></div>
+        <div><dt>复核点</dt><dd class="review-point">对照浅溪停球和越溪飞球两条路线，检查二垒跑者能否得分。</dd></div>
+      </dl>
+    </article></div>
+  </section>
+
+  <h2 class="section-title" id="approved"><span>分区一 · 已定稿动物（Approved）</span><span class="count">0 只</span></h2>
+  <section id="approved-section" data-section="approved">
+    <div class="empty-state">
+      <div class="empty-icon">🗂️</div>
+      <h3>暂无已定稿动物</h3>
+      <p>以下任意动物经 Kuro 审批通过后将逐只迁入本区锁定。</p>
+      <p class="empty-sub">审批口径：按 id 将整条记录从 <code>pending_animals</code> 移到 <code>approved_animals</code>，本页由数据驱动，后续逐只迁移零重构。当前已定稿 <b>0</b> 只，待审批 <b>8</b> 只（Batch 1），总池 <b>40</b> 只。</p>
+    </div>
+  </section>
+
+  <h2 class="section-title" id="pending"><span>分区二 · 待审批动物（Pending Review · Batch 1）</span><span class="count">8 只</span></h2>
+  <section id="pending-section" data-section="pending" aria-label="待审批动物档案卡">
+<article class="animal-card" id="owl" data-animal="owl" data-status="pending">
+      <header class="animal-head">
+        <div class="animal-title">
+          <span class="order">01 / 08</span>
+          <h3>猫头鹰 <em>Owl</em></h3>
+          <div class="pos-tags"><span class="tag pos">P</span><span class="tag body">飞行羽翼</span><span class="tag role">守位 P</span></div>
+        </div>
+        <div class="badge-row" aria-label="5 枚异步状态徽章">
+          <span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span>
+          <span class="badge b-3d"><span class="dot"></span>3D 建模：v2 萌酷回正待审</span>
+          <span class="badge b-motion"><span class="dot"></span>3D 核心动作：类目连贯动作库待审</span>
+          <span class="badge b-skill"><span class="dot"></span>技能与装备：v2 双槽设计案待审</span>
+          <span class="badge b-anim"><span class="dot"></span>技能 3D 动画：待核心动作定稿后制作</span>
+        </div>
+      </header>
+      <div class="animal-body">
+        <div class="visual-col">
+          <div class="visual-block">
+            <div class="visual-label"><span>2D 立绘 · 基线主立绘</span><span class="visual-status">已就绪 · 真实 2D 原图</span></div>
+            <button class="img-btn portrait" type="button" data-full="../../images/animals/portraits/owl.png" data-title="猫头鹰 · 2D 基线主立绘" data-desc="猫头鹰（Owl），P / 飞行羽翼。2D 立绘直接取自交付路径 portraits/owl.png；3D 模型与双槽技能设计为独立异步审阅项。">
+              <img src="../../images/animals/portraits/owl.png" width="640" height="640" alt="猫头鹰 2D 立绘" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <div class="visual-block">
+          <div class="visual-label"><span>3D 建模 · Polish-03 v2 萌酷回正（C++ 软胶）</span><a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">打开 360° 3D 展厅 ↗</a></div>
+          <button class="img-btn main3d" type="button" data-full="../../images/animals/v2_face_owl.jpg" data-title="猫头鹰 · Polish-03 v2 萌酷回正脸模特写" data-desc="从 Polish-03 v2 01_v2_face_charm_closeups 2×3 脸模大特写裁切：猫头鹰（Owl）。C++ 平滑软胶回正精修版本，单网格 + 单蒙皮 + 单 PBR 材质 + 160 向短程遮蔽烘焙；角色面数已含手套。">
+            <img src="../../images/animals/v2_face_owl.jpg" width="800" height="670" alt="猫头鹰 v2 萌酷回正脸模特写" loading="lazy" decoding="async">
+          </button>
+          <div class="visual-mini-row">
+            <button class="img-btn mini" type="button" data-full="../../images/review/p1v2_02_v2_fullbody_lineup.png?v=p1v2" data-title="Polish-03 v2 · 6 只全身三视图（含猫头鹰）" data-desc="三排依次为正面 / 侧面 / 45°；每排左上短线表示 1 米。按 GLB 实际米制尺寸统一正交倍率；猫头鹰 / Owl 同列对照。">
+              <img src="../../images/review/thumb-p1v2_02_v2_fullbody_lineup.jpg?v=p1v2" width="900" height="506" alt="Polish-03 v2 全身三视图" loading="lazy" decoding="async">
+              <span>全身三视图（含本只）</span>
+            </button>
+            <button class="img-btn mini" type="button" data-full="../../images/animals/v2_glove_field.jpg" data-title="Polish-03 v2 · 简化和谐版真手套（H 网野手套）" data-desc="从 03_v2_clean_gloves_showcase 裁切：H 网野手套。参考 d97a5bd 的掌窝、拇指、承接边与腕带，改用宽面、包边与少量绳结；独立件取自角色同源几何，掌心原点、开口朝 +Z，已去佩戴姿态，作为静态道具供缩放挂载。">
+              <img src="../../images/animals/v2_glove_field.jpg" width="800" height="670" alt="简化和谐版真手套 H 网野手套" loading="lazy" decoding="async">
+              <span>真手套 · H 网野手套</span>
+            </button>
+          </div>
+          <div class="visual-note">v2 萌酷回正要点：猫头鹰心形双层羽盘 / 鳄鱼双列背甲贴地低伏 / 棕熊圆耳蜜色短吻敦实加厚 / 猎豹长腿深胸收腹 / 红熊猫蓝衫白眉圆颊九段环尾 / 蜘蛛主副眼厚耳护弧形笑口；三件简化真手套（H 网 / 月牙 / 长兜）。<a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">进入 360° 展厅（9 资产 + 6 角色 / 3 机位 / 灯光）↗</a></div>
+        </div>
+          <div class="visual-block">
+      <div class="visual-label"><span>3D 核心动作 · 02A · 飞行羽翼 × 爬行长尾</span><a href="../p1-anim-winged-reptile/?v=p1" target="_blank" rel="noopener">打开类目动作展厅 ↗</a></div>
+      <div class="motion-row">
+        <button class="img-btn mini2" type="button" data-full="../../images/review/p1_anim_01_winged_motion_breakdown.png?v=p1" data-title="猫头鹰 · 02A 动作分解图" data-desc="已接入类目动作参考：02A 蓝色飞羽代理 17.38 秒起看悬停投球。技能 3D 动画待核心动作定稿后按本档技能槽制作。">
+          <img src="../../images/review/thumb-p1_anim_01_winged_motion_breakdown.jpg?v=p1" width="900" height="506" alt="02A 动作分解图" loading="lazy" decoding="async">
+        </button>
+        <div class="motion-links">
+          <a class="mini-btn" href="../p1-anim-winged-reptile/?v=p1" target="_blank" rel="noopener">→ 打开 360° 动作展厅</a>
+          <a class="mini-btn" href="../../media/p1_winged_reptile_continuous_60fps.mp4?v=p1" target="_blank" rel="noopener">▶ 看 02A 60fps 连贯动作短片</a>
+          <span class="motion-note">02A 蓝色飞羽代理 17.38 秒起看悬停投球</span>
+        </div>
+      </div>
+      <div class="visual-note">状态标注：<b>已接入类目动作参考 / 待定稿后制技能 3D 动画</b>。02A 蓝色飞羽代理 17.38 秒起看悬停投球。</div>
+    </div>
+        </div>
+        <div class="design-col">
+          <section class="design-sec">
+            <h4 class="sec-title">三维属性 <small>裸装读数 · 满分 10 · 不含天气/技能/场上加成</small></h4>
+            <div class="stat-bars"><div class="stat-bar"><span class="stat-name">力量</span><span class="bar"><i style="width:40%"></i></span><b>4</b><span class="stat-max">/10</span></div><div class="stat-bar"><span class="stat-name">守备</span><span class="bar"><i style="width:80%"></i></span><b>8</b><span class="stat-max">/10</span></div><div class="stat-bar"><span class="stat-name">速度</span><span class="bar"><i style="width:30%"></i></span><b>3</b><span class="stat-max">/10</span></div></div>
+            <div class="caps"><span class="cap">投控 <b>9/10 · control 0.94</b></span><span class="cap">击球倍率 <b>×0.96</b></span><span class="cap">移速 / 跑速 <b>6.0 / 5.64 m/s</b></span><span class="cap">接球横 / 纵 <b>1.55 / 2.5 m</b></span><span class="cap">臂力 <b>5/10 · 23.0 m/s</b></span></div>
+            <div class="calc-note">Godot 4.6.3 隔离调用 AnimalCatalog.get_profile 与选角页 smash_team_menu._compute_normalized_stats，40 只逐一读取三维、技能文案并逐字节核对主立绘。力／守／速采用选角归一值乘十取整，非零 ratings 直接沿用。投控展示面板分和原始 control；臂力另按全员 19–28 米/秒线性映射 1–10，四舍五入。横／纵为接球半径，速度单位米/秒。裸装读数，不含天气、技能或场上加成。</div>
+          </section>
+          <section class="design-sec summary-sec">
+            <h4 class="sec-title">一句话定性</h4>
+            <blockquote class="qualitative">控边先发靠无声晚拐诱挥，离丘追短打慢。</blockquote>
+            <div class="baseline">现行对照（仅供对照，不叠加进新双槽）：<b>静谧曲球 / 展翼拦截</b> — 前直后拐，完美投球折弯加深20%；大幅展翼2倍横墙拦截</div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">固定双技能槽 <small>双主动 / 主被各一 / 双被动均可 · 每项主动每打席一次（试调口径）</small></h4>
+            <div class="skills-grid"><div class="skill-card">
+          <div class="skill-head"><span class="slot">技能 1</span><span class="type type-active">主动</span><span class="phase">投球</span></div>
+          <h4>静羽曲球</h4>
+          <p class="skill-effect">双翼消音，曲球前半程走直线，最后三分之一才横折 0.32 米。</p>
+          <ul class="skill-notes">
+            <li><b>上手</b>　瞄准中间也能让早挥打偏。</li>
+            <li><b>进阶 / 高手上限</b>　用普通直球反复压边，再从同一条线折出带外。</li>
+            <li><b>破法与代价</b>　只消去振翅声，出手点可见，耐心打者能放掉坏球。</li>
+          </ul>
+          <div class="skill-anim"><b>技能 3D 动画 · 待制作</b>　耳羽贴伏，翼下放球，末段羽痕转弯</div>
+        </div><div class="skill-card">
+          <div class="skill-head"><span class="slot">技能 2</span><span class="type type-active">主动</span><span class="phase">守备</span> <span class="phase">跑垒</span></div>
+          <h4>掠地展翼</h4>
+          <p class="skill-effect">贴地滑翔 2.4 米，双翼把水平接球半径扩大 0.6 米。</p>
+          <ul class="skill-notes">
+            <li><b>上手</b>　向滚地球或下一垒推一下就能补距离。</li>
+            <li><b>进阶 / 高手上限</b>　等短打越过捕手再斜切，跑垒时留到回垒扑袋。</li>
+            <li><b>破法与代价</b>　滑翔 0.32 秒不能转向，仍能被触杀。</li>
+          </ul>
+          <div class="skill-anim"><b>技能 3D 动画 · 待制作</b>　压低胸口，双翼掠草，脚爪先着地</div>
+        </div></div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">宝可梦式推荐装备 <small>每只任选一件（A 与 B 二选一，可空着；装备先改基础值，技能再作用于修正值）</small></h4>
+            <div class="builds-grid"><div class="build-card build-a">
+          <div class="build-head"><span class="build-tag">A · 特化</span><span class="gear-id">G06</span></div>
+          <h4>旋纹球套</h4>
+          <p class="build-reason">把晚拐推过外角，牺牲直球速度换追打。</p>
+          <p class="build-gear"><b>装备效果</b>　变化球的弯幅增加 15%。</p>
+          <p class="build-gear"><b>权衡代价</b>　直球慢 4%</p>
+          <p class="build-gear"><b>适配思路</b>　猫头鹰从好球带内拐出</p>
+        </div><div class="build-card build-b">
+          <div class="build-head"><span class="build-tag">B · 补短</span><span class="gear-id">G15</span></div>
+          <h4>起步绑腿</h4>
+          <p class="build-reason">补离丘第一步，留滑翔应付变线。</p>
+          <p class="build-gear"><b>装备效果</b>　守备和跑垒起步的前 2 米提速 15%。</p>
+          <p class="build-gear"><b>权衡代价</b>　长距离收益小</p>
+          <p class="build-gear"><b>适配思路</b>　棕熊抢短打也能冲一垒</p>
+        </div></div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">优势局面</h4>
+            <p class="advantage">2 好 1 坏，一出局，一垒有人，领先一分对上拉打重炮队。前一球已用直球挤内角，这球让曲球从外角滑出，打者碰成中路滚地就转双杀。</p>
+          </section>
+          <section class="design-sec two-col">
+            <div>
+              <h4 class="sec-title">队友配合</h4>
+              <ul class="link-list mates"><li><b>蜘蛛</b><span>猫头鹰守中路，蜘蛛收本垒前轻点</span></li><li><b>红熊猫</b><span>游击接丘旁漏球转二垒</span></li><li><b>老鹰</b><span>兜住晚拐失投后的深飞球</span></li></ul>
+            </div>
+            <div>
+              <h4 class="sec-title">球场协同（12 球场适配）</h4>
+              <ul class="link-list stadiums"><li><b>晴空公园</b><span>视野开阔，直球与曲球走同线，丘前扑接不必绕障碍</span></li><li><b>风车草原</b><span>避开左翼顺风长打，按打者惯用方向配外角诱反向接触</span></li></ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+<article class="animal-card" id="croc" data-animal="croc" data-status="pending">
+      <header class="animal-head">
+        <div class="animal-title">
+          <span class="order">02 / 08</span>
+          <h3>鳄鱼 <em>Crocodile</em></h3>
+          <div class="pos-tags"><span class="tag pos">1B</span><span class="tag body">爬行长尾</span><span class="tag role">守位 1B</span></div>
+        </div>
+        <div class="badge-row" aria-label="5 枚异步状态徽章">
+          <span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span>
+          <span class="badge b-3d"><span class="dot"></span>3D 建模：v2 萌酷回正待审</span>
+          <span class="badge b-motion"><span class="dot"></span>3D 核心动作：类目连贯动作库待审</span>
+          <span class="badge b-skill"><span class="dot"></span>技能与装备：v2 双槽设计案待审</span>
+          <span class="badge b-anim"><span class="dot"></span>技能 3D 动画：待核心动作定稿后制作</span>
+        </div>
+      </header>
+      <div class="animal-body">
+        <div class="visual-col">
+          <div class="visual-block">
+            <div class="visual-label"><span>2D 立绘 · 基线主立绘</span><span class="visual-status">已就绪 · 真实 2D 原图</span></div>
+            <button class="img-btn portrait" type="button" data-full="../../images/animals/portraits/croc.png" data-title="鳄鱼 · 2D 基线主立绘" data-desc="鳄鱼（Crocodile），1B / 爬行长尾。2D 立绘直接取自交付路径 portraits/croc.png；3D 模型与双槽技能设计为独立异步审阅项。">
+              <img src="../../images/animals/portraits/croc.png" width="640" height="640" alt="鳄鱼 2D 立绘" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <div class="visual-block">
+          <div class="visual-label"><span>3D 建模 · Polish-03 v2 萌酷回正（C++ 软胶）</span><a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">打开 360° 3D 展厅 ↗</a></div>
+          <button class="img-btn main3d" type="button" data-full="../../images/animals/v2_face_croc.jpg" data-title="鳄鱼 · Polish-03 v2 萌酷回正脸模特写" data-desc="从 Polish-03 v2 01_v2_face_charm_closeups 2×3 脸模大特写裁切：鳄鱼（Crocodile）。C++ 平滑软胶回正精修版本，单网格 + 单蒙皮 + 单 PBR 材质 + 160 向短程遮蔽烘焙；角色面数已含手套。">
+            <img src="../../images/animals/v2_face_croc.jpg" width="800" height="670" alt="鳄鱼 v2 萌酷回正脸模特写" loading="lazy" decoding="async">
+          </button>
+          <div class="visual-mini-row">
+            <button class="img-btn mini" type="button" data-full="../../images/review/p1v2_02_v2_fullbody_lineup.png?v=p1v2" data-title="Polish-03 v2 · 6 只全身三视图（含鳄鱼）" data-desc="三排依次为正面 / 侧面 / 45°；每排左上短线表示 1 米。按 GLB 实际米制尺寸统一正交倍率；鳄鱼 / Crocodile 同列对照。">
+              <img src="../../images/review/thumb-p1v2_02_v2_fullbody_lineup.jpg?v=p1v2" width="900" height="506" alt="Polish-03 v2 全身三视图" loading="lazy" decoding="async">
+              <span>全身三视图（含本只）</span>
+            </button>
+            <button class="img-btn mini" type="button" data-full="../../images/animals/v2_glove_firstbase.jpg" data-title="Polish-03 v2 · 简化和谐版真手套（长兜一垒套）" data-desc="从 03_v2_clean_gloves_showcase 裁切：长兜一垒套。参考 d97a5bd 的掌窝、拇指、承接边与腕带，改用宽面、包边与少量绳结；独立件取自角色同源几何，掌心原点、开口朝 +Z，已去佩戴姿态，作为静态道具供缩放挂载。">
+              <img src="../../images/animals/v2_glove_firstbase.jpg" width="800" height="670" alt="简化和谐版真手套 长兜一垒套" loading="lazy" decoding="async">
+              <span>真手套 · 长兜一垒套</span>
+            </button>
+          </div>
+          <div class="visual-note">v2 萌酷回正要点：猫头鹰心形双层羽盘 / 鳄鱼双列背甲贴地低伏 / 棕熊圆耳蜜色短吻敦实加厚 / 猎豹长腿深胸收腹 / 红熊猫蓝衫白眉圆颊九段环尾 / 蜘蛛主副眼厚耳护弧形笑口；三件简化真手套（H 网 / 月牙 / 长兜）。<a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">进入 360° 展厅（9 资产 + 6 角色 / 3 机位 / 灯光）↗</a></div>
+        </div>
+          <div class="visual-block">
+      <div class="visual-label"><span>3D 核心动作 · 02A · 飞行羽翼 × 爬行长尾</span><a href="../p1-anim-winged-reptile/?v=p1" target="_blank" rel="noopener">打开类目动作展厅 ↗</a></div>
+      <div class="motion-row">
+        <button class="img-btn mini2" type="button" data-full="../../images/review/p1_anim_02_reptile_tail_motion_breakdown.png?v=p1" data-title="鳄鱼 · 02A 动作分解图" data-desc="已接入类目动作参考：02A 橙色长尾代理 47.53 秒起看尾握棒。技能 3D 动画待核心动作定稿后按本档技能槽制作。">
+          <img src="../../images/review/thumb-p1_anim_02_reptile_tail_motion_breakdown.jpg?v=p1" width="900" height="506" alt="02A 动作分解图" loading="lazy" decoding="async">
+        </button>
+        <div class="motion-links">
+          <a class="mini-btn" href="../p1-anim-winged-reptile/?v=p1" target="_blank" rel="noopener">→ 打开 360° 动作展厅</a>
+          <a class="mini-btn" href="../../media/p1_winged_reptile_continuous_60fps.mp4?v=p1" target="_blank" rel="noopener">▶ 看 02A 60fps 连贯动作短片</a>
+          <span class="motion-note">02A 橙色长尾代理 47.53 秒起看尾握棒</span>
+        </div>
+      </div>
+      <div class="visual-note">状态标注：<b>已接入类目动作参考 / 待定稿后制技能 3D 动画</b>。02A 橙色长尾代理 47.53 秒起看尾握棒。</div>
+    </div>
+        </div>
+        <div class="design-col">
+          <section class="design-sec">
+            <h4 class="sec-title">三维属性 <small>裸装读数 · 满分 10 · 不含天气/技能/场上加成</small></h4>
+            <div class="stat-bars"><div class="stat-bar"><span class="stat-name">力量</span><span class="bar"><i style="width:40%"></i></span><b>4</b><span class="stat-max">/10</span></div><div class="stat-bar"><span class="stat-name">守备</span><span class="bar"><i style="width:80%"></i></span><b>8</b><span class="stat-max">/10</span></div><div class="stat-bar"><span class="stat-name">速度</span><span class="bar"><i style="width:30%"></i></span><b>3</b><span class="stat-max">/10</span></div></div>
+            <div class="caps"><span class="cap">投控 <b>非轮值 · control 0.62</b></span><span class="cap">击球倍率 <b>×0.99</b></span><span class="cap">移速 / 跑速 <b>6.2 / 6.251 m/s</b></span><span class="cap">接球横 / 纵 <b>2.1 / 1.35 m</b></span><span class="cap">臂力 <b>2/10 · 20.0 m/s</b></span></div>
+            <div class="calc-note">Godot 4.6.3 隔离调用 AnimalCatalog.get_profile 与选角页 smash_team_menu._compute_normalized_stats，40 只逐一读取三维、技能文案并逐字节核对主立绘。力／守／速采用选角归一值乘十取整，非零 ratings 直接沿用。投控展示面板分和原始 control；臂力另按全员 19–28 米/秒线性映射 1–10，四舍五入。横／纵为接球半径，速度单位米/秒。裸装读数，不含天气、技能或场上加成。</div>
+          </section>
+          <section class="design-sec summary-sec">
+            <h4 class="sec-title">一句话定性</h4>
+            <blockquote class="qualitative">一垒低球封锁手能用长尾覆盖边线，高传却容易越顶。</blockquote>
+            <div class="baseline">现行对照（仅供对照，不叠加进新双槽）：<b>甩尾咬合</b> — 落地前可预约，推杆翻滚飞扑，55°巨尾2倍横扫低球，近一垒自踩封杀</div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">固定双技能槽 <small>双主动 / 主被各一 / 双被动均可 · 每项主动每打席一次（试调口径）</small></h4>
+            <div class="skills-grid"><div class="skill-card">
+          <div class="skill-head"><span class="slot">技能 1</span><span class="type type-active">主动</span><span class="phase">打击</span> <span class="phase">守备</span></div>
+          <h4>巨尾横扫</h4>
+          <p class="skill-effect">长尾沿地扫过 55°，守备低球多够 1 米，尾握棒时低区甜区加宽 20%。</p>
+          <ul class="skill-notes">
+            <li><b>上手</b>　对准脚边的球扫过去。</li>
+            <li><b>进阶 / 高手上限</b>　晚半拍扫向反侧空档，守备把扇面边缘贴住一垒线。</li>
+            <li><b>破法与代价</b>　只管膝下，抬高就能避开。</li>
+          </ul>
+          <div class="skill-anim"><b>技能 3D 动画 · 待制作</b>　尾根蓄扭，尾尖贴线扫草，打席尾端卷柄</div>
+        </div><div class="skill-card">
+          <div class="skill-head"><span class="slot">技能 2</span><span class="type type-passive">被动</span><span class="phase">守备</span> <span class="phase">传球</span></div>
+          <h4>咬合锁球</h4>
+          <p class="skill-effect">下颚夹稳低球，低位接球后的传球准备缩短 0.09 秒。</p>
+          <ul class="skill-notes">
+            <li><b>上手</b>　接地滚球更快出手。</li>
+            <li><b>进阶 / 高手上限</b>　先面朝二垒夹球，传出后回袋接双杀末传。</li>
+            <li><b>破法与代价</b>　高传走普通换手。</li>
+          </ul>
+          <div class="skill-anim"><b>技能 3D 动画 · 待制作</b>　上下颚扣球，甩头送进手套再传</div>
+        </div></div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">宝可梦式推荐装备 <small>每只任选一件（A 与 B 二选一，可空着；装备先改基础值，技能再作用于修正值）</small></h4>
+            <div class="builds-grid"><div class="build-card build-a">
+          <div class="build-head"><span class="build-tag">A · 特化</span><span class="gear-id">G07</span></div>
+          <h4>大口袋</h4>
+          <p class="build-reason">把一垒低球接区再扩一圈，咬合能抵部分换手损失。</p>
+          <p class="build-gear"><b>装备效果</b>　水平接球半径增加 0.25 米。</p>
+          <p class="build-gear"><b>权衡代价</b>　换手多用 0.05 秒</p>
+          <p class="build-gear"><b>适配思路</b>　蜘蛛兜住更偏的回传</p>
+        </div><div class="build-card build-b">
+          <div class="build-head"><span class="build-tag">B · 补短</span><span class="gear-id">G08</span></div>
+          <h4>弹簧鞋</h4>
+          <p class="build-reason">抬高接球上沿，少漏跨场高传。</p>
+          <p class="build-gear"><b>装备效果</b>　接球高度增加 0.4 米。</p>
+          <p class="build-gear"><b>权衡代价</b>　横移速度降低 5%</p>
+          <p class="build-gear"><b>适配思路</b>　飞龙拦高传或给鳄鱼补高度</p>
+        </div></div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">优势局面</h4>
+            <p class="advantage">1 好 0 坏，无人出局，一二垒有人，平分迎战牺牲短打队。先守袋内侧，等球过捕手再扫，来得及就传三垒，否则回踩一垒。</p>
+          </section>
+          <section class="design-sec two-col">
+            <div>
+              <h4 class="sec-title">队友配合</h4>
+              <ul class="link-list mates"><li><b>棕熊</b><span>三垒强传压低，鳄鱼守袋接末传</span></li><li><b>猴子</b><span>二垒手在鳄鱼出袋时补一垒</span></li><li><b>蜘蛛</b><span>捕手收软点，鳄鱼只管推深的球</span></li></ul>
+            </div>
+            <div>
+              <h4 class="sec-title">球场协同（12 球场适配）</h4>
+              <ul class="link-list stadiums"><li><b>雪地冰川</b><span>冰面滚地滑得远，提前对准边线开扫，别跟着滑</span></li><li><b>林谷溪流</b><span>浅溪拖慢穿出内野的球，等右外野回传时贴袋准备接低球</span></li></ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+<article class="animal-card" id="bear" data-animal="bear" data-status="pending">
+      <header class="animal-head">
+        <div class="animal-title">
+          <span class="order">03 / 08</span>
+          <h3>棕熊 <em>Bear</em></h3>
+          <div class="pos-tags"><span class="tag pos">3B</span><span class="tag body">双足重炮</span><span class="tag role">守位 3B</span></div>
+        </div>
+        <div class="badge-row" aria-label="5 枚异步状态徽章">
+          <span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span>
+          <span class="badge b-3d"><span class="dot"></span>3D 建模：v2 萌酷回正待审</span>
+          <span class="badge b-motion"><span class="dot"></span>3D 核心动作：类目连贯动作库待审</span>
+          <span class="badge b-skill"><span class="dot"></span>技能与装备：v2 双槽设计案待审</span>
+          <span class="badge b-anim"><span class="dot"></span>技能 3D 动画：待核心动作定稿后制作</span>
+        </div>
+      </header>
+      <div class="animal-body">
+        <div class="visual-col">
+          <div class="visual-block">
+            <div class="visual-label"><span>2D 立绘 · 基线主立绘</span><span class="visual-status">已就绪 · 真实 2D 原图</span></div>
+            <button class="img-btn portrait" type="button" data-full="../../images/animals/portraits/bear.png" data-title="棕熊 · 2D 基线主立绘" data-desc="棕熊（Bear），3B / 双足重炮。2D 立绘直接取自交付路径 portraits/bear.png；3D 模型与双槽技能设计为独立异步审阅项。">
+              <img src="../../images/animals/portraits/bear.png" width="640" height="640" alt="棕熊 2D 立绘" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <div class="visual-block">
+          <div class="visual-label"><span>3D 建模 · Polish-03 v2 萌酷回正（C++ 软胶）</span><a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">打开 360° 3D 展厅 ↗</a></div>
+          <button class="img-btn main3d" type="button" data-full="../../images/animals/v2_face_bear.jpg" data-title="棕熊 · Polish-03 v2 萌酷回正脸模特写" data-desc="从 Polish-03 v2 01_v2_face_charm_closeups 2×3 脸模大特写裁切：棕熊（Bear）。C++ 平滑软胶回正精修版本，单网格 + 单蒙皮 + 单 PBR 材质 + 160 向短程遮蔽烘焙；角色面数已含手套。">
+            <img src="../../images/animals/v2_face_bear.jpg" width="800" height="670" alt="棕熊 v2 萌酷回正脸模特写" loading="lazy" decoding="async">
+          </button>
+          <div class="visual-mini-row">
+            <button class="img-btn mini" type="button" data-full="../../images/review/p1v2_02_v2_fullbody_lineup.png?v=p1v2" data-title="Polish-03 v2 · 6 只全身三视图（含棕熊）" data-desc="三排依次为正面 / 侧面 / 45°；每排左上短线表示 1 米。按 GLB 实际米制尺寸统一正交倍率；棕熊 / Bear 同列对照。">
+              <img src="../../images/review/thumb-p1v2_02_v2_fullbody_lineup.jpg?v=p1v2" width="900" height="506" alt="Polish-03 v2 全身三视图" loading="lazy" decoding="async">
+              <span>全身三视图（含本只）</span>
+            </button>
+            <button class="img-btn mini" type="button" data-full="../../images/animals/v2_glove_field.jpg" data-title="Polish-03 v2 · 简化和谐版真手套（H 网野手套）" data-desc="从 03_v2_clean_gloves_showcase 裁切：H 网野手套。参考 d97a5bd 的掌窝、拇指、承接边与腕带，改用宽面、包边与少量绳结；独立件取自角色同源几何，掌心原点、开口朝 +Z，已去佩戴姿态，作为静态道具供缩放挂载。">
+              <img src="../../images/animals/v2_glove_field.jpg" width="800" height="670" alt="简化和谐版真手套 H 网野手套" loading="lazy" decoding="async">
+              <span>真手套 · H 网野手套</span>
+            </button>
+          </div>
+          <div class="visual-note">v2 萌酷回正要点：猫头鹰心形双层羽盘 / 鳄鱼双列背甲贴地低伏 / 棕熊圆耳蜜色短吻敦实加厚 / 猎豹长腿深胸收腹 / 红熊猫蓝衫白眉圆颊九段环尾 / 蜘蛛主副眼厚耳护弧形笑口；三件简化真手套（H 网 / 月牙 / 长兜）。<a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">进入 360° 展厅（9 资产 + 6 角色 / 3 机位 / 灯光）↗</a></div>
+        </div>
+          <div class="visual-block">
+      <div class="visual-label"><span>3D 核心动作 · 02B · 双足核心类 × 四足猛兽类</span><a href="../p1-anim-biped-quadruped/?v=p1" target="_blank" rel="noopener">打开类目动作展厅 ↗</a></div>
+      <div class="motion-row">
+        <button class="img-btn mini2" type="button" data-full="../../images/review/p1_anim_03_biped_motion_breakdown.png?v=p1" data-title="棕熊 · 02B 双足动作分解图" data-desc="已接入类目动作参考：02B 左侧红熊猫示范双足，需适配重心。技能 3D 动画待核心动作定稿后按本档技能槽制作。">
+          <img src="../../images/review/thumb-p1_anim_03_biped_motion_breakdown.jpg?v=p1" width="900" height="506" alt="02B 双足动作分解图" loading="lazy" decoding="async">
+        </button>
+        <div class="motion-links">
+          <a class="mini-btn" href="../p1-anim-biped-quadruped/?v=p1" target="_blank" rel="noopener">→ 打开 360° 动作展厅</a>
+          <a class="mini-btn" href="../../media/p1_biped_quadruped_continuous_60fps.mp4?v=p1" target="_blank" rel="noopener">▶ 看 02B 60fps 连贯动作短片</a>
+          <span class="motion-note">02B 左侧红熊猫示范双足，需适配重心</span>
+        </div>
+      </div>
+      <div class="visual-note">状态标注：<b>已接入类目动作参考 / 待定稿后制技能 3D 动画</b>。02B 左侧红熊猫示范双足，需适配重心。</div>
+    </div>
+        </div>
+        <div class="design-col">
+          <section class="design-sec">
+            <h4 class="sec-title">三维属性 <small>裸装读数 · 满分 10 · 不含天气/技能/场上加成</small></h4>
+            <div class="stat-bars"><div class="stat-bar"><span class="stat-name">力量</span><span class="bar"><i style="width:90%"></i></span><b>9</b><span class="stat-max">/10</span></div><div class="stat-bar"><span class="stat-name">守备</span><span class="bar"><i style="width:60%"></i></span><b>6</b><span class="stat-max">/10</span></div><div class="stat-bar"><span class="stat-name">速度</span><span class="bar"><i style="width:20%"></i></span><b>2</b><span class="stat-max">/10</span></div></div>
+            <div class="caps"><span class="cap">投控 <b>非轮值 · control 0.58</b></span><span class="cap">击球倍率 <b>×1.26</b></span><span class="cap">移速 / 跑速 <b>5.8 / 5.076 m/s</b></span><span class="cap">接球横 / 纵 <b>1.2 / 2.15 m</b></span><span class="cap">臂力 <b>9/10 · 27.0 m/s</b></span></div>
+            <div class="calc-note">Godot 4.6.3 隔离调用 AnimalCatalog.get_profile 与选角页 smash_team_menu._compute_normalized_stats，40 只逐一读取三维、技能文案并逐字节核对主立绘。力／守／速采用选角归一值乘十取整，非零 ratings 直接沿用。投控展示面板分和原始 control；臂力另按全员 19–28 米/秒线性映射 1–10，四舍五入。横／纵为接球半径，速度单位米/秒。裸装读数，不含天气、技能或场上加成。</div>
+          </section>
+          <section class="design-sec summary-sec">
+            <h4 class="sec-title">一句话定性</h4>
+            <blockquote class="qualitative">三垒重炮靠熊掌蓄力轰远和强传，最怕连续点向身前。</blockquote>
+            <div class="baseline">现行对照（仅供对照，不叠加进新双槽）：<b>强力蓄力 / 激光直传</b> — 黄金窗蓄力不减容错；无球1.5倍巨掌合拢接球转激光直传</div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">固定双技能槽 <small>双主动 / 主被各一 / 双被动均可 · 每项主动每打席一次（试调口径）</small></h4>
+            <div class="skills-grid"><div class="skill-card">
+          <div class="skill-head"><span class="slot">技能 1</span><span class="type type-active">主动</span><span class="phase">打击</span> <span class="phase">传球</span></div>
+          <h4>熊掌蓄力</h4>
+          <p class="skill-effect">按住 0.35 秒再松开，熊掌把击球或传球初速提高 12%。</p>
+          <ul class="skill-notes">
+            <li><b>上手</b>　猜中直球就能打深。</li>
+            <li><b>进阶 / 高手上限</b>　投手抬腿时起蓄，防守只在跨场长传且跑者还远时蓄满。</li>
+            <li><b>破法与代价</b>　提前松开按普通动作处理，等满会误掉快球或封杀。</li>
+          </ul>
+          <div class="skill-anim"><b>技能 3D 动画 · 待制作</b>　后脚压地，肩胛下沉，双掌爆发随挥</div>
+        </div><div class="skill-card">
+          <div class="skill-head"><span class="slot">技能 2</span><span class="type type-passive">被动</span><span class="phase">守备</span> <span class="phase">传球</span></div>
+          <h4>厚掌卸力</h4>
+          <p class="skill-effect">正面强袭球被厚掌吸住，接球硬直缩短 0.12 秒。</p>
+          <ul class="skill-notes">
+            <li><b>上手</b>　挡下正面球后更快传一垒。</li>
+            <li><b>进阶 / 高手上限</b>　向线内挪一步把反手球变正手，省下时间决定直传还是先封二。</li>
+            <li><b>破法与代价</b>　侧后方来球照常硬直。</li>
+          </ul>
+          <div class="skill-anim"><b>技能 3D 动画 · 待制作</b>　掌垫后缩吸震，前脚撑稳回弹</div>
+        </div></div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">宝可梦式推荐装备 <small>每只任选一件（A 与 B 二选一，可空着；装备先改基础值，技能再作用于修正值）</small></h4>
+            <div class="builds-grid"><div class="build-card build-a">
+          <div class="build-head"><span class="build-tag">A · 特化</span><span class="gear-id">G01</span></div>
+          <h4>重芯棒</h4>
+          <p class="build-reason">加码击球初速，专等中间失投。</p>
+          <p class="build-gear"><b>装备效果</b>　击球初速提高 8%。</p>
+          <p class="build-gear"><b>权衡代价</b>　甜区宽度缩小 10%</p>
+          <p class="build-gear"><b>适配思路</b>　棕熊押中一球争长打</p>
+        </div><div class="build-card build-b">
+          <div class="build-head"><span class="build-tag">B · 补短</span><span class="gear-id">G15</span></div>
+          <h4>起步绑腿</h4>
+          <p class="build-reason">三垒前冲补短打，打完也能早一步出盒。</p>
+          <p class="build-gear"><b>装备效果</b>　守备和跑垒起步的前 2 米提速 15%。</p>
+          <p class="build-gear"><b>权衡代价</b>　长距离收益小</p>
+          <p class="build-gear"><b>适配思路</b>　棕熊抢短打也能冲一垒</p>
+        </div></div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">优势局面</h4>
+            <p class="advantage">2 坏 0 好，一出局，二三垒有人，落后一分对铁桶内野。放过低边角，只蓄中高直球，打深即使接杀也有牺牲飞球机会。</p>
+          </section>
+          <section class="design-sec two-col">
+            <div>
+              <h4 class="sec-title">队友配合</h4>
+              <ul class="link-list mates"><li><b>猎豹</b><span>先上垒，把深飞球变成得分机会</span></li><li><b>红熊猫</b><span>游击补三游洞，接熊掌挡偏的球</span></li><li><b>鳄鱼</b><span>一垒低接跨场急传</span></li></ul>
+            </div>
+            <div>
+              <h4 class="sec-title">球场协同（12 球场适配）</h4>
+              <ul class="link-list stadiums"><li><b>星港湾球场</b><span>瞄准中右外野海面抢落海本垒打</span></li><li><b>火山熔岩峡谷</b><span>抬高出射角借火山口热流延长滞空，避开黑曜石斜墙</span></li></ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+<article class="animal-card" id="cheetah" data-animal="cheetah" data-status="pending">
+      <header class="animal-head">
+        <div class="animal-title">
+          <span class="order">04 / 08</span>
+          <h3>猎豹 <em>Cheetah</em></h3>
+          <div class="pos-tags"><span class="tag pos">RF</span><span class="tag body">四足疾风</span><span class="tag role">守位 RF</span></div>
+        </div>
+        <div class="badge-row" aria-label="5 枚异步状态徽章">
+          <span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span>
+          <span class="badge b-3d"><span class="dot"></span>3D 建模：v2 萌酷回正待审</span>
+          <span class="badge b-motion"><span class="dot"></span>3D 核心动作：类目连贯动作库待审</span>
+          <span class="badge b-skill"><span class="dot"></span>技能与装备：v2 双槽设计案待审</span>
+          <span class="badge b-anim"><span class="dot"></span>技能 3D 动画：待核心动作定稿后制作</span>
+        </div>
+      </header>
+      <div class="animal-body">
+        <div class="visual-col">
+          <div class="visual-block">
+            <div class="visual-label"><span>2D 立绘 · 基线主立绘</span><span class="visual-status">已就绪 · 真实 2D 原图</span></div>
+            <button class="img-btn portrait" type="button" data-full="../../images/animals/portraits/cheetah.png" data-title="猎豹 · 2D 基线主立绘" data-desc="猎豹（Cheetah），RF / 四足疾风。2D 立绘直接取自交付路径 portraits/cheetah.png；3D 模型与双槽技能设计为独立异步审阅项。">
+              <img src="../../images/animals/portraits/cheetah.png" width="640" height="640" alt="猎豹 2D 立绘" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <div class="visual-block">
+          <div class="visual-label"><span>3D 建模 · Polish-03 v2 萌酷回正（C++ 软胶）</span><a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">打开 360° 3D 展厅 ↗</a></div>
+          <button class="img-btn main3d" type="button" data-full="../../images/animals/v2_face_cheetah.jpg" data-title="猎豹 · Polish-03 v2 萌酷回正脸模特写" data-desc="从 Polish-03 v2 01_v2_face_charm_closeups 2×3 脸模大特写裁切：猎豹（Cheetah）。C++ 平滑软胶回正精修版本，单网格 + 单蒙皮 + 单 PBR 材质 + 160 向短程遮蔽烘焙；角色面数已含手套。">
+            <img src="../../images/animals/v2_face_cheetah.jpg" width="800" height="670" alt="猎豹 v2 萌酷回正脸模特写" loading="lazy" decoding="async">
+          </button>
+          <div class="visual-mini-row">
+            <button class="img-btn mini" type="button" data-full="../../images/review/p1v2_02_v2_fullbody_lineup.png?v=p1v2" data-title="Polish-03 v2 · 6 只全身三视图（含猎豹）" data-desc="三排依次为正面 / 侧面 / 45°；每排左上短线表示 1 米。按 GLB 实际米制尺寸统一正交倍率；猎豹 / Cheetah 同列对照。">
+              <img src="../../images/review/thumb-p1v2_02_v2_fullbody_lineup.jpg?v=p1v2" width="900" height="506" alt="Polish-03 v2 全身三视图" loading="lazy" decoding="async">
+              <span>全身三视图（含本只）</span>
+            </button>
+            <button class="img-btn mini" type="button" data-full="../../images/animals/v2_glove_field.jpg" data-title="Polish-03 v2 · 简化和谐版真手套（H 网野手套）" data-desc="从 03_v2_clean_gloves_showcase 裁切：H 网野手套。参考 d97a5bd 的掌窝、拇指、承接边与腕带，改用宽面、包边与少量绳结；独立件取自角色同源几何，掌心原点、开口朝 +Z，已去佩戴姿态，作为静态道具供缩放挂载。">
+              <img src="../../images/animals/v2_glove_field.jpg" width="800" height="670" alt="简化和谐版真手套 H 网野手套" loading="lazy" decoding="async">
+              <span>真手套 · H 网野手套</span>
+            </button>
+          </div>
+          <div class="visual-note">v2 萌酷回正要点：猫头鹰心形双层羽盘 / 鳄鱼双列背甲贴地低伏 / 棕熊圆耳蜜色短吻敦实加厚 / 猎豹长腿深胸收腹 / 红熊猫蓝衫白眉圆颊九段环尾 / 蜘蛛主副眼厚耳护弧形笑口；三件简化真手套（H 网 / 月牙 / 长兜）。<a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">进入 360° 展厅（9 资产 + 6 角色 / 3 机位 / 灯光）↗</a></div>
+        </div>
+          <div class="visual-block">
+      <div class="visual-label"><span>3D 核心动作 · 02B · 双足核心类 × 四足猛兽类</span><a href="../p1-anim-biped-quadruped/?v=p1" target="_blank" rel="noopener">打开类目动作展厅 ↗</a></div>
+      <div class="motion-row">
+        <button class="img-btn mini2" type="button" data-full="../../images/review/p1_anim_04_quadruped_motion_breakdown.png?v=p1" data-title="猎豹 · 02B 四足动作分解图" data-desc="已接入类目动作参考：02B 右侧猛虎示范四足，需适配脊柱。技能 3D 动画待核心动作定稿后按本档技能槽制作。">
+          <img src="../../images/review/thumb-p1_anim_04_quadruped_motion_breakdown.jpg?v=p1" width="900" height="506" alt="02B 四足动作分解图" loading="lazy" decoding="async">
+        </button>
+        <div class="motion-links">
+          <a class="mini-btn" href="../p1-anim-biped-quadruped/?v=p1" target="_blank" rel="noopener">→ 打开 360° 动作展厅</a>
+          <a class="mini-btn" href="../../media/p1_biped_quadruped_continuous_60fps.mp4?v=p1" target="_blank" rel="noopener">▶ 看 02B 60fps 连贯动作短片</a>
+          <span class="motion-note">02B 右侧猛虎示范四足，需适配脊柱</span>
+        </div>
+      </div>
+      <div class="visual-note">状态标注：<b>已接入类目动作参考 / 待定稿后制技能 3D 动画</b>。02B 右侧猛虎示范四足，需适配脊柱。</div>
+    </div>
+        </div>
+        <div class="design-col">
+          <section class="design-sec">
+            <h4 class="sec-title">三维属性 <small>裸装读数 · 满分 10 · 不含天气/技能/场上加成</small></h4>
+            <div class="stat-bars"><div class="stat-bar"><span class="stat-name">力量</span><span class="bar"><i style="width:20%"></i></span><b>2</b><span class="stat-max">/10</span></div><div class="stat-bar"><span class="stat-name">守备</span><span class="bar"><i style="width:70%"></i></span><b>7</b><span class="stat-max">/10</span></div><div class="stat-bar"><span class="stat-name">速度</span><span class="bar"><i style="width:100%"></i></span><b>10</b><span class="stat-max">/10</span></div></div>
+            <div class="caps"><span class="cap">投控 <b>非轮值 · control 0.66</b></span><span class="cap">击球倍率 <b>×0.8</b></span><span class="cap">移速 / 跑速 <b>11.2 / 8.648 m/s</b></span><span class="cap">接球横 / 纵 <b>1.4 / 2.2 m</b></span><span class="cap">臂力 <b>4/10 · 21.5 m/s</b></span></div>
+            <div class="calc-note">Godot 4.6.3 隔离调用 AnimalCatalog.get_profile 与选角页 smash_team_menu._compute_normalized_stats，40 只逐一读取三维、技能文案并逐字节核对主立绘。力／守／速采用选角归一值乘十取整，非零 ratings 直接沿用。投控展示面板分和原始 control；臂力另按全员 19–28 米/秒线性映射 1–10，四舍五入。横／纵为接球半径，速度单位米/秒。裸装读数，不含天气、技能或场上加成。</div>
+          </section>
+          <section class="design-sec summary-sec">
+            <h4 class="sec-title">一句话定性</h4>
+            <blockquote class="qualitative">右外野先锋以第一步和急停抢垒抢落点，棒轻且远传吃力。</blockquote>
+            <div class="baseline">现行对照（仅供对照，不叠加进新双槽）：<b>起跑闪电盗垒 / 锁点猎杀冲刺</b> — 投球时起跑盗垒；守备冲刺×2.4，近球急停</div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">固定双技能槽 <small>双主动 / 主被各一 / 双被动均可 · 每项主动每打席一次（试调口径）</small></h4>
+            <div class="skills-grid"><div class="skill-card">
+          <div class="skill-head"><span class="slot">技能 1</span><span class="type type-active">主动</span><span class="phase">跑垒</span> <span class="phase">守备</span></div>
+          <h4>猎豹爆发</h4>
+          <p class="skill-effect">四足蹬地，沿选定方向以 1.6 倍速度冲 0.5 秒。</p>
+          <ul class="skill-notes">
+            <li><b>上手</b>　朝下一垒或落点直冲。</li>
+            <li><b>进阶 / 高手上限</b>　从风偏落点外侧切入，或等捕手下蹲后抢起跑。</li>
+            <li><b>破法与代价</b>　冲刺只可微调方向，停跑或接球就结束。</li>
+          </ul>
+          <div class="skill-anim"><b>技能 3D 动画 · 待制作</b>　脊柱伸缩，两拍腾空，前爪抓地</div>
+        </div><div class="skill-card">
+          <div class="skill-head"><span class="slot">技能 2</span><span class="type type-passive">被动</span><span class="phase">跑垒</span> <span class="phase">守备</span> <span class="phase">传球</span></div>
+          <h4>长尾急刹</h4>
+          <p class="skill-effect">长尾反摆，急停到转身或出手的时间缩短 40%。</p>
+          <ul class="skill-notes">
+            <li><b>上手</b>　跑过头更容易回垒。</li>
+            <li><b>进阶 / 高手上限</b>　冲刺末端迎球刹住，把身体摆向中继手再传。</li>
+            <li><b>破法与代价</b>　不增加传球飞行速度，冰面仍有滑移。</li>
+          </ul>
+          <div class="skill-anim"><b>技能 3D 动画 · 待制作</b>　尾巴反甩，前掌刨地，肩线转向目标</div>
+        </div></div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">宝可梦式推荐装备 <small>每只任选一件（A 与 B 二选一，可空着；装备先改基础值，技能再作用于修正值）</small></h4>
+            <div class="builds-grid"><div class="build-card build-a">
+          <div class="build-head"><span class="build-tag">A · 特化</span><span class="gear-id">G11</span></div>
+          <h4>离垒钉</h4>
+          <p class="build-reason">把首段优势压在盗垒起跑。</p>
+          <p class="build-gear"><b>装备效果</b>　跑垒前 3 米提速 20%。</p>
+          <p class="build-gear"><b>权衡代价</b>　后程无加成</p>
+          <p class="build-gear"><b>适配思路</b>　猎豹读投手抬腿抢起步</p>
+        </div><div class="build-card build-b">
+          <div class="build-head"><span class="build-tag">B · 补短</span><span class="gear-id">G14</span></div>
+          <h4>助力护肘</h4>
+          <p class="build-reason">深右外野少靠一次中继，传速升到 24.5 米/秒。</p>
+          <p class="build-gear"><b>装备效果</b>　传球速度增加 3 米/秒。</p>
+          <p class="build-gear"><b>权衡代价</b>　只加传速，不缩短换手</p>
+          <p class="build-gear"><b>适配思路</b>　猎豹从深远处回传</p>
+        </div></div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">优势局面</h4>
+            <p class="advantage">1 好 1 坏，无人出局，猎豹在一垒，平分对慢换手重炮队。看投手承诺出手再冲二垒，若打者敲穿则留脚力绕二冲三。</p>
+          </section>
+          <section class="design-sec two-col">
+            <div>
+              <h4 class="sec-title">队友配合</h4>
+              <ul class="link-list mates"><li><b>棕熊</b><span>跑上得点圈等棕熊长打</span></li><li><b>猴子</b><span>二垒手前出接右外野中继</span></li><li><b>老鹰</b><span>老鹰追高球，猎豹收他脚下的低平球</span></li></ul>
+            </div>
+            <div>
+              <h4 class="sec-title">球场协同（12 球场适配）</h4>
+              <ul class="link-list stadiums"><li><b>风车草原</b><span>右翼横风会推偏飞球，等轨迹转向后再冲</span></li><li><b>林谷溪流</b><span>沿桥面加速到浅溪下游截慢球</span></li></ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+<article class="animal-card" id="red_panda" data-animal="red_panda" data-status="pending">
+      <header class="animal-head">
+        <div class="animal-title">
+          <span class="order">05 / 08</span>
+          <h3>红熊猫 <em>Red Panda</em></h3>
+          <div class="pos-tags"><span class="tag pos">SS</span><span class="tag body">双足灵巧</span><span class="tag role">守位 SS</span></div>
+        </div>
+        <div class="badge-row" aria-label="5 枚异步状态徽章">
+          <span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span>
+          <span class="badge b-3d"><span class="dot"></span>3D 建模：v2 萌酷回正待审</span>
+          <span class="badge b-motion"><span class="dot"></span>3D 核心动作：类目连贯动作库待审</span>
+          <span class="badge b-skill"><span class="dot"></span>技能与装备：v2 双槽设计案待审</span>
+          <span class="badge b-anim"><span class="dot"></span>技能 3D 动画：待核心动作定稿后制作</span>
+        </div>
+      </header>
+      <div class="animal-body">
+        <div class="visual-col">
+          <div class="visual-block">
+            <div class="visual-label"><span>2D 立绘 · 基线主立绘</span><span class="visual-status">已就绪 · 真实 2D 原图</span></div>
+            <button class="img-btn portrait" type="button" data-full="../../images/animals/portraits/red_panda.png" data-title="红熊猫 · 2D 基线主立绘" data-desc="红熊猫（Red Panda），SS / 双足灵巧。2D 立绘直接取自交付路径 portraits/red_panda.png；3D 模型与双槽技能设计为独立异步审阅项。">
+              <img src="../../images/animals/portraits/red_panda.png" width="640" height="640" alt="红熊猫 2D 立绘" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <div class="visual-block">
+          <div class="visual-label"><span>3D 建模 · Polish-03 v2 萌酷回正（C++ 软胶）</span><a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">打开 360° 3D 展厅 ↗</a></div>
+          <button class="img-btn main3d" type="button" data-full="../../images/animals/v2_face_red_panda.jpg" data-title="红熊猫 · Polish-03 v2 萌酷回正脸模特写" data-desc="从 Polish-03 v2 01_v2_face_charm_closeups 2×3 脸模大特写裁切：红熊猫（Red Panda）。C++ 平滑软胶回正精修版本，单网格 + 单蒙皮 + 单 PBR 材质 + 160 向短程遮蔽烘焙；角色面数已含手套。">
+            <img src="../../images/animals/v2_face_red_panda.jpg" width="800" height="670" alt="红熊猫 v2 萌酷回正脸模特写" loading="lazy" decoding="async">
+          </button>
+          <div class="visual-mini-row">
+            <button class="img-btn mini" type="button" data-full="../../images/review/p1v2_02_v2_fullbody_lineup.png?v=p1v2" data-title="Polish-03 v2 · 6 只全身三视图（含红熊猫）" data-desc="三排依次为正面 / 侧面 / 45°；每排左上短线表示 1 米。按 GLB 实际米制尺寸统一正交倍率；红熊猫 / Red Panda 同列对照。">
+              <img src="../../images/review/thumb-p1v2_02_v2_fullbody_lineup.jpg?v=p1v2" width="900" height="506" alt="Polish-03 v2 全身三视图" loading="lazy" decoding="async">
+              <span>全身三视图（含本只）</span>
+            </button>
+            <button class="img-btn mini" type="button" data-full="../../images/animals/v2_glove_field.jpg" data-title="Polish-03 v2 · 简化和谐版真手套（H 网野手套）" data-desc="从 03_v2_clean_gloves_showcase 裁切：H 网野手套。参考 d97a5bd 的掌窝、拇指、承接边与腕带，改用宽面、包边与少量绳结；独立件取自角色同源几何，掌心原点、开口朝 +Z，已去佩戴姿态，作为静态道具供缩放挂载。">
+              <img src="../../images/animals/v2_glove_field.jpg" width="800" height="670" alt="简化和谐版真手套 H 网野手套" loading="lazy" decoding="async">
+              <span>真手套 · H 网野手套</span>
+            </button>
+          </div>
+          <div class="visual-note">v2 萌酷回正要点：猫头鹰心形双层羽盘 / 鳄鱼双列背甲贴地低伏 / 棕熊圆耳蜜色短吻敦实加厚 / 猎豹长腿深胸收腹 / 红熊猫蓝衫白眉圆颊九段环尾 / 蜘蛛主副眼厚耳护弧形笑口；三件简化真手套（H 网 / 月牙 / 长兜）。<a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">进入 360° 展厅（9 资产 + 6 角色 / 3 机位 / 灯光）↗</a></div>
+        </div>
+          <div class="visual-block">
+      <div class="visual-label"><span>3D 核心动作 · 02B · 双足核心类 × 四足猛兽类</span><a href="../p1-anim-biped-quadruped/?v=p1" target="_blank" rel="noopener">打开类目动作展厅 ↗</a></div>
+      <div class="motion-row">
+        <button class="img-btn mini2" type="button" data-full="../../images/review/p1_anim_03_biped_motion_breakdown.png?v=p1" data-title="红熊猫 · 02B 双足动作分解图" data-desc="已接入类目动作参考：02B 左侧红熊猫双足示范，待重雕骨架复核。技能 3D 动画待核心动作定稿后按本档技能槽制作。">
+          <img src="../../images/review/thumb-p1_anim_03_biped_motion_breakdown.jpg?v=p1" width="900" height="506" alt="02B 双足动作分解图" loading="lazy" decoding="async">
+        </button>
+        <div class="motion-links">
+          <a class="mini-btn" href="../p1-anim-biped-quadruped/?v=p1" target="_blank" rel="noopener">→ 打开 360° 动作展厅</a>
+          <a class="mini-btn" href="../../media/p1_biped_quadruped_continuous_60fps.mp4?v=p1" target="_blank" rel="noopener">▶ 看 02B 60fps 连贯动作短片</a>
+          <span class="motion-note">02B 左侧红熊猫双足示范，待重雕骨架复核</span>
+        </div>
+      </div>
+      <div class="visual-note">状态标注：<b>已接入类目动作参考 / 待定稿后制技能 3D 动画</b>。02B 左侧红熊猫双足示范，待重雕骨架复核。</div>
+    </div>
+        </div>
+        <div class="design-col">
+          <section class="design-sec">
+            <h4 class="sec-title">三维属性 <small>裸装读数 · 满分 10 · 不含天气/技能/场上加成</small></h4>
+            <div class="stat-bars"><div class="stat-bar"><span class="stat-name">力量</span><span class="bar"><i style="width:50%"></i></span><b>5</b><span class="stat-max">/10</span></div><div class="stat-bar"><span class="stat-name">守备</span><span class="bar"><i style="width:60%"></i></span><b>6</b><span class="stat-max">/10</span></div><div class="stat-bar"><span class="stat-name">速度</span><span class="bar"><i style="width:90%"></i></span><b>9</b><span class="stat-max">/10</span></div></div>
+            <div class="caps"><span class="cap">投控 <b>非轮值 · control 0.72</b></span><span class="cap">击球倍率 <b>×0.87</b></span><span class="cap">移速 / 跑速 <b>8.8 / 7.8 m/s</b></span><span class="cap">接球横 / 纵 <b>1.45 / 1.9 m</b></span><span class="cap">臂力 <b>4/10 · 22.0 m/s</b></span></div>
+            <div class="calc-note">Godot 4.6.3 隔离调用 AnimalCatalog.get_profile 与选角页 smash_team_menu._compute_normalized_stats，40 只逐一读取三维、技能文案并逐字节核对主立绘。力／守／速采用选角归一值乘十取整，非零 ratings 直接沿用。投控展示面板分和原始 control；臂力另按全员 19–28 米/秒线性映射 1–10，四舍五入。横／纵为接球半径，速度单位米/秒。裸装读数，不含天气、技能或场上加成。</div>
+          </section>
+          <section class="design-sec summary-sec">
+            <h4 class="sec-title">一句话定性</h4>
+            <blockquote class="qualitative">游击手靠环尾变向和快手倒球串双杀，自己难打穿深外野。</blockquote>
+            <div class="baseline">现行对照（仅供对照，不叠加进新双槽）：<b>环尾快手</b> — 常驻被动：任意守位接球范围扩至1.45米，取得球权后首次倒手提速25%</div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">固定双技能槽 <small>双主动 / 主被各一 / 双被动均可 · 每项主动每打席一次（试调口径）</small></h4>
+            <div class="skills-grid"><div class="skill-card">
+          <div class="skill-head"><span class="slot">技能 1</span><span class="type type-passive">被动</span><span class="phase">守备</span> <span class="phase">跑垒</span></div>
+          <h4>环尾平衡</h4>
+          <p class="skill-effect">大环尾作平衡舵，转弯时保留至少 85% 的入弯速度。</p>
+          <ul class="skill-notes">
+            <li><b>上手</b>　绕垒和补位少掉速。</li>
+            <li><b>进阶 / 高手上限</b>　故意偏站半步引导打者推反侧，再折回封洞。</li>
+            <li><b>破法与代价</b>　不免触杀，急停仍有惯性。</li>
+          </ul>
+          <div class="skill-anim"><b>技能 3D 动画 · 待制作</b>　尾巴逆向画弧，躯干内倾压步</div>
+        </div><div class="skill-card">
+          <div class="skill-head"><span class="slot">技能 2</span><span class="type type-passive">被动</span><span class="phase">守备</span> <span class="phase">传球</span></div>
+          <h4>双爪倒手</h4>
+          <p class="skill-effect">双爪交替，接球后第一次换手用时减少 25%。</p>
+          <ul class="skill-notes">
+            <li><b>上手</b>　接到球就能快传。</li>
+            <li><b>进阶 / 高手上限</b>　接球前先选二垒或一垒，省下的时间用来多确认一次跑者位置。</li>
+            <li><b>破法与代价</b>　犹豫改目标仍要重新转身。</li>
+          </ul>
+          <div class="skill-anim"><b>技能 3D 动画 · 待制作</b>　手套轻磕，裸爪抽球，贴腰侧传</div>
+        </div></div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">宝可梦式推荐装备 <small>每只任选一件（A 与 B 二选一，可空着；装备先改基础值，技能再作用于修正值）</small></h4>
+            <div class="builds-grid"><div class="build-card build-a">
+          <div class="build-head"><span class="build-tag">A · 特化</span><span class="gear-id">G10</span></div>
+          <h4>薄皮手套</h4>
+          <p class="build-reason">抢双杀末传，愿意少接一点边缘球。</p>
+          <p class="build-gear"><b>装备效果</b>　接球到出手的准备缩短 0.08 秒。</p>
+          <p class="build-gear"><b>权衡代价</b>　接球半径减少 0.12 米</p>
+          <p class="build-gear"><b>适配思路</b>　红熊猫抢双杀第二传</p>
+        </div><div class="build-card build-b">
+          <div class="build-head"><span class="build-tag">B · 补短</span><span class="gear-id">G16</span></div>
+          <h4>握力带</h4>
+          <p class="build-reason">补打击初速，也补深游击区长传。</p>
+          <p class="build-gear"><b>装备效果</b>　击球初速和传球速度各提高 4%。</p>
+          <p class="build-gear"><b>权衡代价</b>　单项收益低于专用装备</p>
+          <p class="build-gear"><b>适配思路</b>　红熊猫同时补火力和臂力</p>
+        </div></div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">优势局面</h4>
+            <p class="advantage">1 坏 1 好，一出局，一垒有人，领先一分面对打跑队。守二垒偏三游一侧，见滚地再折返接传，先踩二垒后送一垒。</p>
+          </section>
+          <section class="design-sec two-col">
+            <div>
+              <h4 class="sec-title">队友配合</h4>
+              <ul class="link-list mates"><li><b>猴子</b><span>二垒预转接续双杀</span></li><li><b>鳄鱼</b><span>一垒低收倒手快传</span></li><li><b>棕熊</b><span>三垒压线，红熊猫独守扩大后的三游洞</span></li></ul>
+            </div>
+            <div>
+              <h4 class="sec-title">球场协同（12 球场适配）</h4>
+              <ul class="link-list stadiums"><li><b>古庙石阶</b><span>守砂岩墙折返点，借环尾急转追二跳</span></li><li><b>林间巨石</b><span>前出接外野巨石反弹后的中继，双爪快转本垒</span></li></ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+<article class="animal-card" id="spider" data-animal="spider" data-status="pending">
+      <header class="animal-head">
+        <div class="animal-title">
+          <span class="order">06 / 08</span>
+          <h3>蜘蛛 <em>Spider</em></h3>
+          <div class="pos-tags"><span class="tag pos">C</span><span class="tag body">多足捕手</span><span class="tag role">守位 C</span></div>
+        </div>
+        <div class="badge-row" aria-label="5 枚异步状态徽章">
+          <span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span>
+          <span class="badge b-3d"><span class="dot"></span>3D 建模：v2 萌酷回正待审</span>
+          <span class="badge b-motion"><span class="dot"></span>3D 核心动作：类目连贯动作库待审</span>
+          <span class="badge b-skill"><span class="dot"></span>技能与装备：v2 双槽设计案待审</span>
+          <span class="badge b-anim"><span class="dot"></span>技能 3D 动画：待核心动作定稿后制作</span>
+        </div>
+      </header>
+      <div class="animal-body">
+        <div class="visual-col">
+          <div class="visual-block">
+            <div class="visual-label"><span>2D 立绘 · 基线主立绘</span><span class="visual-status">已就绪 · 真实 2D 原图</span></div>
+            <button class="img-btn portrait" type="button" data-full="../../images/animals/portraits/spider.png" data-title="蜘蛛 · 2D 基线主立绘" data-desc="蜘蛛（Spider），C / 多足捕手。2D 立绘直接取自交付路径 portraits/spider.png；3D 模型与双槽技能设计为独立异步审阅项。">
+              <img src="../../images/animals/portraits/spider.png" width="640" height="640" alt="蜘蛛 2D 立绘" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <div class="visual-block">
+          <div class="visual-label"><span>3D 建模 · Polish-03 v2 萌酷回正（C++ 软胶）</span><a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">打开 360° 3D 展厅 ↗</a></div>
+          <button class="img-btn main3d" type="button" data-full="../../images/animals/v2_face_spider.jpg" data-title="蜘蛛 · Polish-03 v2 萌酷回正脸模特写" data-desc="从 Polish-03 v2 01_v2_face_charm_closeups 2×3 脸模大特写裁切：蜘蛛（Spider）。C++ 平滑软胶回正精修版本，单网格 + 单蒙皮 + 单 PBR 材质 + 160 向短程遮蔽烘焙；角色面数已含手套。">
+            <img src="../../images/animals/v2_face_spider.jpg" width="800" height="670" alt="蜘蛛 v2 萌酷回正脸模特写" loading="lazy" decoding="async">
+          </button>
+          <div class="visual-mini-row">
+            <button class="img-btn mini" type="button" data-full="../../images/review/p1v2_02_v2_fullbody_lineup.png?v=p1v2" data-title="Polish-03 v2 · 6 只全身三视图（含蜘蛛）" data-desc="三排依次为正面 / 侧面 / 45°；每排左上短线表示 1 米。按 GLB 实际米制尺寸统一正交倍率；蜘蛛 / Spider 同列对照。">
+              <img src="../../images/review/thumb-p1v2_02_v2_fullbody_lineup.jpg?v=p1v2" width="900" height="506" alt="Polish-03 v2 全身三视图" loading="lazy" decoding="async">
+              <span>全身三视图（含本只）</span>
+            </button>
+            <button class="img-btn mini" type="button" data-full="../../images/animals/v2_glove_catcher.jpg" data-title="Polish-03 v2 · 简化和谐版真手套（月牙捕手套）" data-desc="从 03_v2_clean_gloves_showcase 裁切：月牙捕手套。参考 d97a5bd 的掌窝、拇指、承接边与腕带，改用宽面、包边与少量绳结；独立件取自角色同源几何，掌心原点、开口朝 +Z，已去佩戴姿态，作为静态道具供缩放挂载。">
+              <img src="../../images/animals/v2_glove_catcher.jpg" width="800" height="670" alt="简化和谐版真手套 月牙捕手套" loading="lazy" decoding="async">
+              <span>真手套 · 月牙捕手套</span>
+            </button>
+          </div>
+          <div class="visual-note">v2 萌酷回正要点：猫头鹰心形双层羽盘 / 鳄鱼双列背甲贴地低伏 / 棕熊圆耳蜜色短吻敦实加厚 / 猎豹长腿深胸收腹 / 红熊猫蓝衫白眉圆颊九段环尾 / 蜘蛛主副眼厚耳护弧形笑口；三件简化真手套（H 网 / 月牙 / 长兜）。<a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">进入 360° 展厅（9 资产 + 6 角色 / 3 机位 / 灯光）↗</a></div>
+        </div>
+          <div class="visual-block">
+      <div class="visual-label"><span>3D 核心动作 · W53-D · 多足旧版参考（多足类目动作库待排期）</span><a href="../3d-batch1-pod4/?v=w53" target="_blank" rel="noopener">打开类目动作展厅 ↗</a></div>
+      <div class="motion-row">
+        <button class="img-btn mini2" type="button" data-full="../../images/review/w53d_03_pod4_skills_preview.png?v=w53" data-title="蜘蛛 · W53-D 技能预览图" data-desc="已接入类目动作参考：W53-D 00:00 八足织网旧版，待迁移重雕体。技能 3D 动画待核心动作定稿后按本档技能槽制作。">
+          <img src="../../images/review/thumb-w53d_03_pod4_skills_preview.jpg?v=w53" width="900" height="506" alt="W53-D 技能预览图" loading="lazy" decoding="async">
+        </button>
+        <div class="motion-links">
+          <a class="mini-btn" href="../3d-batch1-pod4/?v=w53" target="_blank" rel="noopener">→ 打开 360° 动作展厅</a>
+          <a class="mini-btn" href="../../media/w53d_pod4_actions_and_skills.mp4?v=w53" target="_blank" rel="noopener">▶ 看 W53-D 旧版动作短片</a>
+          <span class="motion-note">W53-D 00:00 八足织网旧版，待迁移重雕体</span>
+        </div>
+      </div>
+      <div class="visual-note">状态标注：<b>已接入类目动作参考 / 待定稿后制技能 3D 动画</b>。W53-D 00:00 八足织网旧版，待迁移重雕体。</div>
+    </div>
+        </div>
+        <div class="design-col">
+          <section class="design-sec">
+            <h4 class="sec-title">三维属性 <small>裸装读数 · 满分 10 · 不含天气/技能/场上加成</small></h4>
+            <div class="stat-bars"><div class="stat-bar"><span class="stat-name">力量</span><span class="bar"><i style="width:40%"></i></span><b>4</b><span class="stat-max">/10</span></div><div class="stat-bar"><span class="stat-name">守备</span><span class="bar"><i style="width:80%"></i></span><b>8</b><span class="stat-max">/10</span></div><div class="stat-bar"><span class="stat-name">速度</span><span class="bar"><i style="width:20%"></i></span><b>2</b><span class="stat-max">/10</span></div></div>
+            <div class="caps"><span class="cap">投控 <b>非轮值 · control 0.76</b></span><span class="cap">击球倍率 <b>×0.96</b></span><span class="cap">移速 / 跑速 <b>5.8 / 5.076 m/s</b></span><span class="cap">接球横 / 纵 <b>2.0 / 2.0 m</b></span><span class="cap">臂力 <b>6/10 · 24.0 m/s</b></span></div>
+            <div class="calc-note">Godot 4.6.3 隔离调用 AnimalCatalog.get_profile 与选角页 smash_team_menu._compute_normalized_stats，40 只逐一读取三维、技能文案并逐字节核对主立绘。力／守／速采用选角归一值乘十取整，非零 ratings 直接沿用。投控展示面板分和原始 control；臂力另按全员 19–28 米/秒线性映射 1–10，四舍五入。横／纵为接球半径，速度单位米/秒。裸装读数，不含天气、技能或场上加成。</div>
+          </section>
+          <section class="design-sec summary-sec">
+            <h4 class="sec-title">一句话定性</h4>
+            <blockquote class="qualitative">本垒捕手用扇网吃短打、八足抢转传，离开网面后追球慢。</blockquote>
+            <div class="baseline">现行对照（仅供对照，不叠加进新双槽）：<b>本垒蛛丝阵 / 正面撒网</b> — 本垒粘短打、秒传防盗并兜住3.2米内偏传；主动拉开70°正面巨网</div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">固定双技能槽 <small>双主动 / 主被各一 / 双被动均可 · 每项主动每打席一次（试调口径）</small></h4>
+            <div class="skills-grid"><div class="skill-card">
+          <div class="skill-head"><span class="slot">技能 1</span><span class="type type-active">主动</span><span class="phase">守备</span> <span class="phase">传球</span></div>
+          <h4>本垒撒网</h4>
+          <p class="skill-effect">向前张开 70°、长 3.2 米的蛛网，持续 0.6 秒，兜住第一颗低滚地或偏低回传。</p>
+          <ul class="skill-notes">
+            <li><b>上手</b>　朝短打方向张网挡球。</li>
+            <li><b>进阶 / 高手上限</b>　先让投手接直点，留网接三垒侧偏传抢触杀。</li>
+            <li><b>破法与代价</b>　网只拦球，收线 0.15 秒入手后才能触杀，挑过网沿可破。</li>
+          </ul>
+          <div class="skill-anim"><b>技能 3D 动画 · 待制作</b>　前足拉丝成扇，网面下坠，收线入套</div>
+        </div><div class="skill-card">
+          <div class="skill-head"><span class="slot">技能 2</span><span class="type type-passive">被动</span><span class="phase">守备</span> <span class="phase">传球</span></div>
+          <h4>八足架传</h4>
+          <p class="skill-effect">后足固定身体，接球后转向任一垒的用时减半。</p>
+          <ul class="skill-notes">
+            <li><b>上手</b>　接完投球转二垒更快。</li>
+            <li><b>进阶 / 高手上限</b>　看三垒跑者是否离袋，再决定扣球还是转传二垒。</li>
+            <li><b>破法与代价</b>　只省转身，无法抵消收网时间。</li>
+          </ul>
+          <div class="skill-anim"><b>技能 3D 动画 · 待制作</b>　后四足撑地，前足换球，胸甲转向</div>
+        </div></div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">宝可梦式推荐装备 <small>每只任选一件（A 与 B 二选一，可空着；装备先改基础值，技能再作用于修正值）</small></h4>
+            <div class="builds-grid"><div class="build-card build-a">
+          <div class="build-head"><span class="build-tag">A · 特化</span><span class="gear-id">G07</span></div>
+          <h4>大口袋</h4>
+          <p class="build-reason">扩常规接球圈，网交掉还能兜偏传。</p>
+          <p class="build-gear"><b>装备效果</b>　水平接球半径增加 0.25 米。</p>
+          <p class="build-gear"><b>权衡代价</b>　换手多用 0.05 秒</p>
+          <p class="build-gear"><b>适配思路</b>　蜘蛛兜住更偏的回传</p>
+        </div><div class="build-card build-b">
+          <div class="build-head"><span class="build-tag">B · 补短</span><span class="gear-id">G15</span></div>
+          <h4>起步绑腿</h4>
+          <p class="build-reason">网外软点抢前两米，缩短离家时间。</p>
+          <p class="build-gear"><b>装备效果</b>　守备和跑垒起步的前 2 米提速 15%。</p>
+          <p class="build-gear"><b>权衡代价</b>　长距离收益小</p>
+          <p class="build-gear"><b>适配思路</b>　棕熊抢短打也能冲一垒</p>
+        </div></div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">优势局面</h4>
+            <p class="advantage">0 好 1 坏，一出局，一三垒有人，领先一分防强迫取分。等点球落地才向三垒线撒网，先触杀冲本垒者，别被假盗二骗走。</p>
+          </section>
+          <section class="design-sec two-col">
+            <div>
+              <h4 class="sec-title">队友配合</h4>
+              <ul class="link-list mates"><li><b>猫头鹰</b><span>压低边角逼出软接触</span></li><li><b>红熊猫</b><span>游击补二垒接阻杀</span></li><li><b>犰狳</b><span>二垒手绕障接力补位</span></li></ul>
+            </div>
+            <div>
+              <h4 class="sec-title">球场协同（12 球场适配）</h4>
+              <ul class="link-list stadiums"><li><b>晴空公园</b><span>无障碍视线便于分辨假盗与真点</span></li><li><b>林间巨石</b><span>外野巨石改变回传来向，留网给最后一跳</span></li></ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+<article class="animal-card" id="octopus" data-animal="octopus" data-status="pending">
+      <header class="animal-head">
+        <div class="animal-title">
+          <span class="order">07 / 08</span>
+          <h3>章鱼 <em>Octopus</em></h3>
+          <div class="pos-tags"><span class="tag pos">P</span><span class="tag body">触手特异</span><span class="tag role">守位 P</span></div>
+        </div>
+        <div class="badge-row" aria-label="5 枚异步状态徽章">
+          <span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span>
+          <span class="badge b-3d-old"><span class="dot"></span>3D 建模：W53 旧版预览·待下批重雕</span>
+          <span class="badge b-motion"><span class="dot"></span>3D 核心动作：类目连贯动作库待审</span>
+          <span class="badge b-skill"><span class="dot"></span>技能与装备：v2 双槽设计案待审</span>
+          <span class="badge b-anim"><span class="dot"></span>技能 3D 动画：待核心动作定稿后制作</span>
+        </div>
+      </header>
+      <div class="animal-body">
+        <div class="visual-col">
+          <div class="visual-block">
+            <div class="visual-label"><span>2D 立绘 · 基线主立绘</span><span class="visual-status">已就绪 · 真实 2D 原图</span></div>
+            <button class="img-btn portrait" type="button" data-full="../../images/animals/portraits/octopus.png" data-title="章鱼 · 2D 基线主立绘" data-desc="章鱼（Octopus），P / 触手特异。2D 立绘直接取自交付路径 portraits/octopus.png；3D 模型与双槽技能设计为独立异步审阅项。">
+              <img src="../../images/animals/portraits/octopus.png" width="640" height="640" alt="章鱼 2D 立绘" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <div class="visual-block">
+          <div class="visual-label"><span>3D 建模 · W53 旧版预览（待下批 $30 回正精修）</span><a href="../3d-batch1-pod1/?v=w53" target="_blank" rel="noopener">打开 W53 旧版 360° 展厅 ↗</a></div>
+          <button class="img-btn main3d" type="button" data-full="../../images/review/w53a_01_pod1_lineup_5animals.png?v=w53" data-title="章鱼 · W53 旧版 C++ 预览" data-desc="W53-A C++ 预览（棕熊 / 红熊猫 / 章鱼 / 长臂猿 / 袋鼠 同标尺列队）· 待下批 $30 回正精修">
+            <img src="../../images/review/thumb-w53a_01_pod1_lineup_5animals.jpg?v=w53" width="900" height="506" alt="章鱼 W53 旧版预览" loading="lazy" decoding="async">
+          </button>
+          <div class="visual-note">当前 3D 预览为 W53 旧版（C++ 平滑软胶 + 统一骨架 AnimalRigV1）；尚未进入 Polish-03 v2 萌酷回正解剖重雕批次，<b>待下批 $30 回正精修</b>。<a href="../3d-batch1-pod1/?v=w53" target="_blank" rel="noopener">打开 W53 展厅 ↗</a></div>
+        </div>
+          <div class="visual-block">
+      <div class="visual-label"><span>3D 核心动作 · W53-A · 触手旧版参考（触手类目动作库待排期）</span><a href="../3d-batch1-pod1/?v=w53" target="_blank" rel="noopener">打开类目动作展厅 ↗</a></div>
+      <div class="motion-row">
+        <button class="img-btn mini2" type="button" data-full="../../images/review/w53a_03_pod1_skills_preview.png?v=w53" data-title="章鱼 · W53-A 技能预览图" data-desc="已接入类目动作参考：W53-A 32.23 秒幻影出手旧版，触腕接力待制。技能 3D 动画待核心动作定稿后按本档技能槽制作。">
+          <img src="../../images/review/thumb-w53a_03_pod1_skills_preview.jpg?v=w53" width="900" height="506" alt="W53-A 技能预览图" loading="lazy" decoding="async">
+        </button>
+        <div class="motion-links">
+          <a class="mini-btn" href="../3d-batch1-pod1/?v=w53" target="_blank" rel="noopener">→ 打开 360° 动作展厅</a>
+          <a class="mini-btn" href="../../media/w53a_pod1_actions_and_skills.mp4?v=w53" target="_blank" rel="noopener">▶ 看 W53-A 旧版动作短片</a>
+          <span class="motion-note">W53-A 32.23 秒幻影出手旧版，触腕接力待制</span>
+        </div>
+      </div>
+      <div class="visual-note">状态标注：<b>已接入类目动作参考 / 待定稿后制技能 3D 动画</b>。W53-A 32.23 秒幻影出手旧版，触腕接力待制。</div>
+    </div>
+        </div>
+        <div class="design-col">
+          <section class="design-sec">
+            <h4 class="sec-title">三维属性 <small>裸装读数 · 满分 10 · 不含天气/技能/场上加成</small></h4>
+            <div class="stat-bars"><div class="stat-bar"><span class="stat-name">力量</span><span class="bar"><i style="width:50%"></i></span><b>5</b><span class="stat-max">/10</span></div><div class="stat-bar"><span class="stat-name">守备</span><span class="bar"><i style="width:90%"></i></span><b>9</b><span class="stat-max">/10</span></div><div class="stat-bar"><span class="stat-name">速度</span><span class="bar"><i style="width:60%"></i></span><b>6</b><span class="stat-max">/10</span></div></div>
+            <div class="caps"><span class="cap">投控 <b>8/10 · control 0.8</b></span><span class="cap">击球倍率 <b>×0.9</b></span><span class="cap">移速 / 跑速 <b>7.2 / 6.4 m/s</b></span><span class="cap">接球横 / 纵 <b>1.6 / 2.05 m</b></span><span class="cap">臂力 <b>5/10 · 23.0 m/s</b></span></div>
+            <div class="calc-note">Godot 4.6.3 隔离调用 AnimalCatalog.get_profile 与选角页 smash_team_menu._compute_normalized_stats，40 只逐一读取三维、技能文案并逐字节核对主立绘。力／守／速采用选角归一值乘十取整，非零 ratings 直接沿用。投控展示面板分和原始 control；臂力另按全员 19–28 米/秒线性映射 1–10，四舍五入。横／纵为接球半径，速度单位米/秒。裸装读数，不含天气、技能或场上加成。</div>
+          </section>
+          <section class="design-sec summary-sec">
+            <h4 class="sec-title">一句话定性</h4>
+            <blockquote class="qualitative">多球种先发用同一起手藏八种球路，控球逊于猫头鹰，落后球数时容易被等直球。</blockquote>
+            <div class="baseline">现行对照（仅供对照，不叠加进新双槽）：<b>八爪藏球/幻影出手</b> — 选幻影滑球加深12%；丘旁4米内2倍触手拦球快传</div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">固定双技能槽 <small>双主动 / 主被各一 / 双被动均可 · 每项主动每打席一次（试调口径）</small></h4>
+            <div class="skills-grid"><div class="skill-card">
+          <div class="skill-head"><span class="slot">技能 1</span><span class="type type-active">主动</span><span class="phase">投球</span></div>
+          <h4>八腕换握</h4>
+          <p class="skill-effect">八腕遮住握法，同一起手可在预选球与备用球间切换一次，沿用八球种和原冷却。</p>
+          <ul class="skill-notes">
+            <li><b>上手</b>　怕打者跟上直球就改横滑。</li>
+            <li><b>进阶 / 高手上限</b>　两球从同一出手点起飞，让第二球在棒下坠走。</li>
+            <li><b>破法与代价</b>　最后一腕松开时露出旋转，放掉边角可逼满球数。</li>
+          </ul>
+          <div class="skill-anim"><b>技能 3D 动画 · 待制作</b>　八腕轮换握球，其余腕合扇遮球，放球露缝线</div>
+        </div><div class="skill-card">
+          <div class="skill-head"><span class="slot">技能 2</span><span class="type type-active">主动</span><span class="phase">守备</span> <span class="phase">传球</span></div>
+          <h4>触腕接力</h4>
+          <p class="skill-effect">向一侧伸腕多够 1.2 米，抓到的球沿吸盘递到另一侧直接出手，省去转身。</p>
+          <ul class="skill-notes">
+            <li><b>上手</b>　伸向丘旁滚地球再选垒。</li>
+            <li><b>进阶 / 高手上限</b>　左腕拦三垒侧来球，右腕反送二垒启动双杀。</li>
+            <li><b>破法与代价</b>　伸错侧收腕需 0.25 秒，不能隔障碍取球。</li>
+          </ul>
+          <div class="skill-anim"><b>技能 3D 动画 · 待制作</b>　腕尖贴地探出，吸盘逐节传球，末腕甩出</div>
+        </div></div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">宝可梦式推荐装备 <small>每只任选一件（A 与 B 二选一，可空着；装备先改基础值，技能再作用于修正值）</small></h4>
+            <div class="builds-grid"><div class="build-card build-a">
+          <div class="build-head"><span class="build-tag">A · 特化</span><span class="gear-id">G04</span></div>
+          <h4>定心手套</h4>
+          <p class="build-reason">缩小散布，让八种路线更容易共用起点。</p>
+          <p class="build-gear"><b>装备效果</b>　投球散布半径缩小 20%。</p>
+          <p class="build-gear"><b>权衡代价</b>　球速降低 3%</p>
+          <p class="build-gear"><b>适配思路</b>　章鱼把变球起点压到边角</p>
+        </div><div class="build-card build-b">
+          <div class="build-head"><span class="build-tag">B · 补短</span><span class="gear-id">G16</span></div>
+          <h4>握力带</h4>
+          <p class="build-reason">自己打席补弱棒，丘旁反送也更快。</p>
+          <p class="build-gear"><b>装备效果</b>　击球初速和传球速度各提高 4%。</p>
+          <p class="build-gear"><b>权衡代价</b>　单项收益低于专用装备</p>
+          <p class="build-gear"><b>适配思路</b>　红熊猫同时补火力和臂力</p>
+        </div></div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">优势局面</h4>
+            <p class="advantage">2 好 2 坏，两出局，二垒有人，平分迎战抢第一拍的强打队。前球用直线抢内侧，这球同姿态改下坠，打者不追就别连续送坏球。</p>
+          </section>
+          <section class="design-sec two-col">
+            <div>
+              <h4 class="sec-title">队友配合</h4>
+              <ul class="link-list mates"><li><b>黑红飞龙</b><span>强臂镇住等变化球起跑的快腿</span></li><li><b>红熊猫</b><span>接反送守二垒</span></li><li><b>鳄鱼</b><span>低接下坠诱出的双杀末传</span></li></ul>
+            </div>
+            <div>
+              <h4 class="sec-title">球场协同（12 球场适配）</h4>
+              <ul class="link-list stadiums"><li><b>霓虹屋顶夜景球场</b><span>多选下坠逼滚地，少给排风井托高的机会</span></li><li><b>火山熔岩峡谷</b><span>诱导贴地击球，争取在进入热流和熔岩池前由投手截下</span></li></ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+<article class="animal-card" id="dragon" data-animal="dragon" data-status="pending">
+      <header class="animal-head">
+        <div class="animal-title">
+          <span class="order">08 / 08</span>
+          <h3>黑红飞龙 <em>Dragon</em></h3>
+          <div class="pos-tags"><span class="tag pos">C</span><span class="tag body">飞行重装</span><span class="tag role">守位 C / Boss</span></div>
+        </div>
+        <div class="badge-row" aria-label="5 枚异步状态徽章">
+          <span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span>
+          <span class="badge b-3d-old"><span class="dot"></span>3D 建模：W53 旧版预览·待下批重雕</span>
+          <span class="badge b-motion"><span class="dot"></span>3D 核心动作：类目连贯动作库待审</span>
+          <span class="badge b-skill"><span class="dot"></span>技能与装备：v2 双槽设计案待审</span>
+          <span class="badge b-anim"><span class="dot"></span>技能 3D 动画：待核心动作定稿后制作</span>
+        </div>
+      </header>
+      <div class="animal-body">
+        <div class="visual-col">
+          <div class="visual-block">
+            <div class="visual-label"><span>2D 立绘 · 基线主立绘</span><span class="visual-status">已就绪 · 真实 2D 原图</span></div>
+            <button class="img-btn portrait" type="button" data-full="../../images/animals/portraits/dragon.png" data-title="黑红飞龙 · 2D 基线主立绘" data-desc="黑红飞龙（Dragon），C / 飞行重装。2D 立绘直接取自交付路径 portraits/dragon.png；3D 模型与双槽技能设计为独立异步审阅项。">
+              <img src="../../images/animals/portraits/dragon.png" width="640" height="640" alt="黑红飞龙 2D 立绘" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <div class="visual-block">
+          <div class="visual-label"><span>3D 建模 · W53 旧版预览（待下批 $30 回正精修）</span><a href="../3d-batch1-pod2/?v=w53" target="_blank" rel="noopener">打开 W53 旧版 360° 展厅 ↗</a></div>
+          <button class="img-btn main3d" type="button" data-full="../../images/review/w53b_01_pod2_lineup_5animals.png?v=w53" data-title="黑红飞龙 · W53 旧版 C++ 预览" data-desc="W53-B C++ 预览（老鹰 / 猫头鹰 / 飞龙 / 孔雀 / 蝙蝠 同标尺列队）· 待下批 $30 回正精修">
+            <img src="../../images/review/thumb-w53b_01_pod2_lineup_5animals.jpg?v=w53" width="900" height="506" alt="黑红飞龙 W53 旧版预览" loading="lazy" decoding="async">
+          </button>
+          <div class="visual-note">当前 3D 预览为 W53 旧版（C++ 平滑软胶 + 统一骨架 AnimalRigV1）；尚未进入 Polish-03 v2 萌酷回正解剖重雕批次，<b>待下批 $30 回正精修</b>。<a href="../3d-batch1-pod2/?v=w53" target="_blank" rel="noopener">打开 W53 展厅 ↗</a></div>
+        </div>
+          <div class="visual-block">
+      <div class="visual-label"><span>3D 核心动作 · 02A · 飞行羽翼 × 爬行长尾</span><a href="../p1-anim-winged-reptile/?v=p1" target="_blank" rel="noopener">打开类目动作展厅 ↗</a></div>
+      <div class="motion-row">
+        <button class="img-btn mini2" type="button" data-full="../../images/review/p1_anim_01_winged_motion_breakdown.png?v=p1" data-title="黑红飞龙 · 02A 动作分解图" data-desc="已接入类目动作参考：W53-B 14.03 秒蹲捕、23.70 秒腾空阻杀，02A 飞羽代理待改膜翼。技能 3D 动画待核心动作定稿后按本档技能槽制作。">
+          <img src="../../images/review/thumb-p1_anim_01_winged_motion_breakdown.jpg?v=p1" width="900" height="506" alt="02A 动作分解图" loading="lazy" decoding="async">
+        </button>
+        <div class="motion-links">
+          <a class="mini-btn" href="../p1-anim-winged-reptile/?v=p1" target="_blank" rel="noopener">→ 打开 360° 动作展厅</a>
+          <a class="mini-btn" href="../../media/p1_winged_reptile_continuous_60fps.mp4?v=p1" target="_blank" rel="noopener">▶ 看 02A 60fps 连贯动作短片</a>
+          <span class="motion-note">W53-B 14.03 秒蹲捕、23.70 秒腾空阻杀，02A 飞羽代理待改膜翼</span>
+        </div>
+      </div>
+      <div class="visual-note">状态标注：<b>已接入类目动作参考 / 待定稿后制技能 3D 动画</b>。W53-B 14.03 秒蹲捕、23.70 秒腾空阻杀，02A 飞羽代理待改膜翼。</div>
+    </div>
+        </div>
+        <div class="design-col">
+          <section class="design-sec">
+            <h4 class="sec-title">三维属性 <small>裸装读数 · 满分 10 · 不含天气/技能/场上加成</small></h4>
+            <div class="stat-bars"><div class="stat-bar"><span class="stat-name">力量</span><span class="bar"><i style="width:70%"></i></span><b>7</b><span class="stat-max">/10</span></div><div class="stat-bar"><span class="stat-name">守备</span><span class="bar"><i style="width:80%"></i></span><b>8</b><span class="stat-max">/10</span></div><div class="stat-bar"><span class="stat-name">速度</span><span class="bar"><i style="width:40%"></i></span><b>4</b><span class="stat-max">/10</span></div></div>
+            <div class="caps"><span class="cap">投控 <b>非轮值 · control 0.6</b></span><span class="cap">击球倍率 <b>×1.06</b></span><span class="cap">移速 / 跑速 <b>6.2 / 5.3 m/s</b></span><span class="cap">接球横 / 纵 <b>1.65 / 2.1 m</b></span><span class="cap">臂力 <b>10/10 · 28.0 m/s</b></span></div>
+            <div class="calc-note">Godot 4.6.3 隔离调用 AnimalCatalog.get_profile 与选角页 smash_team_menu._compute_normalized_stats，40 只逐一读取三维、技能文案并逐字节核对主立绘。力／守／速采用选角归一值乘十取整，非零 ratings 直接沿用。投控展示面板分和原始 control；臂力另按全员 19–28 米/秒线性映射 1–10，四舍五入。横／纵为接球半径，速度单位米/秒。裸装读数，不含天气、技能或场上加成。</div>
+          </section>
+          <section class="design-sec summary-sec">
+            <h4 class="sec-title">一句话定性</h4>
+            <blockquote class="qualitative">重装捕手腾空救高传、强臂封盗垒，贴地软点会逼它笨重转身。</blockquote>
+            <div class="baseline">现行对照（仅供对照，不叠加进新双槽）：<b>龙翼腾空 · 疾风狙杀</b> — 展翼接球高度2倍，快传提速15%，阻杀换手快12%</div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">固定双技能槽 <small>双主动 / 主被各一 / 双被动均可 · 每项主动每打席一次（试调口径）</small></h4>
+            <div class="skills-grid"><div class="skill-card">
+          <div class="skill-head"><span class="slot">技能 1</span><span class="type type-active">主动</span><span class="phase">守备</span> <span class="phase">打击</span></div>
+          <h4>龙翼腾空</h4>
+          <p class="skill-effect">重翼直升，接球上沿提高 2.1 米，打席跃击时棒心抬高 0.35 米。</p>
+          <ul class="skill-notes">
+            <li><b>上手</b>　看到高球就起跳。</li>
+            <li><b>进阶 / 高手上限</b>　等回传越过跑者头顶再接，打席只追好球带上缘。</li>
+            <li><b>破法与代价</b>　落地前不能触杀，跃击会漏低球，好球带不变。</li>
+          </ul>
+          <div class="skill-anim"><b>技能 3D 动画 · 待制作</b>　膜翼撑开，尾尖配平，顶点接球或挥棒，屈膝落地</div>
+        </div><div class="skill-card">
+          <div class="skill-head"><span class="slot">技能 2</span><span class="type type-passive">被动</span><span class="phase">传球</span> <span class="phase">打击</span></div>
+          <h4>龙尾支点</h4>
+          <p class="skill-effect">双脚站定时龙尾撑地，传球或击球初速提高 8%。</p>
+          <ul class="skill-notes">
+            <li><b>上手</b>　不挪步就能打得更远。</li>
+            <li><b>进阶 / 高手上限</b>　预先对正二垒站稳抢阻杀，面对高球在站打与跃击间二选一。</li>
+            <li><b>破法与代价</b>　腾空与移动时没有增益。</li>
+          </ul>
+          <div class="skill-anim"><b>技能 3D 动画 · 待制作</b>　尾尖钉地，髋部拧转，翼膜收拢让出手臂</div>
+        </div></div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">宝可梦式推荐装备 <small>每只任选一件（A 与 B 二选一，可空着；装备先改基础值，技能再作用于修正值）</small></h4>
+            <div class="builds-grid"><div class="build-card build-a">
+          <div class="build-head"><span class="build-tag">A · 特化</span><span class="gear-id">G14</span></div>
+          <h4>助力护肘</h4>
+          <p class="build-reason">把 28 米/秒的强臂再推高，主防盗垒。</p>
+          <p class="build-gear"><b>装备效果</b>　传球速度增加 3 米/秒。</p>
+          <p class="build-gear"><b>权衡代价</b>　只加传速，不缩短换手</p>
+          <p class="build-gear"><b>适配思路</b>　猎豹从深远处回传</p>
+        </div><div class="build-card build-b">
+          <div class="build-head"><span class="build-tag">B · 补短</span><span class="gear-id">G15</span></div>
+          <h4>起步绑腿</h4>
+          <p class="build-reason">加快离盘抢点和出盒起步。</p>
+          <p class="build-gear"><b>装备效果</b>　守备和跑垒起步的前 2 米提速 15%。</p>
+          <p class="build-gear"><b>权衡代价</b>　长距离收益小</p>
+          <p class="build-gear"><b>适配思路</b>　棕熊抢短打也能冲一垒</p>
+        </div></div>
+          </section>
+          <section class="design-sec">
+            <h4 class="sec-title">优势局面</h4>
+            <p class="advantage">1 好 2 坏，一出局，一三垒有人，领先两分防双盗。先盯三垒再决定是否传二，若回本垒球偏高，原地起飞后落地守盘。</p>
+          </section>
+          <section class="design-sec two-col">
+            <div>
+              <h4 class="sec-title">队友配合</h4>
+              <ul class="link-list mates"><li><b>章鱼</b><span>用同姿变球诱早挥，飞龙看管跑者</span></li><li><b>棕熊</b><span>三垒前压收低点，飞龙留守本垒</span></li><li><b>红熊猫</b><span>游击守袋接强传</span></li></ul>
+            </div>
+            <div>
+              <h4 class="sec-title">球场协同（12 球场适配）</h4>
+              <ul class="link-list stadiums"><li><b>星港湾球场</b><span>进攻站定打中右外野，争落海长打</span></li><li><b>霓虹屋顶夜景球场</b><span>高区来球跃击瞄排风井，低区则扎尾平打</span></li></ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="foot">
+    <p><b>数据来源与边界：</b>结构化数据来自 <code>p1-animal-mega-batch1/mega_roster_data.json</code>（Polish-04 v2 · 基线 <code>feat/w52z-convergence-baseline @ 8ecd3c29d6d602ca3963d6f6949664727e92f1ec</code>）；8 只动物 2D 立绘直接取自交付路径 <code>portraits/&lt;id&gt;.png</code>；前 6 只 3D 展示使用 Polish-03 v2 萌酷回正实拍（<code>feat/p1-sculpt-batch1-v2-vinyl @ 2a4cce56</code>，v2.1 体格复核）；章鱼 / 黑红飞龙为 W53 旧版 C++ 预览，待下批 $30 回正精修；类目动作参考来自 02A 飞行羽翼×爬行长尾 / 02B 双足×四足 60fps 动作库；所有技能与装备为设计提案，未实装进 2.0、未做对局平衡验证。</p>
+    <p>直达：<a href="../">/review/ 审图主页面</a> · <a href="../p1-sculpt-batch1-v2/?v=p1v2">Polish-03 v2 360° 展厅</a> · <a href="../p1-anim-winged-reptile/?v=p1">Polish-02A 动作展厅</a> · <a href="../p1-anim-biped-quadruped/?v=p1">Polish-02B 动作展厅</a> · <a href="../#round-p1-30dollar-polish-batch1">$30 Polish 首波总览</a></p>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看图片">
+  <div class="lb-panel">
+    <div class="lb-bar">
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-actions">
+        <a id="lb-orig" href="#" target="_blank" rel="noopener">新标签打开原图 ↗</a>
+        <button class="lb-close" id="lb-close" type="button" aria-label="关闭大图">关闭 ✕</button>
+      </div>
+    </div>
+    <div class="lb-scroll"><img id="lb-img" alt=""></div>
+    <p class="lb-desc" id="lb-desc"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lb-img'), lbTitle=document.getElementById('lb-title'), lbDesc=document.getElementById('lb-desc'), lbOrig=document.getElementById('lb-orig'), lbClose=document.getElementById('lb-close');
+  var lastFocus=null;
+  function open(btn){
+    lastFocus=btn;
+    var full=btn.getAttribute('data-full')||''; 
+    lbImg.src=full; lbImg.alt=btn.getAttribute('data-title')||'原图';
+    lbTitle.textContent=btn.getAttribute('data-title')||'';
+    lbDesc.textContent=btn.getAttribute('data-desc')||'';
+    lbOrig.href=full; lb.hidden=false; document.body.style.overflow='hidden'; lbClose.focus();
+  }
+  function close(){
+    lb.hidden=true; lbImg.src=''; document.body.style.overflow='';
+    if(lastFocus&&lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('button.img-btn').forEach(function(btn){ btn.addEventListener('click',function(){ open(btn); }); });
+  lbClose.addEventListener('click',close);
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown',function(e){ if(!lb.hidden&&(e.key==='Escape'||e.key==='Esc')) close(); });
+
+  var filterBtns=[].slice.call(document.querySelectorAll('.filter-btn'));
+  var approvedSec=document.getElementById('approved-section'), pendingSec=document.getElementById('pending-section');
+  var approvedTitle=document.getElementById('approved'), pendingTitle=document.getElementById('pending');
+  function setFilter(f){
+    filterBtns.forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-filter')===f); });
+    var showA=(f==='all'||f==='approved'), showP=(f==='all'||f==='pending');
+    approvedSec.style.display=showA?'':'none'; pendingSec.style.display=showP?'':'none';
+    approvedTitle.style.display=showA?'':'none'; pendingTitle.style.display=showP?'':'none';
+  }
+  filterBtns.forEach(function(b){ b.addEventListener('click',function(){ setFilter(b.getAttribute('data-filter')); }); });
+  document.querySelectorAll('[data-chip]').forEach(function(a){
+    a.addEventListener('click',function(){ setFilter('pending'); });
+  });
+})();
+</script>
+</body>
+</html>
