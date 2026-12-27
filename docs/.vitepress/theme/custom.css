@@ -1978,3 +1978,18 @@ body::before {
   padding: 8px 12px;
   background: var(--vp-c-bg-soft);
 }
+
+/* Mobile: keep wide documentation tables scrollable inside the page (no horizontal page overflow) */
+@media (max-width: 640px) {
+  .vp-doc table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .vp-doc table th,
+  .vp-doc table td {
+    min-width: 92px;
+  }
+}
