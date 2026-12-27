@@ -2506,8 +2506,12 @@
 <script>
 (function () {
   var archived = ["round-w45-anim-kinematics", "round-v2-w45-3d-four-prototypes", "round-w44-roster-expand-40", "round-v2-w45-3d-animal-styles", "round-v2-w43-worldview-core11", "round-v2-w43-story-phase1b-real", "round-v2-w43-skill-overhaul", "round-v2-w43-clubhouse-gazette", "round-v2-w43-match-atmosphere", "round-v2-w43-online-phase2", "round-v2-w43-derby-broadcast", "round-v2-w43-3d-v5-living-eyes", "round-v2-w43-story-equip-40", "round-v2-w41-all24-real-capture", "round-v2-w39b-party-juice"];
-  var id = (location.hash || '').slice(1);
-  if (archived.indexOf(id) >= 0) location.replace('archive.html#' + id);
+  function check() {
+    var id = (location.hash || '').slice(1);
+    if (archived.indexOf(id) >= 0) location.replace('archive.html#' + id);
+  }
+  check();
+  window.addEventListener('hashchange', check);
 })();
 </script>
 </body>
