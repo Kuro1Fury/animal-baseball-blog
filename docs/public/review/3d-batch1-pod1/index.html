@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>软胶球员图鉴 · 第一组</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091524;color:#ecf5ff;font:16px system-ui,"PingFang SC",sans-serif}
+main{margin:4vh auto;max-width:1120px;padding:0 20px}header,nav,footer,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{justify-content:space-between}header{border-bottom:1px solid #2b4056;margin-bottom:20px;padding:12px 0 20px}
+b{letter-spacing:.14em;font-size:20px}small,output{font-size:14px;color:#68e3ce;font-variant-numeric:tabular-nums}
+button,a{background:#14283f;color:inherit;text-decoration:none;font:inherit;border:1px solid #31465d;border-radius:9px;padding:10px 16px;cursor:pointer}
+button:hover,a:hover{border-color:#65e2cd}button[aria-pressed=true]{background:#6ee3cd;color:#091524;border-color:transparent;font-weight:650}
+#players button{flex:1;white-space:nowrap}
+article{background:#101e32;display:grid;grid-template-columns:60% 40%;margin:18px 0;border-radius:20px;align-items:center;overflow:hidden}
+figure{margin:0;position:relative}img{width:100%;display:block;cursor:grab;touch-action:none;user-select:none}img:active{cursor:grabbing}
+aside{padding:25px 36px 25px 12px}h1{font-size:42px;margin:6px 0}h2{font-size:14px;color:#97afc9;margin:26px 0 10px;letter-spacing:.12em}
+#poses{display:grid;grid-template-columns:1fr 1fr}#special button{color:#ffc259;border-color:#9a7746}#special button[aria-pressed=true]{background:#ffc259;color:#132138}
+.tools{justify-content:center;margin-bottom:20px}.tools button{font-size:14px;padding:7px 12px}
+output{width:65px;text-align:center}p,footer{color:#a8bbd2;font-size:14px}p{margin:0}footer a{color:#fff}
+@media(max-width:760px){main{margin:0 auto;padding:12px}article{grid-template-columns:1fr}aside{padding:0 18px 18px}h1{font-size:24px;display:inline;margin-right:12px}h2{margin:12px 0 6px}nav{gap:5px}button{font-size:14px;padding:9px 7px}img{width:min(100%,44vh);margin:auto}header{margin-bottom:10px}article{margin:10px 0}}
+</style>
+<main>
+<header><b>软胶球员图鉴</b><small>第一组　 /　 360° 离线展厅</small></header>
+<nav id="players" aria-label="切换球员"></nav>
+<article><figure>
+<img id="view" draggable="false" tabindex="0" aria-label="左右拖动或按方向键旋转">
+<div class="tools"><button id="reset">复位</button><button id="spin">自动旋转</button><output id="angle"></output></div>
+</figure><aside>
+<small id="role"></small><h1 id="name"></h1><p id="info"></p>
+<h2>造型与动作</h2><nav id="poses" aria-label="动作姿态"></nav>
+<h2>招牌技能</h2><nav id="special" aria-label="技能姿态"></nav>
+</aside></article>
+<footer>左右拖动或使用方向键旋转　·　每圈 48 个视角<a href="../pod1_actions_and_skills.mp4">观看 0.35 倍慢放　▶</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),img=el('view');
+const roster=[
+ ['棕熊','三垒手','宽肩与厚掌，转髋带动强力挥击。','强力暴力'],
+ ['红熊猫','游击手','蓬松环尾随转身摆动，低身截球。','环尾快手'],
+ ['章鱼','投手','微歪头，六条支撑触腕配合双臂出球。','幻影出手'],
+ ['长臂猿','投手','长臂甩投，也能向前探身接球。','猿臂火球','长捞'],
+ ['袋鼠','中外野手','后腿蓄力蹬地，粗尾在腾空时保持平衡。','强跃接杀','跃击']
+];
+let player=0,pose=0,frame=0,timer,start,base,cache=[];
+function menu(id,items,chosen,callback){
+ const bar=el(id);bar.replaceChildren();
+ items.forEach((label,i)=>{
+  const b=document.createElement('button');b.textContent=label;
+  b.setAttribute('aria-pressed',i===chosen);b.onclick=()=>callback(i);bar.append(b);
+ });
+}
+function stop(){clearInterval(timer);timer=null;el('spin').textContent='自动旋转'}
+function rotate(n){
+ frame=(n%48+48)%48;
+ img.src=cache[frame].src;el('angle').textContent=frame*7.5+'°';
+}
+function show(i,j){
+ stop();player=i;pose=j;const r=roster[i];
+ el('name').textContent=r[0];el('role').textContent='0'+(i+1)+'　 /　 '+r[1];el('info').textContent=r[2];
+ const actions=['正面造型','打击准备','全力挥棒',i===2||i===3?'投球':'传球','守备冲刺','鱼跃扑接'];
+ menu('players',roster.map(a=>a[0]),i,k=>show(k,Math.min(pose,roster[k].length+2)));
+ menu('poses',actions,j,k=>show(i,k));
+ menu('special',r.slice(3),j-6,k=>show(i,k+6));
+ img.alt=r[0]+' · '+[...actions,...r.slice(3)][j];
+ cache=Array.from({length:48},(_,f)=>{const im=new Image();im.src='turn/'+i+'_'+j+'_'+String(f).padStart(2,'0')+'.webp';return im});
+ rotate(0);
+}
+img.onpointerdown=e=>{stop();img.setPointerCapture(e.pointerId);start=e.clientX;base=frame};
+img.onpointermove=e=>{if(img.hasPointerCapture(e.pointerId))rotate(base+Math.round((e.clientX-start)*48/img.width))};
+window.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();stop();rotate(frame+(e.key==='ArrowRight'?1:-1))}};
+el('reset').onclick=()=>{stop();rotate(0)};
+el('spin').onclick=()=>{if(timer)return stop();el('spin').textContent='暂停旋转';timer=setInterval(()=>rotate(frame+1),85)};
+show(0,0);
+</script>
+</html>
