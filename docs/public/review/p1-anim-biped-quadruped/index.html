@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diamond Club · 02B 动作展厅</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #112c39;
+      color: #fff;
+      font: 15px system-ui;
+    }
+    canvas {
+      display: block;
+      touch-action: none;
+    }
+    header,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 3vw;
+      flex-wrap: wrap;
+    }
+    header b {
+      font: 900 italic 21px system-ui;
+      color: #fcda7f;
+      margin-right: auto;
+    }
+    select,
+    button {
+      background: #214453;
+      padding: 9px 15px;
+      border: 1px solid #52707b;
+      color: white;
+      border-radius: 7px;
+      font-size: 15px;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:hover {
+      background: #487484;
+    }
+    input {
+      flex: 1;
+      accent-color: #ffc467;
+    }
+    small {
+      opacity: 0.8;
+    }
+    #view {
+      height: calc(100dvh - 152px);
+      width: 100%;
+      cursor: grab;
+    }
+    @media (max-width: 730px) {
+      #view {
+        height: 57dvh;
+      }
+      header,
+      footer {
+        gap: 6px;
+        padding: 9px;
+      }
+      header b {
+        width: 100%;
+      }
+    }
+  </style>
+  <header>
+    <b>DIAMOND CLUB　/　02B</b
+    ><select id="team">
+      <option>双足 · 小熊猫</option>
+      <option>四足 · 猛虎</option></select
+    ><select id="clip"></select
+    ><select id="rate">
+      <option>1.0×</option>
+      <option>0.5×</option>
+      <option>0.25×</option></select
+    ><button id="home">重置视角</button>
+  </header>
+  <canvas id="view"></canvas>
+  <footer>
+    <button id="play">暂停</button
+    ><input type="range" id="seek" min="0" max="1" step=".0001" value="0" /><span id="stamp"></span
+    ><small>拖动旋转 · 滚轮缩放 · 空格暂停</small>
+  </footer>
+  <script src="three.min.js"></script>
+  <script src="data.js"></script>
+  <script src="stage.js"></script>
+</html>
