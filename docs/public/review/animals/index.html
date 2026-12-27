@@ -389,6 +389,90 @@ button{font:inherit;color:inherit;cursor:pointer}
 .note-action-btn:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:720px){.note-bar{padding:9px}.notes-panel{padding:11px 10px 13px}.note-dim-btn,.note-verdict-btn,.note-submit,.note-cancel-edit,.note-action-btn,.note-toggle{min-height:44px}.note-form-actions{gap:8px}.note-mirror-cta{padding:12px 14px}.note-mirror-cta .cta-main{font-size:15px}.note-item-top{align-items:flex-start}.note-status{margin-left:0}.note-action-btn{padding:7px 11px}.note-toggle{padding:8px 12px}}
 
+
+/* ===== 通宵特别加料 + 12 屏 UI + 3D 胸像对照 ===== */
+.mega-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+.mega-tab.bonus-tab{border-color:#d9b44a;background:linear-gradient(180deg,#fff9e6,#fff1c7);color:#6d4d08}
+.mega-tab.bonus-tab .tab-count{background:var(--deep);color:var(--gold)}
+.mega-tab.bonus-tab[aria-selected="true"]{background:linear-gradient(135deg,#7c5608,#b78714);color:#fff8e1;border-color:#b78714}
+.mega-tab.bonus-tab[aria-selected="true"] .tab-count{background:var(--gold);color:#14251e}
+.hero-bonus-link{display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:var(--gold);color:#14251e;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:800;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.hero-bonus-link:hover{background:#ffe17a}
+.bonus-hero{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#102b25,#1b4a3c 60%,#2a5b47);color:#f7f3e3;border-radius:18px;padding:14px 16px;margin-bottom:11px;border:1px solid #e5cf8a;box-shadow:0 10px 26px rgba(15,45,39,.14)}
+.bonus-hero h2{margin:2px 0 5px;font-size:22px;line-height:1.2}
+.bonus-hero p{margin:0;font-size:12px;line-height:1.6;color:#d6e5d7;max-width:900px}
+.bonus-kicker{font:800 10px/1.2 ui-monospace,monospace;letter-spacing:.12em;color:var(--gold);margin-bottom:3px}
+.bonus-stats{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.bonus-stats span{font-size:10.5px;font-weight:700;color:#d6e5d7;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:4px 9px}
+.bonus-stats b{font:800 13px/1 ui-monospace,monospace;color:var(--gold)}
+.bonus-section{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:0 0 11px;overflow:hidden}
+.bonus-section>summary{cursor:pointer;list-style:none;padding:11px 13px;font-size:13.5px;font-weight:800;color:var(--deep);background:linear-gradient(180deg,#fffaf0,#fff7e6);border-bottom:1px solid #efe7d4;min-height:44px;display:flex;align-items:center;gap:6px}
+.bonus-section>summary::-webkit-details-marker{display:none}
+.bonus-section>summary::before{content:"▸";color:#b78714;font-size:12px}
+.bonus-section[open]>summary::before{content:"▾"}
+.bonus-section>*:not(summary){margin-left:12px;margin-right:12px}
+.bonus-section>*:not(summary):first-of-type{margin-top:11px}
+.bonus-section>*:last-child{margin-bottom:12px}
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.video-card{background:#fff;border:1px solid #e3dcc8;border-radius:13px;padding:10px 11px;min-width:0;display:flex;flex-direction:column;gap:7px}
+.video-card h4{margin:0;font-size:13.5px;line-height:1.4;color:var(--deep)}
+.video-card video{width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:#0f2b25;display:block}
+.video-cap{margin:0;font-size:11px;line-height:1.55;color:#586662}
+.audio-box{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:11px;align-items:start}
+.audio-fig{margin:0}
+.audio-info{display:grid;gap:6px;min-width:0}
+.audio-info h4{margin:0;font-size:13.5px;color:var(--deep)}
+.audio-info audio{width:100%;max-width:100%;display:block}
+.audio-info p{margin:0;font-size:12px;line-height:1.6;color:#3b4e4e}
+.bonus-honest{margin-top:8px !important;font-size:11.5px;line-height:1.65;color:#5e6c67;background:#f7f2e3;border:1px solid #ebe2cb;border-radius:10px;padding:8px 10px}
+.bonus-honest p{margin:0 0 4px}
+.bonus-honest p:last-child{margin-bottom:0}
+.bonus-fig{margin:0;min-width:0}
+.bonus-fig .img-btn{position:relative;display:block;width:100%;border:1px solid #dfd6c0;border-radius:11px;overflow:hidden;background:#10241f;padding:0;line-height:0}
+.bonus-fig .img-btn img{width:100%;height:auto;display:block;object-fit:contain;background:#10241f}
+.bonus-fig figcaption{font-size:11.5px;font-weight:700;color:var(--deep);line-height:1.45;padding:5px 2px 0}
+.bonus-zoom{position:absolute;right:7px;bottom:7px;font-size:10px;font-weight:800;color:#fff6de;background:rgba(15,45,39,.84);border-radius:999px;padding:3px 8px;line-height:1.3}
+.keyart-top{display:flex;justify-content:center}
+.keyart-grid-fig{max-width:760px;width:100%}
+.keyart-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:10px}
+.keyart-grid .bonus-fig .img-btn img{aspect-ratio:16/9;object-fit:cover}
+.poster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
+.poster-grid .bonus-fig .img-btn img{max-height:440px;object-fit:contain}
+.bench-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bench-grid .bonus-fig .img-btn img{aspect-ratio:16/10;object-fit:cover}
+.bonus-note-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-top:3px;min-height:40px}
+.ui-compare{background:#fbf7e9;border:1px solid #e7dfc7;border-radius:16px;padding:11px 12px;margin-bottom:12px}
+.ui-compare-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin-bottom:8px}
+.ui-compare-head b{font-size:13.5px;color:var(--deep)}
+.ui-compare-head span{font-size:11px;color:var(--muted)}
+.ui-compare-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:8px}
+.ui-compare-grid .bonus-fig .img-btn img{aspect-ratio:16/10;object-fit:contain;background:#10241f}
+@media(max-width:980px){
+ .mega-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .video-grid{grid-template-columns:1fr}
+ .audio-box{grid-template-columns:minmax(0,36fr) minmax(0,64fr)}
+ .keyart-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .poster-grid,.bench-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ui-compare-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+ .mega-tabs{grid-template-columns:none;display:flex}
+ .hero-bonus-link{font-size:11.5px;padding:7px 11px}
+ .bonus-hero{padding:11px 12px;border-radius:15px}
+ .bonus-hero h2{font-size:19px}
+ .bonus-section>summary{font-size:12.5px;padding:10px 11px}
+ .bonus-section>*:not(summary){margin-left:9px;margin-right:9px}
+ .audio-box{grid-template-columns:1fr}
+ .audio-fig{max-width:340px}
+ .keyart-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .poster-grid,.bench-grid{grid-template-columns:1fr}
+ .poster-grid .bonus-fig .img-btn img{max-height:none}
+ .ui-compare{padding:9px 9px}
+ .ui-compare-grid{grid-template-columns:1fr 1fr}
+ .bonus-note-btn{min-height:44px;width:100%}
+ .video-card h4{font-size:12.5px}
+}
+
 /* annotation overrides (after preserved note CSS) */
 .animal-card .notes-panel{display:none;margin:0 14px 14px}
 .animal-card.notes-open .notes-panel{display:block}
@@ -522,13 +606,14 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div>
       <div class="kicker">NIGHT-8E · 40/40 全员 × 200 款 3D 世界图鉴 · 手机 / iPad / 电脑三端验收</div>
       <h1>40 只全档案 · 200 款 3D · Mega 审批页</h1>
-      <p class="sub">按需 fetch 200 份静态 GLB（A/B/C/技能 4 套 + 28 装备 + 12 球场），手机竖屏 / iPad 横屏 / 桌面顺手 360° 旋转赏玩并随手批注。</p>
-      <div class="hero-meta">数据 Night-8E · schema v3 · 基线 8ecd3c2 · 200 份 GLB 全部 DeepSeek 终审 PASS（148,459,732 B / 141.6 MiB）· 40 动物 / 28 装备 / 12 球场 / 8 UI / 5 动作库</div>
+      <p class="sub">按需 fetch 200 份静态 GLB（A/B/C/技能 4 套 + 28 装备 + 12 球场）+ 通宵加料：4 部 60fps 旗舰短片、52s 音频试听、12/12 球场盒绘、12/12 UI 审图、12 Boss/67 附加 3D 展板、18 人 4K 压测与万场平衡自检。</p>
+      <div class="hero-meta">数据 Night-8E · schema v3 · 基线 8ecd3c2 · 200 份 GLB 全部 DeepSeek 终审 PASS（148,459,732 B / 141.6 MiB）· 40 动物 / 28 装备 / 12 球场 / 12 UI / 5 动作库 / 4 短片 + 音频</div>
     </div>
-    <div class="hero-stats" aria-label="交付统计"><span class="hstat"><b>40</b> 动物</span><span class="hstat"><b>200</b> GLB 模型</span><span class="hstat"><b>28</b> 装备 3D</span><span class="hstat"><b>12</b> 球场沙盘</span><span class="hstat"><b>8</b> UI 审图</span><span class="hstat"><b>5</b> 动作库</span></div>
+    <div class="hero-stats" aria-label="交付统计"><span class="hstat"><b>40</b> 动物</span><span class="hstat"><b>200</b> GLB 模型</span><span class="hstat"><b>28</b> 装备 3D</span><span class="hstat"><b>12</b> 球场沙盘</span><span class="hstat"><b>12</b> UI 审图</span><span class="hstat"><b>5</b> 动作库</span></div>
+    <a class="hero-bonus-link" href="#bonus">🎬 通宵特别加料展区（4 短片 + 音频试听 + 12 盒绘）→</a>
   </header>
 
-  <nav class="mega-tabs" role="tablist" aria-label="Mega 页五大分区">
+  <nav class="mega-tabs" role="tablist" aria-label="Mega 页六大分区">
     <button class="mega-tab active" type="button" role="tab" data-tab="animals" aria-selected="true" title="40 动物全档案">
       <span class="tab-full">🐾 40 动物全档案</span><span class="tab-short">🐾 动物 40</span><span class="tab-count">40</span>
     </button>
@@ -539,10 +624,13 @@ button{font:inherit;color:inherit;cursor:pointer}
       <span class="tab-full">🏟️ 12 座微缩球场</span><span class="tab-short">🏟️ 球场 12</span><span class="tab-count">12</span>
     </button>
     <button class="mega-tab" type="button" role="tab" data-tab="ui" aria-selected="false" title="8 屏 UI 精修审图">
-      <span class="tab-full">🖥️ 8 屏 UI 审图</span><span class="tab-short">🖥️ UI 8</span><span class="tab-count">8</span>
+      <span class="tab-full">🖥️ 12 屏 UI 审图</span><span class="tab-short">🖥️ UI 12</span><span class="tab-count">12</span>
     </button>
     <button class="mega-tab" type="button" role="tab" data-tab="matchups" aria-selected="false" title="8 套阵容对策 & 5 类 60fps 动作库">
       <span class="tab-full">⚔️ 阵容对策 &amp; 动作库</span><span class="tab-short">⚔️ 阵容动作</span><span class="tab-count">8+5</span>
+    </button>
+    <button class="mega-tab bonus-tab" type="button" role="tab" data-tab="bonus" aria-selected="false" title="通宵特别加料展区：4 部 60fps 短片 / 52s 音频 / 12 球场盒绘 / 12 屏 UI / Boss 与 4K 压测">
+      <span class="tab-full">🎬 通宵加料展区</span><span class="tab-short">🎬 加料</span><span class="tab-count">NEW</span>
     </button>
   </nav>
 
@@ -6218,10 +6306,19 @@ button{font:inherit;color:inherit;cursor:pointer}
     </article></div>
   </section>
 
-  <section class="tab-panel" id="tab-ui" role="tabpanel" aria-label="8 屏 UI 精修审图" hidden>
-<div class="tab-intro"><span><b>8 屏 16:9 商业级 UI 精修审图（先审图 · 零改代码）</b> · 每屏 3 条减法亮点 + 一键批注；原图 1600×900 轻量 WebP，点击放大</span><span>基线 8ecd3c2 · 静态设计提案，未实装</span></div>
+  <section class="tab-panel" id="tab-ui" role="tabpanel" aria-label="12 屏 UI 精修审图" hidden>
+<div class="tab-intro"><span><b>12/12 屏 16:9 商业级 UI 精修审图（先审图 · 零改代码）</b> · 每屏 3 条减法亮点 + 一键批注；原图 1600×900 轻量 WebP，点击放大；顶部含 3D 透明胸像选人页 vs 2D 立绘对照</span><span>基线 8ecd3c2 · 静态设计提案，未实装</span></div>
+<div class="ui-compare">
+  <div class="ui-compare-head"><b>🆚 3D 透明胸像版选人页 vs 2D 立绘选人页对照</b><span>N12 · 41 位官方 3D 透明胸像（含 #41 柴犬彩蛋剪影）· 3D 选人页 / 41 全家福 / 2D vs 3D 左右对照</span></div>
+  <div class="ui-compare-grid">
+    <figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/3d_roster_select.webp" data-title="3D 透明胸像大乱斗选人页（N12）" data-desc="40 人 × 四页选人页改用 3D 透明胸像，头像面积不随人数缩小，保留九守位与筛选；41 位官方 3D 透明胸像含 #41 柴犬彩蛋剪影。"><img src="../../images/animals/bonus/3d_roster_select.webp" alt="3D 透明胸像大乱斗选人页" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption><b>3D 透明胸像大乱斗选人页</b> · 1600×900</figcaption></figure>
+    <figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/3d_all41_portraits_sheet.webp" data-title="41 位官方 3D 透明胸像全家福（N12）" data-desc="41 位官方 3D 透明胸像全家福（40 只正式动物 + #41 柴犬彩蛋剪影），统一透明背景与标准胸像构图。"><img src="../../images/animals/bonus/3d_all41_portraits_sheet.webp" alt="41 位官方 3D 透明胸像全家福" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption><b>41 位官方 3D 透明胸像全家福</b></figcaption></figure>
+    <figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/2d_vs_3d_roster_compare.webp" data-title="2D 立绘 vs 3D 透明胸像选人页左右对照" data-desc="2D 立绘选人页与 3D 透明胸像选人页左右对照：对比辨识度、轮廓与头像面积。"><img src="../../images/animals/bonus/2d_vs_3d_roster_compare.webp" alt="2D vs 3D 选人对照" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption><b>2D 立绘 vs 3D 透明胸像对照</b></figcaption></figure>
+  </div>
+  <button class="note-shortcut bonus-note-btn" type="button" data-ui-note="ui-portraits" data-ui-title="UI 对照 · 3D 透明胸像选人页 vs 2D 立绘" data-note-label="📝 给 3D 胸像对照留批注" data-placeholder="写一句批注，例如：3D 胸像 vs 2D 立绘的脸部辨识度 / 站位 / 边缘白边……">📝 给 3D 胸像对照留批注</button>
+</div>
 <div class="ui-grid"><article class="ui-card" data-ui-card="ui-01">
-      <div class="ui-head"><span class="ui-num">01 / 08</span><h4>主菜单</h4><span class="ui-tag">16:9 · 1600×900</span></div>
+      <div class="ui-head"><span class="ui-num">01 / 12</span><h4>主菜单</h4><span class="ui-tag">16:9 · 1600×900</span></div>
       <button class="img-btn ui-img-btn" type="button" data-full="../../images/animals/ui/01_main_menu.webp" data-title="UI 审图 01 · 主菜单" data-desc="静态 UI 精修审图，1600×900；按审计意见做减法，未启动 Godot、未改代码。"><img src="../../images/animals/ui/01_main_menu.webp" width="1600" height="900" alt="UI 审图 01 · 主菜单" loading="lazy" decoding="async"><span class="ui-zoom">点击放大 ↗</span></button>
       <ul class="ui-points"><li>首页直接列出「选秀故事」与「棒球 101」，不再藏在二级入口</li><li>只让「快速对战」成为一张向右伸出的朱红纸签，其余入口只留线稿图标</li><li>右侧约 2/3 留给真实日场与主客队熊 / 猴，远景大屏改棒球图案、去掉第二块可读计分表</li></ul>
       <div class="ui-actions">
@@ -6229,7 +6326,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <a class="ui-orig-link" href="../../images/animals/ui/01_main_menu.webp" target="_blank" rel="noopener">新标签打开原图 ↗</a>
       </div>
     </article><article class="ui-card" data-ui-card="ui-02">
-      <div class="ui-head"><span class="ui-num">02 / 08</span><h4>大乱斗选人 · 40 人四页 × 九守位</h4><span class="ui-tag">16:9 · 1600×900</span></div>
+      <div class="ui-head"><span class="ui-num">02 / 12</span><h4>大乱斗选人 · 40 人四页 × 九守位</h4><span class="ui-tag">16:9 · 1600×900</span></div>
       <button class="img-btn ui-img-btn" type="button" data-full="../../images/animals/ui/02_roster_select.webp" data-title="UI 审图 02 · 大乱斗选人 · 40 人四页 × 九守位" data-desc="静态 UI 精修审图，1600×900；按审计意见做减法，未启动 Godot、未改代码。"><img src="../../images/animals/ui/02_roster_select.webp" width="1600" height="900" alt="UI 审图 02 · 大乱斗选人 · 40 人四页 × 九守位" loading="lazy" decoding="async"><span class="ui-zoom">点击放大 ↗</span></button>
       <ul class="ui-points"><li>「全员同屏」改为「全员可达」：40 人分 4 页 × 10 卡，单卡 155×202，头像面积不随人数缩小</li><li>球员卡只读姓名与擅长守位，数值和招式留给详情</li><li>右侧固定九守位筹码：按本垒在下、一垒在右，颜色 + 设备轮廓 + 序号三重编码控制者</li></ul>
       <div class="ui-actions">
@@ -6237,7 +6334,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <a class="ui-orig-link" href="../../images/animals/ui/02_roster_select.webp" target="_blank" rel="noopener">新标签打开原图 ↗</a>
       </div>
     </article><article class="ui-card" data-ui-card="ui-03">
-      <div class="ui-head"><span class="ui-num">03 / 08</span><h4>宝可梦装备 · 单人视角 + 双技能</h4><span class="ui-tag">16:9 · 1600×900</span></div>
+      <div class="ui-head"><span class="ui-num">03 / 12</span><h4>宝可梦装备 · 单人视角 + 双技能</h4><span class="ui-tag">16:9 · 1600×900</span></div>
       <button class="img-btn ui-img-btn" type="button" data-full="../../images/animals/ui/03_gear_loadout.webp" data-title="UI 审图 03 · 宝可梦装备 · 单人视角 + 双技能" data-desc="静态 UI 精修审图，1600×900；按审计意见做减法，未启动 Godot、未改代码。"><img src="../../images/animals/ui/03_gear_loadout.webp" width="1600" height="900" alt="UI 审图 03 · 宝可梦装备 · 单人视角 + 双技能" loading="lazy" decoding="async"><span class="ui-zoom">点击放大 ↗</span></button>
       <ul class="ui-points"><li>浏览单位改为单名球员：左看队伍身份、中看两个固定技能、右看唯一已装备物</li><li>特长（旋纹球套：弯幅 +15%）与补短板（起步绑腿：前 2 米 +15%）并列，下方仅是替代建议</li><li>保留一键推荐全队：执行后原地显示调整人数与撤销键帽，库存不足 / 队友占用给具体原因</li></ul>
       <div class="ui-actions">
@@ -6245,7 +6342,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <a class="ui-orig-link" href="../../images/animals/ui/03_gear_loadout.webp" target="_blank" rel="noopener">新标签打开原图 ↗</a>
       </div>
     </article><article class="ui-card" data-ui-card="ui-04">
-      <div class="ui-head"><span class="ui-num">04 / 08</span><h4>局内 HUD 与赛后衔接</h4><span class="ui-tag">16:9 · 1600×900</span></div>
+      <div class="ui-head"><span class="ui-num">04 / 12</span><h4>局内 HUD 与赛后衔接</h4><span class="ui-tag">16:9 · 1600×900</span></div>
       <button class="img-btn ui-img-btn" type="button" data-full="../../images/animals/ui/04_ingame_hud_mvp.webp" data-title="UI 审图 04 · 局内 HUD 与赛后衔接" data-desc="静态 UI 精修审图，1600×900；按审计意见做减法，未启动 Godot、未改代码。"><img src="../../images/animals/ui/04_ingame_hud_mvp.webp" width="1600" height="900" alt="UI 审图 04 · 局内 HUD 与赛后衔接" loading="lazy" decoding="async"><span class="ui-zoom">点击放大 ↗</span></button>
       <ul class="ui-points"><li>左上 371×157 集中显示局次、得分、坏球三灯、好球两灯、出局两灯与垒包；有人垒包填金加内点</li><li>右上只播一个事件（出局优先于技能，技能优先于状态恢复），取消中央重复大字与常驻旁白</li><li>赛后 MVP 独立显示获奖者、终场比分、三项关键数据与最佳一球，移除重复英文标题、放射纹与第二处统计入口</li></ul>
       <div class="ui-actions">
@@ -6253,7 +6350,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <a class="ui-orig-link" href="../../images/animals/ui/04_ingame_hud_mvp.webp" target="_blank" rel="noopener">新标签打开原图 ↗</a>
       </div>
     </article><article class="ui-card" data-ui-card="ui-05">
-      <div class="ui-head"><span class="ui-num">05 / 08</span><h4>球场与特殊规则选择</h4><span class="ui-tag">16:9 · 1600×900</span></div>
+      <div class="ui-head"><span class="ui-num">05 / 12</span><h4>球场与特殊规则选择</h4><span class="ui-tag">16:9 · 1600×900</span></div>
       <button class="img-btn ui-img-btn" type="button" data-full="../../images/animals/ui/05_stadium_rules_select.webp" data-title="UI 审图 05 · 球场与特殊规则选择" data-desc="静态 UI 精修审图，1600×900；按审计意见做减法，未启动 Godot、未改代码。"><img src="../../images/animals/ui/05_stadium_rules_select.webp" width="1600" height="900" alt="UI 审图 05 · 球场与特殊规则选择" loading="lazy" decoding="async"><span class="ui-zoom">点击放大 ↗</span></button>
       <ul class="ui-points"><li>12 座正式球场四列三行，上方放大星港湾实景；黄昏只在可用球场出现</li><li>场地 / 天气双焦点：单键随机作用于当前或最近焦点，组合键同时随机；局数键帽紧邻 3 局 / 9 局</li><li>右侧规则抽屉展开「启用装备系统」，选中金边、滑钮表状态，收回后焦点回原项；停用装备时流程条跳过装备页</li></ul>
       <div class="ui-actions">
@@ -6261,7 +6358,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <a class="ui-orig-link" href="../../images/animals/ui/05_stadium_rules_select.webp" target="_blank" rel="noopener">新标签打开原图 ↗</a>
       </div>
     </article><article class="ui-card" data-ui-card="ui-06">
-      <div class="ui-head"><span class="ui-num">06 / 08</span><h4>选秀剧情小剧场</h4><span class="ui-tag">16:9 · 1600×900</span></div>
+      <div class="ui-head"><span class="ui-num">06 / 12</span><h4>选秀剧情小剧场</h4><span class="ui-tag">16:9 · 1600×900</span></div>
       <button class="img-btn ui-img-btn" type="button" data-full="../../images/animals/ui/06_draft_story_cutscene.webp" data-title="UI 审图 06 · 选秀剧情小剧场" data-desc="静态 UI 精修审图，1600×900；按审计意见做减法，未启动 Godot、未改代码。"><img src="../../images/animals/ui/06_draft_story_cutscene.webp" width="1600" height="900" alt="UI 审图 06 · 选秀剧情小剧场" loading="lazy" decoding="async"><span class="ui-zoom">点击放大 ↗</span></button>
       <ul class="ui-points"><li>帆船岛与空岛城堡之间虚线交代旅途：海面、吊旗、纸云、帷幕、木台与立绘分层</li><li>角色脚下以纸座定位；黑红飞龙朝向棕熊与红熊猫，姓名签连接对话框</li><li>推进键位于句末下方；技能数值留给挑战详情，对白只邀战，不设隐藏入队判定</li></ul>
       <div class="ui-actions">
@@ -6269,7 +6366,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <a class="ui-orig-link" href="../../images/animals/ui/06_draft_story_cutscene.webp" target="_blank" rel="noopener">新标签打开原图 ↗</a>
       </div>
     </article><article class="ui-card" data-ui-card="ui-07">
-      <div class="ui-head"><span class="ui-num">07 / 08</span><h4>棒次编排与守位总览</h4><span class="ui-tag">16:9 · 1600×900</span></div>
+      <div class="ui-head"><span class="ui-num">07 / 12</span><h4>棒次编排与守位总览</h4><span class="ui-tag">16:9 · 1600×900</span></div>
       <button class="img-btn ui-img-btn" type="button" data-full="../../images/animals/ui/07_batting_order_lineup.webp" data-title="UI 审图 07 · 棒次编排与守位总览" data-desc="静态 UI 精修审图，1600×900；按审计意见做减法，未启动 Godot、未改代码。"><img src="../../images/animals/ui/07_batting_order_lineup.webp" width="1600" height="900" alt="UI 审图 07 · 棒次编排与守位总览" loading="lazy" decoding="async"><span class="ui-zoom">点击放大 ↗</span></button>
       <ul class="ui-points"><li>左侧把手 + 图形键帽提示提起、互换，右侧同步高亮四棒熊的三垒位置；换序只改打击顺序</li><li>九守位齐全、红队后攻，换队可看先攻方；五段属性条仅为视觉示例</li><li>猫头鹰 + 蜘蛛「夜行投捕」、走蜥 + 猴子「极速二游」按羁绊规则核对；已配对、实际增益由比赛条件触发</li></ul>
       <div class="ui-actions">
@@ -6277,12 +6374,44 @@ button{font:inherit;color:inherit;cursor:pointer}
         <a class="ui-orig-link" href="../../images/animals/ui/07_batting_order_lineup.webp" target="_blank" rel="noopener">新标签打开原图 ↗</a>
       </div>
     </article><article class="ui-card" data-ui-card="ui-08">
-      <div class="ui-head"><span class="ui-num">08 / 08</span><h4>赛后 MVP 与解锁</h4><span class="ui-tag">16:9 · 1600×900</span></div>
+      <div class="ui-head"><span class="ui-num">08 / 12</span><h4>赛后 MVP 与解锁</h4><span class="ui-tag">16:9 · 1600×900</span></div>
       <button class="img-btn ui-img-btn" type="button" data-full="../../images/animals/ui/08_postgame_mvp_unlock.webp" data-title="UI 审图 08 · 赛后 MVP 与解锁" data-desc="静态 UI 精修审图，1600×900；按审计意见做减法，未启动 Godot、未改代码。"><img src="../../images/animals/ui/08_postgame_mvp_unlock.webp" width="1600" height="900" alt="UI 审图 08 · 赛后 MVP 与解锁" loading="lazy" decoding="async"><span class="ui-zoom">点击放大 ↗</span></button>
       <ul class="ui-points"><li>客场蓝队棕熊扛棒原渲染；蓝队三局 2 / 0 / 3、红队 1 / 2 / 0，终场 5 比 3</li><li>三项个人统计随本场 MVP 展示；此处三振为打者遭三振次数</li><li>两张票签分别展示飞龙与龙翼护腕；比分、奖励并列与最佳一球入口均为审图场景，尚未验证掉落与录像可用性</li></ul>
       <div class="ui-actions">
         <button class="note-shortcut ui-note-btn" type="button" data-ui-note="ui-08" data-ui-title="UI 08 · 赛后 MVP 与解锁">📝 给这屏留批注</button>
         <a class="ui-orig-link" href="../../images/animals/ui/08_postgame_mvp_unlock.webp" target="_blank" rel="noopener">新标签打开原图 ↗</a>
+      </div>
+    </article><article class="ui-card" data-ui-card="ui-09">
+      <div class="ui-head"><span class="ui-num">09 / 12</span><h4>多人位置集大厅</h4><span class="ui-tag">16:9 · 1600×900</span></div>
+      <button class="img-btn ui-img-btn" type="button" data-full="../../images/animals/ui/09_multiplayer_lobby_posset.webp" data-title="UI 审图 09 · 多人位置集大厅" data-desc="静态 UI 精修审图，1600×900；按审计意见做减法，未启动 Godot、未改代码。"><img src="../../images/animals/ui/09_multiplayer_lobby_posset.webp" width="1600" height="900" alt="UI 审图 09 · 多人位置集大厅" loading="lazy" decoding="async"><span class="ui-zoom">点击放大 ↗</span></button>
+      <ul class="ui-points"><li>P1–P4 守位与打序统一联动：改一个位置全队即时同步，避免口头对位</li><li>人机补位在同一屏明确标出，空位由电脑接管且不抢玩家席位</li><li>手机 / iPad 单手可读的四人卡与守位总览，开赛前一眼确认齐不齐</li></ul>
+      <div class="ui-actions">
+        <button class="note-shortcut ui-note-btn" type="button" data-ui-note="ui-09" data-ui-title="UI 09 · 多人位置集大厅">📝 给这屏留批注</button>
+        <a class="ui-orig-link" href="../../images/animals/ui/09_multiplayer_lobby_posset.webp" target="_blank" rel="noopener">新标签打开原图 ↗</a>
+      </div>
+    </article><article class="ui-card" data-ui-card="ui-10">
+      <div class="ui-head"><span class="ui-num">10 / 12</span><h4>暂停菜单与键位图鉴</h4><span class="ui-tag">16:9 · 1600×900</span></div>
+      <button class="img-btn ui-img-btn" type="button" data-full="../../images/animals/ui/10_pause_controls_keymap.webp" data-title="UI 审图 10 · 暂停菜单与键位图鉴" data-desc="静态 UI 精修审图，1600×900；按审计意见做减法，未启动 Godot、未改代码。"><img src="../../images/animals/ui/10_pause_controls_keymap.webp" width="1600" height="900" alt="UI 审图 10 · 暂停菜单与键位图鉴" loading="lazy" decoding="async"><span class="ui-zoom">点击放大 ↗</span></button>
+      <ul class="ui-points"><li>Switch Pro 内野菱形 B / Y / X / A 与键盘中文双栏并列，不再堆英文键名</li><li>暂停同时给出当前比赛状态 + 继续 / 换投 / 设置，危险操作靠末尾并二次确认</li><li>盲选静音保护在界面明确标注：选球期间固定同音，不泄露投手选择</li></ul>
+      <div class="ui-actions">
+        <button class="note-shortcut ui-note-btn" type="button" data-ui-note="ui-10" data-ui-title="UI 10 · 暂停菜单与键位图鉴">📝 给这屏留批注</button>
+        <a class="ui-orig-link" href="../../images/animals/ui/10_pause_controls_keymap.webp" target="_blank" rel="noopener">新标签打开原图 ↗</a>
+      </div>
+    </article><article class="ui-card" data-ui-card="ui-11">
+      <div class="ui-head"><span class="ui-num">11 / 12</span><h4>棒球 101 新手课堂</h4><span class="ui-tag">16:9 · 1600×900</span></div>
+      <button class="img-btn ui-img-btn" type="button" data-full="../../images/animals/ui/11_baseball_101_classroom.webp" data-title="UI 审图 11 · 棒球 101 新手课堂" data-desc="静态 UI 精修审图，1600×900；按审计意见做减法，未启动 Godot、未改代码。"><img src="../../images/animals/ui/11_baseball_101_classroom.webp" width="1600" height="900" alt="UI 审图 11 · 棒球 101 新手课堂" loading="lazy" decoding="async"><span class="ui-zoom">点击放大 ↗</span></button>
+      <ul class="ui-points"><li>30 秒看懂好坏球：只留一个好球带与一个核心目标，不一次塞满术语</li><li>跑垒 / 封杀触杀 / 必杀用场上引导 + 一条具体提示，失败先讲下一步</li><li>课程目录只写目标与完成态，奖章与长段说明移入课后，新手不被信息淹没</li></ul>
+      <div class="ui-actions">
+        <button class="note-shortcut ui-note-btn" type="button" data-ui-note="ui-11" data-ui-title="UI 11 · 棒球 101 新手课堂">📝 给这屏留批注</button>
+        <a class="ui-orig-link" href="../../images/animals/ui/11_baseball_101_classroom.webp" target="_blank" rel="noopener">新标签打开原图 ↗</a>
+      </div>
+    </article><article class="ui-card" data-ui-card="ui-12">
+      <div class="ui-head"><span class="ui-num">12 / 12</span><h4>动物棒球大百科</h4><span class="ui-tag">16:9 · 1600×900</span></div>
+      <button class="img-btn ui-img-btn" type="button" data-full="../../images/animals/ui/12_world_encyclopedia_trophy.webp" data-title="UI 审图 12 · 动物棒球大百科" data-desc="静态 UI 精修审图，1600×900；按审计意见做减法，未启动 Godot、未改代码。"><img src="../../images/animals/ui/12_world_encyclopedia_trophy.webp" width="1600" height="900" alt="UI 审图 12 · 动物棒球大百科" loading="lazy" decoding="async"><span class="ui-zoom">点击放大 ↗</span></button>
+      <ul class="ui-points"><li>3D 手办陈列室替代纯文字图鉴：可旋转查看 3D 胸像与招牌动作</li><li>#41 隐藏彩蛋小柴犬以剪影留白出现，不提前剧透解锁条件</li><li>收藏与记录统一收进图鉴旁入口，战绩 / 奖杯 / 俱乐部不再东一个入口</li></ul>
+      <div class="ui-actions">
+        <button class="note-shortcut ui-note-btn" type="button" data-ui-note="ui-12" data-ui-title="UI 12 · 动物棒球大百科">📝 给这屏留批注</button>
+        <a class="ui-orig-link" href="../../images/animals/ui/12_world_encyclopedia_trophy.webp" target="_blank" rel="noopener">新标签打开原图 ↗</a>
       </div>
     </article></div>
   </section>
@@ -6422,9 +6551,92 @@ button{font:inherit;color:inherit;cursor:pointer}
     </article></div>
   </section>
 
+  <section class="tab-panel" id="tab-bonus" role="tabpanel" aria-label="通宵特别加料展区" hidden>
+    <div class="bonus-hero">
+      <div>
+        <div class="bonus-kicker">NIGHT-9 → NIGHT-16 · 03:00–05:16 黎明加料终章</div>
+        <h2>🎬 通宵特别加料展区</h2>
+        <p>4 部 60fps 旗舰短片 · 52 秒音频试听 · 12/12 球场盒绘主视觉 · 12 守关 Boss / #41 柴犬 / 16 道具 / 36 地标展板 · 18 人 143 关节 4K 压测 · 40 动物万场平衡自检。全部素材来自独立 Godot 4.6.3 Metal 场景预演 / 精剪，2.0 正式版主线零改动；新增 67 份附加 3D GLB 仅以高清 WebP 展板展示，不塞入站点。</p>
+      </div>
+      <div class="bonus-stats"><span><b>267</b> 3D GLB 总资产</span><span><b>41/41</b> 轮终审零阻断</span><span><b>4×60fps</b> 短片</span><span><b>12/12</b> UI 屏</span></div>
+    </div>
+
+    <details class="bonus-section" open>
+      <summary>🎥 4 部 60fps 旗舰实拍短片（逐帧 0 重复验证 · faststart 秒开 · 均带 poster / controls / playsinline，不自动播放）</summary>
+      <div class="video-grid"><article class="video-card">
+      <h4>① 54 秒任天堂直面会风格全员宣传片（含原创配乐）</h4>
+      <video controls playsinline webkit-playsinline preload="metadata" poster="../../images/animals/bonus/reel_poster.webp" width="1280" height="720"><source src="../../media/all40_nintendo_direct_reel.mp4" type="video/mp4"></video>
+      <p class="video-cap">54 秒 · 全员 40 只登场 + 原创配乐 · 逐帧 0 重复验证 · faststart 秒开 · 诚实标注：独立 Godot 4.6.3 Metal Forward+ 4× MSAA 场景预演 / 精剪，2.0 正式版主线零改动。</p>
+    </article><article class="video-card">
+      <h4>② 未来 2.0 实机效果 #1 · 晴空公园（日战投打守 30 秒 60fps 实拍预演，无声）</h4>
+      <video controls playsinline webkit-playsinline preload="metadata" poster="../../images/animals/bonus/future20_live_highlights.webp" width="1280" height="720"><source src="../../media/future20_live_gameplay_preview_60fps.mp4" type="video/mp4"></video>
+      <p class="video-cap">30 秒 · 晴空公园日战投打守连续预演 · 60fps · 无声 · 独立 Godot 4.6.3 Metal Forward+ 4× MSAA 场景预演 · 诚实标注：独立 Godot 4.6.3 Metal Forward+ 4× MSAA 场景预演 / 精剪，2.0 正式版主线零改动。</p>
+    </article><article class="video-card">
+      <h4>③ 未来 2.0 实机效果 #2 · 霓虹屋顶夜战 + 技能火球本垒打（30 秒 60fps，含原创音效与夜场配乐）</h4>
+      <video controls playsinline webkit-playsinline preload="metadata" poster="../../images/animals/bonus/neon_rooftop_highlights.webp" width="1280" height="720"><source src="../../media/neon_rooftop_night_preview_60fps.mp4" type="video/mp4"></video>
+      <p class="video-cap">30 秒 · 霓虹屋顶夜战 + 技能火球本垒打 · 含原创音效与夜场配乐 · 60fps · 诚实标注：独立 Godot 4.6.3 Metal Forward+ 4× MSAA 场景预演 / 精剪，2.0 正式版主线零改动。</p>
+    </article><article class="video-card">
+      <h4>④ 40/40 全员 × 200 专属动作大合集（40 秒 60fps 四宫格精剪 + 原创配乐，40 只动物全露脸）</h4>
+      <video controls playsinline webkit-playsinline preload="metadata" poster="../../images/animals/bonus/montage_cover.webp" width="1280" height="720"><source src="../../media/all40_200actions_montage_60fps.mp4" type="video/mp4"></video>
+      <p class="video-cap">40 秒 · 四宫格精剪 · 40 只动物全露脸 · 原创配乐 · 60fps · 诚实标注：独立 Godot 4.6.3 Metal Forward+ 4× MSAA 场景预演 / 精剪，2.0 正式版主线零改动。</p>
+    </article></div>
+      <button class="note-shortcut bonus-note-btn" type="button" data-ui-note="bonus-videos" data-ui-title="加料 · 4 部 60fps 旗舰短片" data-note-label="📝 给短片小节留批注" data-placeholder="写一句批注，例如：哪部短片最抓人 / 镜头节奏 / 音画配合……">📝 给短片小节留批注</button>
+    </details>
+
+    <details class="bonus-section" open>
+      <summary>🔊 任天堂风 24 组棒球拟音 + 2 首无缝循环 BGM 在线试听（含盲选静音保护核验）</summary>
+      <div class="audio-box">
+        <figure class="bonus-fig audio-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/audio_pack_overview.webp" data-title="音频包总览 · 24 SFX + 2 首无缝循环 BGM" data-desc="任天堂风 24 组棒球拟音 + 2 首无缝循环 BGM 概览；盲选静音保护 56ms 固定同音。"><img src="../../images/animals/bonus/audio_pack_overview.webp" alt="音频包总览" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption>24 SFX + 2 首无缝循环 BGM 总览</figcaption></figure>
+        <div class="audio-info">
+          <h4>52 秒试听 · 直接点播放（iPhone / iPad / 电脑通用）</h4>
+          <audio controls preload="metadata"><source src="../../media/audio_pack_sampler.mp3" type="audio/mpeg"></audio>
+          <p><b>要点：</b>24 组棒球拟音 + 2 首无缝循环 BGM（接缝幅度差 / 斜率差均为 0）；严格落地盲选 <b>56 ms 固定同音</b>（272 次同音 + 32 次触顶 / 触底静音通过），不泄露投手选球；<b>DeepSeek 终审 PASS</b>。试听文件 833 KB / 52 秒 MP3。</p>
+          <p class="bonus-honest">本页只提供 52 秒试听采样；完整 24 组 SFX / 循环 BGM / OGG 源文件保留在交付目录与项目仓隔离分支，未接入 2.0 正式主线。</p>
+          <button class="note-shortcut bonus-note-btn" type="button" data-ui-note="bonus-audio" data-ui-title="加料 · 24 SFX + 2 首无缝循环 BGM 音频试听" data-note-label="📝 给音频小节留批注" data-placeholder="写一句批注，例如：接球 / 挥棒音色、BGM 记忆点、盲选静音是否自然……">📝 给音频小节留批注</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="bonus-section" open>
+      <summary>🖼️ 12/12 球场真实 Godot Metal 3D 盒绘主视觉（零穿模 · 支持 Lightbox 大图浏览）</summary>
+      <div class="keyart-top">
+        <figure class="bonus-fig keyart-grid-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/keyart_grid.webp" data-title="12/12 球场 3D 盒绘总览（4×3）" data-desc="12 座球场真实 Godot Metal 3D 盒绘主视觉 4×3 总览，零穿模；点击下方单张可逐场放大。"><img src="../../images/animals/bonus/keyart_grid.webp" alt="12 球场盒绘 4×3 总览" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大总览 ↗</span></button><figcaption><b>12/12 球场盒绘 4×3 总览</b> · Godot Metal 3D 实拍主视觉</figcaption></figure>
+      </div>
+      <div class="keyart-grid"><figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/keyart/01_keyart_sunny_opening_day.webp" data-title="晴空开幕日 · 晴空公园 3D 盒绘主视觉" data-desc="12/12 球场真实 Godot Metal 3D 盒绘主视觉（1600×900 WebP，零穿模，可 Lightbox 放大浏览）。"><img src="../../images/animals/bonus/keyart/01_keyart_sunny_opening_day.webp" alt="晴空开幕日 · 晴空公园 3D 盒绘主视觉" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption>01 晴空开幕日</figcaption></figure><figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/keyart/02_keyart_sakura_dusk_showdown.webp" data-title="樱花黄昏对决 · 樱花庭园 3D 盒绘主视觉" data-desc="12/12 球场真实 Godot Metal 3D 盒绘主视觉（1600×900 WebP，零穿模，可 Lightbox 放大浏览）。"><img src="../../images/animals/bonus/keyart/02_keyart_sakura_dusk_showdown.webp" alt="樱花黄昏对决 · 樱花庭园 3D 盒绘主视觉" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption>02 樱花黄昏对决</figcaption></figure><figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/keyart/03_keyart_neon_rooftop_night.webp" data-title="霓虹屋顶夜战 · 霓虹屋顶 3D 盒绘主视觉" data-desc="12/12 球场真实 Godot Metal 3D 盒绘主视觉（1600×900 WebP，零穿模，可 Lightbox 放大浏览）。"><img src="../../images/animals/bonus/keyart/03_keyart_neon_rooftop_night.webp" alt="霓虹屋顶夜战 · 霓虹屋顶 3D 盒绘主视觉" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption>03 霓虹屋顶夜战</figcaption></figure><figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/keyart/04_keyart_aurora_glacier_finals.webp" data-title="极光冰川决赛 · 极光冰川 3D 盒绘主视觉" data-desc="12/12 球场真实 Godot Metal 3D 盒绘主视觉（1600×900 WebP，零穿模，可 Lightbox 放大浏览）。"><img src="../../images/animals/bonus/keyart/04_keyart_aurora_glacier_finals.webp" alt="极光冰川决赛 · 极光冰川 3D 盒绘主视觉" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption>04 极光冰川决赛</figcaption></figure><figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/keyart/05_keyart_harbor_breeze.webp" data-title="海风港湾 · 星港湾 3D 盒绘主视觉" data-desc="12/12 球场真实 Godot Metal 3D 盒绘主视觉（1600×900 WebP，零穿模，可 Lightbox 放大浏览）。"><img src="../../images/animals/bonus/keyart/05_keyart_harbor_breeze.webp" alt="海风港湾 · 星港湾 3D 盒绘主视觉" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption>05 海风港湾</figcaption></figure><figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/keyart/06_keyart_windmill_meadow.webp" data-title="风车草原 · 风车草原 3D 盒绘主视觉" data-desc="12/12 球场真实 Godot Metal 3D 盒绘主视觉（1600×900 WebP，零穿模，可 Lightbox 放大浏览）。"><img src="../../images/animals/bonus/keyart/06_keyart_windmill_meadow.webp" alt="风车草原 · 风车草原 3D 盒绘主视觉" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption>06 风车草原</figcaption></figure><figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/keyart/07_keyart_volcano_clash.webp" data-title="火山熔岩对决 · 火山熔岩峡谷 3D 盒绘主视觉" data-desc="12/12 球场真实 Godot Metal 3D 盒绘主视觉（1600×900 WebP，零穿模，可 Lightbox 放大浏览）。"><img src="../../images/animals/bonus/keyart/07_keyart_volcano_clash.webp" alt="火山熔岩对决 · 火山熔岩峡谷 3D 盒绘主视觉" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption>07 火山熔岩对决</figcaption></figure><figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/keyart/08_keyart_valley_stream_duel.webp" data-title="林谷溪流对决 · 林谷溪流 3D 盒绘主视觉" data-desc="12/12 球场真实 Godot Metal 3D 盒绘主视觉（1600×900 WebP，零穿模，可 Lightbox 放大浏览）。"><img src="../../images/animals/bonus/keyart/08_keyart_valley_stream_duel.webp" alt="林谷溪流对决 · 林谷溪流 3D 盒绘主视觉" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption>08 林谷溪流对决</figcaption></figure><figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/keyart/09_keyart_forest_boulder.webp" data-title="林间巨石 · 林间巨石 3D 盒绘主视觉" data-desc="12/12 球场真实 Godot Metal 3D 盒绘主视觉（1600×900 WebP，零穿模，可 Lightbox 放大浏览）。"><img src="../../images/animals/bonus/keyart/09_keyart_forest_boulder.webp" alt="林间巨石 · 林间巨石 3D 盒绘主视觉" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption>09 林间巨石</figcaption></figure><figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/keyart/10_keyart_snow_glacier.webp" data-title="雪原冰川 · 雪原冰川 3D 盒绘主视觉" data-desc="12/12 球场真实 Godot Metal 3D 盒绘主视觉（1600×900 WebP，零穿模，可 Lightbox 放大浏览）。"><img src="../../images/animals/bonus/keyart/10_keyart_snow_glacier.webp" alt="雪原冰川 · 雪原冰川 3D 盒绘主视觉" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption>10 雪原冰川</figcaption></figure><figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/keyart/11_keyart_temple_steps.webp" data-title="古庙石阶 · 古庙石阶 3D 盒绘主视觉" data-desc="12/12 球场真实 Godot Metal 3D 盒绘主视觉（1600×900 WebP，零穿模，可 Lightbox 放大浏览）。"><img src="../../images/animals/bonus/keyart/11_keyart_temple_steps.webp" alt="古庙石阶 · 古庙石阶 3D 盒绘主视觉" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption>11 古庙石阶</figcaption></figure><figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/keyart/12_keyart_cloudtop_sky.webp" data-title="云顶天空球场 · 云顶天空 3D 盒绘主视觉" data-desc="12/12 球场真实 Godot Metal 3D 盒绘主视觉（1600×900 WebP，零穿模，可 Lightbox 放大浏览）。"><img src="../../images/animals/bonus/keyart/12_keyart_cloudtop_sky.webp" alt="云顶天空球场 · 云顶天空 3D 盒绘主视觉" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption>12 云顶天空球场</figcaption></figure></div>
+      <button class="note-shortcut bonus-note-btn" type="button" data-ui-note="bonus-keyart" data-ui-title="加料 · 12/12 球场 3D 盒绘主视觉" data-note-label="📝 给 12 球场盒绘留批注" data-placeholder="写一句批注，例如：哪座球场盒绘最想当实体封面 / 光影 / 构图……">📝 给 12 球场盒绘留批注</button>
+    </details>
+
+    <details class="bonus-section" open>
+      <summary>👑 12 守关 Boss + #41 隐藏彩蛋小柴犬 + 16 件球场道具 + 36 件模块地标展板</summary>
+      <div class="poster-grid">
+        <figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/bosses_12_poster.webp" data-title="12 守关 Boss 合影" data-desc="12 守关 Boss 展板合影（N12 12pack），全部独立 3D 交付并已过 DeepSeek 终审。"><img src="../../images/animals/bonus/bosses_12_poster.webp" alt="12 守关 Boss 合影" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption><b>12 守关 Boss 合影</b> · 独立 3D 交付</figcaption></figure>
+        <figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/shiba_abc_easter_egg.webp" data-title="#41 彩蛋小柴犬 A / B / C" data-desc="#41 隐藏彩蛋小柴犬 A / B / C 三套方案展板，作为大百科隐藏彩蛋。"><img src="../../images/animals/bonus/shiba_abc_easter_egg.webp" alt="#41 彩蛋小柴犬 A / B / C" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption><b>#41 隐藏彩蛋小柴犬 A / B / C</b></figcaption></figure>
+        <figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/ballpark_props_showcase.webp" data-title="16 件球场道具展板" data-desc="16 件《Tunic》风球场道具展板，独立 3D 道具交付。"><img src="../../images/animals/bonus/ballpark_props_showcase.webp" alt="16 件球场道具展板" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption><b>16 件球场道具</b> · 《Tunic》风</figcaption></figure>
+        <figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/env_kit_a_showcase.webp" data-title="36 件模块地标 · A 组" data-desc="12 球场模块地标 A 组展板（共 36 件，A/B 两组）。"><img src="../../images/animals/bonus/env_kit_a_showcase.webp" alt="36 件模块地标 · A 组" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption><b>36 件模块地标 · A 组</b></figcaption></figure>
+        <figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/env_kit_b_showcase.webp" data-title="36 件模块地标 · B 组" data-desc="12 球场模块地标 B 组展板（共 36 件，A/B 两组）。"><img src="../../images/animals/bonus/env_kit_b_showcase.webp" alt="36 件模块地标 · B 组" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption><b>36 件模块地标 · B 组</b></figcaption></figure>
+      </div>
+      <p class="bonus-honest">以上展板对应的 67 份附加 3D GLB（12 Boss + 3 柴犬 A/B/C + 16 球场道具 + 36 模块地标）均已核验并纳入 <b>267 份 3D GLB 总资产</b>，但<b>不塞进站点</b>（仅展示高清轻量化 WebP 展板，保证手机首屏秒开、站点体积克制）；既有 200 份 3D GLB 仍可直接 360° 查看。</p>
+      <button class="note-shortcut bonus-note-btn" type="button" data-ui-note="bonus-cast" data-ui-title="加料 · 12 Boss / 柴犬 / 道具 / 地标展板" data-note-label="📝 给 Boss 与展板小节留批注" data-placeholder="写一句批注，例如：Boss 造型、柴犬彩蛋、道具与地标风格……">📝 给 Boss 与展板小节留批注</button>
+    </details>
+
+    <details class="bonus-section" open>
+      <summary>⚡ 工程底盘实测：18 人同屏 143 关节 4K 120 FPS 压测 + 40 动物万场平衡筛查</summary>
+      <div class="bench-grid">
+        <figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/18player_motion_bench_frame.webp" data-title="18 人同屏 143 关节 4K 运动压测实拍帧" data-desc="18 只新雕模动物同屏 143 关节五动作 4K 4× MSAA 压测实拍帧（545 DC）。"><img src="../../images/animals/bonus/18player_motion_bench_frame.webp" alt="18 人同屏 143 关节 4K 运动压测实拍帧" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption><b>18 人同屏 143 关节实拍帧</b> · 545 DC</figcaption></figure>
+        <figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/frametime_comparison_chart.webp" data-title="4K / 1080p 帧时分布对比图" data-desc="4K 与 1080p 帧时分布对比图：对齐提交后 3 次启动中 2 次 1% Low 稳 119.9 FPS，1 次 90.3 FPS 跨启动抖动留待后续实机验证。"><img src="../../images/animals/bonus/frametime_comparison_chart.webp" alt="4K / 1080p 帧时分布对比图" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption><b>4K / 1080p 帧时分布图</b></figcaption></figure>
+        <figure class="bonus-fig"><button class="img-btn" type="button" data-full="../../images/animals/bonus/balance_distribution_chart.webp" data-title="40 动物五维总分与 10,000 场模拟胜率分布图" data-desc="40 动物五维总分与 10,000 场模拟胜率分布图：设计期初筛显示 8 只 >55%、10 只 <45%，不代表实机物理手感。"><img src="../../images/animals/bonus/balance_distribution_chart.webp" alt="40 动物五维总分与 10,000 场模拟胜率分布图" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大 ↗</span></button><figcaption><b>40 动物 × 10,000 场平衡分布</b></figcaption></figure>
+      </div>
+      <div class="bonus-honest">
+        <p><b>实测口径：</b>18 只新雕模动物同屏，143 关节全分件五动作，Godot 4.6.3 Metal Forward+ 4× MSAA，4K 独立视口平均 <b>119.93 FPS</b>；对齐提交后 3 次启动中 2 次 1% Low 稳定 119.9 FPS，<b>1 次 90.3 FPS 跨启动抖动</b>留待后续实机验证。</p>
+        <p><b>平衡自检口径：</b>40 动物五维总分与 10,000 场模拟胜率分布为<b>数值设计期初筛</b>（8 只 &gt;55%、10 只 &lt;45%），用于下一轮调数参考，不代表实机物理手感或最终平衡。</p>
+      </div>
+      <button class="note-shortcut bonus-note-btn" type="button" data-ui-note="bonus-bench" data-ui-title="加料 · 18 人 4K 压测与万场平衡自检" data-note-label="📝 给压测与平衡小节留批注" data-placeholder="写一句批注，例如：4K 压测口径、帧时抖动、万场平衡初筛的调数建议……">📝 给压测与平衡小节留批注</button>
+    </details>
+  </section>
+
   <footer class="foot">
-    <p><b>数据来源：</b>Night-8E / schema v3 · 基线 8ecd3c29d6d602ca3963d6f6949664727e92f1ec · 40 只全档案（A/B/C/技能 4 套 = 160 份动物 GLB + 28 件装备 + 12 座球场 = 200 份静态 GLB，合计 148,459,732 B / 141.6 MiB；全部 DeepSeek 终审 PASS）；2D 立绘基线 <code>8ecd3c2</code>；五联卡与 160 张单人图 1500×360 / 轻量 WebP；40 只技能与装备为 Polish-04 v2 设计提案，未实装进 2.0。</p>
-    <p><b>诚实边界：</b>200 份 GLB 皆为静态轻量模型（无蒙皮 / 无动画 / 无贴图，仅 POSITION/NORMAL/COLOR_0 与材质粗糙度），页面按需 fetch 并以 WebGL2 自研查看器渲染；动作代理尚未绑定这些静态模型；8 屏 UI 为静态审图（未启动 Godot / 未改代码）；G01–G16 沿用既有 2D 图标（G09/G11 共用钉鞋），G17–G28 专属新图；G19 与 G27 建议确认是否合并；批注由阿里云持久化服务提供（<code>/srv/aba/review-notes/</code>），文章页为 <a href="../../team-diary/16-all40-200-models.html">协作日记 16</a>。</p>
+    <p><b>数据来源：</b>Night-8E / schema v3 · 基线 8ecd3c29d6d602ca3963d6f6949664727e92f1ec · 40 只全档案（A/B/C/技能 4 套 = 160 份动物 GLB + 28 件装备 + 12 座球场 = 200 份静态 GLB，合计 148,459,732 B / 141.6 MiB；全部 DeepSeek 终审 PASS）；2D 立绘基线 <code>8ecd3c2</code>；五联卡与 160 张单人图 1500×360 / 轻量 WebP；40 只技能与装备为 Polish-04 v2 设计提案，未实装进 2.0。通宵特别加料（Night-9～16）新增 4 部 60fps 短片、52 秒音频试听、12/12 球场盒绘、4 屏 UI（共 12/12）、12 Boss / 柴犬 / 道具 / 地标展板与 18 人 4K / 万场平衡自检；67 份附加 GLB 仅以 WebP 展板展示，未直塞站点。</p>
+    <p><b>诚实边界：</b>200 份 GLB 皆为静态轻量模型（无蒙皮 / 无动画 / 无贴图，仅 POSITION/NORMAL/COLOR_0 与材质粗糙度），页面按需 fetch 并以 WebGL2 自研查看器渲染；动作代理尚未绑定这些静态模型；12 屏 UI 为静态审图（未启动 Godot / 未改代码）；通宵加料 67 份附加 3D 仅以 WebP 展板呈现（合计 267 份 GLB，全部隔离交付、2.0 正式版主线零改动）；G01–G16 沿用既有 2D 图标（G09/G11 共用钉鞋），G17–G28 专属新图；G19 与 G27 建议确认是否合并；批注由阿里云持久化服务提供（<code>/srv/aba/review-notes/</code>），文章页为 <a href="../../team-diary/16-all40-200-models.html">协作日记 16</a>。</p>
     <p>直达：<a href="../">/review/ 审图主页面</a> · <a href="../archive.html">历史归档</a> · <a href="../p1-anim-winged-reptile/?v=p1">02A 动作展厅</a> · <a href="../p1-anim-biped-quadruped/?v=p1">02B 动作展厅</a> · <a href="../p1-anim-multileg-aquatic/?v=02c">02C 动作展厅</a> · <a href="../../team-diary/16-all40-200-models.html">协作日记 16：一夜 200 款 3D 的诞生与审美纠偏</a></p>
   </footer>
 </div>
@@ -6496,10 +6708,10 @@ button{font:inherit;color:inherit;cursor:pointer}
     skill: { label: '✨ 技能景品', short: '技能景品' },
     penta: { label: '5 联全景对比', short: '5 联对比' }
   };
-  var TAB_HASH = { animals: 'animals', gear: 'gear', stadiums: 'stadiums', ui: 'ui', matchups: 'matchups' };
+  var TAB_HASH = { animals: 'animals', gear: 'gear', stadiums: 'stadiums', ui: 'ui', matchups: 'matchups', bonus: 'bonus' };
   var state = { tab: 'animals', focus: ANIMAL_IDS[0] || '', pos: 'all', variant: 'a', family: 'b' };
   var tabBtns = [].slice.call(document.querySelectorAll('.mega-tab'));
-  var panels = { animals: document.getElementById('tab-animals'), gear: document.getElementById('tab-gear'), stadiums: document.getElementById('tab-stadiums'), ui: document.getElementById('tab-ui'), matchups: document.getElementById('tab-matchups') };
+  var panels = { animals: document.getElementById('tab-animals'), gear: document.getElementById('tab-gear'), stadiums: document.getElementById('tab-stadiums'), ui: document.getElementById('tab-ui'), matchups: document.getElementById('tab-matchups'), bonus: document.getElementById('tab-bonus') };
   var focusCounter = document.getElementById('focus-counter');
   var stageCanvas = null, stageViewer = null, stageReadyState = { url: '', state: 'idle' };
   var activeStageCard = null;
@@ -6913,7 +7125,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   [].forEach.call(document.querySelectorAll('[data-ui-note]'), function (b) {
     b.addEventListener('click', function (e) {
       e.preventDefault();
-      openNoteModal(b.getAttribute('data-ui-note'), b.getAttribute('data-ui-title'), '📝 给这屏留批注', '写一句批注，例如：这一屏的主次层级 / 按钮大小 / 减法亮点……');
+      var label = b.getAttribute('data-note-label') || '📝 给这屏留批注';
+      var ph = b.getAttribute('data-placeholder') || '写一句批注，例如：这一屏的主次层级 / 按钮大小 / 减法亮点……';
+      openNoteModal(b.getAttribute('data-ui-note'), b.getAttribute('data-ui-title'), label, ph);
     });
   });
   function closeAllOverlays() {
@@ -6993,6 +7207,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     if (raw === 'stadiums' || raw === 'stadiums-tab' || raw === 'tab-stadiums') return { tab: 'stadiums' };
     if (raw === 'ui' || raw === 'ui-tab' || raw === 'tab-ui') return { tab: 'ui' };
     if (raw === 'matchups' || raw === 'matchups-tab' || raw === 'tab-matchups') return { tab: 'matchups' };
+    if (raw === 'bonus' || raw === 'tab-bonus' || raw === 'bonus-gallery' || raw === 'extra') return { tab: 'bonus' };
     if (ANIMAL_IDS.indexOf(raw) >= 0) return { tab: 'animals', animal: raw };
     return { tab: 'animals' };
   }
