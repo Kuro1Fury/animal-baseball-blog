@@ -177,7 +177,8 @@ export default defineConfig({
             { text: '12 — Wave 18 封板夜与 G2 Metal 校准', link: '/team-diary/12-wave18-final-seal-and-glass-metal-calibration' },
             { text: '13 — 12-20 通宵晨间档与 05:58 提前重置急停', link: '/team-diary/13-morning-wow-and-early-reset-stop' },
             { text: '14 — Wave 36 RC3 两轮跨模型终审与 4K 60 帧攻坚', link: '/team-diary/14-wave36-rc3-cross-review-and-4k-60fps' },
-            { text: '15 — Wave 50–53 九分支合流与首批 20 动物量产', link: '/team-diary/15-wave50-53-mvp-convergence' }
+            { text: '15 — Wave 50–53 九分支合流与首批 20 动物量产', link: '/team-diary/15-wave50-53-mvp-convergence' },
+            { text: '16 — 一夜 200 款 3D：40/40 全员与审美大纠偏', link: '/team-diary/16-all40-200-models' }
           ]
         }
       ],

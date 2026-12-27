@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diamond Tides · 棒球动作室 02C</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091422;color:#f8f4e9;font:16px system-ui;--a:#67f3d4}
+main{max-width:1200px;margin:auto;padding:3vh 4vw}header,nav,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin:10px 0 26px;letter-spacing:3px}small,output{color:var(--a);font:600 13px ui-monospace,monospace;letter-spacing:1px}
+section{position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#29485e,#101e34)}
+canvas{display:block;width:100%;height:clamp(340px,60vh,710px);cursor:grab;touch-action:none}
+button,select{font:inherit;color:inherit;background:#182a40;border:1px solid #31465d;border-radius:10px;padding:10px 16px;cursor:pointer}
+select{margin-left:auto;max-width:100%}button:hover,select:hover{border-color:var(--a)}.on{background:var(--a);color:#091422;font-weight:700}
+nav{margin-bottom:16px}.row{padding:18px 0}input{flex:1;min-width:80px;accent-color:var(--a)}footer{justify-content:space-between;color:#92abc6;font-size:14px}
+#hint{position:absolute;top:24px;left:24px;pointer-events:none}h2{margin:6px 0;font-size:clamp(19px,2vw,30px)}output{min-width:92px;text-align:right}
+@media(max-width:700px){select{width:100%}footer span{width:100%}button{padding:9px 12px}header{font-size:13px}}
+</style>
+<main>
+<header><strong>DIAMOND / TIDES</strong><small>02C &nbsp; · &nbsp; 60 FPS &nbsp; / &nbsp; WEBGL 2</small></header>
+<nav><button class="on" id="multi">多足 · 蓝蛛</button><button id="aqua">水生 · 珊瑚章鱼</button><select id="clip" aria-label="动作"></select></nav>
+<section><canvas id="stage"></canvas><div id="hint"><small id="tag">读取本地动作…</small><h2 id="name"></h2></div></section>
+<div class="row"><button id="play">暂停</button><input id="seek" aria-label="帧" type="range" min="0" value="0"><output id="time"></output></div>
+<footer><span>拖动旋转 · 滚轮缩放 · 空格暂停</span><div><button id="home">复位</button> <button data-v=".25">0.25×</button> <button data-v=".5">0.5×</button> <button class="on" data-v="1">1×</button></div></footer>
+</main>
+<script src="motion.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),canvas=$('stage'),g=canvas.getContext('webgl2',{antialias:true});
+const labels=['守备待机','蓄力投球','挥棒与收势','高位接球','胸前接球','接地滚球','快速传球','强力长传','全速冲刺','扑接与起身','头先滑垒','投球 → 守备','挥棒 → 冲刺 → 滑垒','扑接 → 快传'];
+const {clips,colors,lengths}=library,total=lengths.reduce((a,b)=>a+b);
+labels.forEach((l,i)=>$('clip').add(new Option(String(i+1).padStart(2,'0')+'　'+l,i)));
+function shader(type,source){
+ const s=g.createShader(type);g.shaderSource(s,'#version 300 es\n'+source);g.compileShader(s);
+ if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s));return s;
+}
+const program=g.createProgram();
+g.attachShader(program,shader(g.VERTEX_SHADER,`
+layout(location=0) in vec3 a;
+layout(location=1) in vec3 origin;
+layout(location=2) in mat3 basis;
+layout(location=5) in vec3 color;
+uniform vec4 camera;
+out vec3 normal, tint, world;
+void main(){
+ float c=cos(camera.x),s=sin(camera.x),u=cos(camera.y),v=sin(camera.y);
+ mat3 view=mat3(c,-s*v,s*u,0.,u,v,-s,-c*v,c*u);
+ world=origin+basis*a;
+ vec3 p=view*(world-vec3(0.,.83,0.));
+ gl_Position=vec4(p.x/camera.z,p.y,-.15*p.z,camera.w);
+ normal=view*transpose(inverse(basis))*a;tint=color;
+}`));
+g.attachShader(program,shader(g.FRAGMENT_SHADER,`
+precision highp float;
+in vec3 normal,tint,world;
+out vec4 pixel;
+void main(){
+ vec3 n=normalize(normal);
+ vec3 l=normalize(vec3(-.4,.84,.55));
+ float k=.63+.43*max(0.,dot(n,l))+.22*pow(1.-max(0.,n.z),3.);
+ vec3 c=tint*k+.28*pow(max(0.,dot(n,normalize(l+vec3(0,0,1)))),30.);
+ if(world.y<-.001){
+  float r=length(world.xz);
+  c=mix(vec3(.08,.14,.24),vec3(.19,.31,.40),smoothstep(.2,1.48,r));
+  if(r>1.54&&r<1.56)c=tint;
+ }
+ pixel=vec4(c,1.);
+}`));
+g.linkProgram(program);if(!g.getProgramParameter(program,g.LINK_STATUS))throw Error(g.getProgramInfoLog(program));
+g.useProgram(program);g.enable(g.DEPTH_TEST);
+const vertices=[],indices=[];
+for(let j=0;j<=14;j++)for(let k=0;k<=24;k++){
+ let a=j*Math.PI/14,b=k*Math.PI/12,i=j*25+k;
+ vertices.push(Math.sin(a)*Math.cos(b),Math.cos(a),Math.sin(a)*Math.sin(b));
+ if(j*k)indices.push(i-26,i-1,i,i-26,i,i-25);
+}
+function attribute(id,stride,offset){
+ g.enableVertexAttribArray(id);g.vertexAttribPointer(id,3,g.FLOAT,false,stride,offset);
+ if(id)g.vertexAttribDivisor(id,1);
+}
+g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(vertices),g.STATIC_DRAW);attribute(0,0,0);
+g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),g.STATIC_DRAW);
+g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());for(let i=1;i<=5;i++)attribute(i,60,(i-1)*12);
+const loc=g.getUniformLocation(program,'camera'),poses=[],instances=[];
+async function unpack(i){
+ const bytes=Uint8Array.from(atob(packed[i]),c=>c.charCodeAt(0));
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ const raw=new Uint8Array(await new Response(stream).arrayBuffer()),n=raw.length/2,stride=colors[i].length*12;
+ const out=new Int16Array(n),data=new Float32Array((colors[i].length+1)*15);
+ for(let j=0;j<stride;j++){
+  let v=0;
+  for(let f=0;f<total;f++){
+   const k=j*total+f;v+=raw[k]+(raw[k+n]<<8);out[f*stride+j]=v;
+  }
+ }
+ data.set([0,-.024,0,1.62,0,0,0,.02,0,0,0,1.62]);
+ [i?'ff9787':'64f3d5',...colors[i]].forEach((c,j)=>data.set(c.match(/../g).map(h=>parseInt(h,16)/255),j*15+12));
+ instances[i]=data;poses[i]=out;
+}
+let type=0,index=0,frame=0,speed=1,playing=true,yaw=.22,pitch=.35,zoom=1,stamp=0;
+function choose(i){
+ type=i;index=+$('clip').value;frame=0;
+ document.body.style.setProperty('--a',i?'#ff9787':'#64f3d5');
+ $('multi').classList.toggle('on',!i);$('aqua').classList.toggle('on',!!i);
+ $('seek').max=lengths[index]-1;$('tag').textContent=clips[index];$('name').textContent=labels[index];
+}
+$('multi').onclick=()=>choose(0);$('aqua').onclick=()=>choose(1);$('clip').onchange=()=>choose(type);
+function run(state){playing=state;$('play').textContent=state?'暂停':'播放'}
+$('play').onclick=()=>run(!playing);$('seek').oninput=e=>{run(false);frame=+e.target.value};
+document.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();run(!playing)}};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{
+ speed=+b.dataset.v;document.querySelectorAll('[data-v]').forEach(k=>k.classList.toggle('on',b===k));
+});
+$('home').onclick=()=>{yaw=.22;pitch=.35;zoom=1};
+canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId);
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){yaw-=e.movementX*.01;pitch=Math.max(.03,Math.min(1.45,pitch+e.movementY*.01))}};
+canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.55,Math.min(2.3,zoom*Math.exp(-e.deltaY*.001)))};
+function draw(now){
+ let w=Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio)),h=Math.round(canvas.clientHeight*Math.min(2,devicePixelRatio));
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;g.viewport(0,0,w,h)}
+ if(playing&&stamp)frame=(frame+Math.min(100,now-stamp)*.06*speed)%lengths[index];stamp=now;
+ const f=Math.floor(frame),offset=lengths.slice(0,index).reduce((a,b)=>a+b,0),n=colors[type].length,data=instances[type];
+ let k=(f+offset)*n*12;
+ for(let j=1;j<=n;j++)for(let a=0;a<12;a++)data[j*15+a]=poses[type][k++]/8192;
+ g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.bufferData(g.ARRAY_BUFFER,data,g.DYNAMIC_DRAW);
+ g.uniform4f(loc,yaw,pitch,w/h,Math.max(1.61,1.87*h/w)/zoom);
+ g.drawElementsInstanced(g.TRIANGLES,indices.length,g.UNSIGNED_SHORT,0,n+1);
+ $('seek').value=f;$('time').textContent=(f+1)+' / '+lengths[index];
+ requestAnimationFrame(draw);
+}
+Promise.all([unpack(0),unpack(1)]).then(()=>{choose(type);requestAnimationFrame(draw)}).catch(e=>$('tag').textContent=e);
+</script></html>
