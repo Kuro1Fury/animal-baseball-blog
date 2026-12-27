@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <ellipse cx="120" cy="220" rx="70" ry="9" fill="#142e39" opacity=".14"/>
+  <circle cx="120" cy="112" r="96" fill="#EAE2FA" stroke="#142e39" stroke-width="8"/>
+  <circle cx="120" cy="112" r="86" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="3"/>
+  <g stroke="#142e39" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    
+    <g transform="rotate(-18 120 120)">
+      <rect x="70" y="108" width="100" height="42" rx="18" fill="#D9822B"/>
+      <path d="M86 108 Q120 94 154 108 L154 128 Q120 142 86 128 Z" fill="#D99A16"/>
+      <rect x="104" y="96" width="32" height="58" rx="10" fill="#8367C7"/>
+      <rect x="112" y="86" width="16" height="78" rx="8" fill="#FFF6DE"/>
+      <rect x="110" y="100" width="20" height="14" rx="4" fill="#FFD65A" stroke-width="4"/>
+      <rect x="110" y="136" width="20" height="14" rx="4" fill="#FFD65A" stroke-width="4"/>
+      <path d="M84 128 L78 160 L96 150" fill="#D9822B"/>
+    </g>
+    <path d="M64 78 l-12 -8 M186 142 l12 8" stroke="#8367C7" stroke-width="6"/>
+    <path d="M82 92 V74 M76 80 l6 -8 l6 8 M158 166 v18 M152 176 l6 8 l6 -8" stroke="#FFD65A" stroke-width="5" fill="none"/>
+
+  </g>
+</svg>

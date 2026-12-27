@@ -52,6 +52,14 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
 .gear-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:9px}
 .gear-card{background:var(--paper);border:1px solid #e4ddc8;border-radius:13px;padding:10px 12px;min-width:0}
 .gear-top{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.gear-head{display:flex;align-items:center;gap:9px;min-width:0}
+.gear-icon{width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:block;background:#fffdf7;box-shadow:0 2px 7px rgba(20,46,57,.13)}
+.gear-head>div{min-width:0}
+.gear-head .gear-top{margin:0}
+.gear-head h4{margin:2px 0 0}
+.build-card h4{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.build-gear-icon{width:32px;height:32px;border-radius:50%;flex:0 0 32px;background:#f8f3e4;display:inline-block}
+
 .gear-id{font-family:ui-monospace,Menlo,monospace;font-weight:800}
 .gear-card h4{margin:4px 0 5px;font-size:14.5px}
 .gear-card p{margin:3px 0;font-size:12.5px;line-height:1.55;color:#344a4d}
@@ -344,20 +352,29 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
     <div class="gear-group gear-red">
       <div class="gear-group-head"><span class="cat-pill gear-red">打击特化</span><span class="cat-sub">伤害 / 挥棒 · 3 件</span></div>
       <div class="gear-grid"><article class="gear-card gear-red">
-      <div class="gear-top"><span class="gear-id">G01</span><span class="gear-cat">打击特化</span></div>
-      <h4>重芯棒</h4>
+      <div class="gear-head">
+        <img class="gear-icon" src="../../images/animals/gear/G01.svg" width="58" height="58" alt="重芯棒图标" loading="lazy" decoding="async">
+        <div><div class="gear-top"><span class="gear-id">G01</span><span class="gear-cat">打击特化</span></div>
+      <h4>重芯棒</h4></div>
+      </div>
       <p class="gear-effect">击球初速提高 8%。</p>
       <p class="gear-trade"><b>权衡</b>　甜区宽度缩小 10%</p>
       <p class="gear-fit"><b>适配</b>　棕熊押中一球争长打</p>
     </article><article class="gear-card gear-red">
-      <div class="gear-top"><span class="gear-id">G02</span><span class="gear-cat">打击特化</span></div>
-      <h4>宽面棒</h4>
+      <div class="gear-head">
+        <img class="gear-icon" src="../../images/animals/gear/G02.svg" width="58" height="58" alt="宽面棒图标" loading="lazy" decoding="async">
+        <div><div class="gear-top"><span class="gear-id">G02</span><span class="gear-cat">打击特化</span></div>
+      <h4>宽面棒</h4></div>
+      </div>
       <p class="gear-effect">甜区宽度增加 18%。</p>
       <p class="gear-trade"><b>权衡</b>　击球初速降低 4%</p>
       <p class="gear-fit"><b>适配</b>　猎豹把球送进场再拼脚程</p>
     </article><article class="gear-card gear-red">
-      <div class="gear-top"><span class="gear-id">G03</span><span class="gear-cat">打击特化</span></div>
-      <h4>软木短棒</h4>
+      <div class="gear-head">
+        <img class="gear-icon" src="../../images/animals/gear/G03.svg" width="58" height="58" alt="软木短棒图标" loading="lazy" decoding="async">
+        <div><div class="gear-top"><span class="gear-id">G03</span><span class="gear-cat">打击特化</span></div>
+      <h4>软木短棒</h4></div>
+      </div>
       <p class="gear-effect">短打出球速度降低 25%。</p>
       <p class="gear-trade"><b>权衡</b>　全挥初速降低 5%</p>
       <p class="gear-fit"><b>适配</b>　走蜥点向离捕手更远的边线</p>
@@ -365,20 +382,29 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
     </div><div class="gear-group gear-blue">
       <div class="gear-group-head"><span class="cat-pill gear-blue">投球压制</span><span class="cat-sub">投球 / 控球 · 3 件</span></div>
       <div class="gear-grid"><article class="gear-card gear-blue">
-      <div class="gear-top"><span class="gear-id">G04</span><span class="gear-cat">投球压制</span></div>
-      <h4>定心手套</h4>
+      <div class="gear-head">
+        <img class="gear-icon" src="../../images/animals/gear/G04.svg" width="58" height="58" alt="定心手套图标" loading="lazy" decoding="async">
+        <div><div class="gear-top"><span class="gear-id">G04</span><span class="gear-cat">投球压制</span></div>
+      <h4>定心手套</h4></div>
+      </div>
       <p class="gear-effect">投球散布半径缩小 20%。</p>
       <p class="gear-trade"><b>权衡</b>　球速降低 3%</p>
       <p class="gear-fit"><b>适配</b>　章鱼把变球起点压到边角</p>
     </article><article class="gear-card gear-blue">
-      <div class="gear-top"><span class="gear-id">G05</span><span class="gear-cat">投球压制</span></div>
-      <h4>风切指套</h4>
+      <div class="gear-head">
+        <img class="gear-icon" src="../../images/animals/gear/G05.svg" width="58" height="58" alt="风切指套图标" loading="lazy" decoding="async">
+        <div><div class="gear-top"><span class="gear-id">G05</span><span class="gear-cat">投球压制</span></div>
+      <h4>风切指套</h4></div>
+      </div>
       <p class="gear-effect">投球初速提高 6%。</p>
       <p class="gear-trade"><b>权衡</b>　散布半径增加 15%</p>
       <p class="gear-fit"><b>适配</b>　控球好的投手抢内角</p>
     </article><article class="gear-card gear-blue">
-      <div class="gear-top"><span class="gear-id">G06</span><span class="gear-cat">投球压制</span></div>
-      <h4>旋纹球套</h4>
+      <div class="gear-head">
+        <img class="gear-icon" src="../../images/animals/gear/G06.svg" width="58" height="58" alt="旋纹球套图标" loading="lazy" decoding="async">
+        <div><div class="gear-top"><span class="gear-id">G06</span><span class="gear-cat">投球压制</span></div>
+      <h4>旋纹球套</h4></div>
+      </div>
       <p class="gear-effect">变化球的弯幅增加 15%。</p>
       <p class="gear-trade"><b>权衡</b>　直球慢 4%</p>
       <p class="gear-fit"><b>适配</b>　猫头鹰从好球带内拐出</p>
@@ -386,26 +412,38 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
     </div><div class="gear-group gear-green">
       <div class="gear-group-head"><span class="cat-pill gear-green">守备覆盖</span><span class="cat-sub">守备 / 接传 · 4 件</span></div>
       <div class="gear-grid"><article class="gear-card gear-green">
-      <div class="gear-top"><span class="gear-id">G07</span><span class="gear-cat">守备覆盖</span></div>
-      <h4>大口袋</h4>
+      <div class="gear-head">
+        <img class="gear-icon" src="../../images/animals/gear/G07.svg" width="58" height="58" alt="大口袋图标" loading="lazy" decoding="async">
+        <div><div class="gear-top"><span class="gear-id">G07</span><span class="gear-cat">守备覆盖</span></div>
+      <h4>大口袋</h4></div>
+      </div>
       <p class="gear-effect">水平接球半径增加 0.25 米。</p>
       <p class="gear-trade"><b>权衡</b>　换手多用 0.05 秒</p>
       <p class="gear-fit"><b>适配</b>　蜘蛛兜住更偏的回传</p>
     </article><article class="gear-card gear-green">
-      <div class="gear-top"><span class="gear-id">G08</span><span class="gear-cat">守备覆盖</span></div>
-      <h4>弹簧鞋</h4>
+      <div class="gear-head">
+        <img class="gear-icon" src="../../images/animals/gear/G08.svg" width="58" height="58" alt="弹簧鞋图标" loading="lazy" decoding="async">
+        <div><div class="gear-top"><span class="gear-id">G08</span><span class="gear-cat">守备覆盖</span></div>
+      <h4>弹簧鞋</h4></div>
+      </div>
       <p class="gear-effect">接球高度增加 0.4 米。</p>
       <p class="gear-trade"><b>权衡</b>　横移速度降低 5%</p>
       <p class="gear-fit"><b>适配</b>　飞龙拦高传或给鳄鱼补高度</p>
     </article><article class="gear-card gear-green">
-      <div class="gear-top"><span class="gear-id">G09</span><span class="gear-cat">守备覆盖</span></div>
-      <h4>追风钉鞋</h4>
+      <div class="gear-head">
+        <img class="gear-icon" src="../../images/animals/gear/G09.svg" width="58" height="58" alt="追风钉鞋图标" loading="lazy" decoding="async">
+        <div><div class="gear-top"><span class="gear-id">G09</span><span class="gear-cat">守备覆盖</span></div>
+      <h4>追风钉鞋</h4></div>
+      </div>
       <p class="gear-effect">守备移速提高 10%。</p>
       <p class="gear-trade"><b>权衡</b>　接球半径减少 0.1 米</p>
       <p class="gear-fit"><b>适配</b>　大外野抢落点</p>
     </article><article class="gear-card gear-green">
-      <div class="gear-top"><span class="gear-id">G10</span><span class="gear-cat">守备覆盖</span></div>
-      <h4>薄皮手套</h4>
+      <div class="gear-head">
+        <img class="gear-icon" src="../../images/animals/gear/G10.svg" width="58" height="58" alt="薄皮手套图标" loading="lazy" decoding="async">
+        <div><div class="gear-top"><span class="gear-id">G10</span><span class="gear-cat">守备覆盖</span></div>
+      <h4>薄皮手套</h4></div>
+      </div>
       <p class="gear-effect">接球到出手的准备缩短 0.08 秒。</p>
       <p class="gear-trade"><b>权衡</b>　接球半径减少 0.12 米</p>
       <p class="gear-fit"><b>适配</b>　红熊猫抢双杀第二传</p>
@@ -413,20 +451,29 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
     </div><div class="gear-group gear-gold">
       <div class="gear-group-head"><span class="cat-pill gear-gold">跑垒压迫</span><span class="cat-sub">跑垒 / 机动 · 3 件</span></div>
       <div class="gear-grid"><article class="gear-card gear-gold">
-      <div class="gear-top"><span class="gear-id">G11</span><span class="gear-cat">跑垒压迫</span></div>
-      <h4>离垒钉</h4>
+      <div class="gear-head">
+        <img class="gear-icon" src="../../images/animals/gear/G11.svg" width="58" height="58" alt="离垒钉图标" loading="lazy" decoding="async">
+        <div><div class="gear-top"><span class="gear-id">G11</span><span class="gear-cat">跑垒压迫</span></div>
+      <h4>离垒钉</h4></div>
+      </div>
       <p class="gear-effect">跑垒前 3 米提速 20%。</p>
       <p class="gear-trade"><b>权衡</b>　后程无加成</p>
       <p class="gear-fit"><b>适配</b>　猎豹读投手抬腿抢起步</p>
     </article><article class="gear-card gear-gold">
-      <div class="gear-top"><span class="gear-id">G12</span><span class="gear-cat">跑垒压迫</span></div>
-      <h4>长跑袜</h4>
+      <div class="gear-head">
+        <img class="gear-icon" src="../../images/animals/gear/G12.svg" width="58" height="58" alt="长跑袜图标" loading="lazy" decoding="async">
+        <div><div class="gear-top"><span class="gear-id">G12</span><span class="gear-cat">跑垒压迫</span></div>
+      <h4>长跑袜</h4></div>
+      </div>
       <p class="gear-effect">跑垒速度提高 7%。</p>
       <p class="gear-trade"><b>权衡</b>　滑垒距离缩短 10%</p>
       <p class="gear-fit"><b>适配</b>　一垒直奔三垒</p>
     </article><article class="gear-card gear-gold">
-      <div class="gear-top"><span class="gear-id">G13</span><span class="gear-cat">跑垒压迫</span></div>
-      <h4>滑垒护膝</h4>
+      <div class="gear-head">
+        <img class="gear-icon" src="../../images/animals/gear/G13.svg" width="58" height="58" alt="滑垒护膝图标" loading="lazy" decoding="async">
+        <div><div class="gear-top"><span class="gear-id">G13</span><span class="gear-cat">跑垒压迫</span></div>
+      <h4>滑垒护膝</h4></div>
+      </div>
       <p class="gear-effect">滑垒距离增加 20%。</p>
       <p class="gear-trade"><b>权衡</b>　起身慢 0.1 秒</p>
       <p class="gear-fit"><b>适配</b>　绕触抢末端，封杀仍有效</p>
@@ -434,20 +481,29 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
     </div><div class="gear-group gear-purple">
       <div class="gear-group-head"><span class="cat-pill gear-purple">补短板泛用</span><span class="cat-sub">补短 / 泛用 · 3 件</span></div>
       <div class="gear-grid"><article class="gear-card gear-purple">
-      <div class="gear-top"><span class="gear-id">G14</span><span class="gear-cat">补短板泛用</span></div>
-      <h4>助力护肘</h4>
+      <div class="gear-head">
+        <img class="gear-icon" src="../../images/animals/gear/G14.svg" width="58" height="58" alt="助力护肘图标" loading="lazy" decoding="async">
+        <div><div class="gear-top"><span class="gear-id">G14</span><span class="gear-cat">补短板泛用</span></div>
+      <h4>助力护肘</h4></div>
+      </div>
       <p class="gear-effect">传球速度增加 3 米/秒。</p>
       <p class="gear-trade"><b>权衡</b>　只加传速，不缩短换手</p>
       <p class="gear-fit"><b>适配</b>　猎豹从深远处回传</p>
     </article><article class="gear-card gear-purple">
-      <div class="gear-top"><span class="gear-id">G15</span><span class="gear-cat">补短板泛用</span></div>
-      <h4>起步绑腿</h4>
+      <div class="gear-head">
+        <img class="gear-icon" src="../../images/animals/gear/G15.svg" width="58" height="58" alt="起步绑腿图标" loading="lazy" decoding="async">
+        <div><div class="gear-top"><span class="gear-id">G15</span><span class="gear-cat">补短板泛用</span></div>
+      <h4>起步绑腿</h4></div>
+      </div>
       <p class="gear-effect">守备和跑垒起步的前 2 米提速 15%。</p>
       <p class="gear-trade"><b>权衡</b>　长距离收益小</p>
       <p class="gear-fit"><b>适配</b>　棕熊抢短打也能冲一垒</p>
     </article><article class="gear-card gear-purple">
-      <div class="gear-top"><span class="gear-id">G16</span><span class="gear-cat">补短板泛用</span></div>
-      <h4>握力带</h4>
+      <div class="gear-head">
+        <img class="gear-icon" src="../../images/animals/gear/G16.svg" width="58" height="58" alt="握力带图标" loading="lazy" decoding="async">
+        <div><div class="gear-top"><span class="gear-id">G16</span><span class="gear-cat">补短板泛用</span></div>
+      <h4>握力带</h4></div>
+      </div>
       <p class="gear-effect">击球初速和传球速度各提高 4%。</p>
       <p class="gear-trade"><b>权衡</b>　单项收益低于专用装备</p>
       <p class="gear-fit"><b>适配</b>　红熊猫同时补火力和臂力</p>
@@ -603,14 +659,14 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
             <h4 class="sec-title">宝可梦式推荐装备 <small>每只任选一件（A 与 B 二选一，可空着；装备先改基础值，技能再作用于修正值）</small></h4>
             <div class="builds-grid"><div class="build-card build-a">
           <div class="build-head"><span class="build-tag">A · 特化</span><span class="gear-id">G06</span></div>
-          <h4>旋纹球套</h4>
+          <h4><img class="build-gear-icon" src="../../images/animals/gear/G06.svg" width="32" height="32" alt="旋纹球套图标" loading="lazy" decoding="async"> 旋纹球套</h4>
           <p class="build-reason">把晚拐推过外角，牺牲直球速度换追打。</p>
           <p class="build-gear"><b>装备效果</b>　变化球的弯幅增加 15%。</p>
           <p class="build-gear"><b>权衡代价</b>　直球慢 4%</p>
           <p class="build-gear"><b>适配思路</b>　猫头鹰从好球带内拐出</p>
         </div><div class="build-card build-b">
           <div class="build-head"><span class="build-tag">B · 补短</span><span class="gear-id">G15</span></div>
-          <h4>起步绑腿</h4>
+          <h4><img class="build-gear-icon" src="../../images/animals/gear/G15.svg" width="32" height="32" alt="起步绑腿图标" loading="lazy" decoding="async"> 起步绑腿</h4>
           <p class="build-reason">补离丘第一步，留滑翔应付变线。</p>
           <p class="build-gear"><b>装备效果</b>　守备和跑垒起步的前 2 米提速 15%。</p>
           <p class="build-gear"><b>权衡代价</b>　长距离收益小</p>
@@ -729,14 +785,14 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
             <h4 class="sec-title">宝可梦式推荐装备 <small>每只任选一件（A 与 B 二选一，可空着；装备先改基础值，技能再作用于修正值）</small></h4>
             <div class="builds-grid"><div class="build-card build-a">
           <div class="build-head"><span class="build-tag">A · 特化</span><span class="gear-id">G07</span></div>
-          <h4>大口袋</h4>
+          <h4><img class="build-gear-icon" src="../../images/animals/gear/G07.svg" width="32" height="32" alt="大口袋图标" loading="lazy" decoding="async"> 大口袋</h4>
           <p class="build-reason">把一垒低球接区再扩一圈，咬合能抵部分换手损失。</p>
           <p class="build-gear"><b>装备效果</b>　水平接球半径增加 0.25 米。</p>
           <p class="build-gear"><b>权衡代价</b>　换手多用 0.05 秒</p>
           <p class="build-gear"><b>适配思路</b>　蜘蛛兜住更偏的回传</p>
         </div><div class="build-card build-b">
           <div class="build-head"><span class="build-tag">B · 补短</span><span class="gear-id">G08</span></div>
-          <h4>弹簧鞋</h4>
+          <h4><img class="build-gear-icon" src="../../images/animals/gear/G08.svg" width="32" height="32" alt="弹簧鞋图标" loading="lazy" decoding="async"> 弹簧鞋</h4>
           <p class="build-reason">抬高接球上沿，少漏跨场高传。</p>
           <p class="build-gear"><b>装备效果</b>　接球高度增加 0.4 米。</p>
           <p class="build-gear"><b>权衡代价</b>　横移速度降低 5%</p>
@@ -855,14 +911,14 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
             <h4 class="sec-title">宝可梦式推荐装备 <small>每只任选一件（A 与 B 二选一，可空着；装备先改基础值，技能再作用于修正值）</small></h4>
             <div class="builds-grid"><div class="build-card build-a">
           <div class="build-head"><span class="build-tag">A · 特化</span><span class="gear-id">G01</span></div>
-          <h4>重芯棒</h4>
+          <h4><img class="build-gear-icon" src="../../images/animals/gear/G01.svg" width="32" height="32" alt="重芯棒图标" loading="lazy" decoding="async"> 重芯棒</h4>
           <p class="build-reason">加码击球初速，专等中间失投。</p>
           <p class="build-gear"><b>装备效果</b>　击球初速提高 8%。</p>
           <p class="build-gear"><b>权衡代价</b>　甜区宽度缩小 10%</p>
           <p class="build-gear"><b>适配思路</b>　棕熊押中一球争长打</p>
         </div><div class="build-card build-b">
           <div class="build-head"><span class="build-tag">B · 补短</span><span class="gear-id">G15</span></div>
-          <h4>起步绑腿</h4>
+          <h4><img class="build-gear-icon" src="../../images/animals/gear/G15.svg" width="32" height="32" alt="起步绑腿图标" loading="lazy" decoding="async"> 起步绑腿</h4>
           <p class="build-reason">三垒前冲补短打，打完也能早一步出盒。</p>
           <p class="build-gear"><b>装备效果</b>　守备和跑垒起步的前 2 米提速 15%。</p>
           <p class="build-gear"><b>权衡代价</b>　长距离收益小</p>
@@ -985,14 +1041,14 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
             <h4 class="sec-title">宝可梦式推荐装备 <small>每只任选一件（A 与 B 二选一，可空着；装备先改基础值，技能再作用于修正值）</small></h4>
             <div class="builds-grid"><div class="build-card build-a">
           <div class="build-head"><span class="build-tag">A · 特化</span><span class="gear-id">G11</span></div>
-          <h4>离垒钉</h4>
+          <h4><img class="build-gear-icon" src="../../images/animals/gear/G11.svg" width="32" height="32" alt="离垒钉图标" loading="lazy" decoding="async"> 离垒钉</h4>
           <p class="build-reason">把首段优势压在盗垒起跑。</p>
           <p class="build-gear"><b>装备效果</b>　跑垒前 3 米提速 20%。</p>
           <p class="build-gear"><b>权衡代价</b>　后程无加成</p>
           <p class="build-gear"><b>适配思路</b>　猎豹读投手抬腿抢起步</p>
         </div><div class="build-card build-b">
           <div class="build-head"><span class="build-tag">B · 补短</span><span class="gear-id">G14</span></div>
-          <h4>助力护肘</h4>
+          <h4><img class="build-gear-icon" src="../../images/animals/gear/G14.svg" width="32" height="32" alt="助力护肘图标" loading="lazy" decoding="async"> 助力护肘</h4>
           <p class="build-reason">深右外野少靠一次中继，传速升到 24.5 米/秒。</p>
           <p class="build-gear"><b>装备效果</b>　传球速度增加 3 米/秒。</p>
           <p class="build-gear"><b>权衡代价</b>　只加传速，不缩短换手</p>
@@ -1111,14 +1167,14 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
             <h4 class="sec-title">宝可梦式推荐装备 <small>每只任选一件（A 与 B 二选一，可空着；装备先改基础值，技能再作用于修正值）</small></h4>
             <div class="builds-grid"><div class="build-card build-a">
           <div class="build-head"><span class="build-tag">A · 特化</span><span class="gear-id">G10</span></div>
-          <h4>薄皮手套</h4>
+          <h4><img class="build-gear-icon" src="../../images/animals/gear/G10.svg" width="32" height="32" alt="薄皮手套图标" loading="lazy" decoding="async"> 薄皮手套</h4>
           <p class="build-reason">抢双杀末传，愿意少接一点边缘球。</p>
           <p class="build-gear"><b>装备效果</b>　接球到出手的准备缩短 0.08 秒。</p>
           <p class="build-gear"><b>权衡代价</b>　接球半径减少 0.12 米</p>
           <p class="build-gear"><b>适配思路</b>　红熊猫抢双杀第二传</p>
         </div><div class="build-card build-b">
           <div class="build-head"><span class="build-tag">B · 补短</span><span class="gear-id">G16</span></div>
-          <h4>握力带</h4>
+          <h4><img class="build-gear-icon" src="../../images/animals/gear/G16.svg" width="32" height="32" alt="握力带图标" loading="lazy" decoding="async"> 握力带</h4>
           <p class="build-reason">补打击初速，也补深游击区长传。</p>
           <p class="build-gear"><b>装备效果</b>　击球初速和传球速度各提高 4%。</p>
           <p class="build-gear"><b>权衡代价</b>　单项收益低于专用装备</p>
@@ -1237,14 +1293,14 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
             <h4 class="sec-title">宝可梦式推荐装备 <small>每只任选一件（A 与 B 二选一，可空着；装备先改基础值，技能再作用于修正值）</small></h4>
             <div class="builds-grid"><div class="build-card build-a">
           <div class="build-head"><span class="build-tag">A · 特化</span><span class="gear-id">G07</span></div>
-          <h4>大口袋</h4>
+          <h4><img class="build-gear-icon" src="../../images/animals/gear/G07.svg" width="32" height="32" alt="大口袋图标" loading="lazy" decoding="async"> 大口袋</h4>
           <p class="build-reason">扩常规接球圈，网交掉还能兜偏传。</p>
           <p class="build-gear"><b>装备效果</b>　水平接球半径增加 0.25 米。</p>
           <p class="build-gear"><b>权衡代价</b>　换手多用 0.05 秒</p>
           <p class="build-gear"><b>适配思路</b>　蜘蛛兜住更偏的回传</p>
         </div><div class="build-card build-b">
           <div class="build-head"><span class="build-tag">B · 补短</span><span class="gear-id">G15</span></div>
-          <h4>起步绑腿</h4>
+          <h4><img class="build-gear-icon" src="../../images/animals/gear/G15.svg" width="32" height="32" alt="起步绑腿图标" loading="lazy" decoding="async"> 起步绑腿</h4>
           <p class="build-reason">网外软点抢前两米，缩短离家时间。</p>
           <p class="build-gear"><b>装备效果</b>　守备和跑垒起步的前 2 米提速 15%。</p>
           <p class="build-gear"><b>权衡代价</b>　长距离收益小</p>
@@ -1363,14 +1419,14 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
             <h4 class="sec-title">宝可梦式推荐装备 <small>每只任选一件（A 与 B 二选一，可空着；装备先改基础值，技能再作用于修正值）</small></h4>
             <div class="builds-grid"><div class="build-card build-a">
           <div class="build-head"><span class="build-tag">A · 特化</span><span class="gear-id">G04</span></div>
-          <h4>定心手套</h4>
+          <h4><img class="build-gear-icon" src="../../images/animals/gear/G04.svg" width="32" height="32" alt="定心手套图标" loading="lazy" decoding="async"> 定心手套</h4>
           <p class="build-reason">缩小散布，让八种路线更容易共用起点。</p>
           <p class="build-gear"><b>装备效果</b>　投球散布半径缩小 20%。</p>
           <p class="build-gear"><b>权衡代价</b>　球速降低 3%</p>
           <p class="build-gear"><b>适配思路</b>　章鱼把变球起点压到边角</p>
         </div><div class="build-card build-b">
           <div class="build-head"><span class="build-tag">B · 补短</span><span class="gear-id">G16</span></div>
-          <h4>握力带</h4>
+          <h4><img class="build-gear-icon" src="../../images/animals/gear/G16.svg" width="32" height="32" alt="握力带图标" loading="lazy" decoding="async"> 握力带</h4>
           <p class="build-reason">自己打席补弱棒，丘旁反送也更快。</p>
           <p class="build-gear"><b>装备效果</b>　击球初速和传球速度各提高 4%。</p>
           <p class="build-gear"><b>权衡代价</b>　单项收益低于专用装备</p>
@@ -1479,14 +1535,14 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
             <h4 class="sec-title">宝可梦式推荐装备 <small>每只任选一件（A 与 B 二选一，可空着；装备先改基础值，技能再作用于修正值）</small></h4>
             <div class="builds-grid"><div class="build-card build-a">
           <div class="build-head"><span class="build-tag">A · 特化</span><span class="gear-id">G14</span></div>
-          <h4>助力护肘</h4>
+          <h4><img class="build-gear-icon" src="../../images/animals/gear/G14.svg" width="32" height="32" alt="助力护肘图标" loading="lazy" decoding="async"> 助力护肘</h4>
           <p class="build-reason">把 28 米/秒的强臂再推高，主防盗垒。</p>
           <p class="build-gear"><b>装备效果</b>　传球速度增加 3 米/秒。</p>
           <p class="build-gear"><b>权衡代价</b>　只加传速，不缩短换手</p>
           <p class="build-gear"><b>适配思路</b>　猎豹从深远处回传</p>
         </div><div class="build-card build-b">
           <div class="build-head"><span class="build-tag">B · 补短</span><span class="gear-id">G15</span></div>
-          <h4>起步绑腿</h4>
+          <h4><img class="build-gear-icon" src="../../images/animals/gear/G15.svg" width="32" height="32" alt="起步绑腿图标" loading="lazy" decoding="async"> 起步绑腿</h4>
           <p class="build-reason">加快离盘抢点和出盒起步。</p>
           <p class="build-gear"><b>装备效果</b>　守备和跑垒起步的前 2 米提速 15%。</p>
           <p class="build-gear"><b>权衡代价</b>　长距离收益小</p>
