@@ -187,6 +187,75 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
 @media(max-width:1050px){.animal-body{grid-template-columns:1fr}.visual-col{border-right:0;border-bottom:1px solid #e8e1ce;grid-template-columns:repeat(2,minmax(0,1fr))}.visual-col>.visual-block:first-child{grid-column:1/-1}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.wrap{padding:12px 10px 36px}.hero{padding:18px 16px;border-radius:18px}.stats-grid{grid-template-columns:1fr 1fr;gap:8px}.stat-tile .n{font-size:21px}.jumpbar{padding:8px;position:static}.animal-body{grid-template-columns:1fr}.visual-col{grid-template-columns:1fr;padding:10px}.skills-grid,.builds-grid,.two-col{grid-template-columns:1fr}.motion-row{grid-template-columns:110px 1fr}.panel{padding:14px 12px}.animal-head{padding:12px}.design-col{padding:11px}.link-list li{grid-template-columns:66px 1fr}.matchup-card dl div{grid-template-columns:58px 1fr}}
 @media(max-width:400px){.visual-mini-row{grid-template-columns:1fr}.motion-row{grid-template-columns:1fr}}
+
+/* ---- persistent review notes (mirror same-origin API) ---- */
+.note-mirror-cta{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin:0 0 14px;padding:13px 18px;border-radius:16px;background:linear-gradient(135deg,#ffd65a,#ffc243);color:#14251e;text-decoration:none;font-weight:900;box-shadow:0 10px 24px rgba(201,151,28,.22);border:1px solid #d9a72a}
+.note-mirror-cta[hidden]{display:none}
+.note-mirror-cta .cta-main{font-size:16px;line-height:1.35}
+.note-mirror-cta small{font-weight:700;font-size:12px;color:#423d22;line-height:1.45}
+.note-mirror-cta:hover{filter:brightness(1.03)}
+.note-bar{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;box-shadow:0 6px 18px rgba(20,46,57,.05)}
+.note-bar[hidden]{display:none}
+.note-bar-left,.note-bar-right{display:flex;flex-wrap:wrap;gap:7px;align-items:center;min-width:0}
+.note-pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:#f3edda;border:1px solid #e1d7be;color:#405455;line-height:1.3}
+.note-pill.ok{background:#e3f4ef;border-color:#b7e0d7;color:#13685e}
+.note-pill.unread{background:#fff1c7;border-color:#ecd58f;color:#76540c}
+.note-pill[hidden]{display:none}
+.note-toggle{border:1px solid var(--line);background:#fffdf7;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;color:var(--deep);min-height:34px}
+.note-toggle.on{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.note-toggle[hidden]{display:none}
+.note-key-details{flex:1 1 100%;border-top:1px dashed #dfd7c2;padding-top:8px}
+.note-key-details[hidden]{display:none}
+.note-key-details summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--deep);padding:4px 0}
+.note-key-form{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px;align-items:center}
+.note-key-form input{flex:1 1 200px;min-width:0;font-size:16px;padding:9px 11px;border:1px solid #cfc6ad;border-radius:10px;background:#fff;color:var(--ink);min-height:42px}
+.note-key-submit{font-size:13px;font-weight:800;padding:9px 14px;border-radius:10px;border:1px solid var(--deep);background:var(--deep);color:var(--cream);min-height:42px}
+.note-key-msg{font-size:12px;color:#a43f20;font-weight:700;flex:1 1 100%}
+.note-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:120;background:#10241f;color:#f5f1e3;padding:9px 14px;border-radius:999px;font-size:12.5px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 28px);text-align:center;opacity:0;pointer-events:none;transition:opacity .18s}
+.note-toast.show{opacity:1}
+.notes-panel{border-top:1px solid #e8e1ce;background:#faf5e8;padding:12px 16px 14px;min-width:0}
+.notes-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.notes-head h4{margin:0;font-size:14.5px;color:var(--deep)}
+.notes-state{font-size:11px;font-weight:700;color:var(--muted)}
+.note-lock-hint{font-size:12px;line-height:1.55;color:#6a5a32;background:#fff7df;border:1px solid #ecd58f;border-radius:10px;padding:7px 9px;margin-bottom:8px}
+.note-lock-hint[hidden]{display:none}
+.note-form{display:grid;gap:8px;margin-bottom:10px}
+.note-row-label{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.03em}
+.note-dim-row,.note-verdict-row{display:flex;flex-wrap:wrap;gap:6px}
+.note-dim-btn,.note-verdict-btn{border:1px solid #d9d0ba;background:#fff;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;color:#33494c;line-height:1.25;min-height:36px}
+.note-dim-btn.on{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.note-verdict-btn.on{background:#fff1c7;color:#76540c;border-color:var(--gold-deep);box-shadow:0 0 0 1px var(--gold-deep) inset}
+.note-dim-btn:disabled,.note-verdict-btn:disabled,.note-text:disabled,.note-submit:disabled{opacity:.55;cursor:not-allowed}
+.note-text{width:100%;font-size:16px;line-height:1.55;padding:10px 11px;border:1px solid #cfc6ad;border-radius:12px;background:#fff;color:var(--ink);resize:vertical;min-height:76px;font-family:inherit}
+.note-text:focus,.note-key-form input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold-deep)}
+.note-form-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.note-submit{border:1px solid var(--gold-deep);background:var(--deep);color:var(--cream);border-radius:10px;padding:9px 14px;font-size:13px;font-weight:800;min-height:42px}
+.note-cancel-edit{border:1px solid var(--line);background:#fff;color:var(--deep);border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:800;min-height:42px}
+.note-cancel-edit[hidden]{display:none}
+.note-char-count{margin-left:auto;font-size:11px;color:var(--muted)}
+.note-form-msg{font-size:12px;font-weight:700;color:#a43f20;line-height:1.45}
+.note-form-msg.ok{color:#13685e}
+.notes-list{display:grid;gap:7px}
+.notes-empty{font-size:12px;color:var(--muted);padding:5px 0}
+.note-item{background:#fff;border:1px solid #e3dcc8;border-radius:12px;padding:9px 10px;min-width:0}
+.note-item-top{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;margin-bottom:4px}
+.note-dim-tag{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:#edf0f3;color:#41545b}
+.note-verdict-tag{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px}
+.note-verdict-approve{background:#e3f4ef;color:#13685e}
+.note-verdict-revise{background:#ffe8dd;color:#a43f20}
+.note-verdict-comment{background:#fff1c7;color:#76540c}
+.note-time{font-size:10.5px;color:#7b867f;font-family:ui-monospace,Menlo,monospace}
+.note-status{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:auto}
+.note-status.unread{background:#fff1c7;color:#76540c}
+.note-status.handled{background:#e3f4ef;color:#13685e}
+.note-item-text{margin:2px 0 0;font-size:13px;line-height:1.6;color:#243d42;white-space:pre-wrap;overflow-wrap:anywhere}
+.note-item-reply{margin-top:6px;padding:6px 8px;border-radius:8px;background:#f3f7f4;border-left:3px solid var(--green);font-size:12px;line-height:1.55;color:#234a3d;white-space:pre-wrap;overflow-wrap:anywhere}
+.note-item-reply b{color:#13685e}
+.note-item-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
+.note-action-btn{border:1px solid #d9d0ba;background:#fff;color:#405455;border-radius:8px;padding:5px 9px;font-size:11.5px;font-weight:800;min-height:32px}
+.note-action-btn.danger{color:#a43f20;border-color:#edc3b5}
+.note-action-btn:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:720px){.note-bar{padding:9px}.notes-panel{padding:11px 10px 13px}.note-dim-btn,.note-verdict-btn,.note-submit,.note-cancel-edit,.note-action-btn,.note-toggle{min-height:44px}.note-form-actions{gap:8px}.note-mirror-cta{padding:12px 14px}.note-mirror-cta .cta-main{font-size:15px}.note-item-top{align-items:flex-start}.note-status{margin-left:0}.note-action-btn{padding:7px 11px}.note-toggle{padding:8px 12px}}
 </style>
 </head>
 <body>
@@ -195,6 +264,31 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
     <a class="back" href="../">← 返回 <b>审图主页面 /review/</b></a>
     <span class="top-tag">ANIMALS · APPROVAL MEGA</span>
   </div>
+
+  <a id="note-mirror-cta" class="note-mirror-cta" href="http://8.155.146.140:8080/animal-baseball-blog/review/animals/" hidden>
+    <span class="cta-main">📱 切到阿里云手机批注版（可随手留反馈）</span>
+    <small>同源持久化批注 · 手机 390px 单手可操作 · Hoshi 定时回读</small>
+  </a>
+
+  <section class="note-bar" id="note-bar" aria-label="批注控制栏" hidden>
+    <div class="note-bar-left">
+      <span class="note-pill" id="note-lock-state">🔒 批注未解锁 · 只读浏览</span>
+      <span class="note-pill ok" id="note-unlocked-state" hidden>✅ 批注已解锁 · 密钥已保存在本机</span>
+      <span class="note-pill unread" id="note-unread-count" hidden>本次未处理批注：0</span>
+      <button type="button" class="note-toggle" id="note-only-btn" hidden>只看有批注动物（0）</button>
+      <button type="button" class="note-toggle" id="note-refresh-btn" hidden>刷新批注</button>
+      <button type="button" class="note-toggle" id="note-clear-token" hidden>清除本机密钥</button>
+    </div>
+    <details class="note-key-details" id="note-key-details">
+      <summary>输入批注密钥解锁手机批注</summary>
+      <form class="note-key-form" id="note-key-form" autocomplete="off">
+        <input id="note-key-input" type="password" inputmode="text" autocomplete="off" spellcheck="false" placeholder="粘贴批注密钥（仅保存在本机）" aria-label="批注密钥" maxlength="128">
+        <button type="submit" class="note-key-submit" id="note-key-submit">解锁批注</button>
+        <span class="note-key-msg" id="note-key-msg" role="status"></span>
+      </form>
+    </details>
+  </section>
+  <div class="note-toast" id="note-toast" role="status" aria-live="polite"></div>
 
   <header class="hero" id="top">
     <div class="kicker">POLISH-04 v2 · 常驻动物逐只审批总控页</div>
@@ -223,7 +317,7 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
     <button class="filter-btn" type="button" data-filter="pending">待审批动物（8）</button>
     <span class="chip-sep" aria-hidden="true"></span>
     <span class="label">按动物跳转</span>
-    <a class="chip" href="#owl" data-chip="dragon">猫头鹰</a><a class="chip" href="#croc" data-chip="dragon">鳄鱼</a><a class="chip" href="#bear" data-chip="dragon">棕熊</a><a class="chip" href="#cheetah" data-chip="dragon">猎豹</a><a class="chip" href="#red_panda" data-chip="dragon">红熊猫</a><a class="chip" href="#spider" data-chip="dragon">蜘蛛</a><a class="chip" href="#octopus" data-chip="dragon">章鱼</a><a class="chip" href="#dragon" data-chip="dragon">黑红飞龙</a>
+    <a class="chip" href="#owl" data-chip="owl">猫头鹰</a><a class="chip" href="#croc" data-chip="croc">鳄鱼</a><a class="chip" href="#bear" data-chip="bear">棕熊</a><a class="chip" href="#cheetah" data-chip="cheetah">猎豹</a><a class="chip" href="#red_panda" data-chip="red_panda">红熊猫</a><a class="chip" href="#spider" data-chip="spider">蜘蛛</a><a class="chip" href="#octopus" data-chip="octopus">章鱼</a><a class="chip" href="#dragon" data-chip="dragon">黑红飞龙</a>
     <span class="chip-sep" aria-hidden="true"></span>
     <a class="chip" href="#gear-pool">16 件装备池</a>
     <a class="chip" href="#matchups">4 套阵容演练</a>
@@ -1453,6 +1547,426 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
   document.querySelectorAll('[data-chip]').forEach(function(a){
     a.addEventListener('click',function(){ setFilter('pending'); });
   });
+})();
+</script>
+
+<script>
+(function(){
+  'use strict';
+  var API_BASE = location.pathname.indexOf('/animal-baseball-blog/') === 0 ? '/animal-baseball-blog/api/review-notes' : '';
+  var IS_MIRROR = !!API_BASE;
+  var MIRROR_PAGE = 'http://8.155.146.140:8080/animal-baseball-blog/review/animals/';
+  var TOKEN_KEY = 'ab_review_token';
+  var DIMS = [['general','整体'],['2d','2D'],['3d_model','3D 建模'],['3d_anim','3D 动作'],['skill_gear','技能与装备'],['skill_vfx','技能动画']];
+  var VERDICTS = [['approve','✅ 通过'],['revise','🔧 需修改'],['comment','💬 批注']];
+  var ANIMALS = {owl:'猫头鹰',croc:'鳄鱼',bear:'棕熊',cheetah:'猎豹',red_panda:'红熊猫',spider:'蜘蛛',octopus:'章鱼',dragon:'黑红飞龙'};
+  var DIM_MAP = {}; DIMS.forEach(function(d){ DIM_MAP[d[0]]=d[1]; });
+  var VERDICT_MAP = {}; VERDICTS.forEach(function(v){ VERDICT_MAP[v[0]]=v[1]; });
+  var cards = [].slice.call(document.querySelectorAll('.animal-card'));
+  var panels = {};
+  var state = { token:'', unlocked:false, notes:[], onlyNoted:false, editing:null, editingAnimal:null, busy:false, loading:false, serviceError:false };
+
+  function $(id){ return document.getElementById(id); }
+  function lsGet(){ try{ return localStorage.getItem(TOKEN_KEY)||''; }catch(e){ return ''; } }
+  function lsSet(v){ try{ localStorage.setItem(TOKEN_KEY, v); }catch(e){} }
+  function lsClear(){ try{ localStorage.removeItem(TOKEN_KEY); }catch(e){} }
+  var toastTimer=null;
+  function toast(msg){
+    var el=$('note-toast'); if(!el) return;
+    el.textContent=msg; el.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ el.classList.remove('show'); }, 2600);
+  }
+  function fmtTime(iso){
+    if(!iso) return '';
+    var m=/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(iso);
+    return m ? m[1]+' '+m[2] : iso;
+  }
+  function closestEl(node, sel){
+    while(node && node !== document){
+      if(node.nodeType===1 && node.matches && node.matches(sel)) return node;
+      node=node.parentNode;
+    }
+    return null;
+  }
+  function selectedValue(panel, selector, attr){
+    var el=panel.form.querySelector(selector+'.on');
+    return el ? el.getAttribute(attr) : '';
+  }
+
+  // 1) ?key= activation: store in localStorage and strip from URL immediately (never leave token in address bar)
+  (function handleUrlKey(){
+    try{
+      var u=new URL(location.href);
+      var raw=u.searchParams.get('key');
+      if(raw!==null){
+        var key=(raw||'').trim();
+        var remaining=u.searchParams;
+        remaining.delete('key');
+        var qs=remaining.toString();
+        var clean=u.pathname + (qs ? '?'+qs : '') + u.hash;
+        history.replaceState(null, '', clean);
+        if(key){ state.token=key; lsSet(key); }
+      }
+    }catch(e){}
+  })();
+  if(!state.token){ state.token=lsGet(); }
+
+  // 2) GitHub Pages main site: prominent one-click CTA to the Aliyun phone-annotation page (keeps current #animal hash)
+  var cta=$('note-mirror-cta');
+  function updateCta(){
+    if(!cta) return;
+    if(IS_MIRROR){ cta.hidden=true; cta.setAttribute('href', MIRROR_PAGE); }
+    else { cta.hidden=false; cta.setAttribute('href', MIRROR_PAGE + (location.hash || '')); }
+  }
+  updateCta();
+  window.addEventListener('hashchange', updateCta);
+
+  // 3) Build the per-animal note panel at the bottom of each animal card
+  cards.forEach(function(card){
+    var aid=card.id; var name=ANIMALS[aid]||aid;
+    var panel=document.createElement('section');
+    panel.className='notes-panel'; panel.id='notes-'+aid; panel.setAttribute('data-notes-for', aid);
+    panel.setAttribute('aria-label', name+' 随手批注');
+    var head=document.createElement('div'); head.className='notes-head';
+    var h4=document.createElement('h4'); h4.textContent='📝 随手批注 · '+name;
+    var stateEl=document.createElement('span'); stateEl.className='notes-state'; stateEl.textContent = IS_MIRROR ? '只读浏览' : '只读浏览（批注在阿里云版）';
+    head.appendChild(h4); head.appendChild(stateEl);
+    var hint=document.createElement('div'); hint.className='note-lock-hint';
+    var form=document.createElement('form'); form.className='note-form'; form.setAttribute('data-form-for', aid); form.setAttribute('novalidate','');
+    var dimLabel=document.createElement('div'); dimLabel.className='note-row-label'; dimLabel.textContent='模块';
+    var dimRow=document.createElement('div'); dimRow.className='note-dim-row'; dimRow.setAttribute('role','group'); dimRow.setAttribute('aria-label','批注模块');
+    DIMS.forEach(function(d, idx){
+      var b=document.createElement('button'); b.type='button'; b.className='note-dim-btn'+(idx===0?' on':''); b.setAttribute('data-dim', d[0]); b.textContent=d[1]; b.disabled=true; dimRow.appendChild(b);
+    });
+    var verLabel=document.createElement('div'); verLabel.className='note-row-label'; verLabel.textContent='结论';
+    var verRow=document.createElement('div'); verRow.className='note-verdict-row'; verRow.setAttribute('role','group'); verRow.setAttribute('aria-label','审批结论');
+    VERDICTS.forEach(function(v){
+      var b=document.createElement('button'); b.type='button'; b.className='note-verdict-btn'+(v[0]==='comment'?' on':''); b.setAttribute('data-verdict', v[0]); b.textContent=v[1]; b.disabled=true; verRow.appendChild(b);
+    });
+    var ta=document.createElement('textarea'); ta.className='note-text'; ta.rows=3; ta.maxLength=2000; ta.placeholder='写一句批注，例如：猫头鹰这个脸模 ok，翅膀再稍微厚一点'; ta.setAttribute('aria-label', name+' 批注内容'); ta.disabled=true;
+    var actions=document.createElement('div'); actions.className='note-form-actions';
+    var submit=document.createElement('button'); submit.type='submit'; submit.className='note-submit'; submit.textContent='提交保存'; submit.disabled=true;
+    var cancel=document.createElement('button'); cancel.type='button'; cancel.className='note-cancel-edit'; cancel.textContent='取消修订'; cancel.hidden=true;
+    var count=document.createElement('span'); count.className='note-char-count'; count.textContent='0 / 2000';
+    actions.appendChild(submit); actions.appendChild(cancel); actions.appendChild(count);
+    var msg=document.createElement('div'); msg.className='note-form-msg'; msg.setAttribute('role','status');
+    form.appendChild(dimLabel); form.appendChild(dimRow); form.appendChild(verLabel); form.appendChild(verRow); form.appendChild(ta); form.appendChild(actions); form.appendChild(msg);
+    var list=document.createElement('div'); list.className='notes-list'; list.setAttribute('aria-live','polite');
+    panel.appendChild(head); panel.appendChild(hint); panel.appendChild(form); panel.appendChild(list);
+    card.appendChild(panel);
+    var pref={panel:panel, stateEl:stateEl, hint:hint, form:form, ta:ta, submit:submit, cancel:cancel, count:count, msg:msg, list:list};
+    panels[aid]=pref;
+    ta.addEventListener('input', function(){ count.textContent=ta.value.length+' / 2000'; });
+    form.addEventListener('submit', function(e){ e.preventDefault(); submitNote(aid); });
+    panel.addEventListener('click', function(e){
+      var dimBtn=closestEl(e.target, '.note-dim-btn');
+      if(dimBtn){ [].forEach.call(dimRow.querySelectorAll('.note-dim-btn'), function(b){ b.classList.toggle('on', b===dimBtn); }); return; }
+      var verBtn=closestEl(e.target, '.note-verdict-btn');
+      if(verBtn){ [].forEach.call(verRow.querySelectorAll('.note-verdict-btn'), function(b){ b.classList.toggle('on', b===verBtn); }); return; }
+      var editBtn=closestEl(e.target, '[data-edit-note]');
+      if(editBtn){ startEdit(aid, editBtn.getAttribute('data-edit-note')); return; }
+      var delBtn=closestEl(e.target, '[data-del-note]');
+      if(delBtn){ deleteNote(aid, delBtn.getAttribute('data-del-note')); return; }
+      if(closestEl(e.target, '.note-cancel-edit')){ cancelEdit(aid); return; }
+    });
+  });
+
+  function setSelected(panel, selector, attr, value){
+    var btns=panel.form.querySelectorAll(selector);
+    var found=false;
+    [].forEach.call(btns, function(b){
+      var on=b.getAttribute(attr)===value;
+      if(on) found=true;
+      b.classList.toggle('on', on);
+    });
+    if(!found && btns.length){ btns[0].classList.add('on'); }
+  }
+  function resetForm(panel){
+    panel.ta.value=''; panel.count.textContent='0 / 2000';
+    setSelected(panel, '.note-dim-btn', 'data-dim', 'general');
+    setSelected(panel, '.note-verdict-btn', 'data-verdict', 'comment');
+    panel.submit.textContent='提交保存';
+    panel.cancel.hidden=true;
+    panel.msg.textContent=''; panel.msg.className='note-form-msg';
+  }
+  function setFormEnabled(panel, enabled){
+    [].forEach.call(panel.form.querySelectorAll('button, textarea'), function(el){ el.disabled=!enabled; });
+    if(panel.cancel.hidden) panel.cancel.disabled=!enabled;
+  }
+  function hasNote(aid){
+    for(var i=0;i<state.notes.length;i++){ if(state.notes[i].animal_id===aid) return true; }
+    return false;
+  }
+  function updatePanelStates(){
+    var enabled = IS_MIRROR && state.unlocked && !state.busy;
+    cards.forEach(function(card){
+      var aid=card.id; var p=panels[aid]; if(!p) return;
+      setFormEnabled(p, enabled);
+      p.submit.disabled=!enabled;
+      p.cancel.hidden=!(state.editing && state.editingAnimal===aid);
+      if(!p.cancel.hidden) p.cancel.disabled=!enabled;
+      p.hint.hidden=!!(IS_MIRROR && state.unlocked);
+      if(!IS_MIRROR){
+        p.hint.textContent='批注持久化在阿里云手机批注版：请点页面顶部「📱 切到阿里云手机批注版（可随手留反馈）」后输入密钥留下反馈。';
+        p.stateEl.textContent='只读浏览（批注在阿里云版）';
+      } else if(!state.unlocked){
+        if(state.loading){ p.hint.textContent='正在验证密钥并加载批注…'; p.stateEl.textContent='加载批注中…'; }
+        else if(state.serviceError){ p.hint.textContent='批注服务暂时无法连接，请检查网络或点击顶部「刷新批注」重试。'; p.stateEl.textContent='只读浏览（服务未连接）'; }
+        else if(state.token){ p.hint.textContent='密钥不正确或已失效，请在页面顶部重新输入批注密钥解锁。'; p.stateEl.textContent='只读浏览（未解锁）'; }
+        else { p.hint.textContent='在页面顶部输入批注密钥解锁后，即可提交 / 修订 / 删除批注（密钥只保存在本机浏览器）。'; p.stateEl.textContent='只读浏览（未解锁）'; }
+      } else {
+        var n=0; state.notes.forEach(function(x){ if(x.animal_id===aid) n++; });
+        p.stateEl.textContent='已解锁 · '+n+' 条批注';
+      }
+    });
+  }
+  function updateTopBar(){
+    var bar=$('note-bar'); if(!bar) return;
+    if(!IS_MIRROR){ bar.hidden=true; return; }
+    bar.hidden=false;
+    var unlocked=state.unlocked;
+    $('note-lock-state').hidden=unlocked;
+    $('note-unlocked-state').hidden=!unlocked;
+    $('note-key-details').hidden=unlocked;
+    $('note-unread-count').hidden=!unlocked;
+    $('note-only-btn').hidden=!unlocked;
+    $('note-refresh-btn').hidden=!unlocked;
+    $('note-clear-token').hidden=!unlocked;
+    var notedMap={}; state.notes.forEach(function(n){ notedMap[n.animal_id]=true; });
+    if(unlocked){
+      var unread=state.notes.filter(function(n){ return n.status==='unread'; }).length;
+      $('note-unread-count').textContent='本次未处理批注：'+unread;
+      var nAnimals=Object.keys(notedMap).length;
+      var ob=$('note-only-btn');
+      ob.textContent=(state.onlyNoted?'✓ ':'')+'只看有批注动物（'+nAnimals+'）';
+      ob.classList.toggle('on', state.onlyNoted);
+    } else {
+      $('note-only-btn').textContent='只看有批注动物（0）';
+      $('note-only-btn').classList.remove('on');
+    }
+    cards.forEach(function(card){
+      var hide = state.onlyNoted && state.unlocked && !notedMap[card.id];
+      card.style.display = hide ? 'none' : '';
+    });
+  }
+  function noteItem(note, aid){
+    var item=document.createElement('div'); item.className='note-item';
+    var top=document.createElement('div'); top.className='note-item-top';
+    var dtag=document.createElement('span'); dtag.className='note-dim-tag'; dtag.textContent=DIM_MAP[note.dimension]||note.dimension;
+    var vtag=document.createElement('span'); vtag.className='note-verdict-tag note-verdict-'+(note.verdict||'comment'); vtag.textContent=VERDICT_MAP[note.verdict]||note.verdict;
+    var tm=document.createElement('span'); tm.className='note-time'; tm.textContent=fmtTime(note.created_at);
+    var st=document.createElement('span'); st.className='note-status '+(note.status==='handled'?'handled':'unread'); st.textContent=note.status==='handled'?'✅ Hoshi 已处理':'⏳ 待 Hoshi 读取';
+    top.appendChild(dtag); top.appendChild(vtag); top.appendChild(tm); top.appendChild(st); item.appendChild(top);
+    var txt=document.createElement('p'); txt.className='note-item-text'; txt.textContent=note.text; item.appendChild(txt);
+    if(note.hoshi_reply){
+      var rep=document.createElement('div'); rep.className='note-item-reply';
+      var rb=document.createElement('b'); rb.textContent='Hoshi 回复：'; rep.appendChild(rb);
+      rep.appendChild(document.createTextNode(note.hoshi_reply)); item.appendChild(rep);
+    }
+    if(IS_MIRROR && state.unlocked){
+      var acts=document.createElement('div'); acts.className='note-item-actions';
+      var eb=document.createElement('button'); eb.type='button'; eb.className='note-action-btn'; eb.setAttribute('data-edit-note', note.id); eb.textContent='修订'; eb.disabled=state.busy;
+      var db=document.createElement('button'); db.type='button'; db.className='note-action-btn danger'; db.setAttribute('data-del-note', note.id); db.textContent='删除'; db.disabled=state.busy;
+      acts.appendChild(eb); acts.appendChild(db); item.appendChild(acts);
+    }
+    return item;
+  }
+  function renderLists(){
+    cards.forEach(function(card){
+      var aid=card.id; var p=panels[aid]; if(!p) return;
+      p.list.innerHTML='';
+      if(!IS_MIRROR){
+        var e0=document.createElement('div'); e0.className='notes-empty'; e0.textContent='批注历史保存在阿里云手机批注版；切换到阿里云版并解锁后可查看与提交。'; p.list.appendChild(e0); return;
+      }
+      if(!state.unlocked){
+        var e1=document.createElement('div'); e1.className='notes-empty';
+        e1.textContent=state.loading?'正在加载批注…':(state.serviceError?'批注服务暂时无法连接。':'解锁批注密钥后显示该动物的历史批注。');
+        p.list.appendChild(e1); return;
+      }
+      var notes=state.notes.filter(function(n){ return n.animal_id===aid; }).sort(function(a,b){
+        var ka=String(a.created_at||'')+'|'+String(a.id||''); var kb=String(b.created_at||'')+'|'+String(b.id||'');
+        return kb.localeCompare(ka);
+      });
+      if(!notes.length){ var e2=document.createElement('div'); e2.className='notes-empty'; e2.textContent='暂无批注，欢迎留下第一条反馈。'; p.list.appendChild(e2); return; }
+      notes.forEach(function(n){ p.list.appendChild(noteItem(n, aid)); });
+    });
+  }
+  function renderAll(){ updateTopBar(); updatePanelStates(); renderLists(); }
+  function api(path, opts){
+    opts=opts||{};
+    var headers={}; if(state.token) headers['X-Review-Token']=state.token;
+    var init={ method:opts.method||'GET', headers:headers, cache:'no-store' };
+    if(opts.body){ headers['Content-Type']='application/json'; init.body=opts.body; }
+    return fetch(API_BASE+path, init).then(function(res){
+      return res.text().then(function(txt){
+        var data=null; try{ data=txt?JSON.parse(txt):null; }catch(e){}
+        if(!res.ok){ var err=new Error((data&&data.message)||('HTTP '+res.status)); err.status=res.status; err.data=data; throw err; }
+        return data;
+      });
+    });
+  }
+  function handleAuthLoss(){
+    state.unlocked=false; state.notes=[]; state.token=''; state.editing=null; state.editingAnimal=null; state.onlyNoted=false; state.busy=false; lsClear();
+    var ki=$('note-key-input'); if(ki) ki.value='';
+    var km=$('note-key-msg'); if(km) km.textContent='密钥不正确或已失效，请重新输入。';
+    var kd=$('note-key-details'); if(kd){ kd.hidden=false; kd.open=true; }
+    renderAll(); toast('密钥无效，请重新输入');
+  }
+  function loadNotes(opts){
+    opts=opts||{};
+    if(!IS_MIRROR){ renderAll(); return Promise.resolve(); }
+    if(!state.token){ state.unlocked=false; state.loading=false; state.serviceError=false; state.notes=[]; renderAll(); return Promise.resolve(); }
+    state.loading=true; state.serviceError=false; renderAll();
+    return api('', {method:'GET'}).then(function(data){
+      state.notes=Array.isArray(data)?data:[];
+      state.unlocked=true; state.loading=false; state.serviceError=false;
+      lsSet(state.token);
+      var km=$('note-key-msg'); if(km) km.textContent='';
+      var kd=$('note-key-details'); if(kd) kd.open=false;
+      renderAll();
+      if(opts.toast) toast(opts.toast);
+    }).catch(function(err){
+      state.loading=false;
+      if(err && err.status===401){ handleAuthLoss(); }
+      else { state.unlocked=false; state.notes=[]; state.serviceError=true; renderAll(); toast('连接批注服务失败，请稍后重试'); }
+    });
+  }
+  function submitNote(aid){
+    if(!(IS_MIRROR && state.unlocked)) return;
+    var p=panels[aid]; if(!p || state.busy) return;
+    var text=p.ta.value.trim();
+    if(!text){ p.msg.textContent='请先写一句批注再提交。'; p.msg.className='note-form-msg'; p.ta.focus(); return; }
+    if(text.length>2000){ p.msg.textContent='批注最多 2000 字。'; p.msg.className='note-form-msg'; return; }
+    var dim=selectedValue(p, '.note-dim-btn', 'data-dim')||'general';
+    var verdict=selectedValue(p, '.note-verdict-btn', 'data-verdict')||'comment';
+    var editing=state.editing;
+    state.busy=true; p.msg.textContent='保存中…'; p.msg.className='note-form-msg';
+    updatePanelStates();
+    var req = editing
+      ? api('/'+encodeURIComponent(editing.id), {method:'PATCH', body:JSON.stringify({text:text, dimension:dim, verdict:verdict})})
+      : api('', {method:'POST', body:JSON.stringify({animal_id:aid, dimension:dim, verdict:verdict, text:text})});
+    req.then(function(note){
+      state.busy=false; state.editing=null; state.editingAnimal=null;
+      if(editing){
+        state.notes=state.notes.map(function(n){ return n.id===note.id?note:n; });
+        resetForm(p);
+        p.msg.textContent='修订已保存 ✅'; p.msg.className='note-form-msg ok';
+        toast('修订已保存');
+      } else {
+        state.notes.unshift(note);
+        p.ta.value=''; p.count.textContent='0 / 2000';
+        p.msg.textContent='批注已保存，等待 Hoshi 读取 ⏳'; p.msg.className='note-form-msg ok';
+        toast('批注已保存，等待 Hoshi 读取');
+      }
+      renderAll();
+      setTimeout(function(){ if(p.msg.textContent.indexOf('已保存')>=0){ p.msg.textContent=''; p.msg.className='note-form-msg'; } }, 4000);
+    }).catch(function(err){
+      state.busy=false;
+      if(err && err.status===401){ handleAuthLoss(); return; }
+      p.msg.textContent='保存失败：'+((err&&err.message)||'请稍后重试'); p.msg.className='note-form-msg';
+      updatePanelStates();
+    });
+  }
+  function startEdit(aid, id){
+    if(!(IS_MIRROR && state.unlocked) || state.busy) return;
+    var note=null; for(var i=0;i<state.notes.length;i++){ if(state.notes[i].id===id){ note=state.notes[i]; break; } }
+    if(!note) return;
+    var p=panels[aid]; if(!p) return;
+    state.editing=note; state.editingAnimal=aid;
+    p.ta.value=note.text||''; p.count.textContent=(note.text||'').length+' / 2000';
+    setSelected(p, '.note-dim-btn', 'data-dim', note.dimension||'general');
+    setSelected(p, '.note-verdict-btn', 'data-verdict', note.verdict||'comment');
+    p.submit.textContent='保存修订'; p.cancel.hidden=false; p.cancel.disabled=false;
+    p.msg.textContent='正在修订批注（ID 尾号 '+String(note.id).slice(-4)+'）'; p.msg.className='note-form-msg';
+    updatePanelStates();
+    if(p.form.scrollIntoView) p.form.scrollIntoView({block:'center', behavior:'smooth'});
+    p.ta.focus();
+  }
+  function cancelEdit(aid){
+    if(state.busy) return;
+    state.editing=null; state.editingAnimal=null;
+    var p=panels[aid]; if(p){ resetForm(p); updatePanelStates(); }
+  }
+  function deleteNote(aid, id){
+    if(!(IS_MIRROR && state.unlocked) || state.busy) return;
+    if(!window.confirm('确认删除这条批注？删除后不可恢复。')) return;
+    var p=panels[aid]; if(!p) return;
+    state.busy=true; updatePanelStates();
+    api('/'+encodeURIComponent(id), {method:'DELETE'}).then(function(){
+      state.notes=state.notes.filter(function(n){ return n.id!==id; });
+      if(state.editing && state.editing.id===id){ state.editing=null; state.editingAnimal=null; resetForm(p); }
+      state.busy=false;
+      renderAll(); toast('批注已删除');
+    }).catch(function(err){
+      state.busy=false;
+      if(err && err.status===401){ handleAuthLoss(); return; }
+      if(err && err.status===404){
+        state.notes=state.notes.filter(function(n){ return n.id!==id; });
+        renderAll(); toast('批注已不存在，列表已刷新'); return;
+      }
+      p.msg.textContent='删除失败：'+((err&&err.message)||'请稍后重试'); p.msg.className='note-form-msg';
+      updatePanelStates();
+    });
+  }
+
+  // Top-bar controls (key form / only-noted filter / refresh / clear token)
+  var keyForm=$('note-key-form');
+  if(keyForm){
+    keyForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!IS_MIRROR) return;
+      var input=$('note-key-input'); var raw=(input.value||'').trim();
+      var km=$('note-key-msg');
+      if(!raw){ km.textContent='请输入批注密钥。'; input.focus(); return; }
+      km.textContent='正在验证密钥…';
+      state.token=raw; state.unlocked=false; state.onlyNoted=false;
+      loadNotes().then(function(){
+        if(state.unlocked){ input.value=''; km.textContent=''; toast('批注已解锁'); }
+        else if(!state.serviceError && !state.token){ /* error message already set */ }
+      });
+    });
+  }
+  var onlyBtn=$('note-only-btn');
+  if(onlyBtn){
+    onlyBtn.addEventListener('click', function(){
+      state.onlyNoted=!state.onlyNoted;
+      renderAll();
+    });
+  }
+  var refreshBtn=$('note-refresh-btn');
+  if(refreshBtn){
+    refreshBtn.addEventListener('click', function(){ if(state.unlocked) loadNotes({toast:'批注已刷新'}); });
+  }
+  var clearBtn=$('note-clear-token');
+  if(clearBtn){
+    clearBtn.addEventListener('click', function(){
+      lsClear(); state.token=''; state.unlocked=false; state.notes=[]; state.onlyNoted=false;
+      state.editing=null; state.editingAnimal=null; state.busy=false; state.serviceError=false;
+      var ki=$('note-key-input'); if(ki){ ki.value=''; }
+      var km=$('note-key-msg'); if(km){ km.textContent=''; }
+      $('note-key-details').open=false;
+      renderAll(); toast('已清除本机密钥，恢复只读浏览');
+    });
+  }
+  // When jumping to an animal chip while "only noted" is on and that animal has no notes, turn the filter off so the target is visible
+  [].forEach.call(document.querySelectorAll('[data-chip]'), function(a){
+    a.addEventListener('click', function(){
+      if(state.unlocked && state.onlyNoted){
+        var target=(a.getAttribute('href')||'').replace('#','');
+        if(target && !hasNote(target)){ state.onlyNoted=false; renderAll(); }
+      }
+    });
+  });
+
+  // Initial render + auto-load notes when a token exists on the mirror site
+  renderAll();
+  if(IS_MIRROR && state.token){
+    if($('note-key-msg')) $('note-key-msg').textContent='正在验证本机密钥并加载批注…';
+    loadNotes();
+  } else if(!IS_MIRROR){
+    updateCta();
+  }
 })();
 </script>
 </body>
