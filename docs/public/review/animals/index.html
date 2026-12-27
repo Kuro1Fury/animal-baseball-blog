@@ -111,6 +111,7 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
 .img-btn:hover{box-shadow:0 0 0 2px var(--gold)}
 .img-btn.portrait img{aspect-ratio:1/1;object-fit:cover}
 .img-btn.main3d img{aspect-ratio:16/9;object-fit:cover}
+.img-btn.main3d.portrait3d img{aspect-ratio:4/5;object-fit:cover}
 .visual-mini-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .img-btn.mini{display:flex;flex-direction:column;line-height:1.35}
 .img-btn.mini img{aspect-ratio:16/9;object-fit:cover}
@@ -512,7 +513,7 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
         </div>
         <div class="badge-row" aria-label="5 枚异步状态徽章">
           <span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span>
-          <span class="badge b-3d"><span class="dot"></span>3D 建模：v2 萌酷回正待审</span>
+          <span class="badge b-3d"><span class="dot"></span>3D 建模：v3B 独立五官待审</span>
           <span class="badge b-motion"><span class="dot"></span>3D 核心动作：类目连贯动作库待审</span>
           <span class="badge b-skill"><span class="dot"></span>技能与装备：v2 双槽设计案待审</span>
           <span class="badge b-anim"><span class="dot"></span>技能 3D 动画：待核心动作定稿后制作</span>
@@ -526,22 +527,22 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
               <img src="../../images/animals/portraits/owl.png" width="640" height="640" alt="猫头鹰 2D 立绘" loading="lazy" decoding="async">
             </button>
           </div>
-          <div class="visual-block">
-          <div class="visual-label"><span>3D 建模 · Polish-03 v2 萌酷回正（C++ 软胶）</span><a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">打开 360° 3D 展厅 ↗</a></div>
-          <button class="img-btn main3d" type="button" data-full="../../images/animals/v2_face_owl.jpg" data-title="猫头鹰 · Polish-03 v2 萌酷回正脸模特写" data-desc="从 Polish-03 v2 01_v2_face_charm_closeups 2×3 脸模大特写裁切：猫头鹰（Owl）。C++ 平滑软胶回正精修版本，单网格 + 单蒙皮 + 单 PBR 材质 + 160 向短程遮蔽烘焙；角色面数已含手套。">
-            <img src="../../images/animals/v2_face_owl.jpg" width="800" height="670" alt="猫头鹰 v2 萌酷回正脸模特写" loading="lazy" decoding="async">
+                  <div class="visual-block">
+          <div class="visual-label"><span>3D 建模 · Polish-03 v3B 独立非同质化五官重雕（C++ 软胶）</span><a href="../p1-v3-unique4/?v=v3b" target="_blank" rel="noopener">打开 v3B 360° 展厅 ↗</a></div>
+          <button class="img-btn main3d" type="button" data-full="../../images/animals/v3b_face_owl.jpg" data-title="猫头鹰 · Polish-03 v3B 独立五官脸模" data-desc="Polish-03 v3B（9736b8d）：猫头鹰 / Owl 独立非同质化脸模模块，零公模脸；保留 v2.1 体格与简化真手套；图从 01_v3_unique_4faces_2x2 裁切。">
+            <img src="../../images/animals/v3b_face_owl.jpg" width="800" height="450" alt="猫头鹰 v3B 独立五官脸模" loading="lazy" decoding="async">
           </button>
           <div class="visual-mini-row">
-            <button class="img-btn mini" type="button" data-full="../../images/review/p1v2_02_v2_fullbody_lineup.png?v=p1v2" data-title="Polish-03 v2 · 6 只全身三视图（含猫头鹰）" data-desc="三排依次为正面 / 侧面 / 45°；每排左上短线表示 1 米。按 GLB 实际米制尺寸统一正交倍率；猫头鹰 / Owl 同列对照。">
-              <img src="../../images/review/thumb-p1v2_02_v2_fullbody_lineup.jpg?v=p1v2" width="900" height="506" alt="Polish-03 v2 全身三视图" loading="lazy" decoding="async">
-              <span>全身三视图（含本只）</span>
+            <button class="img-btn mini" type="button" data-full="../../images/review/p1v3b_02_v3_fullbody_4animals.png?v=v3b" data-title="Polish-03 v3B · 猫头鹰 / 鳄鱼 / 猎豹 / 蜘蛛 全身同标尺三视图" data-desc="同标尺每米 101 px；三排依次为正面 / 侧面 / 45°。保留 v2.1 鳄鱼低伏 0.08216 m 与猎豹高挑 0.72459 m（8.82 倍），四只最低点均为 0 m，蜘蛛八足接地；猫头鹰/猎豹沿用 H-Web，鳄鱼沿用一垒 X-Web，蜘蛛沿用捕手厚垫月牙。">
+              <img src="../../images/review/thumb-p1v3b_02_v3_fullbody_4animals.jpg?v=v3b" width="900" height="506" alt="Polish-03 v3B 全身三视图" loading="lazy" decoding="async">
+              <span>全身三视图（4 只同标尺）</span>
             </button>
-            <button class="img-btn mini" type="button" data-full="../../images/animals/v2_glove_field.jpg" data-title="Polish-03 v2 · 简化和谐版真手套（H 网野手套）" data-desc="从 03_v2_clean_gloves_showcase 裁切：H 网野手套。参考 d97a5bd 的掌窝、拇指、承接边与腕带，改用宽面、包边与少量绳结；独立件取自角色同源几何，掌心原点、开口朝 +Z，已去佩戴姿态，作为静态道具供缩放挂载。">
-              <img src="../../images/animals/v2_glove_field.jpg" width="800" height="670" alt="简化和谐版真手套 H 网野手套" loading="lazy" decoding="async">
-              <span>真手套 · H 网野手套</span>
+            <button class="img-btn mini" type="button" data-full="../../images/animals/v2_glove_field.jpg" data-title="简化真手套 · H 网野手套（v3B 沿用）" data-desc="v3B 保留简化和谐版真手套：H 网野手套。参考 d97a5bd 掌窝、拇指、承接边与腕带，改用宽面、包边与少量绳结；掌心原点、开口朝 +Z，静态道具供缩放挂载。">
+              <img src="../../images/animals/v2_glove_field.jpg" width="800" height="670" alt="简化真手套 H 网野手套" loading="lazy" decoding="async">
+              <span>简化真手套 · H 网野手套</span>
             </button>
           </div>
-          <div class="visual-note">v2 萌酷回正要点：猫头鹰心形双层羽盘 / 鳄鱼双列背甲贴地低伏 / 棕熊圆耳蜜色短吻敦实加厚 / 猎豹长腿深胸收腹 / 红熊猫蓝衫白眉圆颊九段环尾 / 蜘蛛主副眼厚耳护弧形笑口；三件简化真手套（H 网 / 月牙 / 长兜）。<a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">进入 360° 展厅（9 资产 + 6 角色 / 3 机位 / 灯光）↗</a></div>
+          <div class="visual-note">v3B 独立五官：心形双层奶油羽盘、挑羽、低垂琥珀眼与单钩喙 · 27,808 面 / 14,212 顶点 / 37 骨；保留 v2.1 体格与简化真手套（H 网野手套）；Khronos 4/4 零错零警 · 两轮冷导入 0/0；4 个独立脸模模块零公模脸。<a href="../p1-v3-unique4/?v=v3b" target="_blank" rel="noopener">进入 v3B 360° 展厅 ↗</a> · <a href="../../images/review/p1v3b_03_v3_vs_v2_face_diff.png?v=v3b" target="_blank" rel="noopener">v3 vs v2 五官差异图 ↗</a></div>
         </div>
           <div class="visual-block">
       <div class="visual-label"><span>3D 核心动作 · 02A · 飞行羽翼 × 爬行长尾</span><a href="../p1-anim-winged-reptile/?v=p1" target="_blank" rel="noopener">打开类目动作展厅 ↗</a></div>
@@ -638,7 +639,7 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
         </div>
         <div class="badge-row" aria-label="5 枚异步状态徽章">
           <span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span>
-          <span class="badge b-3d"><span class="dot"></span>3D 建模：v2 萌酷回正待审</span>
+          <span class="badge b-3d"><span class="dot"></span>3D 建模：v3B 独立五官待审</span>
           <span class="badge b-motion"><span class="dot"></span>3D 核心动作：类目连贯动作库待审</span>
           <span class="badge b-skill"><span class="dot"></span>技能与装备：v2 双槽设计案待审</span>
           <span class="badge b-anim"><span class="dot"></span>技能 3D 动画：待核心动作定稿后制作</span>
@@ -652,22 +653,22 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
               <img src="../../images/animals/portraits/croc.png" width="640" height="640" alt="鳄鱼 2D 立绘" loading="lazy" decoding="async">
             </button>
           </div>
-          <div class="visual-block">
-          <div class="visual-label"><span>3D 建模 · Polish-03 v2 萌酷回正（C++ 软胶）</span><a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">打开 360° 3D 展厅 ↗</a></div>
-          <button class="img-btn main3d" type="button" data-full="../../images/animals/v2_face_croc.jpg" data-title="鳄鱼 · Polish-03 v2 萌酷回正脸模特写" data-desc="从 Polish-03 v2 01_v2_face_charm_closeups 2×3 脸模大特写裁切：鳄鱼（Crocodile）。C++ 平滑软胶回正精修版本，单网格 + 单蒙皮 + 单 PBR 材质 + 160 向短程遮蔽烘焙；角色面数已含手套。">
-            <img src="../../images/animals/v2_face_croc.jpg" width="800" height="670" alt="鳄鱼 v2 萌酷回正脸模特写" loading="lazy" decoding="async">
+                  <div class="visual-block">
+          <div class="visual-label"><span>3D 建模 · Polish-03 v3B 独立非同质化五官重雕（C++ 软胶）</span><a href="../p1-v3-unique4/?v=v3b" target="_blank" rel="noopener">打开 v3B 360° 展厅 ↗</a></div>
+          <button class="img-btn main3d" type="button" data-full="../../images/animals/v3b_face_croc.jpg" data-title="鳄鱼 · Polish-03 v3B 独立五官脸模" data-desc="Polish-03 v3B（9736b8d）：鳄鱼 / Crocodile 独立非同质化脸模模块，零公模脸；保留 v2.1 体格与简化真手套；图从 01_v3_unique_4faces_2x2 裁切。">
+            <img src="../../images/animals/v3b_face_croc.jpg" width="800" height="450" alt="鳄鱼 v3B 独立五官脸模" loading="lazy" decoding="async">
           </button>
           <div class="visual-mini-row">
-            <button class="img-btn mini" type="button" data-full="../../images/review/p1v2_02_v2_fullbody_lineup.png?v=p1v2" data-title="Polish-03 v2 · 6 只全身三视图（含鳄鱼）" data-desc="三排依次为正面 / 侧面 / 45°；每排左上短线表示 1 米。按 GLB 实际米制尺寸统一正交倍率；鳄鱼 / Crocodile 同列对照。">
-              <img src="../../images/review/thumb-p1v2_02_v2_fullbody_lineup.jpg?v=p1v2" width="900" height="506" alt="Polish-03 v2 全身三视图" loading="lazy" decoding="async">
-              <span>全身三视图（含本只）</span>
+            <button class="img-btn mini" type="button" data-full="../../images/review/p1v3b_02_v3_fullbody_4animals.png?v=v3b" data-title="Polish-03 v3B · 猫头鹰 / 鳄鱼 / 猎豹 / 蜘蛛 全身同标尺三视图" data-desc="同标尺每米 101 px；三排依次为正面 / 侧面 / 45°。保留 v2.1 鳄鱼低伏 0.08216 m 与猎豹高挑 0.72459 m（8.82 倍），四只最低点均为 0 m，蜘蛛八足接地；猫头鹰/猎豹沿用 H-Web，鳄鱼沿用一垒 X-Web，蜘蛛沿用捕手厚垫月牙。">
+              <img src="../../images/review/thumb-p1v3b_02_v3_fullbody_4animals.jpg?v=v3b" width="900" height="506" alt="Polish-03 v3B 全身三视图" loading="lazy" decoding="async">
+              <span>全身三视图（4 只同标尺）</span>
             </button>
-            <button class="img-btn mini" type="button" data-full="../../images/animals/v2_glove_firstbase.jpg" data-title="Polish-03 v2 · 简化和谐版真手套（长兜一垒套）" data-desc="从 03_v2_clean_gloves_showcase 裁切：长兜一垒套。参考 d97a5bd 的掌窝、拇指、承接边与腕带，改用宽面、包边与少量绳结；独立件取自角色同源几何，掌心原点、开口朝 +Z，已去佩戴姿态，作为静态道具供缩放挂载。">
-              <img src="../../images/animals/v2_glove_firstbase.jpg" width="800" height="670" alt="简化和谐版真手套 长兜一垒套" loading="lazy" decoding="async">
-              <span>真手套 · 长兜一垒套</span>
+            <button class="img-btn mini" type="button" data-full="../../images/animals/v2_glove_firstbase.jpg" data-title="简化真手套 · 长兜一垒套（v3B 沿用）" data-desc="v3B 保留简化和谐版真手套：长兜一垒套。参考 d97a5bd 掌窝、拇指、承接边与腕带，改用宽面、包边与少量绳结；掌心原点、开口朝 +Z，静态道具供缩放挂载。">
+              <img src="../../images/animals/v2_glove_firstbase.jpg" width="800" height="670" alt="简化真手套 长兜一垒套" loading="lazy" decoding="async">
+              <span>简化真手套 · 长兜一垒套</span>
             </button>
           </div>
-          <div class="visual-note">v2 萌酷回正要点：猫头鹰心形双层羽盘 / 鳄鱼双列背甲贴地低伏 / 棕熊圆耳蜜色短吻敦实加厚 / 猎豹长腿深胸收腹 / 红熊猫蓝衫白眉圆颊九段环尾 / 蜘蛛主副眼厚耳护弧形笑口；三件简化真手套（H 网 / 月牙 / 长兜）。<a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">进入 360° 展厅（9 资产 + 6 角色 / 3 机位 / 灯光）↗</a></div>
+          <div class="visual-note">v3B 独立五官：高位竖瞳、扁长上翘吻、波浪咬合线与六枚错位牙 · 27,810 面 / 14,243 顶点 / 29 骨，保留 0.08216 m 低伏体格；保留 v2.1 体格与简化真手套（长兜一垒套）；Khronos 4/4 零错零警 · 两轮冷导入 0/0；4 个独立脸模模块零公模脸。<a href="../p1-v3-unique4/?v=v3b" target="_blank" rel="noopener">进入 v3B 360° 展厅 ↗</a> · <a href="../../images/review/p1v3b_03_v3_vs_v2_face_diff.png?v=v3b" target="_blank" rel="noopener">v3 vs v2 五官差异图 ↗</a></div>
         </div>
           <div class="visual-block">
       <div class="visual-label"><span>3D 核心动作 · 02A · 飞行羽翼 × 爬行长尾</span><a href="../p1-anim-winged-reptile/?v=p1" target="_blank" rel="noopener">打开类目动作展厅 ↗</a></div>
@@ -764,7 +765,7 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
         </div>
         <div class="badge-row" aria-label="5 枚异步状态徽章">
           <span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span>
-          <span class="badge b-3d"><span class="dot"></span>3D 建模：v2 萌酷回正待审</span>
+          <span class="badge b-3d"><span class="dot"></span>3D 建模：v3A 原版保真+简化手套待审</span>
           <span class="badge b-motion"><span class="dot"></span>3D 核心动作：类目连贯动作库待审</span>
           <span class="badge b-skill"><span class="dot"></span>技能与装备：v2 双槽设计案待审</span>
           <span class="badge b-anim"><span class="dot"></span>技能 3D 动画：待核心动作定稿后制作</span>
@@ -778,22 +779,22 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
               <img src="../../images/animals/portraits/bear.png" width="640" height="640" alt="棕熊 2D 立绘" loading="lazy" decoding="async">
             </button>
           </div>
-          <div class="visual-block">
-          <div class="visual-label"><span>3D 建模 · Polish-03 v2 萌酷回正（C++ 软胶）</span><a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">打开 360° 3D 展厅 ↗</a></div>
-          <button class="img-btn main3d" type="button" data-full="../../images/animals/v2_face_bear.jpg" data-title="棕熊 · Polish-03 v2 萌酷回正脸模特写" data-desc="从 Polish-03 v2 01_v2_face_charm_closeups 2×3 脸模大特写裁切：棕熊（Bear）。C++ 平滑软胶回正精修版本，单网格 + 单蒙皮 + 单 PBR 材质 + 160 向短程遮蔽烘焙；角色面数已含手套。">
-            <img src="../../images/animals/v2_face_bear.jpg" width="800" height="670" alt="棕熊 v2 萌酷回正脸模特写" loading="lazy" decoding="async">
+                  <div class="visual-block">
+          <div class="visual-label"><span>3D 建模 · Polish-03 v3A 原版保真 + 简化手套（C++ 软胶）</span><a href="../p1-v3-trio/?v=v3a" target="_blank" rel="noopener">打开 v3A 360° 展厅 ↗</a></div>
+          <button class="img-btn main3d portrait3d" type="button" data-full="../../images/animals/v3a_face_bear.jpg" data-title="棕熊 · Polish-03 v3A 原版保真脸模" data-desc="Polish-03 v3A（3a3f51c）：取自 04fc573 原版 *_cpp_rigged.glb，棕熊 / Brown Bear 原版五官与表情零损保真（三只合计 23,695 原顶点局部坐标最大偏差 0.0 mm），Root 下移约 1 mm 落地，叠加简化 H-Web 真手套；图从 01_trio_v3_face_preserved 裁切。">
+            <img src="../../images/animals/v3a_face_bear.jpg" width="507" height="701" alt="棕熊 v3A 原版保真脸模" loading="lazy" decoding="async">
           </button>
           <div class="visual-mini-row">
-            <button class="img-btn mini" type="button" data-full="../../images/review/p1v2_02_v2_fullbody_lineup.png?v=p1v2" data-title="Polish-03 v2 · 6 只全身三视图（含棕熊）" data-desc="三排依次为正面 / 侧面 / 45°；每排左上短线表示 1 米。按 GLB 实际米制尺寸统一正交倍率；棕熊 / Bear 同列对照。">
-              <img src="../../images/review/thumb-p1v2_02_v2_fullbody_lineup.jpg?v=p1v2" width="900" height="506" alt="Polish-03 v2 全身三视图" loading="lazy" decoding="async">
-              <span>全身三视图（含本只）</span>
+            <button class="img-btn mini" type="button" data-full="../../images/review/p1v3a_02_trio_v3_fullbody_with_gloves.png?v=v3a" data-title="Polish-03 v3A · 棕熊 / 红熊猫 / 章鱼 全身三视图 + H-Web 简化手套" data-desc="同标尺每米 96 px；正面 / 45° / 90° 与 H-Web 手套细节。三份 GLB 取自 04fc573 原版，全身 POSITION 逐字节一致，Root Y 平移落地，手套刚性子节点挂 HandL（缩放 1.78 / 1.31 / 1.33 倍），腕带内加独立皮革衬垫，静置接触复检 <1.2×10⁻¹⁶ m。">
+              <img src="../../images/review/thumb-p1v3a_02_trio_v3_fullbody_with_gloves.jpg?v=v3a" width="900" height="506" alt="Polish-03 v3A 全身三视图与手套" loading="lazy" decoding="async">
+              <span>全身 + 简化手套（三只同标尺）</span>
             </button>
-            <button class="img-btn mini" type="button" data-full="../../images/animals/v2_glove_field.jpg" data-title="Polish-03 v2 · 简化和谐版真手套（H 网野手套）" data-desc="从 03_v2_clean_gloves_showcase 裁切：H 网野手套。参考 d97a5bd 的掌窝、拇指、承接边与腕带，改用宽面、包边与少量绳结；独立件取自角色同源几何，掌心原点、开口朝 +Z，已去佩戴姿态，作为静态道具供缩放挂载。">
-              <img src="../../images/animals/v2_glove_field.jpg" width="800" height="670" alt="简化和谐版真手套 H 网野手套" loading="lazy" decoding="async">
-              <span>真手套 · H 网野手套</span>
+            <button class="img-btn mini" type="button" data-full="../../images/review/p1v2_03_v2_clean_gloves_showcase.png?v=p1v2" data-title="保留展示 · 简化和谐版真棒球手套（H 网 / 月牙 / 长兜）" data-desc="保留的 v2 简化真手套展示板：H 网野手套、月牙捕手套、长兜一垒套。v3A 三只佩戴 H-Web 简化真手套（宽面、包边、少量绳结，腕带内加独立皮革衬垫）。">
+              <img src="../../images/review/thumb-p1v2_03_v2_clean_gloves_showcase.jpg?v=p1v2" width="900" height="506" alt="简化和谐版真棒球手套展示板" loading="lazy" decoding="async">
+              <span>简化真手套展示（保留）</span>
             </button>
           </div>
-          <div class="visual-note">v2 萌酷回正要点：猫头鹰心形双层羽盘 / 鳄鱼双列背甲贴地低伏 / 棕熊圆耳蜜色短吻敦实加厚 / 猎豹长腿深胸收腹 / 红熊猫蓝衫白眉圆颊九段环尾 / 蜘蛛主副眼厚耳护弧形笑口；三件简化真手套（H 网 / 月牙 / 长兜）。<a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">进入 360° 展厅（9 资产 + 6 角色 / 3 机位 / 灯光）↗</a></div>
+          <div class="visual-note">v3A 原版保真：棕熊 取自 04fc573 原版 <b>*_cpp_rigged.glb</b>（9,337 顶点 / 29 骨，局部最大偏差 <b>0.0000 mm</b>）；原版红帽棕熊的圆耳、蜜色短吻、小笑口与硬朗眉眼原样保留，帽檐/五官/表情基础形逐字节一致；Root 下移约 1 mm 落地；佩戴简化 H-Web 手套（1.78×）。Khronos 3/3 零错零警 · 两轮冷导入 0/0 · 展厅含 3 角色 + 全身/面部/手套三机位。<a href="../p1-v3-trio/?v=v3a" target="_blank" rel="noopener">进入 v3A 360° 展厅 ↗</a> · <a href="../../images/review/p1v3a_01_trio_v3_face_preserved.png?v=v3a" target="_blank" rel="noopener">完整脸模图板 ↗</a></div>
         </div>
           <div class="visual-block">
       <div class="visual-label"><span>3D 核心动作 · 02B · 双足核心类 × 四足猛兽类</span><a href="../p1-anim-biped-quadruped/?v=p1" target="_blank" rel="noopener">打开类目动作展厅 ↗</a></div>
@@ -890,7 +891,7 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
         </div>
         <div class="badge-row" aria-label="5 枚异步状态徽章">
           <span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span>
-          <span class="badge b-3d"><span class="dot"></span>3D 建模：v2 萌酷回正待审</span>
+          <span class="badge b-3d"><span class="dot"></span>3D 建模：v3B 独立五官待审</span>
           <span class="badge b-motion"><span class="dot"></span>3D 核心动作：类目连贯动作库待审</span>
           <span class="badge b-skill"><span class="dot"></span>技能与装备：v2 双槽设计案待审</span>
           <span class="badge b-anim"><span class="dot"></span>技能 3D 动画：待核心动作定稿后制作</span>
@@ -904,22 +905,22 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
               <img src="../../images/animals/portraits/cheetah.png" width="640" height="640" alt="猎豹 2D 立绘" loading="lazy" decoding="async">
             </button>
           </div>
-          <div class="visual-block">
-          <div class="visual-label"><span>3D 建模 · Polish-03 v2 萌酷回正（C++ 软胶）</span><a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">打开 360° 3D 展厅 ↗</a></div>
-          <button class="img-btn main3d" type="button" data-full="../../images/animals/v2_face_cheetah.jpg" data-title="猎豹 · Polish-03 v2 萌酷回正脸模特写" data-desc="从 Polish-03 v2 01_v2_face_charm_closeups 2×3 脸模大特写裁切：猎豹（Cheetah）。C++ 平滑软胶回正精修版本，单网格 + 单蒙皮 + 单 PBR 材质 + 160 向短程遮蔽烘焙；角色面数已含手套。">
-            <img src="../../images/animals/v2_face_cheetah.jpg" width="800" height="670" alt="猎豹 v2 萌酷回正脸模特写" loading="lazy" decoding="async">
+                  <div class="visual-block">
+          <div class="visual-label"><span>3D 建模 · Polish-03 v3B 独立非同质化五官重雕（C++ 软胶）</span><a href="../p1-v3-unique4/?v=v3b" target="_blank" rel="noopener">打开 v3B 360° 展厅 ↗</a></div>
+          <button class="img-btn main3d" type="button" data-full="../../images/animals/v3b_face_cheetah.jpg" data-title="猎豹 · Polish-03 v3B 独立五官脸模" data-desc="Polish-03 v3B（9736b8d）：猎豹 / Cheetah 独立非同质化脸模模块，零公模脸；保留 v2.1 体格与简化真手套；图从 01_v3_unique_4faces_2x2 裁切。">
+            <img src="../../images/animals/v3b_face_cheetah.jpg" width="800" height="450" alt="猎豹 v3B 独立五官脸模" loading="lazy" decoding="async">
           </button>
           <div class="visual-mini-row">
-            <button class="img-btn mini" type="button" data-full="../../images/review/p1v2_02_v2_fullbody_lineup.png?v=p1v2" data-title="Polish-03 v2 · 6 只全身三视图（含猎豹）" data-desc="三排依次为正面 / 侧面 / 45°；每排左上短线表示 1 米。按 GLB 实际米制尺寸统一正交倍率；猎豹 / Cheetah 同列对照。">
-              <img src="../../images/review/thumb-p1v2_02_v2_fullbody_lineup.jpg?v=p1v2" width="900" height="506" alt="Polish-03 v2 全身三视图" loading="lazy" decoding="async">
-              <span>全身三视图（含本只）</span>
+            <button class="img-btn mini" type="button" data-full="../../images/review/p1v3b_02_v3_fullbody_4animals.png?v=v3b" data-title="Polish-03 v3B · 猫头鹰 / 鳄鱼 / 猎豹 / 蜘蛛 全身同标尺三视图" data-desc="同标尺每米 101 px；三排依次为正面 / 侧面 / 45°。保留 v2.1 鳄鱼低伏 0.08216 m 与猎豹高挑 0.72459 m（8.82 倍），四只最低点均为 0 m，蜘蛛八足接地；猫头鹰/猎豹沿用 H-Web，鳄鱼沿用一垒 X-Web，蜘蛛沿用捕手厚垫月牙。">
+              <img src="../../images/review/thumb-p1v3b_02_v3_fullbody_4animals.jpg?v=v3b" width="900" height="506" alt="Polish-03 v3B 全身三视图" loading="lazy" decoding="async">
+              <span>全身三视图（4 只同标尺）</span>
             </button>
-            <button class="img-btn mini" type="button" data-full="../../images/animals/v2_glove_field.jpg" data-title="Polish-03 v2 · 简化和谐版真手套（H 网野手套）" data-desc="从 03_v2_clean_gloves_showcase 裁切：H 网野手套。参考 d97a5bd 的掌窝、拇指、承接边与腕带，改用宽面、包边与少量绳结；独立件取自角色同源几何，掌心原点、开口朝 +Z，已去佩戴姿态，作为静态道具供缩放挂载。">
-              <img src="../../images/animals/v2_glove_field.jpg" width="800" height="670" alt="简化和谐版真手套 H 网野手套" loading="lazy" decoding="async">
-              <span>真手套 · H 网野手套</span>
+            <button class="img-btn mini" type="button" data-full="../../images/animals/v2_glove_field.jpg" data-title="简化真手套 · H 网野手套（v3B 沿用）" data-desc="v3B 保留简化和谐版真手套：H 网野手套。参考 d97a5bd 掌窝、拇指、承接边与腕带，改用宽面、包边与少量绳结；掌心原点、开口朝 +Z，静态道具供缩放挂载。">
+              <img src="../../images/animals/v2_glove_field.jpg" width="800" height="670" alt="简化真手套 H 网野手套" loading="lazy" decoding="async">
+              <span>简化真手套 · H 网野手套</span>
             </button>
           </div>
-          <div class="visual-note">v2 萌酷回正要点：猫头鹰心形双层羽盘 / 鳄鱼双列背甲贴地低伏 / 棕熊圆耳蜜色短吻敦实加厚 / 猎豹长腿深胸收腹 / 红熊猫蓝衫白眉圆颊九段环尾 / 蜘蛛主副眼厚耳护弧形笑口；三件简化真手套（H 网 / 月牙 / 长兜）。<a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">进入 360° 展厅（9 资产 + 6 角色 / 3 机位 / 灯光）↗</a></div>
+          <div class="visual-note">v3B 独立五官：收窄颌骨、翡翠杏眼、泪痕、短吻与横向抿嘴 · 27,332 面 / 14,054 顶点 / 29 骨，保留 0.72459 m 高挑体格；保留 v2.1 体格与简化真手套（H 网野手套）；Khronos 4/4 零错零警 · 两轮冷导入 0/0；4 个独立脸模模块零公模脸。<a href="../p1-v3-unique4/?v=v3b" target="_blank" rel="noopener">进入 v3B 360° 展厅 ↗</a> · <a href="../../images/review/p1v3b_03_v3_vs_v2_face_diff.png?v=v3b" target="_blank" rel="noopener">v3 vs v2 五官差异图 ↗</a></div>
         </div>
           <div class="visual-block">
       <div class="visual-label"><span>3D 核心动作 · 02B · 双足核心类 × 四足猛兽类</span><a href="../p1-anim-biped-quadruped/?v=p1" target="_blank" rel="noopener">打开类目动作展厅 ↗</a></div>
@@ -1016,7 +1017,7 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
         </div>
         <div class="badge-row" aria-label="5 枚异步状态徽章">
           <span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span>
-          <span class="badge b-3d"><span class="dot"></span>3D 建模：v2 萌酷回正待审</span>
+          <span class="badge b-3d"><span class="dot"></span>3D 建模：v3A 原版保真+简化手套待审</span>
           <span class="badge b-motion"><span class="dot"></span>3D 核心动作：类目连贯动作库待审</span>
           <span class="badge b-skill"><span class="dot"></span>技能与装备：v2 双槽设计案待审</span>
           <span class="badge b-anim"><span class="dot"></span>技能 3D 动画：待核心动作定稿后制作</span>
@@ -1030,22 +1031,22 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
               <img src="../../images/animals/portraits/red_panda.png" width="640" height="640" alt="红熊猫 2D 立绘" loading="lazy" decoding="async">
             </button>
           </div>
-          <div class="visual-block">
-          <div class="visual-label"><span>3D 建模 · Polish-03 v2 萌酷回正（C++ 软胶）</span><a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">打开 360° 3D 展厅 ↗</a></div>
-          <button class="img-btn main3d" type="button" data-full="../../images/animals/v2_face_red_panda.jpg" data-title="红熊猫 · Polish-03 v2 萌酷回正脸模特写" data-desc="从 Polish-03 v2 01_v2_face_charm_closeups 2×3 脸模大特写裁切：红熊猫（Red Panda）。C++ 平滑软胶回正精修版本，单网格 + 单蒙皮 + 单 PBR 材质 + 160 向短程遮蔽烘焙；角色面数已含手套。">
-            <img src="../../images/animals/v2_face_red_panda.jpg" width="800" height="670" alt="红熊猫 v2 萌酷回正脸模特写" loading="lazy" decoding="async">
+                  <div class="visual-block">
+          <div class="visual-label"><span>3D 建模 · Polish-03 v3A 原版保真 + 简化手套（C++ 软胶）</span><a href="../p1-v3-trio/?v=v3a" target="_blank" rel="noopener">打开 v3A 360° 展厅 ↗</a></div>
+          <button class="img-btn main3d portrait3d" type="button" data-full="../../images/animals/v3a_face_red_panda.jpg" data-title="红熊猫 · Polish-03 v3A 原版保真脸模" data-desc="Polish-03 v3A（3a3f51c）：取自 04fc573 原版 *_cpp_rigged.glb，红熊猫 / Red Panda 原版五官与表情零损保真（三只合计 23,695 原顶点局部坐标最大偏差 0.0 mm），Root 下移约 2 mm 落地，叠加简化 H-Web 真手套；图从 01_trio_v3_face_preserved 裁切。">
+            <img src="../../images/animals/v3a_face_red_panda.jpg" width="518" height="701" alt="红熊猫 v3A 原版保真脸模" loading="lazy" decoding="async">
           </button>
           <div class="visual-mini-row">
-            <button class="img-btn mini" type="button" data-full="../../images/review/p1v2_02_v2_fullbody_lineup.png?v=p1v2" data-title="Polish-03 v2 · 6 只全身三视图（含红熊猫）" data-desc="三排依次为正面 / 侧面 / 45°；每排左上短线表示 1 米。按 GLB 实际米制尺寸统一正交倍率；红熊猫 / Red Panda 同列对照。">
-              <img src="../../images/review/thumb-p1v2_02_v2_fullbody_lineup.jpg?v=p1v2" width="900" height="506" alt="Polish-03 v2 全身三视图" loading="lazy" decoding="async">
-              <span>全身三视图（含本只）</span>
+            <button class="img-btn mini" type="button" data-full="../../images/review/p1v3a_02_trio_v3_fullbody_with_gloves.png?v=v3a" data-title="Polish-03 v3A · 棕熊 / 红熊猫 / 章鱼 全身三视图 + H-Web 简化手套" data-desc="同标尺每米 96 px；正面 / 45° / 90° 与 H-Web 手套细节。三份 GLB 取自 04fc573 原版，全身 POSITION 逐字节一致，Root Y 平移落地，手套刚性子节点挂 HandL（缩放 1.78 / 1.31 / 1.33 倍），腕带内加独立皮革衬垫，静置接触复检 <1.2×10⁻¹⁶ m。">
+              <img src="../../images/review/thumb-p1v3a_02_trio_v3_fullbody_with_gloves.jpg?v=v3a" width="900" height="506" alt="Polish-03 v3A 全身三视图与手套" loading="lazy" decoding="async">
+              <span>全身 + 简化手套（三只同标尺）</span>
             </button>
-            <button class="img-btn mini" type="button" data-full="../../images/animals/v2_glove_field.jpg" data-title="Polish-03 v2 · 简化和谐版真手套（H 网野手套）" data-desc="从 03_v2_clean_gloves_showcase 裁切：H 网野手套。参考 d97a5bd 的掌窝、拇指、承接边与腕带，改用宽面、包边与少量绳结；独立件取自角色同源几何，掌心原点、开口朝 +Z，已去佩戴姿态，作为静态道具供缩放挂载。">
-              <img src="../../images/animals/v2_glove_field.jpg" width="800" height="670" alt="简化和谐版真手套 H 网野手套" loading="lazy" decoding="async">
-              <span>真手套 · H 网野手套</span>
+            <button class="img-btn mini" type="button" data-full="../../images/review/p1v2_03_v2_clean_gloves_showcase.png?v=p1v2" data-title="保留展示 · 简化和谐版真棒球手套（H 网 / 月牙 / 长兜）" data-desc="保留的 v2 简化真手套展示板：H 网野手套、月牙捕手套、长兜一垒套。v3A 三只佩戴 H-Web 简化真手套（宽面、包边、少量绳结，腕带内加独立皮革衬垫）。">
+              <img src="../../images/review/thumb-p1v2_03_v2_clean_gloves_showcase.jpg?v=p1v2" width="900" height="506" alt="简化和谐版真棒球手套展示板" loading="lazy" decoding="async">
+              <span>简化真手套展示（保留）</span>
             </button>
           </div>
-          <div class="visual-note">v2 萌酷回正要点：猫头鹰心形双层羽盘 / 鳄鱼双列背甲贴地低伏 / 棕熊圆耳蜜色短吻敦实加厚 / 猎豹长腿深胸收腹 / 红熊猫蓝衫白眉圆颊九段环尾 / 蜘蛛主副眼厚耳护弧形笑口；三件简化真手套（H 网 / 月牙 / 长兜）。<a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">进入 360° 展厅（9 资产 + 6 角色 / 3 机位 / 灯光）↗</a></div>
+          <div class="visual-note">v3A 原版保真：红熊猫 取自 04fc573 原版 <b>*_cpp_rigged.glb</b>（7,440 顶点 / 29 骨，局部最大偏差 <b>0.0000 mm</b>）；原版蓝帽蓝衫、白眉、两块圆颊与九段卷曲环尾原样保留，五官表情逐字节一致；Root 下移约 2 mm 落地；佩戴简化 H-Web 手套（1.31×）。Khronos 3/3 零错零警 · 两轮冷导入 0/0 · 展厅含 3 角色 + 全身/面部/手套三机位。<a href="../p1-v3-trio/?v=v3a" target="_blank" rel="noopener">进入 v3A 360° 展厅 ↗</a> · <a href="../../images/review/p1v3a_01_trio_v3_face_preserved.png?v=v3a" target="_blank" rel="noopener">完整脸模图板 ↗</a></div>
         </div>
           <div class="visual-block">
       <div class="visual-label"><span>3D 核心动作 · 02B · 双足核心类 × 四足猛兽类</span><a href="../p1-anim-biped-quadruped/?v=p1" target="_blank" rel="noopener">打开类目动作展厅 ↗</a></div>
@@ -1142,7 +1143,7 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
         </div>
         <div class="badge-row" aria-label="5 枚异步状态徽章">
           <span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span>
-          <span class="badge b-3d"><span class="dot"></span>3D 建模：v2 萌酷回正待审</span>
+          <span class="badge b-3d"><span class="dot"></span>3D 建模：v3B 独立五官待审</span>
           <span class="badge b-motion"><span class="dot"></span>3D 核心动作：类目连贯动作库待审</span>
           <span class="badge b-skill"><span class="dot"></span>技能与装备：v2 双槽设计案待审</span>
           <span class="badge b-anim"><span class="dot"></span>技能 3D 动画：待核心动作定稿后制作</span>
@@ -1156,22 +1157,22 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
               <img src="../../images/animals/portraits/spider.png" width="640" height="640" alt="蜘蛛 2D 立绘" loading="lazy" decoding="async">
             </button>
           </div>
-          <div class="visual-block">
-          <div class="visual-label"><span>3D 建模 · Polish-03 v2 萌酷回正（C++ 软胶）</span><a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">打开 360° 3D 展厅 ↗</a></div>
-          <button class="img-btn main3d" type="button" data-full="../../images/animals/v2_face_spider.jpg" data-title="蜘蛛 · Polish-03 v2 萌酷回正脸模特写" data-desc="从 Polish-03 v2 01_v2_face_charm_closeups 2×3 脸模大特写裁切：蜘蛛（Spider）。C++ 平滑软胶回正精修版本，单网格 + 单蒙皮 + 单 PBR 材质 + 160 向短程遮蔽烘焙；角色面数已含手套。">
-            <img src="../../images/animals/v2_face_spider.jpg" width="800" height="670" alt="蜘蛛 v2 萌酷回正脸模特写" loading="lazy" decoding="async">
+                  <div class="visual-block">
+          <div class="visual-label"><span>3D 建模 · Polish-03 v3B 独立非同质化五官重雕（C++ 软胶）</span><a href="../p1-v3-unique4/?v=v3b" target="_blank" rel="noopener">打开 v3B 360° 展厅 ↗</a></div>
+          <button class="img-btn main3d" type="button" data-full="../../images/animals/v3b_face_spider.jpg" data-title="蜘蛛 · Polish-03 v3B 独立五官脸模" data-desc="Polish-03 v3B（9736b8d）：蜘蛛 / Spider 独立非同质化脸模模块，零公模脸；保留 v2.1 体格与简化真手套；图从 01_v3_unique_4faces_2x2 裁切。">
+            <img src="../../images/animals/v3b_face_spider.jpg" width="800" height="450" alt="蜘蛛 v3B 独立五官脸模" loading="lazy" decoding="async">
           </button>
           <div class="visual-mini-row">
-            <button class="img-btn mini" type="button" data-full="../../images/review/p1v2_02_v2_fullbody_lineup.png?v=p1v2" data-title="Polish-03 v2 · 6 只全身三视图（含蜘蛛）" data-desc="三排依次为正面 / 侧面 / 45°；每排左上短线表示 1 米。按 GLB 实际米制尺寸统一正交倍率；蜘蛛 / Spider 同列对照。">
-              <img src="../../images/review/thumb-p1v2_02_v2_fullbody_lineup.jpg?v=p1v2" width="900" height="506" alt="Polish-03 v2 全身三视图" loading="lazy" decoding="async">
-              <span>全身三视图（含本只）</span>
+            <button class="img-btn mini" type="button" data-full="../../images/review/p1v3b_02_v3_fullbody_4animals.png?v=v3b" data-title="Polish-03 v3B · 猫头鹰 / 鳄鱼 / 猎豹 / 蜘蛛 全身同标尺三视图" data-desc="同标尺每米 101 px；三排依次为正面 / 侧面 / 45°。保留 v2.1 鳄鱼低伏 0.08216 m 与猎豹高挑 0.72459 m（8.82 倍），四只最低点均为 0 m，蜘蛛八足接地；猫头鹰/猎豹沿用 H-Web，鳄鱼沿用一垒 X-Web，蜘蛛沿用捕手厚垫月牙。">
+              <img src="../../images/review/thumb-p1v3b_02_v3_fullbody_4animals.jpg?v=v3b" width="900" height="506" alt="Polish-03 v3B 全身三视图" loading="lazy" decoding="async">
+              <span>全身三视图（4 只同标尺）</span>
             </button>
-            <button class="img-btn mini" type="button" data-full="../../images/animals/v2_glove_catcher.jpg" data-title="Polish-03 v2 · 简化和谐版真手套（月牙捕手套）" data-desc="从 03_v2_clean_gloves_showcase 裁切：月牙捕手套。参考 d97a5bd 的掌窝、拇指、承接边与腕带，改用宽面、包边与少量绳结；独立件取自角色同源几何，掌心原点、开口朝 +Z，已去佩戴姿态，作为静态道具供缩放挂载。">
-              <img src="../../images/animals/v2_glove_catcher.jpg" width="800" height="670" alt="简化和谐版真手套 月牙捕手套" loading="lazy" decoding="async">
-              <span>真手套 · 月牙捕手套</span>
+            <button class="img-btn mini" type="button" data-full="../../images/animals/v2_glove_catcher.jpg" data-title="简化真手套 · 月牙捕手套（v3B 沿用）" data-desc="v3B 保留简化和谐版真手套：月牙捕手套。参考 d97a5bd 掌窝、拇指、承接边与腕带，改用宽面、包边与少量绳结；掌心原点、开口朝 +Z，静态道具供缩放挂载。">
+              <img src="../../images/animals/v2_glove_catcher.jpg" width="800" height="670" alt="简化真手套 月牙捕手套" loading="lazy" decoding="async">
+              <span>简化真手套 · 月牙捕手套</span>
             </button>
           </div>
-          <div class="visual-note">v2 萌酷回正要点：猫头鹰心形双层羽盘 / 鳄鱼双列背甲贴地低伏 / 棕熊圆耳蜜色短吻敦实加厚 / 猎豹长腿深胸收腹 / 红熊猫蓝衫白眉圆颊九段环尾 / 蜘蛛主副眼厚耳护弧形笑口；三件简化真手套（H 网 / 月牙 / 长兜）。<a href="../p1-sculpt-batch1-v2/?v=p1v2" target="_blank" rel="noopener">进入 360° 展厅（9 资产 + 6 角色 / 3 机位 / 灯光）↗</a></div>
+          <div class="visual-note">v3B 独立五官：紫青渐变双主眼、弧排四副眼与短螯肢 · 27,944 面 / 14,224 顶点 / 53 骨，八足均接地；保留 v2.1 体格与简化真手套（月牙捕手套）；Khronos 4/4 零错零警 · 两轮冷导入 0/0；4 个独立脸模模块零公模脸。<a href="../p1-v3-unique4/?v=v3b" target="_blank" rel="noopener">进入 v3B 360° 展厅 ↗</a> · <a href="../../images/review/p1v3b_03_v3_vs_v2_face_diff.png?v=v3b" target="_blank" rel="noopener">v3 vs v2 五官差异图 ↗</a></div>
         </div>
           <div class="visual-block">
       <div class="visual-label"><span>3D 核心动作 · W53-D · 多足旧版参考（多足类目动作库待排期）</span><a href="../3d-batch1-pod4/?v=w53" target="_blank" rel="noopener">打开类目动作展厅 ↗</a></div>
@@ -1268,7 +1269,7 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
         </div>
         <div class="badge-row" aria-label="5 枚异步状态徽章">
           <span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span>
-          <span class="badge b-3d-old"><span class="dot"></span>3D 建模：W53 旧版预览·待下批重雕</span>
+          <span class="badge b-3d"><span class="dot"></span>3D 建模：v3A 原版保真+简化手套待审</span>
           <span class="badge b-motion"><span class="dot"></span>3D 核心动作：类目连贯动作库待审</span>
           <span class="badge b-skill"><span class="dot"></span>技能与装备：v2 双槽设计案待审</span>
           <span class="badge b-anim"><span class="dot"></span>技能 3D 动画：待核心动作定稿后制作</span>
@@ -1282,12 +1283,22 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
               <img src="../../images/animals/portraits/octopus.png" width="640" height="640" alt="章鱼 2D 立绘" loading="lazy" decoding="async">
             </button>
           </div>
-          <div class="visual-block">
-          <div class="visual-label"><span>3D 建模 · W53 旧版预览（待下批 $30 回正精修）</span><a href="../3d-batch1-pod1/?v=w53" target="_blank" rel="noopener">打开 W53 旧版 360° 展厅 ↗</a></div>
-          <button class="img-btn main3d" type="button" data-full="../../images/review/w53a_01_pod1_lineup_5animals.png?v=w53" data-title="章鱼 · W53 旧版 C++ 预览" data-desc="W53-A C++ 预览（棕熊 / 红熊猫 / 章鱼 / 长臂猿 / 袋鼠 同标尺列队）· 待下批 $30 回正精修">
-            <img src="../../images/review/thumb-w53a_01_pod1_lineup_5animals.jpg?v=w53" width="900" height="506" alt="章鱼 W53 旧版预览" loading="lazy" decoding="async">
+                  <div class="visual-block">
+          <div class="visual-label"><span>3D 建模 · Polish-03 v3A 原版保真 + 简化手套（C++ 软胶）</span><a href="../p1-v3-trio/?v=v3a" target="_blank" rel="noopener">打开 v3A 360° 展厅 ↗</a></div>
+          <button class="img-btn main3d portrait3d" type="button" data-full="../../images/animals/v3a_face_octopus.jpg" data-title="章鱼 · Polish-03 v3A 原版保真脸模" data-desc="Polish-03 v3A（3a3f51c）：取自 04fc573 原版 *_cpp_rigged.glb，章鱼 / Octopus 原版五官与表情零损保真（三只合计 23,695 原顶点局部坐标最大偏差 0.0 mm），Root 下移约 2 mm 落地，叠加简化 H-Web 真手套；图从 01_trio_v3_face_preserved 裁切。">
+            <img src="../../images/animals/v3a_face_octopus.jpg" width="511" height="701" alt="章鱼 v3A 原版保真脸模" loading="lazy" decoding="async">
           </button>
-          <div class="visual-note">当前 3D 预览为 W53 旧版（C++ 平滑软胶 + 统一骨架 AnimalRigV1）；尚未进入 Polish-03 v2 萌酷回正解剖重雕批次，<b>待下批 $30 回正精修</b>。<a href="../3d-batch1-pod1/?v=w53" target="_blank" rel="noopener">打开 W53 展厅 ↗</a></div>
+          <div class="visual-mini-row">
+            <button class="img-btn mini" type="button" data-full="../../images/review/p1v3a_02_trio_v3_fullbody_with_gloves.png?v=v3a" data-title="Polish-03 v3A · 棕熊 / 红熊猫 / 章鱼 全身三视图 + H-Web 简化手套" data-desc="同标尺每米 96 px；正面 / 45° / 90° 与 H-Web 手套细节。三份 GLB 取自 04fc573 原版，全身 POSITION 逐字节一致，Root Y 平移落地，手套刚性子节点挂 HandL（缩放 1.78 / 1.31 / 1.33 倍），腕带内加独立皮革衬垫，静置接触复检 <1.2×10⁻¹⁶ m。">
+              <img src="../../images/review/thumb-p1v3a_02_trio_v3_fullbody_with_gloves.jpg?v=v3a" width="900" height="506" alt="Polish-03 v3A 全身三视图与手套" loading="lazy" decoding="async">
+              <span>全身 + 简化手套（三只同标尺）</span>
+            </button>
+            <button class="img-btn mini" type="button" data-full="../../images/review/p1v2_03_v2_clean_gloves_showcase.png?v=p1v2" data-title="保留展示 · 简化和谐版真棒球手套（H 网 / 月牙 / 长兜）" data-desc="保留的 v2 简化真手套展示板：H 网野手套、月牙捕手套、长兜一垒套。v3A 三只佩戴 H-Web 简化真手套（宽面、包边、少量绳结，腕带内加独立皮革衬垫）。">
+              <img src="../../images/review/thumb-p1v2_03_v2_clean_gloves_showcase.jpg?v=p1v2" width="900" height="506" alt="简化和谐版真棒球手套展示板" loading="lazy" decoding="async">
+              <span>简化真手套展示（保留）</span>
+            </button>
+          </div>
+          <div class="visual-note">v3A 原版保真：章鱼 取自 04fc573 原版 <b>*_cpp_rigged.glb</b>（6,918 顶点 / 30 骨，局部最大偏差 <b>0.0000 mm</b>）；原版蓝帽粉红头、触手五官与触手造型原样保留，腕带贴左侧触手内侧佩戴手套；Root 下移约 2 mm 落地；佩戴简化 H-Web 手套（1.33×）。Khronos 3/3 零错零警 · 两轮冷导入 0/0 · 展厅含 3 角色 + 全身/面部/手套三机位。<a href="../p1-v3-trio/?v=v3a" target="_blank" rel="noopener">进入 v3A 360° 展厅 ↗</a> · <a href="../../images/review/p1v3a_01_trio_v3_face_preserved.png?v=v3a" target="_blank" rel="noopener">完整脸模图板 ↗</a></div>
         </div>
           <div class="visual-block">
       <div class="visual-label"><span>3D 核心动作 · W53-A · 触手旧版参考（触手类目动作库待排期）</span><a href="../3d-batch1-pod1/?v=w53" target="_blank" rel="noopener">打开类目动作展厅 ↗</a></div>
@@ -1403,7 +1414,7 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
           <button class="img-btn main3d" type="button" data-full="../../images/review/w53b_01_pod2_lineup_5animals.png?v=w53" data-title="黑红飞龙 · W53 旧版 C++ 预览" data-desc="W53-B C++ 预览（老鹰 / 猫头鹰 / 飞龙 / 孔雀 / 蝙蝠 同标尺列队）· 待下批 $30 回正精修">
             <img src="../../images/review/thumb-w53b_01_pod2_lineup_5animals.jpg?v=w53" width="900" height="506" alt="黑红飞龙 W53 旧版预览" loading="lazy" decoding="async">
           </button>
-          <div class="visual-note">当前 3D 预览为 W53 旧版（C++ 平滑软胶 + 统一骨架 AnimalRigV1）；尚未进入 Polish-03 v2 萌酷回正解剖重雕批次，<b>待下批 $30 回正精修</b>。<a href="../3d-batch1-pod2/?v=w53" target="_blank" rel="noopener">打开 W53 展厅 ↗</a></div>
+          <div class="visual-note">当前 3D 预览为 W53 旧版（C++ 平滑软胶 + 统一骨架 AnimalRigV1）；尚未进入 Polish-03 v3 最终组合（3A 原版保真 / 3B 独立五官）重雕批次，<b>待下批回正精修</b>。<a href="../3d-batch1-pod2/?v=w53" target="_blank" rel="noopener">打开 W53 展厅 ↗</a></div>
         </div>
           <div class="visual-block">
       <div class="visual-label"><span>3D 核心动作 · 02A · 飞行羽翼 × 爬行长尾</span><a href="../p1-anim-winged-reptile/?v=p1" target="_blank" rel="noopener">打开类目动作展厅 ↗</a></div>
@@ -1494,8 +1505,8 @@ code{font:600 12px/1.4 ui-monospace,Menlo,monospace;background:#efe9d6;padding:1
   </section>
 
   <footer class="foot">
-    <p><b>数据来源与边界：</b>结构化数据来自 <code>p1-animal-mega-batch1/mega_roster_data.json</code>（Polish-04 v2 · 基线 <code>feat/w52z-convergence-baseline @ 8ecd3c29d6d602ca3963d6f6949664727e92f1ec</code>）；8 只动物 2D 立绘直接取自交付路径 <code>portraits/&lt;id&gt;.png</code>；前 6 只 3D 展示使用 Polish-03 v2 萌酷回正实拍（<code>feat/p1-sculpt-batch1-v2-vinyl @ 2a4cce56</code>，v2.1 体格复核）；章鱼 / 黑红飞龙为 W53 旧版 C++ 预览，待下批 $30 回正精修；类目动作参考来自 02A 飞行羽翼×爬行长尾 / 02B 双足×四足 60fps 动作库；所有技能与装备为设计提案，未实装进 2.0、未做对局平衡验证。</p>
-    <p>直达：<a href="../">/review/ 审图主页面</a> · <a href="../p1-sculpt-batch1-v2/?v=p1v2">Polish-03 v2 360° 展厅</a> · <a href="../p1-anim-winged-reptile/?v=p1">Polish-02A 动作展厅</a> · <a href="../p1-anim-biped-quadruped/?v=p1">Polish-02B 动作展厅</a> · <a href="../#round-p1-30dollar-polish-batch1">$30 Polish 首波总览</a></p>
+    <p><b>数据来源与边界：</b>结构化数据来自 <code>p1-animal-mega-batch1/mega_roster_data.json</code>（Polish-04 v2 · 基线 <code>feat/w52z-convergence-baseline @ 8ecd3c29d6d602ca3963d6f6949664727e92f1ec</code>）；8 只动物 2D 立绘直接取自交付路径 <code>portraits/&lt;id&gt;.png</code>；3D 展示使用 Polish-03 v3 最终组合：<b>v3A 原版保真换手套</b>（棕熊 / 红熊猫 / 章鱼，<code>feat/p1-v3-keep-trio-gloves @ 3a3f51c</code>，23,695 原顶点偏移 0.0000 mm，Khronos 3/3）与 <b>v3B 独立非同质化五官重雕</b>（猫头鹰 / 鳄鱼 / 猎豹 / 蜘蛛，<code>feat/p1-v3-unique-4animals @ 9736b8d</code>，Khronos 4/4，保留 v2.1 体格与简化真手套）；黑红飞龙为 W53 旧版 C++ 预览，待下批重雕；旧 v2 公模脸展厅/脸模与全身图已移除，简化真手套展示图 <code>03_v2_clean_gloves_showcase.png</code> 保留；类目动作参考来自 02A 飞行羽翼×爬行长尾 / 02B 双足×四足 60fps 动作库；所有技能与装备为设计提案，未实装进 2.0、未做对局平衡验证。</p>
+    <p>直达：<a href="../">/review/ 审图主页面</a> · <a href="../p1-v3-trio/?v=v3a">Polish-03 v3A 原版保真 360° 展厅</a> · <a href="../p1-v3-unique4/?v=v3b">Polish-03 v3B 独立五官 360° 展厅</a> · <a href="../p1-anim-winged-reptile/?v=p1">Polish-02A 动作展厅</a> · <a href="../p1-anim-biped-quadruped/?v=p1">Polish-02B 动作展厅</a> · <a href="../#round-p1-30dollar-polish-batch1">$30 Polish 首波总览</a></p>
   </footer>
 </div>
 
