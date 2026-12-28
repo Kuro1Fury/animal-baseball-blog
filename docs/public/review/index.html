@@ -302,6 +302,34 @@
   .rv-btn{min-height:42px}
 }
 
+
+/* ===== R1 整改 A1/A2/B1 挂载（沿用 Tab 懒加载） ===== */
+.rv-card-wide{grid-column:1 / -1}
+.rv-review-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:9px;align-items:start;margin-top:5px}
+.rv-video-wrap{min-width:0;display:grid;gap:4px}
+.rv-video-wrap video{width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#0b1b15;display:block;border:1px solid var(--line)}
+.rv-video-cap{font-size:10.5px;line-height:1.45;color:var(--muted)}
+.rv-shot{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b1b15;cursor:pointer;line-height:0;min-width:0}
+.rv-shot img{width:100%;height:auto;display:block;object-fit:contain;background:#0b1b15}
+.rv-zoom{position:absolute;right:7px;bottom:7px;background:rgba(11,27,21,.82);color:#fff6de;border:1px solid rgba(255,214,90,.55);border-radius:999px;padding:3px 8px;font-size:10px;font-weight:800;line-height:1.3}
+.rv-uigrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:5px}
+.rv-uifig{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rv-ui-cap{font-size:11px;line-height:1.45;color:var(--muted)}
+.rv-motion-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:7px}
+.rv-motion-note{font-size:10.5px;color:var(--muted)}
+@media(max-width:1100px){.rv-uigrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+  .rv-review-grid{grid-template-columns:1fr}
+  .rv-uigrid{grid-template-columns:1fr 1fr}
+  .rv-shot{min-height:0}
+}
+
+
+/* 覆盖旧 .shot 样式：避免双“点击放大”与按钮变黑条 */
+.rv-shot::after{display:none!important}
+.rv-motion-row .shot.rv-btn{display:inline-flex!important;width:auto!important;max-width:100%;padding:7px 11px!important;background:var(--gold)!important;color:#14251e!important;border:1px solid var(--gold)!important;border-radius:999px!important;line-height:1.25!important;overflow:visible!important;cursor:pointer!important;white-space:normal;text-align:left;font-size:11.5px;font-weight:800;min-height:38px;align-items:center}
+.rv-motion-row .shot.rv-btn::after{display:none!important}
+
 </style>
 </head>
 <body>
@@ -334,8 +362,69 @@
   </nav>
 
   <section class="rv-panel" id="rv-pending" role="tabpanel" aria-label="待审核心项">
-    <div class="rv-intro"><b>🆕 待审核心项</b><span>只放当前最新 / 刚产出、需要 Kuro 过目的内容；点击卡片一键直达 Mega 页对应展示区或打开完整动作展厅。</span></div>
+    <div class="rv-intro"><b>🆕 待审核心项</b><span>只放当前最新 / 刚产出、需要 Kuro 过目的内容；顶部新增 <b>Review 整改 A1 四大类目动作修复 / A2 蜘蛛章鱼拆分 / B1 5 屏 UI + 32 帧 3D 大地图动效</b>，点击卡片一键直达 Mega 页对应展示区或打开完整动作展厅。</span></div>
     <div class="rv-cards">
+<article class="rv-card rv-card-wide" id="r1-a1-core4">
+  <div class="rv-card-body">
+    <div class="rv-kicker">🛠️ R1-A1 · Review 整改 · DeepSeek PASS_WITH_NOTES</div>
+    <h3>四大类目动作修订：飞羽扑垒 / 长尾零瞬移 / 双足外旋传球 / 四足低姿 K 帧</h3>
+    <p>飞羽补上扑垒、传球不穿模、挥棒带躯干联动；长尾零瞬移与无棒尾击；双足外旋传球；四足独立低姿 K 帧与平滑雕塑；全局零转反。24 秒真 60fps 修订展示片 + 关键姿态图板。</p>
+    <div class="rv-review-grid">
+      <div class="rv-video-wrap">
+        <video controls playsinline webkit-playsinline preload="none" data-poster="../images/review/r1-anim/01_core4_keypose_board.webp" width="1280" height="720" aria-label="R1-A1 四大类目动作修订 24 秒 60fps 展示片"><source data-src="../media/core4_fixed_showcase_60fps.mp4" type="video/mp4"></video>
+        <div class="rv-video-cap">24s · 60fps · 9,775,564 B · 点击播放才拉媒体流（preload="none"）</div>
+      </div>
+      <button class="rv-shot shot" type="button" data-full="../images/review/r1-anim/01_core4_keypose_board.webp" data-title="R1-A1 · 四大类目动作修订关键姿态图板" data-desc="飞羽扑垒 / 长尾零瞬移 / 双足外旋传球 / 四足低姿 K 帧与平滑雕塑；全局零转反；DeepSeek PASS_WITH_NOTES。"><img data-src="../images/review/r1-anim/01_core4_keypose_board.webp" alt="R1-A1 四大类目动作修订关键姿态图板" loading="lazy" decoding="async"><span class="rv-zoom">点击放大图板 ↗</span></button>
+    </div>
+    <div class="rv-card-actions">
+      <a class="rv-btn" href="../media/core4_fixed_showcase_60fps.mp4" target="_blank" rel="noopener">新标签打开 24s 展示片 ↗</a>
+      <a class="rv-btn" href="#r1-a2-arthropod">下一条：A2 蜘蛛 vs 章鱼 ↓</a>
+    </div>
+  </div>
+</article>
+
+<article class="rv-card rv-card-wide" id="r1-a2-arthropod">
+  <div class="rv-card-body">
+    <div class="rv-kicker">🕷️🐙 R1-A2 · Review 整改 · DeepSeek PASS</div>
+    <h3>多足彻底拆分：节肢蜘蛛（机器蜘蛛 8 足抬落蹬转零滑冰）vs 软体章鱼（波浪触手）</h3>
+    <p>拆成两套独立模组：蜘蛛为头胸 + 圆润后腹 + 8 足机器蜘蛛步态（抬/落/蹬/转零滑冰）；章鱼为波浪触手推进；4,031 次方向检查 0 转反。30 秒真 60fps 对照片 + 蜘蛛 vs 章鱼关键姿态图板。</p>
+    <div class="rv-review-grid">
+      <div class="rv-video-wrap">
+        <video controls playsinline webkit-playsinline preload="none" data-poster="../images/review/r1-anim/01_spider_vs_octopus_keyposes.webp" width="1280" height="720" aria-label="R1-A2 节肢蜘蛛 vs 软体章鱼 30 秒 60fps 对照片"><source data-src="../media/arthropod_vs_mollusk_60fps.mp4" type="video/mp4"></video>
+        <div class="rv-video-cap">30s · 60fps · 9,688,898 B · 点击播放才拉媒体流（preload="none"）</div>
+      </div>
+      <button class="rv-shot shot" type="button" data-full="../images/review/r1-anim/01_spider_vs_octopus_keyposes.webp" data-title="R1-A2 · 节肢蜘蛛 vs 软体章鱼关键姿态图板" data-desc="蜘蛛头胸+圆润后腹+机器蜘蛛 8 足抬落蹬转零滑冰；章鱼波浪触手；4,031 次方向检查 0 转反；DeepSeek PASS。"><img data-src="../images/review/r1-anim/01_spider_vs_octopus_keyposes.webp" alt="R1-A2 节肢蜘蛛 vs 软体章鱼关键姿态图板" loading="lazy" decoding="async"><span class="rv-zoom">点击放大图板 ↗</span></button>
+    </div>
+    <div class="rv-card-actions">
+      <a class="rv-btn" href="../media/arthropod_vs_mollusk_60fps.mp4" target="_blank" rel="noopener">新标签打开 30s 对照片 ↗</a>
+      <a class="rv-btn" href="#r1-b1-ui">下一条：B1 5 屏 UI + 3D 大地图 ↓</a>
+    </div>
+  </div>
+</article>
+
+<article class="rv-card rv-card-wide" id="r1-b1-ui">
+  <div class="rv-card-body">
+    <div class="rv-kicker">🖥️ R1-B1 · Review 整改 · 589 框零越界零重叠 · DeepSeek 0 阻断</div>
+    <h3>UI 专项精修 5 屏 + 32 帧 Metal 3D 互动大地图选中动效</h3>
+    <p>5 屏静态精修：3D 互动群岛巡游大地图（新版「进入比赛」）、装备分类 + P1–P4 四人同屏独立选装、远程联机房间 v2、完整赛后结算 v2、真格排位前置 Ban + 1-2-2 蛇形选人；589 框零越界零重叠。另附 32 帧真实 Metal 选中弹跳 + 旗帜 + 飞艇动效，<b>点击预览才加载，不占首屏并支持单独打开</b>。</p>
+    <div class="rv-uigrid">
+<div class="rv-uifig"><button class="rv-shot shot" type="button" data-full="../images/review/r1-ui/01_3d_interactive_overworld_map.webp" data-title="B1 · 3D 互动群岛巡游大地图（1600×900 WebP）" data-desc="统一 3D 群岛巡游大地图与新版「进入比赛」按钮；UI 专项精修 5 屏之一，589 框零越界零重叠。"><img data-src="../images/review/r1-ui/01_3d_interactive_overworld_map.webp" alt="B1 · 3D 互动群岛巡游大地图（1600×900 WebP）" loading="lazy" decoding="async"><span class="rv-zoom">点击放大 ↗</span></button><div class="rv-ui-cap">01 · 3D 互动群岛巡游大地图 + 新版「进入比赛」按钮</div></div>
+<div class="rv-uifig"><button class="rv-shot shot" type="button" data-full="../images/review/r1-ui/02_gear_select_categorized_4p.webp" data-title="B1 · 装备分类标签 + P1–P4 四人同屏独立选装" data-desc="装备分类标签与 P1–P4 四人同屏独立选装描述；UI 专项精修 5 屏之一。"><img data-src="../images/review/r1-ui/02_gear_select_categorized_4p.webp" alt="B1 · 装备分类标签 + P1–P4 四人同屏独立选装" loading="lazy" decoding="async"><span class="rv-zoom">点击放大 ↗</span></button><div class="rv-ui-cap">02 · 装备分类标签 + P1–P4 四人同屏独立选装</div></div>
+<div class="rv-uifig"><button class="rv-shot shot" type="button" data-full="../images/review/r1-ui/03a_online_lobby_v2.webp" data-title="B1 · 远程联机房间 v2" data-desc="守位简称、玩家全名外置、装备 2D 图标列、去编码地图天气、玩家独立操作模式、默认 3P 多投手槽；UI 专项精修 5 屏之一。"><img data-src="../images/review/r1-ui/03a_online_lobby_v2.webp" alt="B1 · 远程联机房间 v2" loading="lazy" decoding="async"><span class="rv-zoom">点击放大 ↗</span></button><div class="rv-ui-cap">03a · 远程联机房间 v2（守位简称 / 玩家全名外置 / 2D 装备图标列 / 去编码天气 / 独立操作模式 / 默认 3P 多投手槽）</div></div>
+<div class="rv-uifig"><button class="rv-shot shot" type="button" data-full="../images/review/r1-ui/03b_online_postgame_v2.webp" data-title="B1 · 完整赛后结算页 v2" data-desc="逐局 R/H/E、MVP、数据对照、段位与再来一局；UI 专项精修 5 屏之一。"><img data-src="../images/review/r1-ui/03b_online_postgame_v2.webp" alt="B1 · 完整赛后结算页 v2" loading="lazy" decoding="async"><span class="rv-zoom">点击放大 ↗</span></button><div class="rv-ui-cap">03b · 完整赛后结算页 v2（逐局 R/H/E、MVP、数据对照、段位与再来一局）</div></div>
+<div class="rv-uifig"><button class="rv-shot shot" type="button" data-full="../images/review/r1-ui/04_ranked_draft_ban_snake.webp" data-title="B1 · 真格排位底盘" data-desc="前置 Ban 图 + 1-2-2 蛇形交替选人；UI 专项精修 5 屏之一。"><img data-src="../images/review/r1-ui/04_ranked_draft_ban_snake.webp" alt="B1 · 真格排位底盘" loading="lazy" decoding="async"><span class="rv-zoom">点击放大 ↗</span></button><div class="rv-ui-cap">04 · 真格排位底盘（前置 Ban 图 + 1-2-2 蛇形交替选人）</div></div>
+    </div>
+    <div class="rv-motion-row">
+      <button class="rv-btn rv-btn-main shot" type="button" data-full="../images/review/r1-ui/01_selection_motion.webp" data-title="R1-B1 · 32 帧 Metal 3D 大地图选中动效（按需加载 1.06 MB）" data-desc="32 帧真实 Metal 选中弹跳 + 旗帜 + 飞艇动效；1.06 MB WebP，点击预览才加载，不占首屏流量。">▶ 点击预览 32 帧选中动效（按需加载 1.06 MB）</button>
+      <a class="rv-btn" href="../images/review/r1-ui/01_selection_motion.webp" target="_blank" rel="noopener">新标签单独打开动效 ↗</a>
+      <span class="rv-motion-note">默认 0 加载 · 点击用 Lightbox 预览</span>
+    </div>
+    <div class="rv-card-actions">
+      <a class="rv-btn" href="animals/#ui">Mega 12/12 UI 审图 ↗</a><a class="rv-btn" href="#r1-a1-core4">回到 A1 ↑</a>
+    </div>
+  </div>
+</article>
+
   <article class="rv-card">
     <div class="rv-card-media"><img data-src="../images/animals/bonus/real_gameplay_ab_compare.webp" alt="真实 2.0 实机 A/B 四宫格对比" loading="lazy" decoding="async"></div>
     <div class="rv-card-body">
@@ -380,8 +469,46 @@
   </section>
 
   <section class="rv-panel" id="rv-actions" role="tabpanel" aria-label="动作库" hidden>
-    <div class="rv-intro"><b>🏃 动作库</b><span>5 大类目 60fps 核心动作库：飞羽 / 长尾爬行 / 双足 / 四足 / 多足触手；点击直接打开 360° 动作展厅与连续成片，或跳到归档查看详细验收记录。</span></div>
+    <div class="rv-intro"><b>🏃 动作库</b><span>5 大类目 60fps 核心动作库：飞羽 / 长尾爬行 / 双足 / 四足 / 多足触手；顶部新增 <b>R1 整改 A1 四大类目动作修订 + A2 蜘蛛 / 章鱼双独立模组</b>；点击直接播放 60fps 展示片、打开动画展厅或跳归档查看详细验收记录。</span></div>
     <div class="rv-cards">
+<article class="rv-card rv-card-wide">
+  <div class="rv-card-body">
+    <div class="rv-kicker">🛠️ R1-A1 · Review 整改 · DeepSeek PASS_WITH_NOTES</div>
+    <h3>四大类目动作修订：飞羽扑垒 / 长尾零瞬移 / 双足外旋传球 / 四足低姿 K 帧</h3>
+    <p>飞羽补上扑垒、传球不穿模、挥棒带躯干联动；长尾零瞬移与无棒尾击；双足外旋传球；四足独立低姿 K 帧与平滑雕塑；全局零转反。24 秒真 60fps 修订展示片 + 关键姿态图板。</p>
+    <div class="rv-review-grid">
+      <div class="rv-video-wrap">
+        <video controls playsinline webkit-playsinline preload="none" data-poster="../images/review/r1-anim/01_core4_keypose_board.webp" width="1280" height="720" aria-label="R1-A1 四大类目动作修订 24 秒 60fps 展示片"><source data-src="../media/core4_fixed_showcase_60fps.mp4" type="video/mp4"></video>
+        <div class="rv-video-cap">24s · 60fps · 9,775,564 B · 点击播放才拉媒体流（preload="none"）</div>
+      </div>
+      <button class="rv-shot shot" type="button" data-full="../images/review/r1-anim/01_core4_keypose_board.webp" data-title="R1-A1 · 四大类目动作修订关键姿态图板" data-desc="飞羽扑垒 / 长尾零瞬移 / 双足外旋传球 / 四足低姿 K 帧与平滑雕塑；全局零转反；DeepSeek PASS_WITH_NOTES。"><img data-src="../images/review/r1-anim/01_core4_keypose_board.webp" alt="R1-A1 四大类目动作修订关键姿态图板" loading="lazy" decoding="async"><span class="rv-zoom">点击放大图板 ↗</span></button>
+    </div>
+    <div class="rv-card-actions">
+      <a class="rv-btn" href="../media/core4_fixed_showcase_60fps.mp4" target="_blank" rel="noopener">新标签打开 24s 展示片 ↗</a>
+      <a class="rv-btn" href="#r1-a1-core4">在「待审核心项」查看 ↗</a>
+    </div>
+  </div>
+</article>
+
+<article class="rv-card rv-card-wide">
+  <div class="rv-card-body">
+    <div class="rv-kicker">🕷️🐙 R1-A2 · Review 整改 · DeepSeek PASS</div>
+    <h3>多足彻底拆分：节肢蜘蛛（机器蜘蛛 8 足抬落蹬转零滑冰）vs 软体章鱼（波浪触手）</h3>
+    <p>拆成两套独立模组：蜘蛛为头胸 + 圆润后腹 + 8 足机器蜘蛛步态（抬/落/蹬/转零滑冰）；章鱼为波浪触手推进；4,031 次方向检查 0 转反。30 秒真 60fps 对照片 + 蜘蛛 vs 章鱼关键姿态图板。</p>
+    <div class="rv-review-grid">
+      <div class="rv-video-wrap">
+        <video controls playsinline webkit-playsinline preload="none" data-poster="../images/review/r1-anim/01_spider_vs_octopus_keyposes.webp" width="1280" height="720" aria-label="R1-A2 节肢蜘蛛 vs 软体章鱼 30 秒 60fps 对照片"><source data-src="../media/arthropod_vs_mollusk_60fps.mp4" type="video/mp4"></video>
+        <div class="rv-video-cap">30s · 60fps · 9,688,898 B · 点击播放才拉媒体流（preload="none"）</div>
+      </div>
+      <button class="rv-shot shot" type="button" data-full="../images/review/r1-anim/01_spider_vs_octopus_keyposes.webp" data-title="R1-A2 · 节肢蜘蛛 vs 软体章鱼关键姿态图板" data-desc="蜘蛛头胸+圆润后腹+机器蜘蛛 8 足抬落蹬转零滑冰；章鱼波浪触手；4,031 次方向检查 0 转反；DeepSeek PASS。"><img data-src="../images/review/r1-anim/01_spider_vs_octopus_keyposes.webp" alt="R1-A2 节肢蜘蛛 vs 软体章鱼关键姿态图板" loading="lazy" decoding="async"><span class="rv-zoom">点击放大图板 ↗</span></button>
+    </div>
+    <div class="rv-card-actions">
+      <a class="rv-btn" href="../media/arthropod_vs_mollusk_60fps.mp4" target="_blank" rel="noopener">新标签打开 30s 对照片 ↗</a>
+      <a class="rv-btn" href="#r1-a2-arthropod">在「待审核心项」查看 ↗</a>
+    </div>
+  </div>
+</article>
+
   <article class="rv-card">
     <div class="rv-card-media"><img data-src="../images/review/thumb-p1_anim_01_winged_motion_breakdown.jpg?v=p1" alt="Polish-02A 动作分解图" loading="lazy" decoding="async"></div>
     <div class="rv-card-body">
@@ -416,8 +543,31 @@
   </section>
 
   <section class="rv-panel" id="rv-uimodes" role="tabpanel" aria-label="UI 与模式" hidden>
-    <div class="rv-intro"><b>🖥️ UI 与模式</b><span>大地图、装备、远程联机、挑战者、岛屿大满贯与手机触控：最新 12/12 屏直达 Mega 页，其余老项点开即跳归档对应板块。</span></div>
+    <div class="rv-intro"><b>🖥️ UI 与模式</b><span>大地图、装备、远程联机、挑战者、岛屿大满贯与手机触控：顶部新增 <b>R1 整改 B1 UI 专项精修 5 屏 + 32 帧 Metal 3D 互动大地图选中动效</b>；最新 12/12 屏直达 Mega 页，其余老项点开即跳归档对应板块。</span></div>
     <div class="rv-cards">
+<article class="rv-card rv-card-wide">
+  <div class="rv-card-body">
+    <div class="rv-kicker">🖥️ R1-B1 · Review 整改 · 589 框零越界零重叠 · DeepSeek 0 阻断</div>
+    <h3>UI 专项精修 5 屏 + 32 帧 Metal 3D 互动大地图选中动效</h3>
+    <p>5 屏静态精修：3D 互动群岛巡游大地图（新版「进入比赛」）、装备分类 + P1–P4 四人同屏独立选装、远程联机房间 v2、完整赛后结算 v2、真格排位前置 Ban + 1-2-2 蛇形选人；589 框零越界零重叠。另附 32 帧真实 Metal 选中弹跳 + 旗帜 + 飞艇动效，<b>点击预览才加载，不占首屏并支持单独打开</b>。</p>
+    <div class="rv-uigrid">
+<div class="rv-uifig"><button class="rv-shot shot" type="button" data-full="../images/review/r1-ui/01_3d_interactive_overworld_map.webp" data-title="B1 · 3D 互动群岛巡游大地图（1600×900 WebP）" data-desc="统一 3D 群岛巡游大地图与新版「进入比赛」按钮；UI 专项精修 5 屏之一，589 框零越界零重叠。"><img data-src="../images/review/r1-ui/01_3d_interactive_overworld_map.webp" alt="B1 · 3D 互动群岛巡游大地图（1600×900 WebP）" loading="lazy" decoding="async"><span class="rv-zoom">点击放大 ↗</span></button><div class="rv-ui-cap">01 · 3D 互动群岛巡游大地图 + 新版「进入比赛」按钮</div></div>
+<div class="rv-uifig"><button class="rv-shot shot" type="button" data-full="../images/review/r1-ui/02_gear_select_categorized_4p.webp" data-title="B1 · 装备分类标签 + P1–P4 四人同屏独立选装" data-desc="装备分类标签与 P1–P4 四人同屏独立选装描述；UI 专项精修 5 屏之一。"><img data-src="../images/review/r1-ui/02_gear_select_categorized_4p.webp" alt="B1 · 装备分类标签 + P1–P4 四人同屏独立选装" loading="lazy" decoding="async"><span class="rv-zoom">点击放大 ↗</span></button><div class="rv-ui-cap">02 · 装备分类标签 + P1–P4 四人同屏独立选装</div></div>
+<div class="rv-uifig"><button class="rv-shot shot" type="button" data-full="../images/review/r1-ui/03a_online_lobby_v2.webp" data-title="B1 · 远程联机房间 v2" data-desc="守位简称、玩家全名外置、装备 2D 图标列、去编码地图天气、玩家独立操作模式、默认 3P 多投手槽；UI 专项精修 5 屏之一。"><img data-src="../images/review/r1-ui/03a_online_lobby_v2.webp" alt="B1 · 远程联机房间 v2" loading="lazy" decoding="async"><span class="rv-zoom">点击放大 ↗</span></button><div class="rv-ui-cap">03a · 远程联机房间 v2（守位简称 / 玩家全名外置 / 2D 装备图标列 / 去编码天气 / 独立操作模式 / 默认 3P 多投手槽）</div></div>
+<div class="rv-uifig"><button class="rv-shot shot" type="button" data-full="../images/review/r1-ui/03b_online_postgame_v2.webp" data-title="B1 · 完整赛后结算页 v2" data-desc="逐局 R/H/E、MVP、数据对照、段位与再来一局；UI 专项精修 5 屏之一。"><img data-src="../images/review/r1-ui/03b_online_postgame_v2.webp" alt="B1 · 完整赛后结算页 v2" loading="lazy" decoding="async"><span class="rv-zoom">点击放大 ↗</span></button><div class="rv-ui-cap">03b · 完整赛后结算页 v2（逐局 R/H/E、MVP、数据对照、段位与再来一局）</div></div>
+<div class="rv-uifig"><button class="rv-shot shot" type="button" data-full="../images/review/r1-ui/04_ranked_draft_ban_snake.webp" data-title="B1 · 真格排位底盘" data-desc="前置 Ban 图 + 1-2-2 蛇形交替选人；UI 专项精修 5 屏之一。"><img data-src="../images/review/r1-ui/04_ranked_draft_ban_snake.webp" alt="B1 · 真格排位底盘" loading="lazy" decoding="async"><span class="rv-zoom">点击放大 ↗</span></button><div class="rv-ui-cap">04 · 真格排位底盘（前置 Ban 图 + 1-2-2 蛇形交替选人）</div></div>
+    </div>
+    <div class="rv-motion-row">
+      <button class="rv-btn rv-btn-main shot" type="button" data-full="../images/review/r1-ui/01_selection_motion.webp" data-title="R1-B1 · 32 帧 Metal 3D 大地图选中动效（按需加载 1.06 MB）" data-desc="32 帧真实 Metal 选中弹跳 + 旗帜 + 飞艇动效；1.06 MB WebP，点击预览才加载，不占首屏流量。">▶ 点击预览 32 帧选中动效（按需加载 1.06 MB）</button>
+      <a class="rv-btn" href="../images/review/r1-ui/01_selection_motion.webp" target="_blank" rel="noopener">新标签单独打开动效 ↗</a>
+      <span class="rv-motion-note">默认 0 加载 · 点击用 Lightbox 预览</span>
+    </div>
+    <div class="rv-card-actions">
+      <a class="rv-btn" href="#r1-b1-ui">在「待审核心项」查看 ↗</a><a class="rv-btn" href="animals/#ui">Mega 12/12 UI 审图 ↗</a>
+    </div>
+  </div>
+</article>
+
   <article class="rv-card">
     <div class="rv-card-media"><img data-src="../images/animals/ui/09_multiplayer_lobby_posset.webp" alt="UI 09 多人位置集大厅" loading="lazy" decoding="async"></div>
     <div class="rv-card-body">
