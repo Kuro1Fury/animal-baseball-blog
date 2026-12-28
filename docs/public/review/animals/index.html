@@ -473,6 +473,40 @@ button{font:inherit;color:inherit;cursor:pointer}
  .video-card h4{font-size:12.5px}
 }
 
+
+/* ===== 置顶：100% 真实 2.0 实机录像（Night-18） ===== */
+.hero-real-link{display:inline-flex;align-items:center;gap:5px;margin:8px 8px 0 0;background:linear-gradient(135deg,#c2410c,#e0644a);color:#fff8e7;border:1px solid #ffd65a;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:800;text-decoration:none;box-shadow:0 4px 14px rgba(185,28,28,.28);line-height:1.3}
+.hero-real-link:hover{filter:brightness(1.07)}
+.real-gameplay-card{background:linear-gradient(180deg,#fffdf7,#fff8eb);border:2px solid #e0b04a;border-radius:18px;padding:13px 14px 14px;margin:0 0 12px;box-shadow:0 10px 26px rgba(120,80,10,.14);scroll-margin-top:76px}
+.real-head{margin-bottom:9px}
+.real-head h2{margin:2px 0 5px;font-size:clamp(17px,1.8vw,22px);line-height:1.3;color:var(--deep)}
+.real-sub{margin:0;font-size:12px;line-height:1.55;color:#55635f}
+.real-layout{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:11px;align-items:start}
+.real-video-col{min-width:0;display:grid;gap:5px}
+.real-video-col video{width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#0f2b25;display:block;border:1px solid #d8cfb9;box-shadow:0 6px 18px rgba(20,46,57,.12)}
+.real-side-col{min-width:0;display:flex;flex-direction:column;gap:6px}
+.real-compare-btn{position:relative;display:block;width:100%;border:1px solid #dfd6c0;border-radius:12px;overflow:hidden;background:#10241f;padding:0;line-height:0}
+.real-compare-btn img{width:100%;height:auto;display:block;object-fit:contain;background:#10241f}
+.real-caption{margin:0;font-size:11px;color:#6a7671;line-height:1.45}
+.real-note-btn{width:100%;margin-top:2px}
+.real-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}
+.real-fact{background:#fff;border:1px solid #e6dcc4;border-left:4px solid #c9971c;border-radius:10px;padding:8px 10px;min-width:0;display:grid;gap:3px}
+.real-fact b{font-size:12px;color:var(--deep)}
+.real-fact span{font-size:11.5px;line-height:1.6;color:#445354}
+.real-fact code{font-size:10.5px}
+@media(max-width:980px){
+ .real-layout{grid-template-columns:1fr}
+ .real-compare-btn img{max-height:360px;object-fit:contain}
+}
+@media(max-width:760px){
+ .hero-real-link{margin:7px 0 0;font-size:11.5px;padding:8px 12px;width:auto}
+ .real-gameplay-card{padding:11px 10px 12px;border-radius:15px}
+ .real-head h2{font-size:17px}
+ .real-facts{grid-template-columns:1fr;gap:6px}
+ .real-fact span{font-size:11.5px}
+ .real-note-btn{min-height:44px}
+}
+
 /* annotation overrides (after preserved note CSS) */
 .animal-card .notes-panel{display:none;margin:0 14px 14px}
 .animal-card.notes-open .notes-panel{display:block}
@@ -610,6 +644,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="hero-meta">数据 Night-8E · schema v3 · 基线 8ecd3c2 · 200 份 GLB 全部 DeepSeek 终审 PASS（148,459,732 B / 141.6 MiB）· 40 动物 / 28 装备 / 12 球场 / 12 UI / 5 动作库 / 4 短片 + 音频</div>
     </div>
     <div class="hero-stats" aria-label="交付统计"><span class="hstat"><b>40</b> 动物</span><span class="hstat"><b>200</b> GLB 模型</span><span class="hstat"><b>28</b> 装备 3D</span><span class="hstat"><b>12</b> 球场沙盘</span><span class="hstat"><b>12</b> UI 审图</span><span class="hstat"><b>5</b> 动作库</span></div>
+    <a class="hero-real-link" href="#real-gameplay">🎮 最新：47s 真实 2.0 实机 A/B 对照录像 →</a>
     <a class="hero-bonus-link" href="#bonus">🎬 通宵特别加料展区（4 短片 + 音频试听 + 12 盒绘）→</a>
   </header>
 
@@ -6552,17 +6587,43 @@ button{font:inherit;color:inherit;cursor:pointer}
   </section>
 
   <section class="tab-panel" id="tab-bonus" role="tabpanel" aria-label="通宵特别加料展区" hidden>
+    <!-- 置顶首卡：100% 真实 2.0 Main.tscn 实机 47 秒 A/B 对照录像（Night-18） -->
+    <section class="real-gameplay-card" id="real-gameplay" aria-label="100% 真实 2.0 实机对战录像">
+      <div class="real-head">
+        <div class="bonus-kicker">NIGHT-18 · 100% MAIN.TSCN 正式对战引擎 · DeepSeek 严格只读防造假终审 PASS_WITH_NOTES</div>
+        <h2>🎮 100% 真实 2.0 实机对战录像（47 秒 60fps · 原版球场 A vs 新 Tunic 球场 B）</h2>
+        <p class="real-sub">直接运行现行 2.0 <code>Main.tscn</code> 正式对战引擎的真实 AI vs AI 对局；顶部实机录像与下方通宵独立场景视觉预演一眼区分。</p>
+      </div>
+      <div class="real-layout">
+        <div class="real-video-col">
+          <video controls playsinline webkit-playsinline preload="metadata" poster="../../images/animals/bonus/real_gameplay_ab_compare.webp" width="1280" height="720"><source src="../../media/real_gameplay_new3d_compare_60fps.mp4" type="video/mp4"></video>
+          <p class="video-cap">47.000 秒 · 1280×720 · 60fps · H.264 High BT.709 · faststart · 13,884,929 B · 无声纯画面（未后加假音效）</p>
+        </div>
+        <div class="real-side-col">
+          <button class="img-btn real-compare-btn" type="button" data-full="../../images/animals/bonus/real_gameplay_ab_compare.webp" data-title="四宫格 A/B 实机对比图（1600×900）" data-desc="A 段 100% 原版 2.0 球场材质/灯光渲染 vs B 段同一场实战无缝切换 Tunic 暖侧光 + 场外橡树/记分牌/飞艇装饰；四宫格截自真实 Main.tscn 对局。"><img src="../../images/animals/bonus/real_gameplay_ab_compare.webp" alt="真实 2.0 实机 A/B 四宫格对比" loading="lazy" decoding="async"><span class="bonus-zoom">点击放大四宫格 ↗</span></button>
+          <p class="real-caption">四宫格 A/B 实机对比图（1600×900 · 点击 Lightbox 放大）</p>
+          <button class="note-shortcut bonus-note-btn real-note-btn" type="button" data-ui-note="n18-real-gameplay" data-ui-title="实机 · 47s 真实 2.0 A/B 对照录像" data-note-label="📝 给实机对照短片留批注" data-placeholder="写一句批注，例如：A 原版球场 vs B 新 Tunic 球场观感 / 0.80× 雕塑比例……">📝 给实机对照短片留批注</button>
+        </div>
+      </div>
+      <div class="real-facts">
+        <div class="real-fact"><b>100% 实机验真（DeepSeek 防造假终审通过）</b><span>直接运行 <code>Main.tscn</code> 真实 AI vs AI 对战（6 球 / 5 打席 / 5 传球），真实物理球路、原版两段镜头与真实局内 HUD，无锁帧实跑 A 段 <b>117.68 FPS</b> / B 段 <b>118.23 FPS</b>，99 项既有回归全过；本录屏为纯画面无音轨（未后加假音效）。</span></div>
+        <div class="real-fact"><b>分段对照</b><span><b>0–25 秒（A 段）</b> 为 100% 原版 2.0 球场材质/灯光渲染；<b>25–47 秒（B 段）</b>在同一场实战中无缝切换 Tunic 暖侧光 + 场外橡树/记分牌/飞艇装饰。</span></div>
+        <div class="real-fact"><b>原生统一 0.80× 缩放（无假缩放）</b><span>9 只冻结分件雕塑采用完全相同的 <b>0.80×</b> 世界缩放；实测棕熊/猫头鹰高度比 1.50×、棕熊/鳄鱼 1.97×，但雪鼬比猫头鹰高 10%、蜘蛛仅矮 6%——如实暴露现行 A 版小型种尚未做出 0.45–0.65× 本体体格差。</span></div>
+        <div class="real-fact"><b>与下方 4 部短片区分标注</b><span>下方小节为<b>通宵独立场景视觉预演 / 动作合集（非 2.0 实机）</b>；本卡为 100% 真实 <code>Main.tscn</code> 正式对战引擎实机录屏，两者一眼区分。</span></div>
+      </div>
+    </section>
+
     <div class="bonus-hero">
       <div>
         <div class="bonus-kicker">NIGHT-9 → NIGHT-16 · 03:00–05:16 黎明加料终章</div>
         <h2>🎬 通宵特别加料展区</h2>
-        <p>4 部 60fps 旗舰短片 · 52 秒音频试听 · 12/12 球场盒绘主视觉 · 12 守关 Boss / #41 柴犬 / 16 道具 / 36 地标展板 · 18 人 143 关节 4K 压测 · 40 动物万场平衡自检。全部素材来自独立 Godot 4.6.3 Metal 场景预演 / 精剪，2.0 正式版主线零改动；新增 67 份附加 3D GLB 仅以高清 WebP 展板展示，不塞入站点。</p>
+        <p>顶部首卡为 100% 真实 <code>Main.tscn</code> 正式对战引擎实机录像；本区以下为通宵独立场景视觉预演 / 动作合集（非 2.0 实机）：4 部 60fps 旗舰短片 · 52 秒音频试听 · 12/12 球场盒绘主视觉 · 12 守关 Boss / #41 柴犬 / 16 道具 / 36 地标展板 · 18 人 143 关节 4K 压测 · 40 动物万场平衡自检。全部独立素材来自 Godot 4.6.3 Metal 场景预演 / 精剪，2.0 正式版主线零改动；新增 67 份附加 3D GLB 仅以高清 WebP 展板展示，不塞入站点。</p>
       </div>
       <div class="bonus-stats"><span><b>267</b> 3D GLB 总资产</span><span><b>41/41</b> 轮终审零阻断</span><span><b>4×60fps</b> 短片</span><span><b>12/12</b> UI 屏</span></div>
     </div>
 
     <details class="bonus-section" open>
-      <summary>🎥 4 部 60fps 旗舰实拍短片（逐帧 0 重复验证 · faststart 秒开 · 均带 poster / controls / playsinline，不自动播放）</summary>
+      <summary>🎥 通宵独立场景视觉预演 / 动作合集（非 2.0 实机）· 4 部 60fps 短片（逐帧 0 重复验证 · faststart 秒开 · 均带 poster / controls / playsinline，不自动播放）</summary>
       <div class="video-grid"><article class="video-card">
       <h4>① 54 秒任天堂直面会风格全员宣传片（含原创配乐）</h4>
       <video controls playsinline webkit-playsinline preload="metadata" poster="../../images/animals/bonus/reel_poster.webp" width="1280" height="720"><source src="../../media/all40_nintendo_direct_reel.mp4" type="video/mp4"></video>
@@ -7207,6 +7268,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     if (raw === 'stadiums' || raw === 'stadiums-tab' || raw === 'tab-stadiums') return { tab: 'stadiums' };
     if (raw === 'ui' || raw === 'ui-tab' || raw === 'tab-ui') return { tab: 'ui' };
     if (raw === 'matchups' || raw === 'matchups-tab' || raw === 'tab-matchups') return { tab: 'matchups' };
+    if (raw === 'real-gameplay' || raw === 'n18-real-gameplay') return { tab: 'bonus', anchor: 'real-gameplay' };
     if (raw === 'bonus' || raw === 'tab-bonus' || raw === 'bonus-gallery' || raw === 'extra') return { tab: 'bonus' };
     if (ANIMAL_IDS.indexOf(raw) >= 0) return { tab: 'animals', animal: raw };
     return { tab: 'animals' };
@@ -7218,6 +7280,14 @@ button{font:inherit;color:inherit;cursor:pointer}
       focusAnimal(parsed.animal, { scroll: false, keepHash: true });
     } else if (parsed.tab === 'animals') {
       focusAnimal(state.focus || ANIMAL_IDS[0], { scroll: false, keepHash: true });
+    }
+    if (parsed.anchor) {
+      var jump = function () {
+        var el = document.getElementById(parsed.anchor);
+        if (el) { try { el.scrollIntoView({ block: 'start', behavior: 'auto' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} } }
+      };
+      setTimeout(jump, 60);
+      setTimeout(jump, 220);
     }
   }
   window.addEventListener('hashchange', function () { applyFromHash(false); });
