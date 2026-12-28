@@ -93,6 +93,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .b-skill{background:#efe8fb;color:#5b3f9c;border-color:#d6c6ef}
 .b-motion{background:#e3eefb;color:#225b9f;border-color:#b9d4f2}
 .b-anim{background:#e9edf0;color:#54646b;border-color:#cbd4d9}
+.b-ok{background:#dcf5e9;color:#136b4b;border-color:#a8dfc4}
+.b-redo{background:#ffe9d2;color:#8a4a12;border-color:#f0c08e}
+.sync-note{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12px;line-height:1.58;font-weight:700;padding:8px 11px;border-radius:12px;background:#fff8e3;border:1px solid #ecd58f;border-left:4px solid var(--gold-deep);color:#4a3a12;min-width:0}
+.sync-note.approved{background:#e9f8f0;border-color:#a8dfc4;border-left-color:#1f8a66;color:#135c44}
+.sync-note .sync-tag{font-weight:900;white-space:nowrap}
+.anno-bar{margin:0 0 8px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#b78714,#8a5f08);color:#fff8e1;font-size:13px;font-weight:800;line-height:1.55;box-shadow:0 6px 16px rgba(138,95,8,.22);border:1px solid rgba(255,255,255,.22);overflow-wrap:anywhere}
+.anno-bar b{color:#ffe89a}
 .animal-body{display:grid;grid-template-columns:minmax(0,48fr) minmax(0,52fr);gap:0}
 .visual-col{padding:12px 13px 13px;border-right:1px solid #e8e1ce;background:linear-gradient(180deg,#fbf7eb,#f7f2e3);min-width:0}
 .design-col{padding:12px 14px 14px;display:grid;gap:10px;min-width:0;align-content:start}
@@ -557,6 +564,8 @@ button{font:inherit;color:inherit;cursor:pointer}
  .avatar-btn{min-height:46px;font-size:12px;padding:4px 9px 4px 4px}
  .avatar-btn img{width:34px;height:34px}
  .animal-head{padding:10px 11px 9px;gap:6px}
+ .anno-bar{padding:9px 11px;font-size:12.5px;line-height:1.6}
+ .sync-note{font-size:11.5px;padding:7px 9px}
  .animal-title h3{font-size:21px}
  .animal-title{flex-basis:100%}
  .animal-head-actions{width:100%;margin-left:0;justify-content:space-between}
@@ -610,6 +619,8 @@ button{font:inherit;color:inherit;cursor:pointer}
     <a class="back" href="../">← 返回 <b>审图主页面 /review/</b></a>
     <span class="top-tag">ANIMALS · 40 × 200 GLB MEGA</span>
   </div>
+
+  <aside class="anno-bar" role="status" aria-label="12-29 批注受理公告">【12-29 00:05 已受理 17 条批注】小熊猫 3D 确立全员标杆；猫头鹰/鳄鱼/棕熊/猎豹重雕与全员去“自带补短板”装备重构进行中，完成后立刻刷新新模型与方案！</aside>
 
 <a id="note-mirror-cta" class="note-mirror-cta" href="http://8.155.146.140:8080/animal-baseball-blog/review/animals/" hidden>
     <span class="cta-main">📱 切到阿里云手机批注版（可随手留反馈）</span>
@@ -679,19 +690,19 @@ button{font:inherit;color:inherit;cursor:pointer}
       </div>
     </details>
     <div class="filter-row" role="group" aria-label="按守位筛选 40 只动物"><button class="pos-pill active" type="button" data-pos-filter="all" aria-pressed="true">全部 <b>40</b></button><button class="pos-pill" type="button" data-pos-filter="P" aria-pressed="false">投手 <b>12</b></button><button class="pos-pill" type="button" data-pos-filter="C" aria-pressed="false">捕手 <b>6</b></button><button class="pos-pill" type="button" data-pos-filter="infield" aria-pressed="false">内野 <b>11</b></button><button class="pos-pill" type="button" data-pos-filter="outfield" aria-pressed="false">外野 <b>11</b></button></div>
-    <div class="avatar-strip" id="avatar-strip" role="group" aria-label="40 只动物 2D 头像速切条"><button class="avatar-btn" type="button" data-animal-btn="owl" data-pos="P" data-group="P" data-name="猫头鹰" title="猫头鹰 · P · 待审批" aria-pressed="false">
+    <div class="avatar-strip" id="avatar-strip" role="group" aria-label="40 只动物 2D 头像速切条"><button class="avatar-btn" type="button" data-animal-btn="owl" data-pos="P" data-group="P" data-name="猫头鹰" title="猫头鹰 · P · 待审批（技能 2 / 装备 A 已确认，其余重做中）" aria-pressed="false">
       <img  width="36" height="36" alt="猫头鹰 2D 头像" loading="lazy" decoding="async" src="../../images/animals/portraits/avatars/owl.webp">
       <span class="avatar-name">猫头鹰</span><span class="status-dot" title="待审批"></span>
-    </button><button class="avatar-btn" type="button" data-animal-btn="croc" data-pos="1B" data-group="infield" data-name="鳄鱼" title="鳄鱼 · 1B · 待审批" aria-pressed="false">
+    </button><button class="avatar-btn" type="button" data-animal-btn="croc" data-pos="1B" data-group="infield" data-name="鳄鱼" title="鳄鱼 · 1B · 待审批（技能 1 / 装备 A 已确认，其余重做中）" aria-pressed="false">
       <img  width="36" height="36" alt="鳄鱼 2D 头像" loading="lazy" decoding="async" src="../../images/animals/portraits/avatars/croc.webp">
       <span class="avatar-name">鳄鱼</span><span class="status-dot" title="待审批"></span>
-    </button><button class="avatar-btn" type="button" data-animal-btn="bear" data-pos="3B" data-group="infield" data-name="棕熊" title="棕熊 · 3B · 待审批" aria-pressed="false">
+    </button><button class="avatar-btn" type="button" data-animal-btn="bear" data-pos="3B" data-group="infield" data-name="棕熊" title="棕熊 · 3B · 待审批（装备 A 已确认，其余重做中）" aria-pressed="false">
       <img  width="36" height="36" alt="棕熊 2D 头像" loading="lazy" decoding="async" src="../../images/animals/portraits/avatars/bear.webp">
       <span class="avatar-name">棕熊</span><span class="status-dot" title="待审批"></span>
-    </button><button class="avatar-btn" type="button" data-animal-btn="cheetah" data-pos="RF" data-group="outfield" data-name="猎豹" title="猎豹 · RF · 待审批" aria-pressed="false">
+    </button><button class="avatar-btn" type="button" data-animal-btn="cheetah" data-pos="RF" data-group="outfield" data-name="猎豹" title="猎豹 · RF · 待审批（技能 1 / 装备 A 已确认，其余重做中）" aria-pressed="false">
       <img  width="36" height="36" alt="猎豹 2D 头像" loading="lazy" decoding="async" src="../../images/animals/portraits/avatars/cheetah.webp">
       <span class="avatar-name">猎豹</span><span class="status-dot" title="待审批"></span>
-    </button><button class="avatar-btn" type="button" data-animal-btn="red_panda" data-pos="SS" data-group="infield" data-name="红熊猫" title="红熊猫 · SS · 待审批" aria-pressed="false">
+    </button><button class="avatar-btn" type="button" data-animal-btn="red_panda" data-pos="SS" data-group="infield" data-name="红熊猫" title="红熊猫 · SS · 待审批（3D 建模已过审标杆）" aria-pressed="false">
       <img  width="36" height="36" alt="红熊猫 2D 头像" loading="lazy" decoding="async" src="../../images/animals/portraits/avatars/red_panda.webp">
       <span class="avatar-name">红熊猫</span><span class="status-dot" title="待审批"></span>
     </button><button class="avatar-btn" type="button" data-animal-btn="spider" data-pos="C" data-group="C" data-name="蜘蛛" title="蜘蛛 · C · 待审批" aria-pressed="false">
@@ -815,10 +826,11 @@ button{font:inherit;color:inherit;cursor:pointer}
           <div class="pos-tags"><span class="tag pos">P</span><span class="tag body">飞行羽翼</span><span class="tag role">守位 P</span></div>
         </div>
         <div class="animal-head-actions">
-          <span class="status-pill pending">待审批 · Batch 1</span>
+          <span class="status-pill pending">待审批 · Batch 1 · 部分已确认 / 重做中</span>
           <button class="note-shortcut animal-shortcut" type="button" data-note-shortcut="owl" aria-expanded="false">📝 给这只留批注</button>
         </div>
-        <div class="badge-row" aria-label="5 枚异步状态徽章"><span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span><span class="badge b-3d"><span class="dot"></span>3D 建模：A·B·C·技能 4 套待拍板</span><span class="badge b-skill"><span class="dot"></span>技能设计：v2 双槽设计案待审</span><span class="badge b-motion"><span class="dot"></span>动作库：5 类目 60fps 已齐备</span><span class="badge b-anim"><span class="dot"></span>隔离：未实装（预览 / 提案）</span></div>
+        <div class="badge-row" aria-label="5 枚异步状态徽章"><span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span><span class="badge b-redo"><span class="dot"></span>3D 建模：🔧 已接单重做中（去大头娃娃与凸眼）</span><span class="badge b-skill"><span class="dot"></span>技能设计：技能 2 滑翔 ✅ / 技能 1 重做中</span><span class="badge b-motion"><span class="dot"></span>动作库：5 类目 60fps 已齐备</span><span class="badge b-anim"><span class="dot"></span>隔离：未实装（预览 / 提案）</span></div>
+        <div class="sync-note" aria-label="批注同步"><span class="sync-tag">📝 批注同步</span><span>技能 2 滑翔 ✅ / 装备 A ✅；3D 建模（去大头娃娃与凸眼）与技能 1（大翅膀斜向大曲球+破风声）🔧 已接单重做中</span></div>
       </header>
       <div class="animal-body">
         <div class="visual-col">
@@ -940,10 +952,11 @@ button{font:inherit;color:inherit;cursor:pointer}
           <div class="pos-tags"><span class="tag pos">1B</span><span class="tag body">爬行长尾</span><span class="tag role">守位 1B</span></div>
         </div>
         <div class="animal-head-actions">
-          <span class="status-pill pending">待审批 · Batch 1</span>
+          <span class="status-pill pending">待审批 · Batch 1 · 部分已确认 / 重做中</span>
           <button class="note-shortcut animal-shortcut" type="button" data-note-shortcut="croc" aria-expanded="false">📝 给这只留批注</button>
         </div>
-        <div class="badge-row" aria-label="5 枚异步状态徽章"><span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span><span class="badge b-3d"><span class="dot"></span>3D 建模：A·B·C·技能 4 套待拍板</span><span class="badge b-skill"><span class="dot"></span>技能设计：v2 双槽设计案待审</span><span class="badge b-motion"><span class="dot"></span>动作库：5 类目 60fps 已齐备</span><span class="badge b-anim"><span class="dot"></span>隔离：未实装（预览 / 提案）</span></div>
+        <div class="badge-row" aria-label="5 枚异步状态徽章"><span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span><span class="badge b-redo"><span class="dot"></span>3D 建模：🔧 已接单重做中（还原修长长吻霸气）</span><span class="badge b-skill"><span class="dot"></span>技能设计：技能 1 ✅ / 技能 2 重做中</span><span class="badge b-motion"><span class="dot"></span>动作库：5 类目 60fps 已齐备</span><span class="badge b-anim"><span class="dot"></span>隔离：未实装（预览 / 提案）</span></div>
+        <div class="sync-note" aria-label="批注同步"><span class="sync-tag">📝 批注同步</span><span>技能 1 ✅ / 装备 A ✅；3D 建模（还原修长长吻霸气）与技能 2（一垒横身挡低平地滚球被动）🔧 已接单重做中</span></div>
       </header>
       <div class="animal-body">
         <div class="visual-col">
@@ -1065,10 +1078,11 @@ button{font:inherit;color:inherit;cursor:pointer}
           <div class="pos-tags"><span class="tag pos">3B</span><span class="tag body">双足重炮</span><span class="tag role">守位 3B</span></div>
         </div>
         <div class="animal-head-actions">
-          <span class="status-pill pending">待审批 · Batch 1</span>
+          <span class="status-pill pending">待审批 · Batch 1 · 部分已确认 / 重做中</span>
           <button class="note-shortcut animal-shortcut" type="button" data-note-shortcut="bear" aria-expanded="false">📝 给这只留批注</button>
         </div>
-        <div class="badge-row" aria-label="5 枚异步状态徽章"><span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span><span class="badge b-3d"><span class="dot"></span>3D 建模：A·B·C·技能 4 套待拍板</span><span class="badge b-skill"><span class="dot"></span>技能设计：v2 双槽设计案待审</span><span class="badge b-motion"><span class="dot"></span>动作库：5 类目 60fps 已齐备</span><span class="badge b-anim"><span class="dot"></span>隔离：未实装（预览 / 提案）</span></div>
+        <div class="badge-row" aria-label="5 枚异步状态徽章"><span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span><span class="badge b-redo"><span class="dot"></span>3D 建模：🔧 已接单重做中（还原老正式版强壮头身比）</span><span class="badge b-skill"><span class="dot"></span>技能设计：恢复主动强打+被动镭射肩 🔧 重做中</span><span class="badge b-motion"><span class="dot"></span>动作库：5 类目 60fps 已齐备</span><span class="badge b-anim"><span class="dot"></span>隔离：未实装（预览 / 提案）</span></div>
+        <div class="sync-note" aria-label="批注同步"><span class="sync-tag">📝 批注同步</span><span>装备 A ✅；3D 建模（还原老正式版强壮头身比）与技能（恢复主动强打+被动镭射肩）🔧 已接单重做中</span></div>
       </header>
       <div class="animal-body">
         <div class="visual-col">
@@ -1190,10 +1204,11 @@ button{font:inherit;color:inherit;cursor:pointer}
           <div class="pos-tags"><span class="tag pos">RF</span><span class="tag body">四足疾风</span><span class="tag role">守位 RF</span></div>
         </div>
         <div class="animal-head-actions">
-          <span class="status-pill pending">待审批 · Batch 1</span>
+          <span class="status-pill pending">待审批 · Batch 1 · 部分已确认 / 重做中</span>
           <button class="note-shortcut animal-shortcut" type="button" data-note-shortcut="cheetah" aria-expanded="false">📝 给这只留批注</button>
         </div>
-        <div class="badge-row" aria-label="5 枚异步状态徽章"><span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span><span class="badge b-3d"><span class="dot"></span>3D 建模：A·B·C·技能 4 套待拍板</span><span class="badge b-skill"><span class="dot"></span>技能设计：v2 双槽设计案待审</span><span class="badge b-motion"><span class="dot"></span>动作库：5 类目 60fps 已齐备</span><span class="badge b-anim"><span class="dot"></span>隔离：未实装（预览 / 提案）</span></div>
+        <div class="badge-row" aria-label="5 枚异步状态徽章"><span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span><span class="badge b-redo"><span class="dot"></span>3D 建模：🔧 已接单重做中（保留 A/C 曲线、重雕修长豹头 + 四足手套 3 创意方案）</span><span class="badge b-skill"><span class="dot"></span>技能设计：技能 1 ✅ / 技能 2 重做中</span><span class="badge b-motion"><span class="dot"></span>动作库：5 类目 60fps 已齐备</span><span class="badge b-anim"><span class="dot"></span>隔离：未实装（预览 / 提案）</span></div>
+        <div class="sync-note" aria-label="批注同步"><span class="sync-tag">📝 批注同步</span><span>技能 1 ✅ / 装备 A ✅；3D 建模（保留 A/C 曲线、重雕修长豹头 + 四足手套 3 创意方案）与技能 2（技能 1×2 联动 2 秒高速传球）🔧 已接单重做中</span></div>
       </header>
       <div class="animal-body">
         <div class="visual-col">
@@ -1315,10 +1330,11 @@ button{font:inherit;color:inherit;cursor:pointer}
           <div class="pos-tags"><span class="tag pos">SS</span><span class="tag body">双足灵巧</span><span class="tag role">守位 SS</span></div>
         </div>
         <div class="animal-head-actions">
-          <span class="status-pill pending">待审批 · Batch 1</span>
+          <span class="status-pill pending">待审批 · Batch 1 · 3D 建模已过审标杆</span>
           <button class="note-shortcut animal-shortcut" type="button" data-note-shortcut="red_panda" aria-expanded="false">📝 给这只留批注</button>
         </div>
-        <div class="badge-row" aria-label="5 枚异步状态徽章"><span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span><span class="badge b-3d"><span class="dot"></span>3D 建模：A·B·C·技能 4 套待拍板</span><span class="badge b-skill"><span class="dot"></span>技能设计：v2 双槽设计案待审</span><span class="badge b-motion"><span class="dot"></span>动作库：5 类目 60fps 已齐备</span><span class="badge b-anim"><span class="dot"></span>隔离：未实装（预览 / 提案）</span></div>
+        <div class="badge-row" aria-label="5 枚异步状态徽章"><span class="badge b-2d"><span class="dot"></span>2D 立绘：已就绪</span><span class="badge b-ok"><span class="dot"></span>3D 建模：✅ 已过审 · 全员头身比与灵气标杆</span><span class="badge b-skill"><span class="dot"></span>技能设计：v2 双槽设计案待审</span><span class="badge b-motion"><span class="dot"></span>动作库：5 类目 60fps 已齐备</span><span class="badge b-anim"><span class="dot"></span>隔离：未实装（预览 / 提案）</span></div>
+        <div class="sync-note approved" aria-label="批注同步"><span class="sync-tag">✅ 3D 建模已过审 · 全员头身比与灵气标杆</span><span>技能 / 装备仍待审，暂保留在待审批区；全员后续重雕以本只头身比与灵气为标杆。</span></div>
       </header>
       <div class="animal-body">
         <div class="visual-col">
