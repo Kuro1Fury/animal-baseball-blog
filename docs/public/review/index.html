@@ -255,6 +255,53 @@
     .w45cp-gallery { grid-template-columns: 1fr; gap: 10px; }
     .w45cp-gallery figcaption { font-size: 11px; line-height: 1.5; }
   }
+
+/* ===== /review/ 小 Tab + 懒加载改版 ===== */
+.rv-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.rv-top-link{display:inline-flex;align-items:center;gap:5px;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:800;text-decoration:none;line-height:1.35;min-height:44px;flex:1 1 300px;justify-content:center;text-align:center}
+.rv-top-real{background:linear-gradient(135deg,#9f1d1d,#d9482b 55%,#e8821e);color:#fff8e7;border:2px solid #ffd65a;box-shadow:0 8px 22px rgba(185,28,28,.22)}
+.rv-top-mega{background:linear-gradient(135deg,#0d2b25,#1a463a 58%,#2a5b47);color:#f7f3e3;border:1px solid var(--gold);box-shadow:0 8px 22px rgba(15,45,39,.16)}
+.rv-top-pills{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center}
+.rv-top-pill{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--panel);color:var(--gold-soft);border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:700;text-decoration:none;min-height:34px}
+.rv-top-pill:hover{border-color:var(--gold)}
+.rv-title-row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin:0 0 8px}
+.rv-title-row h1{margin:0;font-size:clamp(20px,2.2vw,26px);line-height:1.25;color:var(--ink)}
+.rv-title-row span{font-size:11.5px;color:var(--muted)}
+.rv-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:8px 0;position:sticky;top:0;z-index:40;background:rgba(16,30,24,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.rv-tab{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--panel);color:var(--gold-soft);border-radius:12px;padding:9px 12px;font-size:13px;font-weight:800;min-height:44px;cursor:pointer;line-height:1.25}
+.rv-tab[aria-selected="true"]{background:var(--gold);color:#14251e;border-color:var(--gold);box-shadow:0 5px 14px rgba(227,178,79,.22)}
+.rv-tab-count{font:800 10px/1 ui-monospace,monospace;padding:2px 5px;border-radius:999px;background:rgba(255,255,255,.12);color:inherit}
+.rv-tab[aria-selected="true"] .rv-tab-count{background:rgba(0,0,0,.14)}
+.rv-panel[hidden]{display:none!important}
+.rv-intro{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin:0 0 10px;font-size:12px;line-height:1.55;color:var(--muted)}
+.rv-intro b{font-size:14px;color:var(--gold-soft)}
+.rv-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:11px;align-items:start}
+.rv-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.rv-card-media{background:#0b1b15;border-bottom:1px solid var(--line)}
+.rv-card-media img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.rv-card-body{padding:11px 12px 12px;display:flex;flex-direction:column;gap:5px;flex:1 1 auto}
+.rv-kicker{font:800 10px/1.25 ui-monospace,monospace;letter-spacing:.06em;color:var(--gold)}
+.rv-card h3{margin:0;font-size:15.5px;line-height:1.35;color:var(--ink)}
+.rv-card p{margin:0;font-size:12px;line-height:1.6;color:var(--muted);flex:1 1 auto}
+.rv-card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.rv-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--bg2);color:var(--gold-soft);border-radius:999px;padding:7px 11px;font-size:11.5px;font-weight:800;text-decoration:none;min-height:38px;line-height:1.25}
+.rv-btn-main{background:var(--gold);color:#14251e;border-color:var(--gold)}
+.rv-btn:hover{border-color:var(--gold)}
+.rv-card-text .rv-card-body{padding:12px}
+.rv-archive-head{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:12px;line-height:1.6;color:var(--muted)}
+.rv-archive-head h2{margin:0 0 3px;font-size:16px;color:var(--gold-soft)}
+.rv-archive-head p{margin:0}
+.rv-panel h3[id], .rv-panel .round, .rv-panel [id]{scroll-margin-top:82px}
+@media(max-width:760px){
+  .rv-top-link{flex:1 1 100%;font-size:12.5px;padding:10px 12px}
+  .rv-top-pill{font-size:11px;padding:5px 9px}
+  .rv-tabs{flex-wrap:nowrap;overflow-x:auto;padding:6px 0;scrollbar-width:none}
+  .rv-tabs::-webkit-scrollbar{display:none}
+  .rv-tab{flex:0 0 auto;font-size:12px;padding:8px 10px;min-height:44px}
+  .rv-cards{grid-template-columns:1fr}
+  .rv-btn{min-height:42px}
+}
+
 </style>
 </head>
 <body>
@@ -264,81 +311,243 @@
     <span class="top-tag">TEMP · REVIEW</span>
   </header>
 
-  <!-- 最顶置入口：100% 真实 2.0 实机 47 秒 A/B 对照录像（Night-18） -->
-  <p style="margin:0 0 14px"><a href="animals/#real-gameplay" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;text-align:center;background:linear-gradient(135deg,#9f1d1d,#d9482b 55%,#e8821e);color:#fff8e7;border:2px solid #ffd65a;border-radius:14px;padding:12px 16px;font-size:15px;font-weight:800;text-decoration:none;line-height:1.4;box-shadow:0 8px 22px rgba(185,28,28,.24)">🎮 最新：47s 真实 2.0 实机 A/B 对照录像（100% Main.tscn · 原版球场 A vs 新 Tunic 球场 B）→</a></p>
+  <!-- 顶部最新直达入口（保持轻量，不加载大图） -->
+  <div class="rv-top">
+    <a class="rv-top-link rv-top-real" href="animals/#real-gameplay">🎮 最新：47s 真实 2.0 实机 A/B 对照录像（100% Main.tscn · 原版球场 A vs 新 Tunic 球场 B）→</a>
+    <a class="rv-top-link rv-top-mega" href="animals/">🐾 Mega 审批页：40 动物 × 200 款 3D · 12 屏 UI · 通宵加料 →</a>
+    <span class="rv-top-pills"><a class="rv-top-pill" href="animals/#ui">12 屏 UI</a><a class="rv-top-pill" href="animals/#bonus">🎬 加料展区</a><a class="rv-top-pill" href="archive.html">旧版归档 archive.html ↗</a></span>
+  </div>
+  <div class="rv-title-row"><h1>临时验收 · Animal Baseball 2.0</h1><span>5 个小 Tab · 按需懒加载 · 首屏只加载「待审核心项」</span></div>
 
-  <a href="animals/" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px;padding:16px 20px;border-radius:18px;background:linear-gradient(135deg,#0d2b25 0%,#1a463a 58%,#2a5b47 100%);color:#f7f3e3;text-decoration:none;box-shadow:0 12px 30px rgba(15,45,39,.18);border:1px solid var(--gold)">
-    <div style="flex:1 1 420px;min-width:0">
-      <div style="font:800 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#FFD65A">NEW · 常驻动物逐只审批总控页 · POLISH-04 v2</div>
-      <div style="font-size:clamp(19px,2.5vw,28px);font-weight:800;line-height:1.25;margin:5px 0 4px">动物全档案审批 Mega 页</div>
-      <div style="font-size:13px;line-height:1.65;color:#d9e8d8;overflow-wrap:anywhere">已定稿动物 <b>0 只</b> ｜ 待审批动物 <b>8 只（Batch 1）</b> ｜ 总池 <b>40 只</b> · 5 枚异步状态徽章（2D 立绘 / 3D 建模 / 3D 核心动作 / 技能与装备 / 技能 3D 动画）· 每只固定双技能槽 + 流派 A 特化 / 流派 B 补短 + 16 件宝可梦式装备池 + 4 套阵容对策演练 · <b>Polish-03 已升级 v3 最终组合（3A 原版保真 + 3B 独立五官，含猎豹 V3.2 少年敏捷版）</b></div>
-    </div>
-    <span style="display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 18px;border-radius:12px;background:#FFD65A;color:#14251e;font-weight:900;font-size:14px;white-space:nowrap;flex:0 0 auto">进入动物全档案审批 Mega 页 →</span>
-  </a>
-
-  <section class="head">
-    <h1>临时验收专门页</h1>
-    <p><b>当前仅保留 17 个最新审阅板块（2026-12-27 已清理 15 个被更新版本取代的旧板块，移入 <a href="archive.html">历史审图归档</a>）</b>：$30 品质 Polish 首波 4 大标杆（真实棒球手套与核心球具 × 首批 6 动物高灵气解剖重雕 × 飞行/长尾与双足/四足 4 大类目 60fps 连贯动作库，含 4 套 360° 展厅；Polish-03 已升级 v3 最终组合（3A 原版保真 + 3B 独立五官，含猎豹 V3.2 少年敏捷版）；顶部横幅直达 <a href="animals/">40/40 × 200 款 3D 世界图鉴 Mega 页 ↗</a>）、首批 20 只动物（4 组 × 5 只）· C++ 平滑软胶定型 × 统一骨架 AnimalRigV1 全景预览（4 套 360° 展厅，严格仅预览未实装进 2.0）、Wave 52-C 手机端纯触控菜单 19.5:9 先审图（4 屏 + 总览 · 38 热区 ≥44×44 pt · 154 文字零重叠 · 零代码）、Item 233 · 3D 原版比例三风格横向终选 A 运动精雕手办 / C 微缩切面软胶手办 / D 短绒运动潮玩（含 3 套 360° 展厅，已淘汰 B 三渲二）、屋顶 D 中庭采光窗 V7（建筑级双层井腔 × 全部齐平 × 严格 2–3 扇 × 4K 142.64 / 144.61 FPS）、Wave 48-G · 原比例 3D 重做试点（0 拟人 · 最大头身比偏差 0.261% · 18 人 4K 121.4 FPS · 4 板 + 12 秒短片 + 360° 展厅）、Wave 48-F · 4 张 16:9 UI 先审图（12 球场选图新布局 / 两阶段海岛大地图 / 赛前双队装备页）、风格 C+ 体格差定型候选、球场 E 林谷溪流 v2、联机 Phase 3 2v2、挑战者拓展篇 UI 审图与契约、选秀故事《岛屿大满贯》三项精修、关键局面电影级演出 v2、球场 C 火山熔岩峡谷 v4、40 动物扩军正式实装、球场 A 风车草原 v2、球场 B 古庙石阶 v3。被取代的旧板块（Wave 39-B / 41 / 43 十板块 / Wave 44 扩军 v2 概念 / Wave 45 四原型 / 24 动物动作链）不再占用本页，仅在 <a href="archive.html">历史归档</a> 追溯；完整故事/装备阅读页等旧链接亦保留在归档内。</p>
-    <div class="meta">本轮更新：2026-12-28 09:55（北京时间）· 置顶 100% 真实 2.0 实机 47s A/B 录像 · 页面不进入官网导航，仅通过直链访问</div>
-  </section>
-
-  <nav aria-label="页内快捷锚点" style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 14px;font-size:12px">
-    <span style="color:var(--muted);font-weight:700;padding:4px 2px">本轮置顶</span>
-    <a href="#round-p1-30dollar-polish-batch1" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">$30 品质 Polish 首波 · 5 大标杆</a>
-    <a href="#round-v2-mobile-touch-ui-w52c" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">Wave 52-C · 手机触控先审图</a>
-    <a href="#round-v2-w45-stage-rooftop-v7" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">Item 273 · 屋顶 D 中庭采光窗 v7</a>
-    <a href="#round-v2-w48f-ui-previews" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">Wave 48-F · 4 张 UI 先审图</a>
-    <a href="#round-w46-stadium-valley-stream" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">Item 274 · 球场 E 林谷溪流 v2</a>
-    <a href="#round-w46-online-phase3-2v2" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">Item 276 · 联机 Phase 3</a>
-    <a href="#round-w46-challenger-arc-preview" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">Item 275 · 挑战者拓展篇</a>
-    <a href="#round-v2-w43-story-skyisland-ux" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">Item 235 · 岛屿大满贯精修</a>
-    <a href="#round-w45-clutch-cinematics" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">关键局面演出 v2</a>
-    <a href="#round-w45-stage-volcano" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">球场 C 火山 v4</a>
-    <a href="#round-w44-roster-expand-40-impl" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">40 动物扩军实装</a>
-    <a href="#round-w44-stadium-windmill-meadow" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">球场 A 风车草原 v2</a>
-    <a href="#round-w44-stadium-elevation-arena" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">球场 B 古庙石阶 v3</a>
-    <a href="animals/" style="color:var(--gold-soft);background:var(--panel);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;text-decoration:none;font-weight:700">动物全档案审批 Mega 页 ↗</a>
-    <a href="archive.html" style="color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:none">历史归档（保留旧 3D 探索）↗</a>
-  </nav>
-
+  <!-- 旧链接兼容锚点 -->
   <span id="round-v2-3d-batch1-20animals" aria-hidden="true"></span>
   <span id="round-v2-w48-3d-reprop-acd" aria-hidden="true"></span>
   <span id="round-v2-w48g-3d-native-redo" aria-hidden="true"></span>
   <span id="round-v2-w45-3d-styleC-plus-silhouette" aria-hidden="true"></span>
-  <!-- 顶部 Mega 直达横幅：40/40 全员 × 200 款 3D 世界图鉴（2026-12-28 升级） -->
-  <section aria-label="40/40 全员 200 款 3D 世界图鉴 Mega 审批页直达" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:linear-gradient(135deg,#0d2b25 0%,#1a463a 58%,#2c5f49 100%);border:1px solid #e5cf8a;border-radius:18px;padding:14px 16px;margin:0 0 16px;box-shadow:0 12px 30px rgba(15,45,39,.16)">
-    <a href="animals/" style="flex:0 1 300px;min-width:180px;display:block;border-radius:12px;overflow:hidden;border:2px solid rgba(255,214,90,.65);box-shadow:0 6px 16px rgba(0,0,0,.25)">
-      <img src="../images/animals/n4/family/family_b.webp" alt="40/40 全明星方案 B 自然动态体态全家福" width="2400" height="1350" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
-    </a>
-    <div style="flex:1 1 360px;min-width:240px;color:#f7f3e3">
-      <div style="font:800 10.5px/1.2 ui-monospace,monospace;letter-spacing:.14em;color:#ffd65a;margin-bottom:5px">NIGHT-8E · 40/40 全员 × 200 款 3D 世界图鉴</div>
-      <div style="font-size:22px;font-weight:800;line-height:1.25;margin-bottom:5px">40 只全档案 · 200 款 3D · Mega 审批页 ✨</div>
-      <div style="font-size:12.5px;line-height:1.6;color:#d6e5d7">手机 / iPad / 电脑都可直接验收：40 只 × A/B/C/技能 4 套 + 28 件装备 3D + 12 座微缩球场沙盘（共 200 份静态 GLB，141.6 MiB）按需 fetch 秒开 360° 旋转；12 屏 16:9 UI 精修审图；8 套阵容对策 + 5 大类目 60fps 动作库；每只/每件/每屏均可一键留阿里云批注。</div>
-      <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;align-items:center">
-        <a href="animals/" style="display:inline-flex;align-items:center;gap:5px;background:#ffd65a;color:#14251e;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:800;text-decoration:none">进入 Mega 审批页（5 Tab + 360° 3D）↗</a>
-        <a href="animals/#gear" style="display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.28);color:#fff6de;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;text-decoration:none">28 装备 3D</a>
-        <a href="animals/#stadiums" style="display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.28);color:#fff6de;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;text-decoration:none">12 球场沙盘</a>
-        <a href="animals/#ui" style="display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.28);color:#fff6de;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;text-decoration:none">12 屏 UI 审图</a>
-        <a href="animals/#matchups" style="display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.28);color:#fff6de;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;text-decoration:none">8 阵容 + 5 动作库</a>
-      </div>
+
+  <nav class="rv-tabs" role="tablist" aria-label="验收小 Tab">
+    <button class="rv-tab active" type="button" role="tab" data-tab="pending" aria-selected="true">🆕 待审核心项 <span class="rv-tab-count">最新</span></button>
+    <button class="rv-tab" type="button" role="tab" data-tab="actions" aria-selected="false">🏃 动作库 <span class="rv-tab-count">5 类</span></button>
+    <button class="rv-tab" type="button" role="tab" data-tab="uimodes" aria-selected="false">🖥️ UI 与模式</button>
+    <button class="rv-tab" type="button" role="tab" data-tab="scenes" aria-selected="false">🏟️ 地图与场景</button>
+    <button class="rv-tab" type="button" role="tab" data-tab="archive" aria-selected="false">📦 历史已过审归档</button>
+  </nav>
+
+  <section class="rv-panel" id="rv-pending" role="tabpanel" aria-label="待审核心项">
+    <div class="rv-intro"><b>🆕 待审核心项</b><span>只放当前最新 / 刚产出、需要 Kuro 过目的内容；点击卡片一键直达 Mega 页对应展示区或打开完整动作展厅。</span></div>
+    <div class="rv-cards">
+  <article class="rv-card">
+    <div class="rv-card-media"><img data-src="../images/animals/bonus/real_gameplay_ab_compare.webp" alt="真实 2.0 实机 A/B 四宫格对比" loading="lazy" decoding="async"></div>
+    <div class="rv-card-body">
+      <div class="rv-kicker">🎮 NIGHT-18 · 当前最新 · 100% Main.tscn 实机</div>
+      <h3>100% 真实 2.0 实机对战录像（47 秒 60fps · 原版球场 A vs 新 Tunic 球场 B）</h3>
+      <p>直接运行现行 2.0 正式对战引擎的真实 AI vs AI 对局（6 球 / 5 打席 / 5 传球）；0–25s 原版 2.0 球场、25–47s 同场切换 Tunic 球场；DeepSeek 严格只读防造假终审 PASS_WITH_NOTES；纯画面无音轨。</p>
+      <div class="rv-card-actions"><a class="rv-btn rv-btn-main" href="animals/#real-gameplay">打开实机首卡（视频 + 四宫格 + 批注）↗</a><a class="rv-btn" href="animals/">进入 Mega 审批页 ↗</a></div>
+    </div>
+  </article>
+
+  <article class="rv-card">
+    <div class="rv-card-media"><img data-src="../images/review/thumb-p1_anim_05_multileg_keyposes.jpg" alt="Polish-02C 多足关键姿态" loading="lazy" decoding="async"></div>
+    <div class="rv-card-body">
+      <div class="rv-kicker">🏃 POLISH-02C · 最新动作库 · PASS_WITH_NOTES（1 条 P2 文档备注）</div>
+      <h3>多足 × 触手 60fps 连贯动作库（Polish-02C）</h3>
+      <p>蓝蛛交替支撑 × 珊瑚章鱼触手波相传播；两轮矩阵各 13,342 个姿势全通过；30.38s 真 60fps 连续审片 + 离线 WebGL 展厅（2 × 14 项 / 0.25×–1×）。</p>
+      <div class="rv-card-actions"><a class="rv-btn rv-btn-main" href="p1-anim-multileg-aquatic/?v=02c" target="_blank" rel="noopener">打开 360° 动作展厅 ↗</a><a class="rv-btn" href="../media/p1_multileg_aquatic_continuous_60fps.mp4?v=02c" target="_blank" rel="noopener">看 60fps 视频 ↗</a><a class="rv-btn" href="#p1-02c-multileg-aquatic">查看归档细节</a></div>
+    </div>
+  </article>
+
+  <article class="rv-card">
+    <div class="rv-card-media"><img data-src="../images/animals/ui/09_multiplayer_lobby_posset.webp" alt="UI 09 多人位置集大厅" loading="lazy" decoding="async"></div>
+    <div class="rv-card-body">
+      <div class="rv-kicker">🖥️ UI · 最新 12/12 屏</div>
+      <h3>12/12 屏 UI 精修审图 + 3D 透明胸像选人对照</h3>
+      <p>新增 09 多人位置集大厅、10 暂停与键位图鉴、11 棒球 101 新手课堂、12 动物棒球大百科；顶部含 3D 胸像选人页、41 位 3D 胸像全家福与 2D vs 3D 对照，每屏可一键批注。</p>
+      <div class="rv-card-actions"><a class="rv-btn rv-btn-main" href="animals/#ui" target="_blank" rel="noopener">打开 12 屏 UI 审图 ↗</a><a class="rv-btn" href="#round-v2-w48f-ui-previews">查看旧 UI 先审图</a></div>
+    </div>
+  </article>
+
+  <article class="rv-card">
+    <div class="rv-card-media"><img data-src="../images/animals/bonus/neon_rooftop_highlights.webp" alt="霓虹屋顶夜战" loading="lazy" decoding="async"></div>
+    <div class="rv-card-body">
+      <div class="rv-kicker">🎬 NIGHT-9→16 · 通宵特别加料</div>
+      <h3>4 部 60fps 短片 · 52s 音频试听 · 12 球场盒绘 · Boss / 压测展板</h3>
+      <p>任天堂直面会 54s 宣传片、未来 2.0 晴空公园/霓虹屋顶夜战、40×200 动作合集；24 SFX + 2 循环 BGM 试听；12/12 球场盒绘、12 Boss / 柴犬 / 道具 / 地标展板、18 人 4K 压测与万场平衡自检。</p>
+      <div class="rv-card-actions"><a class="rv-btn rv-btn-main" href="animals/#bonus" target="_blank" rel="noopener">打开通宵加料展区 ↗</a><a class="rv-btn" href="animals/#ui">12 屏 UI 审图 ↗</a><a class="rv-btn" href="animals/#real-gameplay">实机对照 ↗</a></div>
+    </div>
+  </article>
+
     </div>
   </section>
 
-  <!-- 置顶：$30 商业品质 Polish 首波 4 大标杆（真实球具 / 6 动物解剖重雕 / 4 大类目 60fps 动作库；均 DeepSeek PASS_WITH_NOTES，2.0 零改动） -->
-  <!-- 顶部直达：通宵特别加料展区（Night-9～16） -->
-  <section aria-label="通宵特别加料直达" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:linear-gradient(135deg,#1b1608,#3c2e0d 55%,#5a4510);border:1px solid #f0d27a;border-radius:16px;padding:12px 15px;margin:0 0 14px;box-shadow:0 8px 22px rgba(40,28,4,.18)">
-    <div style="flex:1 1 320px;min-width:220px;color:#fff6de">
-      <div style="font:800 10px/1.2 ui-monospace,monospace;letter-spacing:.12em;color:#ffd65a;margin-bottom:4px">NIGHT-9 → NIGHT-16 · 03:00–05:16 黎明加料终章</div>
-      <div style="font-size:18px;font-weight:800;line-height:1.3;margin-bottom:4px">🎬 通宵特别加料直达 · 4 部 60fps 短片 × 52s 音频 × 12 球场盒绘 × 12/12 UI</div>
-      <div style="font-size:12px;line-height:1.6;color:#e8dcc2">4 部 60fps 旗舰短片（含 54 秒直面会宣传片 / 未来 2.0 晴空公园 &amp; 霓虹屋顶夜战 / 40×200 动作大合集）· 52 秒音频试听 · 12/12 球场 3D 盒绘 · 12/12 UI 审图（新增 4 屏 + 3D 胸像选人对照）· 12 Boss / 柴犬 / 16 道具 / 36 地标展板 · 18 人 4K 压测与万场平衡自检。</div>
+  <section class="rv-panel" id="rv-actions" role="tabpanel" aria-label="动作库" hidden>
+    <div class="rv-intro"><b>🏃 动作库</b><span>5 大类目 60fps 核心动作库：飞羽 / 长尾爬行 / 双足 / 四足 / 多足触手；点击直接打开 360° 动作展厅与连续成片，或跳到归档查看详细验收记录。</span></div>
+    <div class="rv-cards">
+  <article class="rv-card">
+    <div class="rv-card-media"><img data-src="../images/review/thumb-p1_anim_01_winged_motion_breakdown.jpg?v=p1" alt="Polish-02A 动作分解图" loading="lazy" decoding="async"></div>
+    <div class="rv-card-body">
+      <div class="rv-kicker">🪽 动作库 · 02A</div>
+      <h3>飞羽 × 长尾爬行 60fps 动作库（Polish-02A）</h3>
+      <p>11 动作 + 3 连招 + 242 切换；蓝色飞羽代理展示展翼、悬停投球与空中接球，橙色长尾代理演示尾部平衡与转向配合；真 60fps 连续成片。</p>
+      <div class="rv-card-actions"><a class="rv-btn rv-btn-main" href="p1-anim-winged-reptile/?v=p1" target="_blank" rel="noopener">打开 360° 动作展厅 ↗</a><a class="rv-btn" href="../media/p1_winged_reptile_continuous_60fps.mp4?v=p1" target="_blank" rel="noopener">看 60fps 视频 ↗</a><a class="rv-btn" href="#p1-02a-winged-reptile">查看归档细节</a></div>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center">
-      <a href="animals/#bonus" style="display:inline-flex;align-items:center;background:#ffd65a;color:#14251e;border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:800;text-decoration:none">进入通宵加料展区 ↗</a>
-      <a href="animals/#ui" style="display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.3);color:#fff6de;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;text-decoration:none">12 屏 UI 审图 ↗</a>
+  </article>
+
+  <article class="rv-card">
+    <div class="rv-card-media"><img data-src="../images/review/thumb-p1_anim_03_biped_motion_breakdown.jpg?v=p1" alt="Polish-02B 动作分解图" loading="lazy" decoding="async"></div>
+    <div class="rv-card-body">
+      <div class="rv-kicker">🐾 动作库 · 02B</div>
+      <h3>双足 × 四足猛兽 60fps 动作库（Polish-02B）</h3>
+      <p>11 动作 + 3 连招 + 392 种有向切换；小熊猫双足重心转移 / 跨步 / 挥棒衔接，四足猛虎疾驰、脊柱压缩与人立转换；真 60fps。</p>
+      <div class="rv-card-actions"><a class="rv-btn rv-btn-main" href="p1-anim-biped-quadruped/?v=p1" target="_blank" rel="noopener">打开 360° 动作展厅 ↗</a><a class="rv-btn" href="../media/p1_biped_quadruped_continuous_60fps.mp4?v=p1" target="_blank" rel="noopener">看 60fps 视频 ↗</a><a class="rv-btn" href="#p1-02b-biped-quadruped">查看归档细节</a></div>
+    </div>
+  </article>
+
+  <article class="rv-card">
+    <div class="rv-card-media"><img data-src="../images/review/thumb-p1_anim_05_multileg_keyposes.jpg" alt="Polish-02C 多足关键姿态" loading="lazy" decoding="async"></div>
+    <div class="rv-card-body">
+      <div class="rv-kicker">🕸️ 动作库 · 02C · 最新</div>
+      <h3>多足 × 触手 60fps 动作库（Polish-02C）</h3>
+      <p>2 × 14 项动作 + 3 连招；蓝蛛交替支撑与珊瑚章鱼触手波相传播；每帧至少 4 个支撑端，世界空间连续接触最大滑移 ≤0.00117 mm；30.38s。</p>
+      <div class="rv-card-actions"><a class="rv-btn rv-btn-main" href="p1-anim-multileg-aquatic/?v=02c" target="_blank" rel="noopener">打开 360° 动作展厅 ↗</a><a class="rv-btn" href="../media/p1_multileg_aquatic_continuous_60fps.mp4?v=02c" target="_blank" rel="noopener">看 60fps 视频 ↗</a><a class="rv-btn" href="#p1-02c-multileg-aquatic">查看归档细节</a></div>
+    </div>
+  </article>
+
     </div>
   </section>
 
-  <section class="round" id="round-p1-30dollar-polish-batch1">
+  <section class="rv-panel" id="rv-uimodes" role="tabpanel" aria-label="UI 与模式" hidden>
+    <div class="rv-intro"><b>🖥️ UI 与模式</b><span>大地图、装备、远程联机、挑战者、岛屿大满贯与手机触控：最新 12/12 屏直达 Mega 页，其余老项点开即跳归档对应板块。</span></div>
+    <div class="rv-cards">
+  <article class="rv-card">
+    <div class="rv-card-media"><img data-src="../images/animals/ui/09_multiplayer_lobby_posset.webp" alt="UI 09 多人位置集大厅" loading="lazy" decoding="async"></div>
+    <div class="rv-card-body">
+      <div class="rv-kicker">🖥️ UI · 最新 12/12</div>
+      <h3>12/12 屏 UI 精修审图 + 3D 胸像选人页</h3>
+      <p>09 多人位置集大厅 / 10 暂停与键位图鉴 / 11 棒球 101 / 12 动物棒球大百科；顶部 3D 透明胸像选人页、41 位 3D 胸像全家福、2D vs 3D 对照；每屏可批注。</p>
+      <div class="rv-card-actions"><a class="rv-btn rv-btn-main" href="animals/#ui" target="_blank" rel="noopener">打开 12 屏 UI 审图 ↗</a><a class="rv-btn" href="#round-v2-w48f-ui-previews">旧 4 张 UI 先审图</a></div>
+    </div>
+  </article>
+
+  <article class="rv-card rv-card-text">
+    <div class="rv-card-body">
+      <div class="rv-kicker">🗺️ UI 与模式 · 大地图 / 剧情 / 装备分享</div>
+      <h3>岛屿大满贯：大地图、排阵、剧情与装备分享</h3>
+      <p>世界大地图、球队排阵、剧情推进与装备分享整合入口；历史完整审图收在归档。</p>
+      <div class="rv-card-actions"><a class="rv-btn" href="#round-v2-w43-story-skyisland-ux">查看归档细节</a></div>
+    </div>
+  </article>
+
+  <article class="rv-card rv-card-text">
+    <div class="rv-card-body">
+      <div class="rv-kicker">🌐 UI 与模式 · 远程联机</div>
+      <h3>远程联机 Phase 3：2v2 混合联机</h3>
+      <p>双种子同步、联机大厅与 2v2 对局体验；完整图板与说明在归档内。</p>
+      <div class="rv-card-actions"><a class="rv-btn" href="#round-w46-online-phase3-2v2">查看归档细节</a></div>
+    </div>
+  </article>
+
+  <article class="rv-card rv-card-text">
+    <div class="rv-card-body">
+      <div class="rv-kicker">🎯 UI 与模式 · 挑战者拓展</div>
+      <h3>挑战者拓展篇：16 位新挑战者</h3>
+      <p>16 位挑战者与 29 人图鉴扩展；出招 / 技能 / 剪影与审图说明见归档。</p>
+      <div class="rv-card-actions"><a class="rv-btn" href="#round-w46-challenger-arc-preview">查看归档细节</a></div>
+    </div>
+  </article>
+
+  <article class="rv-card rv-card-text">
+    <div class="rv-card-body">
+      <div class="rv-kicker">🛠️ UI 与模式 · 先审图</div>
+      <h3>4 张 UI 先审图（装备 / 地图 / 排阵）</h3>
+      <p>赛前双队装备页、海岛大地图与排阵先审图，含减法审计与验收项。</p>
+      <div class="rv-card-actions"><a class="rv-btn" href="#round-v2-w48f-ui-previews">查看归档细节</a></div>
+    </div>
+  </article>
+
+  <article class="rv-card rv-card-text">
+    <div class="rv-card-body">
+      <div class="rv-kicker">📱 UI 与模式 · 手机触控</div>
+      <h3>手机纯触控菜单 19.5:9（52-C 先审图）</h3>
+      <p>38 个热区全部 ≥44pt、154 个文字框零重叠；四屏静态先审图。</p>
+      <div class="rv-card-actions"><a class="rv-btn" href="#round-v2-mobile-touch-ui-w52c">查看归档细节</a></div>
+    </div>
+  </article>
+
+  <article class="rv-card rv-card-text">
+    <div class="rv-card-body">
+      <div class="rv-kicker">🧩 UI 与模式 · 40 动物扩军</div>
+      <h3>40 动物扩军实装</h3>
+      <p>40 只动物图鉴、选角、数值与技能扩展实装，含 20 只新动物与 20 位挑战者。</p>
+      <div class="rv-card-actions"><a class="rv-btn" href="#round-w44-roster-expand-40-impl">查看归档细节</a></div>
+    </div>
+  </article>
+
+    </div>
+  </section>
+
+  <section class="rv-panel" id="rv-scenes" role="tabpanel" aria-label="地图与场景" hidden>
+    <div class="rv-intro"><b>🏟️ 地图与场景</b><span>霓虹屋顶、林谷溪流、火山、风车草原、古庙石阶与关键局面演出；点击进入历史归档对应板块查看完整图板与实拍。</span></div>
+    <div class="rv-cards">
+  <article class="rv-card rv-card-text">
+    <div class="rv-card-body">
+      <div class="rv-kicker">🌃 地图与场景 · 霓虹屋顶</div>
+      <h3>霓虹屋顶夜景球场 D · 彩窗 v7</h3>
+      <p>D 中庭采光窗 v7、屋顶夜景灯光与球场轮廓；含 4K Metal 实拍与对照。</p>
+      <div class="rv-card-actions"><a class="rv-btn" href="#round-v2-w45-stage-rooftop-v7">查看归档细节</a></div>
+    </div>
+  </article>
+
+  <article class="rv-card rv-card-text">
+    <div class="rv-card-body">
+      <div class="rv-kicker">🌿 地图与场景 · 林间地图</div>
+      <h3>林谷溪流石桥球场 E · v2</h3>
+      <p>林间巨石、溪流石桥与自然地貌；完整 16:9 实拍与审图在归档。</p>
+      <div class="rv-card-actions"><a class="rv-btn" href="#round-w46-stadium-valley-stream">查看归档细节</a></div>
+    </div>
+  </article>
+
+  <article class="rv-card rv-card-text">
+    <div class="rv-card-body">
+      <div class="rv-kicker">🌋 地图与场景 · 球场 C</div>
+      <h3>火山熔岩峡谷球场 C · v4</h3>
+      <p>火山熔岩峡谷 v4 场景渲染与可读性审图。</p>
+      <div class="rv-card-actions"><a class="rv-btn" href="#round-w45-stage-volcano">查看归档细节</a></div>
+    </div>
+  </article>
+
+  <article class="rv-card rv-card-text">
+    <div class="rv-card-body">
+      <div class="rv-kicker">🌾 地图与场景 · 球场 A</div>
+      <h3>风车草原球场 A · v2</h3>
+      <p>围墙外山丘风车、木墙折角与 14 面风旗；3 概念 + 4 实拍 + v2 独占锁对照。</p>
+      <div class="rv-card-actions"><a class="rv-btn" href="#round-w44-stadium-windmill-meadow">查看归档细节</a></div>
+    </div>
+  </article>
+
+  <article class="rv-card rv-card-text">
+    <div class="rv-card-body">
+      <div class="rv-kicker">🏛️ 地图与场景 · 球场 B</div>
+      <h3>古庙石阶球场 B · v3</h3>
+      <p>种子化内野石脊/浅洼、四道风化石脊与滚动小跳；8 张 Metal 实拍与 3 概念预演。</p>
+      <div class="rv-card-actions"><a class="rv-btn" href="#round-w44-stadium-elevation-arena">查看归档细节</a></div>
+    </div>
+  </article>
+
+  <article class="rv-card rv-card-text">
+    <div class="rv-card-body">
+      <div class="rv-kicker">🎬 地图与场景 · 关键局面</div>
+      <h3>关键局面大场面演出 v2</h3>
+      <p>本垒打 / 双杀 / 三振等关键局面的镜头、UI 与演出编排审图。</p>
+      <div class="rv-card-actions"><a class="rv-btn" href="#round-w45-clutch-cinematics">查看归档细节</a></div>
+    </div>
+  </article>
+
+    </div>
+  </section>
+
+  <section class="rv-panel" id="rv-archive" role="tabpanel" aria-label="历史已过审归档" hidden>
+    <div class="rv-archive-head"><h2>📦 历史已过审归档</h2><p>以下均为以前已通过的验收项（13 个板块）。<b>打开本 Tab 前不会加载其中任何图片或视频</b>；打开后图片按视口懒加载，视频仍为 <code>preload="none"</code>，点击播放才拉流。更早的 15 个旧板块见 <a href="archive.html">archive.html ↗</a>。</p></div>
+<section class="round" id="round-p1-30dollar-polish-batch1">
     <div class="round-head">
       <h2>$30 商业品质 Polish 首波 · 5 大标杆成果（真实球具 × 5 大类目 60fps 连贯动作库 × 40/40 全员 200 款 3D 世界图鉴）</h2>
       <span class="badge">Polish-01 真实棒球手套与核心球具 <code>d97a5bd</code> · Polish-02A 飞行羽翼 × 爬行长尾动作库 <code>068af5d</code> · Polish-02B 双足 × 四足动作库 <code>da47971</code> · Polish-02C 多足 × 触手动作库 <code>58c0439</code> · Polish-03 → 40/40 × 200 款 3D 世界图鉴（Night-8E，替换旧 v3 试点）</span>
@@ -386,7 +595,7 @@
           data-full="../images/review/p1_props_01_gloves_hero_closeup.png?v=p1"
           data-title="Polish-01 · 四款手套四角度英雄对照（野手 H-Web L/R · 捕手厚垫 · 一垒手长弧）"
           data-desc="Polish-01 图板 01（1600×900）：四款 $30 级真实棒球手套四角度英雄对照——野手 H-Web 左右手（分体四指与拇指、镂空 H 网、交叉穿绳、掌心菱形压纹）、捕手厚垫（藏蓝月牙护垫、厚拇指、围缘绳、深掌窝）、一垒手长弧（长勺形护垫、宽格编织网）；多截面曲线放样、分区粗糙度、立体绳线与卷边，手套内含 90 方向可见度烘焙顶点色。图与影片以左手野手款为代表，离线展厅含左右野手款。">
-          <img src="../images/review/thumb-p1_props_01_gloves_hero_closeup.jpg?v=p1" width="1600" height="900" alt="Polish-01 · 四款手套四角度英雄对照（野手 H-Web L/R · 捕手厚垫 · 一垒手长弧）" loading="lazy" decoding="async">
+          <img  width="1600" height="900" alt="Polish-01 · 四款手套四角度英雄对照（野手 H-Web L/R · 捕手厚垫 · 一垒手长弧）" loading="lazy" decoding="async" data-src="../images/review/thumb-p1_props_01_gloves_hero_closeup.jpg?v=p1">
         </button>
         <figcaption><b>Polish-01 · 四款手套四角度英雄对照（野手 H-Web L/R · 捕手厚垫 · 一垒手长弧）</b>：Polish-01 图板 01（1600×900）：四款 $30 级真实棒球手套四角度英雄对照——野手 H-Web 左右手（分体四指与拇指、镂空 H 网、交叉穿绳、掌心菱形压纹）、捕手厚垫（藏蓝月牙护垫、厚拇指、围缘绳、深掌窝）、一垒手长弧（长勺形护垫、宽格编织网）；多截面曲线放样、分区粗糙度、立体绳线与卷边，手套内含 90 方向可见度烘焙顶点色。图与影片以左手野手款为代表，离线展厅含左右野手款。<br><a href="../images/review/p1_props_01_gloves_hero_closeup.png?v=p1" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1600×900）↗</a></figcaption>
       </figure>
@@ -395,14 +604,14 @@
           data-full="../images/review/p1_props_02_bat_ball_and_scale.png?v=p1"
           data-title="Polish-01 · 木棒 / 棒球同标尺与细节（每厘米 15 像素）"
           data-desc="Polish-01 图板 02（1600×900）：木棒与棒球同标尺细节。hero_bat_wood 83.8 cm，车削凹顶、旋钮、螺旋握带，GripBottom / GripTop 距底 7 / 17.5 cm，55,142 三角面；hero_baseball 直径 7.34 cm，沿连续马鞍曲线等弧长布置 108 组双股红线，47,064 三角面。图二每厘米 15 像素；四款手套面数：野手 L/R 各 93,418、捕手 69,652、一垒手 78,572。">
-          <img src="../images/review/thumb-p1_props_02_bat_ball_and_scale.jpg?v=p1" width="1600" height="900" alt="Polish-01 · 木棒 / 棒球同标尺与细节（每厘米 15 像素）" loading="lazy" decoding="async">
+          <img  width="1600" height="900" alt="Polish-01 · 木棒 / 棒球同标尺与细节（每厘米 15 像素）" loading="lazy" decoding="async" data-src="../images/review/thumb-p1_props_02_bat_ball_and_scale.jpg?v=p1">
         </button>
         <figcaption><b>Polish-01 · 木棒 / 棒球同标尺与细节（每厘米 15 像素）</b>：Polish-01 图板 02（1600×900）：木棒与棒球同标尺细节。hero_bat_wood 83.8 cm，车削凹顶、旋钮、螺旋握带，GripBottom / GripTop 距底 7 / 17.5 cm，55,142 三角面；hero_baseball 直径 7.34 cm，沿连续马鞍曲线等弧长布置 108 组双股红线，47,064 三角面。图二每厘米 15 像素；四款手套面数：野手 L/R 各 93,418、捕手 69,652、一垒手 78,572。<br><a href="../images/review/p1_props_02_bat_ball_and_scale.png?v=p1" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1600×900）↗</a></figcaption>
       </figure>
     </div>
     <figure class="shot-card" style="max-width:1040px">
-      <video controls playsinline preload="metadata" poster="../images/review/thumb-p1_props_01_gloves_hero_closeup.jpg?v=p1" aria-label="Polish-01 · 球具 16 秒转台（开合夹球）" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--line);background:#000;object-fit:contain">
-        <source src="../media/p1_props_open_close_turntable.mp4?v=p1" type="video/mp4">
+      <video controls playsinline preload="none" data-poster="../images/review/thumb-p1_props_01_gloves_hero_closeup.jpg?v=p1" aria-label="Polish-01 · 球具 16 秒转台（开合夹球）" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--line);background:#000;object-fit:contain">
+        <source data-src="../media/p1_props_open_close_turntable.mp4?v=p1" type="video/mp4">
         你的浏览器不支持 HTML5 视频，请 <a href="../media/p1_props_open_close_turntable.mp4?v=p1" target="_blank" rel="noopener">新标签页打开原视频 ↗</a>。
       </video>
       <figcaption><b>Polish-01 · 球具 16 秒转台（开合夹球）（16.0 s / 480 帧 / 1600×900 / 30 fps / H.264 / yuv420p / +faststart / 无音轨 / 17.66 MB）</b>：前 12 秒旋转一周，末 4 秒正面开合；Open–Clamp 0–1 秒、倒放可松开；闭合保持球体可见（骨骼蒙皮 + 固定球心展示，未做实时碰撞/布料/抓取物理）。转台与图板用离线 Three.js WebGL2 从 GLB 渲染，展厅着色器另加微颗粒与球旁接触阴影。<a href="../media/p1_props_open_close_turntable.mp4?v=p1" target="_blank" rel="noopener">新标签页打开原视频 ↗</a></figcaption>
@@ -430,7 +639,7 @@
           data-full="../images/review/p1_anim_01_winged_motion_breakdown.png?v=p1"
           data-title="Polish-02A · 飞行羽翼类动作分解图（悬停飞投 / 振翅飞传 / 掠飞）"
           data-desc="Polish-02A 图板 01（1600×900）：飞行羽翼类动作分解图，百分比为该动作归一化时间。0.00–11.65 s 飞羽高/低/侧/胸前接球并逐次振翅飞传；11.65–17.38 收翼挥棒、抛棒掠飞、脚先滑垒；17.38–23.68 悬停投球、守备、俯冲扑接、飞传；23.68–35.88 以 0.4× 展示飞投、飞传及俯冲。蓝色飞羽为程序化三维演示代理；原速连招由 Godot 控制器以 60 Hz 连续计算，慢放 150 Hz 重采样按每秒 60 个不同时间点输出，原速连招中间没有姿态剪接。">
-          <img src="../images/review/thumb-p1_anim_01_winged_motion_breakdown.jpg?v=p1" width="1600" height="900" alt="Polish-02A · 飞行羽翼类动作分解图（悬停飞投 / 振翅飞传 / 掠飞）" loading="lazy" decoding="async">
+          <img  width="1600" height="900" alt="Polish-02A · 飞行羽翼类动作分解图（悬停飞投 / 振翅飞传 / 掠飞）" loading="lazy" decoding="async" data-src="../images/review/thumb-p1_anim_01_winged_motion_breakdown.jpg?v=p1">
         </button>
         <figcaption><b>Polish-02A · 飞行羽翼类动作分解图（悬停飞投 / 振翅飞传 / 掠飞）</b>：Polish-02A 图板 01（1600×900）：飞行羽翼类动作分解图，百分比为该动作归一化时间。0.00–11.65 s 飞羽高/低/侧/胸前接球并逐次振翅飞传；11.65–17.38 收翼挥棒、抛棒掠飞、脚先滑垒；17.38–23.68 悬停投球、守备、俯冲扑接、飞传；23.68–35.88 以 0.4× 展示飞投、飞传及俯冲。蓝色飞羽为程序化三维演示代理；原速连招由 Godot 控制器以 60 Hz 连续计算，慢放 150 Hz 重采样按每秒 60 个不同时间点输出，原速连招中间没有姿态剪接。<br><a href="../images/review/p1_anim_01_winged_motion_breakdown.png?v=p1" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1600×900）↗</a></figcaption>
       </figure>
@@ -439,14 +648,14 @@
           data-full="../images/review/p1_anim_02_reptile_tail_motion_breakdown.png?v=p1"
           data-title="Polish-02A · 爬行长尾类动作分解图（尾巴卷棒挥棒 / 扭躯鞭投）"
           data-desc="Polish-02A 图板 02（1600×900）：爬行长尾类动作分解图。35.88–47.53 s 长尾四向接球与低位快传；47.53–53.27 卷尾挥棒、抛棒、四足蜿蜒跑垒、滑垒；53.27–59.57 扭躯投球、守备、前扑与传球；59.57–72.62 以 0.4× 展示尾挥棒及握柄特写、扭躯鞭投、蹬尾扑接。橙色长尾为程序化三维演示代理；尾握 323 个持棒采样中 20 段螺旋轴线到握柄最大绝对偏差 0.00025 mm；翼棒最小胶囊余量 0.382 m、三层羽片包络 0.408 m；接地双侧跑垒支撑期按 4 ms 采样单步残差 <0.01 mm。">
-          <img src="../images/review/thumb-p1_anim_02_reptile_tail_motion_breakdown.jpg?v=p1" width="1600" height="900" alt="Polish-02A · 爬行长尾类动作分解图（尾巴卷棒挥棒 / 扭躯鞭投）" loading="lazy" decoding="async">
+          <img  width="1600" height="900" alt="Polish-02A · 爬行长尾类动作分解图（尾巴卷棒挥棒 / 扭躯鞭投）" loading="lazy" decoding="async" data-src="../images/review/thumb-p1_anim_02_reptile_tail_motion_breakdown.jpg?v=p1">
         </button>
         <figcaption><b>Polish-02A · 爬行长尾类动作分解图（尾巴卷棒挥棒 / 扭躯鞭投）</b>：Polish-02A 图板 02（1600×900）：爬行长尾类动作分解图。35.88–47.53 s 长尾四向接球与低位快传；47.53–53.27 卷尾挥棒、抛棒、四足蜿蜒跑垒、滑垒；53.27–59.57 扭躯投球、守备、前扑与传球；59.57–72.62 以 0.4× 展示尾挥棒及握柄特写、扭躯鞭投、蹬尾扑接。橙色长尾为程序化三维演示代理；尾握 323 个持棒采样中 20 段螺旋轴线到握柄最大绝对偏差 0.00025 mm；翼棒最小胶囊余量 0.382 m、三层羽片包络 0.408 m；接地双侧跑垒支撑期按 4 ms 采样单步残差 <0.01 mm。<br><a href="../images/review/p1_anim_02_reptile_tail_motion_breakdown.png?v=p1" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1600×900）↗</a></figcaption>
       </figure>
     </div>
     <figure class="shot-card" style="max-width:1040px">
-      <video controls playsinline preload="metadata" poster="../images/review/thumb-p1_anim_01_winged_motion_breakdown.jpg?v=p1" aria-label="Polish-02A · 飞行羽翼 × 爬行长尾连续 60 fps 动作短片" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--line);background:#000;object-fit:contain">
-        <source src="../media/p1_winged_reptile_continuous_60fps.mp4?v=p1" type="video/mp4">
+      <video controls playsinline preload="none" data-poster="../images/review/thumb-p1_anim_01_winged_motion_breakdown.jpg?v=p1" aria-label="Polish-02A · 飞行羽翼 × 爬行长尾连续 60 fps 动作短片" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--line);background:#000;object-fit:contain">
+        <source data-src="../media/p1_winged_reptile_continuous_60fps.mp4?v=p1" type="video/mp4">
         你的浏览器不支持 HTML5 视频，请 <a href="../media/p1_winged_reptile_continuous_60fps.mp4?v=p1" target="_blank" rel="noopener">新标签页打开原视频 ↗</a>。
       </video>
       <figcaption><b>Polish-02A · 飞行羽翼 × 爬行长尾连续 60 fps 动作短片（72.62 s / 4,357 帧 / 1280×720（博客优化副本）/ 60 fps / H.264 / yuv420p / +faststart / 无音轨 / 8.03 MB）</b>：原速连招由 Godot 控制器 60 Hz 连续计算、慢放 150 Hz 重采样；视频裁掉标题与计时区后逐帧散列检查相邻重复画面。时间轴：0–11.65 s 飞羽接球/振翅飞传；11.65–17.38 收翼挥棒/抛棒掠飞/滑垒；17.38–23.68 悬停投球/守备/俯冲扑接/飞传；23.68–35.88 0.4×；35.88–47.53 长尾四向接球/低位快传；47.53–53.27 卷尾挥棒/抛棒/四足蜿蜒跑垒/滑垒；53.27–59.57 扭躯投球/守备/前扑/传球；59.57–72.62 0.4× 尾挥棒及握柄特写等。<a href="../media/p1_winged_reptile_continuous_60fps.mp4?v=p1" target="_blank" rel="noopener">新标签页打开原视频 ↗</a></figcaption>
@@ -468,7 +677,7 @@
           data-full="../images/review/p1_anim_03_biped_motion_breakdown.png?v=p1"
           data-title="Polish-02B · 双足核心类动作分解图（小熊猫：field / hit / defend 三连招）"
           data-desc="Polish-02B 图板 01（1600×900）：双足核心类动作分解图。三条连招：field 待机→高接→胸前接→低接→侧接→垫步传球→回位（原速 00:00.000 / 慢放 00:06.967）；hit 待机→加载挥棒→抛棒→跑垒→头先扑垒→起身（00:24.367 / 00:31.333）；defend 待机→投球→守备→飞扑→撑起传球→回位（00:48.733 / 00:55.400）。每段使用连续跟拍，左侧小熊猫、右侧猛虎；每条连招从原速切到 0.4 倍完整回放；150 Hz 计算，四元数 Slerp 旋转与位置平滑过渡后求解肘膝；球按接触时刻手套/球棒/投球手定位，释放后按独立轨迹运动。">
-          <img src="../images/review/thumb-p1_anim_03_biped_motion_breakdown.jpg?v=p1" width="1600" height="900" alt="Polish-02B · 双足核心类动作分解图（小熊猫：field / hit / defend 三连招）" loading="lazy" decoding="async">
+          <img  width="1600" height="900" alt="Polish-02B · 双足核心类动作分解图（小熊猫：field / hit / defend 三连招）" loading="lazy" decoding="async" data-src="../images/review/thumb-p1_anim_03_biped_motion_breakdown.jpg?v=p1">
         </button>
         <figcaption><b>Polish-02B · 双足核心类动作分解图（小熊猫：field / hit / defend 三连招）</b>：Polish-02B 图板 01（1600×900）：双足核心类动作分解图。三条连招：field 待机→高接→胸前接→低接→侧接→垫步传球→回位（原速 00:00.000 / 慢放 00:06.967）；hit 待机→加载挥棒→抛棒→跑垒→头先扑垒→起身（00:24.367 / 00:31.333）；defend 待机→投球→守备→飞扑→撑起传球→回位（00:48.733 / 00:55.400）。每段使用连续跟拍，左侧小熊猫、右侧猛虎；每条连招从原速切到 0.4 倍完整回放；150 Hz 计算，四元数 Slerp 旋转与位置平滑过渡后求解肘膝；球按接触时刻手套/球棒/投球手定位，释放后按独立轨迹运动。<br><a href="../images/review/p1_anim_03_biped_motion_breakdown.png?v=p1" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1600×900）↗</a></figcaption>
       </figure>
@@ -477,14 +686,14 @@
           data-full="../images/review/p1_anim_04_quadruped_motion_breakdown.png?v=p1"
           data-title="Polish-02B · 四足猛兽类动作分解图（猛虎疾驰 / 脊柱压缩 / 人立转换）"
           data-desc="Polish-02B 图板 02（1600×900）：四足猛兽类动作分解图。两类共享接触事件与动作时序，四足独立计算前后肢相位、脊柱压缩与人立转换；四足疾驰 5 个周期各有 2 次腾空，髋胸距离 0.8871–1.0321 m，四段脊柱总长 0.9933–1.0322 m。骨架回读：V1 小熊猫与 772b423e 猎豹参考骨架最大位置误差分别为 0.00088 与 0.00583 mm，孤立节点 0→0。演示角色为本次分段式三维代理；关节允许卡通伸缩，接入不同体形的正式蒙皮时还需校准比例并检查穿插，未对全员资产做蒙皮验收。">
-          <img src="../images/review/thumb-p1_anim_04_quadruped_motion_breakdown.jpg?v=p1" width="1600" height="900" alt="Polish-02B · 四足猛兽类动作分解图（猛虎疾驰 / 脊柱压缩 / 人立转换）" loading="lazy" decoding="async">
+          <img  width="1600" height="900" alt="Polish-02B · 四足猛兽类动作分解图（猛虎疾驰 / 脊柱压缩 / 人立转换）" loading="lazy" decoding="async" data-src="../images/review/thumb-p1_anim_04_quadruped_motion_breakdown.jpg?v=p1">
         </button>
         <figcaption><b>Polish-02B · 四足猛兽类动作分解图（猛虎疾驰 / 脊柱压缩 / 人立转换）</b>：Polish-02B 图板 02（1600×900）：四足猛兽类动作分解图。两类共享接触事件与动作时序，四足独立计算前后肢相位、脊柱压缩与人立转换；四足疾驰 5 个周期各有 2 次腾空，髋胸距离 0.8871–1.0321 m，四段脊柱总长 0.9933–1.0322 m。骨架回读：V1 小熊猫与 772b423e 猎豹参考骨架最大位置误差分别为 0.00088 与 0.00583 mm，孤立节点 0→0。演示角色为本次分段式三维代理；关节允许卡通伸缩，接入不同体形的正式蒙皮时还需校准比例并检查穿插，未对全员资产做蒙皮验收。<br><a href="../images/review/p1_anim_04_quadruped_motion_breakdown.png?v=p1" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1600×900）↗</a></figcaption>
       </figure>
     </div>
     <figure class="shot-card" style="max-width:1040px">
-      <video controls playsinline preload="metadata" poster="../images/review/thumb-p1_anim_03_biped_motion_breakdown.jpg?v=p1" aria-label="Polish-02B · 双足小熊猫 × 四足猛虎连续 60 fps 动作短片" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--line);background:#000;object-fit:contain">
-        <source src="../media/p1_biped_quadruped_continuous_60fps.mp4?v=p1" type="video/mp4">
+      <video controls playsinline preload="none" data-poster="../images/review/thumb-p1_anim_03_biped_motion_breakdown.jpg?v=p1" aria-label="Polish-02B · 双足小熊猫 × 四足猛虎连续 60 fps 动作短片" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--line);background:#000;object-fit:contain">
+        <source data-src="../media/p1_biped_quadruped_continuous_60fps.mp4?v=p1" type="video/mp4">
         你的浏览器不支持 HTML5 视频，请 <a href="../media/p1_biped_quadruped_continuous_60fps.mp4?v=p1" target="_blank" rel="noopener">新标签页打开原视频 ↗</a>。
       </video>
       <figcaption><b>Polish-02B · 双足小熊猫 × 四足猛虎连续 60 fps 动作短片（72.05 s / 4,323 帧（裁字幕解码） / 1280×720（博客优化副本）/ 60 fps / H.264 / yuv420p / +faststart / 无音轨 / 12.02 MB）</b>：并排对照：左侧小熊猫、右侧猛虎，每段使用连续跟拍，每条连招从原速切到 0.4 倍完整回放；Godot 4.6.3 按 150 Hz 计算姿势，视频与展厅共用姿势文件及程序化三维角色；视频解码并裁去上下字幕后 4,323 帧中相邻重复哈希为 0。<a href="../media/p1_biped_quadruped_continuous_60fps.mp4?v=p1" target="_blank" rel="noopener">新标签页打开原视频 ↗</a></figcaption>
@@ -515,15 +724,15 @@
     </div>
     <div class="media" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
       <figure class="shot-card">
-        <button class="shot" type="button" data-full="../images/review/p1_anim_05_multileg_keyposes.png" data-title="Polish-02C · 多足分解图（蓝蛛交替支撑）" data-desc="1600×900 多足关键姿态与交替支撑时序拆解；Polish-02C 多足 × 触手动作库。"><img src="../images/review/p1_anim_05_multileg_keyposes.png" alt="Polish-02C 多足关键姿态与交替支撑" loading="lazy" style="width:100%;display:block;border-radius:10px"></button>
+        <button class="shot" type="button" data-full="../images/review/p1_anim_05_multileg_keyposes.png" data-title="Polish-02C · 多足分解图（蓝蛛交替支撑）" data-desc="1600×900 多足关键姿态与交替支撑时序拆解；Polish-02C 多足 × 触手动作库。"><img  alt="Polish-02C 多足关键姿态与交替支撑" loading="lazy" style="width:100%;display:block;border-radius:10px" decoding="async" data-src="../images/review/p1_anim_05_multileg_keyposes.png"></button>
         <figcaption><b>多足分解图 · 1600×900</b>：蓝蛛交替支撑时序；每帧至少 4 个支撑端，世界空间连续接触最大滑移 ≤0.00117 mm。</figcaption>
       </figure>
       <figure class="shot-card">
-        <button class="shot" type="button" data-full="../images/review/p1_anim_06_tentacle_keyposes.png" data-title="Polish-02C · 触手分解图（珊瑚章鱼波相传播）" data-desc="1600×900 触手关键姿态与波相传播时序拆解；Polish-02C 多足 × 触手动作库。"><img src="../images/review/p1_anim_06_tentacle_keyposes.png" alt="Polish-02C 触手关键姿态与波相传播" loading="lazy" style="width:100%;display:block;border-radius:10px"></button>
+        <button class="shot" type="button" data-full="../images/review/p1_anim_06_tentacle_keyposes.png" data-title="Polish-02C · 触手分解图（珊瑚章鱼波相传播）" data-desc="1600×900 触手关键姿态与波相传播时序拆解；Polish-02C 多足 × 触手动作库。"><img  alt="Polish-02C 触手关键姿态与波相传播" loading="lazy" style="width:100%;display:block;border-radius:10px" decoding="async" data-src="../images/review/p1_anim_06_tentacle_keyposes.png"></button>
         <figcaption><b>触手分解图 · 1600×900</b>：珊瑚章鱼触手波相传播；支撑触手相邻段最大夹角 16.08°。</figcaption>
       </figure>
       <figure class="shot-card">
-        <button class="shot" type="button" data-full="../images/review/p1_anim_05_multileg_contact_sheet.jpg" data-title="Polish-02C · 多足 × 触手接触表（2400×1350）" data-desc="取自同一次 Metal 渲染未压缩帧的接触表，覆盖 2 × 14 项动作与连招。"><img src="../images/review/p1_anim_05_multileg_contact_sheet.jpg" alt="Polish-02C 接触表" loading="lazy" style="width:100%;display:block;border-radius:10px"></button>
+        <button class="shot" type="button" data-full="../images/review/p1_anim_05_multileg_contact_sheet.jpg" data-title="Polish-02C · 多足 × 触手接触表（2400×1350）" data-desc="取自同一次 Metal 渲染未压缩帧的接触表，覆盖 2 × 14 项动作与连招。"><img  alt="Polish-02C 接触表" loading="lazy" style="width:100%;display:block;border-radius:10px" decoding="async" data-src="../images/review/p1_anim_05_multileg_contact_sheet.jpg"></button>
         <figcaption><b>接触表 · 2400×1350</b>：取自同一次 Metal 渲染的未压缩帧；同场并排对照：蓝蛛（左）/ 珊瑚章鱼（右）。</figcaption>
       </figure>
     </div>
@@ -555,7 +764,7 @@
         data-full="../images/review/w52c_contact_sheet.jpg?v=w52c"
         data-title="Wave 52-C · 手机端纯触控四屏总览（19.5:9）"
         data-desc="Wave 52-C 手机端纯触控菜单先审图四屏总览：主菜单、选择球场、按守位选人、暂停与比分；1688×780（19.5:9）全面屏主样本，全部 38 个热区 ≥44×44 pt，154 个文字框零重叠零越界；纯静态设计合成，零代码，未启动引擎。">
-        <img src="../images/review/thumb-w52c_contact_sheet.jpg?v=w52c" width="1724" height="816" alt="Wave 52-C · 手机端纯触控四屏总览（19.5:9）" loading="lazy" decoding="async">
+        <img  width="1724" height="816" alt="Wave 52-C · 手机端纯触控四屏总览（19.5:9）" loading="lazy" decoding="async" data-src="../images/review/thumb-w52c_contact_sheet.jpg?v=w52c">
       </button>
       <figcaption><b>四屏总览（1724×816）</b>：主菜单 / 选球场 / 按守位选人 / 暂停与比分。全面屏 1688×780（19.5:9 主样本）与常规屏 1280×720（16:9）双屏比验证；每尺寸 38 热区、154 文字框全部通过互检；纯静态审图提案，待 Kuro 确认。<br><a href="../images/review/w52c_contact_sheet.jpg?v=w52c" target="_blank" rel="noopener">新标签页打开总览原图 ↗</a></figcaption>
     </figure>
@@ -578,7 +787,7 @@
         data-full="../images/review/w52c_01_mobile_home_menu.png?v=w52c"
         data-title="Wave 52-C · 01 · 主菜单（8 热区 / 17 文字框）"
         data-desc="Wave 52-C 手机端纯触控先审图 · 主菜单（1688×780，19.5:9）：整面热区取代原约 25 点列表。快速开赛沿用当前阵容直接进选场；选秀大满贯、俱乐部、打击练习馆、棒球 101、联机大厅均可单击进入；音量短按静音或恢复，设置页分调音乐与音效；纯触屏自动占用本机玩家席、默认对战电脑，联机不弹手柄分配。热区：设置 46×46pt、音量 46×46pt、快速开赛 335.5×184pt、选秀大满贯 335.5×77pt、俱乐部/打击练习馆/棒球 101/联机大厅各 187×130.5pt；8 热区/17 文字框重叠与越界均为 0。">
-        <img src="../images/review/thumb-w52c_01_mobile_home_menu.jpg?v=w52c" width="1688" height="780" alt="Wave 52-C · 01 · 主菜单（8 热区 / 17 文字框）" loading="lazy" decoding="async">
+        <img  width="1688" height="780" alt="Wave 52-C · 01 · 主菜单（8 热区 / 17 文字框）" loading="lazy" decoding="async" data-src="../images/review/thumb-w52c_01_mobile_home_menu.jpg?v=w52c">
       </button>
       <figcaption><b>01 · 主菜单（8 热区 / 17 文字框）</b>：Wave 52-C 手机端纯触控先审图 · 主菜单（1688×780，19.5:9）：整面热区取代原约 25 点列表。快速开赛沿用当前阵容直接进选场；选秀大满贯、俱乐部、打击练习馆、棒球 101、联机大厅均可单击进入；音量短按静音或恢复，设置页分调音乐与音效；纯触屏自动占用本机玩家席、默认对战电脑，联机不弹手柄分配。热区：设置 46×46pt、音量 46×46pt、快速开赛 335.5×184pt、选秀大满贯 335.5×77pt、俱乐部/打击练习馆/棒球 101/联机大厅各 187×130.5pt；8 热区/17 文字框重叠与越界均为 0。<br><a href="../images/review/w52c_01_mobile_home_menu.png?v=w52c" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1688×780）↗</a></figcaption>
     </figure>
@@ -588,7 +797,7 @@
         data-full="../images/review/w52c_02_mobile_stage_select.png?v=w52c"
         data-title="Wave 52-C · 02 · 选择球场（9 热区 / 25 文字框）"
         data-desc="Wave 52-C 手机端纯触控先审图 · 选择球场（1688×780）：两侧卡片任意位置含箭头均可切换、中卡点按保持选中；横向位移超过 12 点且超过纵向 1.5 倍时取消点按，抬手过卡宽四分之一或速度达 450 点/秒翻一场，否则回弹，滑动不能穿透底栏。天气晴/雨/雪/随机、局数 3 或 9 局、难度新手/标准/职业/王牌；点胶囊打开单选层（每行至少 48 点），点选即收起；一键随机只换球场并保留三项设置；开始比赛由原约 27 点高提高到 52 点。9 热区 / 25 文字框，重叠/越界 0。">
-        <img src="../images/review/thumb-w52c_02_mobile_stage_select.jpg?v=w52c" width="1688" height="780" alt="Wave 52-C · 02 · 选择球场（9 热区 / 25 文字框）" loading="lazy" decoding="async">
+        <img  width="1688" height="780" alt="Wave 52-C · 02 · 选择球场（9 热区 / 25 文字框）" loading="lazy" decoding="async" data-src="../images/review/thumb-w52c_02_mobile_stage_select.jpg?v=w52c">
       </button>
       <figcaption><b>02 · 选择球场（9 热区 / 25 文字框）</b>：Wave 52-C 手机端纯触控先审图 · 选择球场（1688×780）：两侧卡片任意位置含箭头均可切换、中卡点按保持选中；横向位移超过 12 点且超过纵向 1.5 倍时取消点按，抬手过卡宽四分之一或速度达 450 点/秒翻一场，否则回弹，滑动不能穿透底栏。天气晴/雨/雪/随机、局数 3 或 9 局、难度新手/标准/职业/王牌；点胶囊打开单选层（每行至少 48 点），点选即收起；一键随机只换球场并保留三项设置；开始比赛由原约 27 点高提高到 52 点。9 热区 / 25 文字框，重叠/越界 0。<br><a href="../images/review/w52c_02_mobile_stage_select.png?v=w52c" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1688×780）↗</a></figcaption>
     </figure>
@@ -598,7 +807,7 @@
         data-full="../images/review/w52c_03_mobile_roster_paged.png?v=w52c"
         data-title="Wave 52-C · 03 · 按守位选人（16 热区 / 28 文字框）"
         data-desc="Wave 52-C 手机端纯触控先审图 · 按守位选人（1688×780）：40 名球员按主守位分投手 12 / 捕手 6 / 内野 11 / 外野 11，每页最多 8 张；单页隐藏翻页键、多页可循环、末页左起补位不画空按钮，标签切换记住页码。点卡只更新金边、勾选与技能预览，点「一键上阵」才替换当前守位；重复球员不可重复登场，已占用时明确显示原位置并让玩家确认交换；名字由约 6 点提高到 17 点、六字名字分两行并收窄插图。16 热区 / 28 文字框，重叠/越界 0。">
-        <img src="../images/review/thumb-w52c_03_mobile_roster_paged.jpg?v=w52c" width="1688" height="780" alt="Wave 52-C · 03 · 按守位选人（16 热区 / 28 文字框）" loading="lazy" decoding="async">
+        <img  width="1688" height="780" alt="Wave 52-C · 03 · 按守位选人（16 热区 / 28 文字框）" loading="lazy" decoding="async" data-src="../images/review/thumb-w52c_03_mobile_roster_paged.jpg?v=w52c">
       </button>
       <figcaption><b>03 · 按守位选人（16 热区 / 28 文字框）</b>：Wave 52-C 手机端纯触控先审图 · 按守位选人（1688×780）：40 名球员按主守位分投手 12 / 捕手 6 / 内野 11 / 外野 11，每页最多 8 张；单页隐藏翻页键、多页可循环、末页左起补位不画空按钮，标签切换记住页码。点卡只更新金边、勾选与技能预览，点「一键上阵」才替换当前守位；重复球员不可重复登场，已占用时明确显示原位置并让玩家确认交换；名字由约 6 点提高到 17 点、六字名字分两行并收窄插图。16 热区 / 28 文字框，重叠/越界 0。<br><a href="../images/review/w52c_03_mobile_roster_paged.png?v=w52c" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1688×780）↗</a></figcaption>
     </figure>
@@ -608,7 +817,7 @@
         data-full="../images/review/w52c_04_mobile_pause_and_hud.png?v=w52c"
         data-title="Wave 52-C · 04 · 暂停与比分（5 热区 / 23 文字框）"
         data-desc="Wave 52-C 手机端纯触控先审图 · 暂停与比分（1688×780）：示例红队 3 比 2 领先、第三局下半、两坏一好、一人出局、一垒有人；坏球 3 格 / 好球 2 格 / 出局 2 格以亮暗与文字同时编码；局面结算、换边及重连后从同一比赛状态刷新。暂停层不遮挡常驻条，右上键与「继续比赛」均可恢复；暂停期间拦截场上触点，恢复时等待已有手指抬起；重开/退出二次确认并默认保留比赛；联网时仅显示本地菜单、比赛服继续计时。5 热区 / 23 文字框，重叠/越界 0。">
-        <img src="../images/review/thumb-w52c_04_mobile_pause_and_hud.jpg?v=w52c" width="1688" height="780" alt="Wave 52-C · 04 · 暂停与比分（5 热区 / 23 文字框）" loading="lazy" decoding="async">
+        <img  width="1688" height="780" alt="Wave 52-C · 04 · 暂停与比分（5 热区 / 23 文字框）" loading="lazy" decoding="async" data-src="../images/review/thumb-w52c_04_mobile_pause_and_hud.jpg?v=w52c">
       </button>
       <figcaption><b>04 · 暂停与比分（5 热区 / 23 文字框）</b>：Wave 52-C 手机端纯触控先审图 · 暂停与比分（1688×780）：示例红队 3 比 2 领先、第三局下半、两坏一好、一人出局、一垒有人；坏球 3 格 / 好球 2 格 / 出局 2 格以亮暗与文字同时编码；局面结算、换边及重连后从同一比赛状态刷新。暂停层不遮挡常驻条，右上键与「继续比赛」均可恢复；暂停期间拦截场上触点，恢复时等待已有手指抬起；重开/退出二次确认并默认保留比赛；联网时仅显示本地菜单、比赛服继续计时。5 热区 / 23 文字框，重叠/越界 0。<br><a href="../images/review/w52c_04_mobile_pause_and_hud.png?v=w52c" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1688×780）↗</a></figcaption>
     </figure>
@@ -661,7 +870,7 @@
         data-full="../images/review/w45rv7_00_v6C_vs_v7_compare.png?v=w45rv7"
         data-title="Item 273 · 屋顶 D 中庭采光窗 V7 · 新旧同机位对照 · 左 V6 C 彩虹花窗 vs 右 V7 建筑级中庭采光窗"
         data-desc="屋顶 D 彩窗 V7 置顶对照图（1600×900）：左栏为 V6 C 彩虹花窗归档原帧，右栏为 V7 建筑级中庭采光窗实拍；种子 17、晴天、同一机位与场地光照，上排近景、下排广角均只做一致裁切、缩放与拼版。V7 在玻璃下方新增真实双层井腔：完好时透过半透明玻璃可见暖色廊窗与上下错开的钢梁；沿用 C 档十二向对称，改为双排菱格、深青铜嵌条、午夜蓝/烟熏青玻璃与香槟金楔形嵌片，分段钢圈、分缝、沉头铆钉与接缝阴影全部齐平。">
-        <img src="../images/review/thumb-w45rv7_00_v6C_vs_v7_compare.jpg?v=w45rv7" width="1600" height="900" alt="Item 273 · 屋顶 D 中庭采光窗 V7 · 新旧同机位对照 · 左 V6 C 彩虹花窗 vs 右 V7 建筑级中庭采光窗" loading="lazy" decoding="async">
+        <img  width="1600" height="900" alt="Item 273 · 屋顶 D 中庭采光窗 V7 · 新旧同机位对照 · 左 V6 C 彩虹花窗 vs 右 V7 建筑级中庭采光窗" loading="lazy" decoding="async" data-src="../images/review/thumb-w45rv7_00_v6C_vs_v7_compare.jpg?v=w45rv7">
       </button>
       <figcaption><b>新旧同机位对照 · 左 V6 C 彩虹花窗 vs 右 V7 建筑级中庭采光窗</b>：屋顶 D 彩窗 V7 置顶对照图（1600×900）：左栏为 V6 C 彩虹花窗归档原帧，右栏为 V7 建筑级中庭采光窗实拍；种子 17、晴天、同一机位与场地光照，上排近景、下排广角均只做一致裁切、缩放与拼版。V7 在玻璃下方新增真实双层井腔：完好时透过半透明玻璃可见暖色廊窗与上下错开的钢梁；沿用 C 档十二向对称，改为双排菱格、深青铜嵌条、午夜蓝/烟熏青玻璃与香槟金楔形嵌片，分段钢圈、分缝、沉头铆钉与接缝阴影全部齐平。<br><a href="../images/review/w45rv7_00_v6C_vs_v7_compare.png?v=w45rv7" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1600×900）↗</a></figcaption>
     </figure>
@@ -671,7 +880,7 @@
         data-full="../images/review/w45rv7_01_v7_wide_seed17.png?v=w45rv7"
         data-title="Item 273 · 屋顶 D 中庭采光窗 V7 · 全局夜景融合度 · 种子 17 夜景广角"
         data-desc="屋顶 D 彩窗 V7 实拍（种子 17 夜景广角）：全场同屏 2 扇，沿用 C 档十二向对称的双排菱格、深青铜嵌条、午夜蓝与烟熏青玻璃、香槟金楔形嵌片；分段钢圈、沉头铆钉与接缝阴影齐平嵌入草皮（草皮与窗面渲染高度均 0.002、物理面 0），未添加实时灯、阴影贴图或全屏后处理；选场卡同步换为 V7 实拍；全场严格 2–3 扇、3 档场深 × 384 种子 0 超限。">
-        <img src="../images/review/thumb-w45rv7_01_v7_wide_seed17.jpg?v=w45rv7" width="1600" height="900" alt="Item 273 · 屋顶 D 中庭采光窗 V7 · 全局夜景融合度 · 种子 17 夜景广角" loading="lazy" decoding="async">
+        <img  width="1600" height="900" alt="Item 273 · 屋顶 D 中庭采光窗 V7 · 全局夜景融合度 · 种子 17 夜景广角" loading="lazy" decoding="async" data-src="../images/review/thumb-w45rv7_01_v7_wide_seed17.jpg?v=w45rv7">
       </button>
       <figcaption><b>全局夜景融合度 · 种子 17 夜景广角</b>：屋顶 D 彩窗 V7 实拍（种子 17 夜景广角）：全场同屏 2 扇，沿用 C 档十二向对称的双排菱格、深青铜嵌条、午夜蓝与烟熏青玻璃、香槟金楔形嵌片；分段钢圈、沉头铆钉与接缝阴影齐平嵌入草皮（草皮与窗面渲染高度均 0.002、物理面 0），未添加实时灯、阴影贴图或全屏后处理；选场卡同步换为 V7 实拍；全场严格 2–3 扇、3 档场深 × 384 种子 0 超限。<br><a href="../images/review/w45rv7_01_v7_wide_seed17.png?v=w45rv7" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1600×900）↗</a></figcaption>
     </figure>
@@ -681,7 +890,7 @@
         data-full="../images/review/w45rv7_02_v7_batting_view.png?v=w45rv7"
         data-title="Item 273 · 屋顶 D 中庭采光窗 V7 · 投打主视角（低机位远处窄带）"
         data-desc="屋顶 D 彩窗 V7 实拍 · 投打主视角：低机位打席视角下，天窗在远处呈窄带；未改变相机、未抬高地面；布局生成、碰撞、升力、规则、AI 与伤损状态均未改动；保留击碎天窗判「场地规则一垒安打」与跨半局/次局持久化保留。">
-        <img src="../images/review/thumb-w45rv7_02_v7_batting_view.jpg?v=w45rv7" width="1600" height="900" alt="Item 273 · 屋顶 D 中庭采光窗 V7 · 投打主视角（低机位远处窄带）" loading="lazy" decoding="async">
+        <img  width="1600" height="900" alt="Item 273 · 屋顶 D 中庭采光窗 V7 · 投打主视角（低机位远处窄带）" loading="lazy" decoding="async" data-src="../images/review/thumb-w45rv7_02_v7_batting_view.jpg?v=w45rv7">
       </button>
       <figcaption><b>投打主视角（低机位远处窄带）</b>：屋顶 D 彩窗 V7 实拍 · 投打主视角：低机位打席视角下，天窗在远处呈窄带；未改变相机、未抬高地面；布局生成、碰撞、升力、规则、AI 与伤损状态均未改动；保留击碎天窗判「场地规则一垒安打」与跨半局/次局持久化保留。<br><a href="../images/review/w45rv7_02_v7_batting_view.png?v=w45rv7" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1600×900）↗</a></figcaption>
     </figure>
@@ -691,7 +900,7 @@
         data-full="../images/review/w45rv7_03_v7_closeup_glass_depth.png?v=w45rv7"
         data-title="Item 273 · 屋顶 D 中庭采光窗 V7 · 齐平铆钉钢圈 + 玻璃反光 + 窗下真实双层中庭暖光钢梁纵深"
         data-desc="屋顶 D 彩窗 V7 实拍 · 玻璃斜角近景：齐平铆钉钢圈与深青铜嵌条，烟青 / 深蓝 / 香槟金玻璃反光，以及窗下半透明玻璃透出的暖色廊窗与上下错开钢梁，形成真实双层井腔纵深。玻璃使用一张 1024×1024 RGBA 多级渐远贴图，廊窗与钢梁位于实际三维空间；低粗糙度效果由视角相关冷白灯阵反射、斜向高光带与掠射角增亮模拟，不需要反射探针或屏幕采样。">
-        <img src="../images/review/thumb-w45rv7_03_v7_closeup_glass_depth.jpg?v=w45rv7" width="1600" height="900" alt="Item 273 · 屋顶 D 中庭采光窗 V7 · 齐平铆钉钢圈 + 玻璃反光 + 窗下真实双层中庭暖光钢梁纵深" loading="lazy" decoding="async">
+        <img  width="1600" height="900" alt="Item 273 · 屋顶 D 中庭采光窗 V7 · 齐平铆钉钢圈 + 玻璃反光 + 窗下真实双层中庭暖光钢梁纵深" loading="lazy" decoding="async" data-src="../images/review/thumb-w45rv7_03_v7_closeup_glass_depth.jpg?v=w45rv7">
       </button>
       <figcaption><b>齐平铆钉钢圈 + 玻璃反光 + 窗下真实双层中庭暖光钢梁纵深</b>：屋顶 D 彩窗 V7 实拍 · 玻璃斜角近景：齐平铆钉钢圈与深青铜嵌条，烟青 / 深蓝 / 香槟金玻璃反光，以及窗下半透明玻璃透出的暖色廊窗与上下错开钢梁，形成真实双层井腔纵深。玻璃使用一张 1024×1024 RGBA 多级渐远贴图，廊窗与钢梁位于实际三维空间；低粗糙度效果由视角相关冷白灯阵反射、斜向高光带与掠射角增亮模拟，不需要反射探针或屏幕采样。<br><a href="../images/review/w45rv7_03_v7_closeup_glass_depth.png?v=w45rv7" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1600×900）↗</a></figcaption>
     </figure>
@@ -701,7 +910,7 @@
         data-full="../images/review/w45rv7_04_v7_shattered_open.png?v=w45rv7"
         data-title="Item 273 · 屋顶 D 中庭采光窗 V7 · 击碎破口与暖光深井（玻璃内盘移除，边框 / 井壁 / 交叉梁 / 底部暖光原位）"
         data-desc="屋顶 D 彩窗 V7 实拍 · 击碎破口：重球击碎后玻璃内盘移除，边框、井壁、交叉梁与底部暖光仍在原位，残玻断口向下；透明层只画窗盘及接缝，开口后只剩外圈；同一批不透明网格容纳所有井腔与风井。实拍以受控初速度走正常判罚流程（日志记录一垒跑者 owl 及两次仍保留的 bay_0）；保留落点、碎片、场规一垒安打、换边、次局与热风升力逻辑；本图与压测不含击碎瞬间。">
-        <img src="../images/review/thumb-w45rv7_04_v7_shattered_open.jpg?v=w45rv7" width="1600" height="900" alt="Item 273 · 屋顶 D 中庭采光窗 V7 · 击碎破口与暖光深井（玻璃内盘移除，边框 / 井壁 / 交叉梁 / 底部暖光原位）" loading="lazy" decoding="async">
+        <img  width="1600" height="900" alt="Item 273 · 屋顶 D 中庭采光窗 V7 · 击碎破口与暖光深井（玻璃内盘移除，边框 / 井壁 / 交叉梁 / 底部暖光原位）" loading="lazy" decoding="async" data-src="../images/review/thumb-w45rv7_04_v7_shattered_open.jpg?v=w45rv7">
       </button>
       <figcaption><b>击碎破口与暖光深井（玻璃内盘移除，边框 / 井壁 / 交叉梁 / 底部暖光原位）</b>：屋顶 D 彩窗 V7 实拍 · 击碎破口：重球击碎后玻璃内盘移除，边框、井壁、交叉梁与底部暖光仍在原位，残玻断口向下；透明层只画窗盘及接缝，开口后只剩外圈；同一批不透明网格容纳所有井腔与风井。实拍以受控初速度走正常判罚流程（日志记录一垒跑者 owl 及两次仍保留的 bay_0）；保留落点、碎片、场规一垒安打、换边、次局与热风升力逻辑；本图与压测不含击碎瞬间。<br><a href="../images/review/w45rv7_04_v7_shattered_open.png?v=w45rv7" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1600×900）↗</a></figcaption>
     </figure>
@@ -750,7 +959,7 @@
         data-full="../images/review/w48f_01_stage_select_12parks_v2.png?v=w48f"
         data-title="Wave 48-F · 01 · 12 球场选图新布局（2×6 网格 + 大画幅实景预览 + R 一键随机场地/天气）"
         data-desc="Wave 48-F 纯静态 1600×900 实机级 UI 审图（01）：十二球场选图改为 2×6 缩略图网格（单卡 205×118）并配大画幅实景主卡——当前示例「极光冰湖温泉谷」（冰面滑行 / 厚雪减速 / 温泉热汽托球，雪鼬主场）；右侧独立「随机场地 · 12 座球场等概率」骰子卡。顶部天气组为晴 / 雨 / 雪 / 随机天气（Q/E 或肩键切换），底栏标注 3 局 / 9 局（Tab/X）、大分差提前结束、特殊规则入口与「装备系统」开关；底栏图形键帽为 WASD 选择球场、R 随机场地和天气、ESC 返回、ENTER 确认场地。建议行为：R 一次将场地与天气都落到随机项并保留随机标志，确认后只结算一次。">
-        <img src="../images/review/thumb-w48f_01_stage_select_12parks_v2.jpg?v=w48f" width="1600" height="900" alt="Wave 48-F · 01 · 12 球场选图新布局（2×6 网格 + 大画幅实景预览 + R 一键随机场地/天气）" loading="lazy" decoding="async">
+        <img  width="1600" height="900" alt="Wave 48-F · 01 · 12 球场选图新布局（2×6 网格 + 大画幅实景预览 + R 一键随机场地/天气）" loading="lazy" decoding="async" data-src="../images/review/thumb-w48f_01_stage_select_12parks_v2.jpg?v=w48f">
       </button>
       <figcaption><b>01 · 12 球场选图新布局（2×6 网格 + 大画幅实景预览 + R 一键随机场地/天气）</b>：Wave 48-F 纯静态 1600×900 实机级 UI 审图（01）：十二球场选图改为 2×6 缩略图网格（单卡 205×118）并配大画幅实景主卡——当前示例「极光冰湖温泉谷」（冰面滑行 / 厚雪减速 / 温泉热汽托球，雪鼬主场）；右侧独立「随机场地 · 12 座球场等概率」骰子卡。顶部天气组为晴 / 雨 / 雪 / 随机天气（Q/E 或肩键切换），底栏标注 3 局 / 9 局（Tab/X）、大分差提前结束、特殊规则入口与「装备系统」开关；底栏图形键帽为 WASD 选择球场、R 随机场地和天气、ESC 返回、ENTER 确认场地。建议行为：R 一次将场地与天气都落到随机项并保留随机标志，确认后只结算一次。<br><a href="../images/review/w48f_01_stage_select_12parks_v2.png?v=w48f" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1600×900）↗</a></figcaption>
     </figure>
@@ -760,7 +969,7 @@
         data-full="../images/review/w48f_02a_draft_map_islands_early.png?v=w48f"
         data-title="Wave 48-F · 02a · 选秀世界大地图（前期：纯粹 7 座海岛航图，上方云海隐藏未解锁空岛）"
         data-desc="Wave 48-F 纯静态 1600×900 实机级 UI 审图（02a）：去 AI 味 T2.5 手绘海图风格，组队期海图（1112×670）+ 右侧第 03 站详情（414×670）。海面用 91×86 网格、刻度、波纹、罗盘与航船定位，7 座海岛按序为风车草原、巨树密林、风帆海湾、矿石峡谷、绿林岭、樱花山谷、冰屿灯塔（两胜样例，第三站风帆海湾由走蜥挑战）；锁定签禁越关，上方仅画云与锁，隐藏终战图案、名称、路径、命中区域与可访问描述。右侧详情：风帆海湾 · 走蜥 / 游击手 · 疾风冲刺（守备与跑垒时可连续冲刺 0.6 秒）· 三局胜负解锁「轻羽短棒」；底栏 Switch Pro 图形键帽：浏览岛屿、X 查看队伍、Y 返回当前航线、B 返回、A 登岛挑战。">
-        <img src="../images/review/thumb-w48f_02a_draft_map_islands_early.jpg?v=w48f" width="1600" height="900" alt="Wave 48-F · 02a · 选秀世界大地图（前期：纯粹 7 座海岛航图，上方云海隐藏未解锁空岛）" loading="lazy" decoding="async">
+        <img  width="1600" height="900" alt="Wave 48-F · 02a · 选秀世界大地图（前期：纯粹 7 座海岛航图，上方云海隐藏未解锁空岛）" loading="lazy" decoding="async" data-src="../images/review/thumb-w48f_02a_draft_map_islands_early.jpg?v=w48f">
       </button>
       <figcaption><b>02a · 选秀世界大地图（前期：纯粹 7 座海岛航图，上方云海隐藏未解锁空岛）</b>：Wave 48-F 纯静态 1600×900 实机级 UI 审图（02a）：去 AI 味 T2.5 手绘海图风格，组队期海图（1112×670）+ 右侧第 03 站详情（414×670）。海面用 91×86 网格、刻度、波纹、罗盘与航船定位，7 座海岛按序为风车草原、巨树密林、风帆海湾、矿石峡谷、绿林岭、樱花山谷、冰屿灯塔（两胜样例，第三站风帆海湾由走蜥挑战）；锁定签禁越关，上方仅画云与锁，隐藏终战图案、名称、路径、命中区域与可访问描述。右侧详情：风帆海湾 · 走蜥 / 游击手 · 疾风冲刺（守备与跑垒时可连续冲刺 0.6 秒）· 三局胜负解锁「轻羽短棒」；底栏 Switch Pro 图形键帽：浏览岛屿、X 查看队伍、Y 返回当前航线、B 返回、A 登岛挑战。<br><a href="../images/review/w48f_02a_draft_map_islands_early.png?v=w48f" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1600×900）↗</a></figcaption>
     </figure>
@@ -770,7 +979,7 @@
         data-full="../images/review/w48f_02b_draft_map_skyisland_late.png?v=w48f"
         data-title="Wave 48-F · 02b · 选秀世界大地图（终章通关后：云海破开浮现云顶空岛主岛 + 踢馆信号）"
         data-desc="Wave 48-F 纯静态 1600×900 实机级 UI 审图（02b）：前七章全胜后云层向两边移开，王座由下升至 (576,270)、金红线从冰屿灯塔接入、岛名签移至 (782,233) 让出悬空岩底（建议 420ms 仅首次解锁播放）；顶部七格只计海岛并显示「主线通关」。右侧终战情报「云顶空岛 · 黑红飞龙 / 捕手」：龙翼腾空 / 疾风狙杀，翼展接球高度翻倍、快传提速 15%。风帆海湾出现红色「踢馆信号」与右下「蝠鲼来踢馆！」提示（示例；仅当 book.boss 已招募且存在有效 pending 偶遇时显示）；X 进挑战者图鉴、Y 追踪当次踢馆、确认查看焦点情报，空池时走完成态并移除红标。">
-        <img src="../images/review/thumb-w48f_02b_draft_map_skyisland_late.jpg?v=w48f" width="1600" height="900" alt="Wave 48-F · 02b · 选秀世界大地图（终章通关后：云海破开浮现云顶空岛主岛 + 踢馆信号）" loading="lazy" decoding="async">
+        <img  width="1600" height="900" alt="Wave 48-F · 02b · 选秀世界大地图（终章通关后：云海破开浮现云顶空岛主岛 + 踢馆信号）" loading="lazy" decoding="async" data-src="../images/review/thumb-w48f_02b_draft_map_skyisland_late.jpg?v=w48f">
       </button>
       <figcaption><b>02b · 选秀世界大地图（终章通关后：云海破开浮现云顶空岛主岛 + 踢馆信号）</b>：Wave 48-F 纯静态 1600×900 实机级 UI 审图（02b）：前七章全胜后云层向两边移开，王座由下升至 (576,270)、金红线从冰屿灯塔接入、岛名签移至 (782,233) 让出悬空岩底（建议 420ms 仅首次解锁播放）；顶部七格只计海岛并显示「主线通关」。右侧终战情报「云顶空岛 · 黑红飞龙 / 捕手」：龙翼腾空 / 疾风狙杀，翼展接球高度翻倍、快传提速 15%。风帆海湾出现红色「踢馆信号」与右下「蝠鲼来踢馆！」提示（示例；仅当 book.boss 已招募且存在有效 pending 偶遇时显示）；X 进挑战者图鉴、Y 追踪当次踢馆、确认查看焦点情报，空池时走完成态并移除红标。<br><a href="../images/review/w48f_02b_draft_map_skyisland_late.png?v=w48f" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1600×900）↗</a></figcaption>
     </figure>
@@ -780,7 +989,7 @@
         data-full="../images/review/w48f_03_prematch_equip_loadout_page.png?v=w48f"
         data-title="Wave 48-F · 03 · 正常赛赛前双队装备选择页（选人页 → 装备页 → 棒次页，仅限本机已解锁）"
         data-desc="Wave 48-F 纯静态 1600×900 实机级 UI 审图（03）：正常赛在「特殊规则 → 装备系统开启」后于选人页与棒次页之间插入的双队装备页。左右红/蓝队卡各 9 行（P/C/1B/2B/3B/SS/LF/CF/RF），蓝客队 0、红主队 1；中央上部展示当前装备「红轮护膝（犰狳已装备）」：滑垒前可在左右落脚任选一侧，选定后不能折返，仍可能被触杀；中央下部为本机已解锁 27 件（初始 3 + 主线 8 + 挑战者 16）的 4×4 分页库存，仅显示本机已解锁集合，角标代表当前队占用守位；示例中加粗 25–40 号优先展示。底栏：上下循环切守位、左右选装备并跨页、R 一键推荐全队、X 换队、A 穿戴/卸下、B 返回、+ 调整棒次。建议行为：确认后一次提交两队，返回丢弃未提交编辑；实际装备与解锁必须由 DraftJourney / Gear 校验。">
-        <img src="../images/review/thumb-w48f_03_prematch_equip_loadout_page.jpg?v=w48f" width="1600" height="900" alt="Wave 48-F · 03 · 正常赛赛前双队装备选择页（选人页 → 装备页 → 棒次页，仅限本机已解锁）" loading="lazy" decoding="async">
+        <img  width="1600" height="900" alt="Wave 48-F · 03 · 正常赛赛前双队装备选择页（选人页 → 装备页 → 棒次页，仅限本机已解锁）" loading="lazy" decoding="async" data-src="../images/review/thumb-w48f_03_prematch_equip_loadout_page.jpg?v=w48f">
       </button>
       <figcaption><b>03 · 正常赛赛前双队装备选择页（选人页 → 装备页 → 棒次页，仅限本机已解锁）</b>：Wave 48-F 纯静态 1600×900 实机级 UI 审图（03）：正常赛在「特殊规则 → 装备系统开启」后于选人页与棒次页之间插入的双队装备页。左右红/蓝队卡各 9 行（P/C/1B/2B/3B/SS/LF/CF/RF），蓝客队 0、红主队 1；中央上部展示当前装备「红轮护膝（犰狳已装备）」：滑垒前可在左右落脚任选一侧，选定后不能折返，仍可能被触杀；中央下部为本机已解锁 27 件（初始 3 + 主线 8 + 挑战者 16）的 4×4 分页库存，仅显示本机已解锁集合，角标代表当前队占用守位；示例中加粗 25–40 号优先展示。底栏：上下循环切守位、左右选装备并跨页、R 一键推荐全队、X 换队、A 穿戴/卸下、B 返回、+ 调整棒次。建议行为：确认后一次提交两队，返回丢弃未提交编辑；实际装备与解锁必须由 DraftJourney / Gear 校验。<br><a href="../images/review/w48f_03_prematch_equip_loadout_page.png?v=w48f" target="_blank" rel="noopener">新标签页打开原尺寸 PNG（1600×900）↗</a></figcaption>
     </figure>
@@ -828,7 +1037,7 @@
           data-full="../images/review/w46vs_00_contact_sheet.jpg?v=w46vs"
           data-title="00 · 林谷溪流石桥球场 v2 十四图总览（1574×3112）"
           data-desc="汇总 14 张 1600×900 原生 Metal 实拍：选场卡图与小熊猫、种子 27419 / 82149 同机位全场、打席原机位、内野浅溪与踏石俯看、地滚球入溪与游击手涉水追球、踏石上向一垒传球、溪石法线反弹、两翼石桥与木栈桥、本垒上方视线与斜向全场。浅溪从一侧外野绕到投手丘与二垒之间，再弯向另一侧外野；两翼各一座石桥或木桥，内野用一列低矮错缝踏石接通两岸。Hoshi 已目检 14 图总览通过，DeepSeek 终审 PASS_WITH_NOTES（P0=0 / P1=0）。">
-          <img fetchpriority="high" src="../images/review/preview-w46vs-00_contact_sheet.jpg?v=w46vs" width="1200" height="2372" alt="00 · 林谷溪流石桥球场 v2 十四图总览（1574×3112）：汇总 14 张 1600×900 原生 Metal 实拍：选场卡图与小熊猫、种子 27419 / 82149 同机位全场、打席原机位、内野浅溪与踏石俯看、地滚球入溪与游击手涉水追球、踏石上向一垒传球、溪石法线反弹、两翼石桥与木栈桥、本垒上方视线与斜向全场。浅溪从一侧外野绕到投手丘与二垒之间，再弯向另一侧外野；两翼各一座石桥或木桥，内野用一列低矮错缝踏石接通两岸。Hoshi 已目检 14 图总览通过，DeepSeek 终审 PASS_WITH_NOTES（P0=0 / P1=0）。" loading="eager" decoding="async">
+          <img fetchpriority="high"  width="1200" height="2372" alt="00 · 林谷溪流石桥球场 v2 十四图总览（1574×3112）：汇总 14 张 1600×900 原生 Metal 实拍：选场卡图与小熊猫、种子 27419 / 82149 同机位全场、打席原机位、内野浅溪与踏石俯看、地滚球入溪与游击手涉水追球、踏石上向一垒传球、溪石法线反弹、两翼石桥与木栈桥、本垒上方视线与斜向全场。浅溪从一侧外野绕到投手丘与二垒之间，再弯向另一侧外野；两翼各一座石桥或木桥，内野用一列低矮错缝踏石接通两岸。Hoshi 已目检 14 图总览通过，DeepSeek 终审 PASS_WITH_NOTES（P0=0 / P1=0）。" loading="eager" decoding="async" data-src="../images/review/preview-w46vs-00_contact_sheet.jpg?v=w46vs">
         </button>
         <figcaption><b>00 · 林谷溪流石桥球场 v2 十四图总览（1574×3112）</b>：汇总 14 张 1600×900 原生 Metal 实拍：选场卡图与小熊猫、种子 27419 / 82149 同机位全场、打席原机位、内野浅溪与踏石俯看、地滚球入溪与游击手涉水追球、踏石上向一垒传球、溪石法线反弹、两翼石桥与木栈桥、本垒上方视线与斜向全场。浅溪从一侧外野绕到投手丘与二垒之间，再弯向另一侧外野；两翼各一座石桥或木桥，内野用一列低矮错缝踏石接通两岸。Hoshi 已目检 14 图总览通过，DeepSeek 终审 PASS_WITH_NOTES（P0=0 / P1=0）。</figcaption>
       </figure>
@@ -841,7 +1050,7 @@
           data-full="../images/review/w46vs_01_selection.png?v=w46vs"
           data-title="01 · 林谷卡图与小熊猫（选场页）"
           data-desc="林谷卡图来自 02 的 640×360 缩图并已回导场地选择页，小熊猫站在选场页；原生 1600×900 Metal 实拍，Godot 4.6.3 · Metal 4.0 · Forward+ · Apple M3 Max。">
-          <img fetchpriority="low" src="../images/review/preview-w46vs-01_selection.jpg?v=w46vs" width="1200" height="675" alt="01 · 林谷卡图与小熊猫（选场页）：林谷卡图来自 02 的 640×360 缩图并已回导场地选择页，小熊猫站在选场页；原生 1600×900 Metal 实拍，Godot 4.6.3 · Metal 4.0 · Forward+ · Apple M3 Max。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="01 · 林谷卡图与小熊猫（选场页）：林谷卡图来自 02 的 640×360 缩图并已回导场地选择页，小熊猫站在选场页；原生 1600×900 Metal 实拍，Godot 4.6.3 · Metal 4.0 · Forward+ · Apple M3 Max。" loading="lazy" decoding="async" data-src="../images/review/preview-w46vs-01_selection.jpg?v=w46vs">
         </button>
         <figcaption><b>01 · 林谷卡图与小熊猫（选场页）</b>：林谷卡图来自 02 的 640×360 缩图并已回导场地选择页，小熊猫站在选场页；原生 1600×900 Metal 实拍，Godot 4.6.3 · Metal 4.0 · Forward+ · Apple M3 Max。</figcaption>
       </figure>
@@ -850,7 +1059,7 @@
           data-full="../images/review/w46vs_02_valley_A.png?v=w46vs"
           data-title="02 · 种子 27419 同机位全场"
           data-desc="种子 27419：踏石中心 x = −8.15，投手丘正后方横断面的水流法线 x 分量 −0.45。浅溪从一侧外野绕到投手丘与二垒之间再弯向另一侧外野，两翼各有一座石桥或木桥，内野一列低矮错缝踏石接通两岸。">
-          <img fetchpriority="low" src="../images/review/preview-w46vs-02_valley_A.jpg?v=w46vs" width="1200" height="675" alt="02 · 种子 27419 同机位全场：种子 27419：踏石中心 x = −8.15，投手丘正后方横断面的水流法线 x 分量 −0.45。浅溪从一侧外野绕到投手丘与二垒之间再弯向另一侧外野，两翼各有一座石桥或木桥，内野一列低矮错缝踏石接通两岸。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="02 · 种子 27419 同机位全场：种子 27419：踏石中心 x = −8.15，投手丘正后方横断面的水流法线 x 分量 −0.45。浅溪从一侧外野绕到投手丘与二垒之间再弯向另一侧外野，两翼各有一座石桥或木桥，内野一列低矮错缝踏石接通两岸。" loading="lazy" decoding="async" data-src="../images/review/preview-w46vs-02_valley_A.jpg?v=w46vs">
         </button>
         <figcaption><b>02 · 种子 27419 同机位全场</b>：种子 27419：踏石中心 x = −8.15，投手丘正后方横断面的水流法线 x 分量 −0.45。浅溪从一侧外野绕到投手丘与二垒之间再弯向另一侧外野，两翼各有一座石桥或木桥，内野一列低矮错缝踏石接通两岸。</figcaption>
       </figure>
@@ -859,7 +1068,7 @@
           data-full="../images/review/w46vs_03_valley_B.png?v=w46vs"
           data-title="03 · 种子 82149 同机位全场"
           data-desc="种子 82149：踏石中心换至 x = +6.75，投手丘正后方水流法线 x 分量 +0.36。开赛种子决定哪边河湾更深，也决定踏石靠近二游间还是一二垒间；两颗种子各自重建的场地状态逐字节一致。">
-          <img fetchpriority="low" src="../images/review/preview-w46vs-03_valley_B.jpg?v=w46vs" width="1200" height="675" alt="03 · 种子 82149 同机位全场：种子 82149：踏石中心换至 x = +6.75，投手丘正后方水流法线 x 分量 +0.36。开赛种子决定哪边河湾更深，也决定踏石靠近二游间还是一二垒间；两颗种子各自重建的场地状态逐字节一致。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="03 · 种子 82149 同机位全场：种子 82149：踏石中心换至 x = +6.75，投手丘正后方水流法线 x 分量 +0.36。开赛种子决定哪边河湾更深，也决定踏石靠近二游间还是一二垒间；两颗种子各自重建的场地状态逐字节一致。" loading="lazy" decoding="async" data-src="../images/review/preview-w46vs-03_valley_B.jpg?v=w46vs">
         </button>
         <figcaption><b>03 · 种子 82149 同机位全场</b>：种子 82149：踏石中心换至 x = +6.75，投手丘正后方水流法线 x 分量 +0.36。开赛种子决定哪边河湾更深，也决定踏石靠近二游间还是一二垒间；两颗种子各自重建的场地状态逐字节一致。</figcaption>
       </figure>
@@ -868,7 +1077,7 @@
           data-full="../images/review/w46vs_04_batting.png?v=w46vs"
           data-title="04 · 打席原机位"
           data-desc="比赛打席相机实拍；浅溪横穿投手丘后方与二垒两侧，打席视线下河道、内野踏石与两侧桥体一览。由脚本设置镜头并隐藏 HUD 与提示线，调用游戏中的真实运动、持球、传球、岩面碰撞与水花逻辑。">
-          <img fetchpriority="low" src="../images/review/preview-w46vs-04_batting.jpg?v=w46vs" width="1200" height="675" alt="04 · 打席原机位：比赛打席相机实拍；浅溪横穿投手丘后方与二垒两侧，打席视线下河道、内野踏石与两侧桥体一览。由脚本设置镜头并隐藏 HUD 与提示线，调用游戏中的真实运动、持球、传球、岩面碰撞与水花逻辑。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="04 · 打席原机位：比赛打席相机实拍；浅溪横穿投手丘后方与二垒两侧，打席视线下河道、内野踏石与两侧桥体一览。由脚本设置镜头并隐藏 HUD 与提示线，调用游戏中的真实运动、持球、传球、岩面碰撞与水花逻辑。" loading="lazy" decoding="async" data-src="../images/review/preview-w46vs-04_batting.jpg?v=w46vs">
         </button>
         <figcaption><b>04 · 打席原机位</b>：比赛打席相机实拍；浅溪横穿投手丘后方与二垒两侧，打席视线下河道、内野踏石与两侧桥体一览。由脚本设置镜头并隐藏 HUD 与提示线，调用游戏中的真实运动、持球、传球、岩面碰撞与水花逻辑。</figcaption>
       </figure>
@@ -877,7 +1086,7 @@
           data-full="../images/review/w46vs_05_infield.png?v=w46vs"
           data-title="05 · 内野浅溪与踏石俯看"
           data-desc="投手丘后方、二垒两侧与内外野连接处俯看；本垒、左右打击区、投手丘与一二三垒包周围保持干地。展示种子 27419 中 2B + LF 初始点在浅溪中，82149 中 SS 在浅溪中（非阻塞 P2 备注见下方诚实标注）。">
-          <img fetchpriority="low" src="../images/review/preview-w46vs-05_infield.jpg?v=w46vs" width="1200" height="675" alt="05 · 内野浅溪与踏石俯看：投手丘后方、二垒两侧与内外野连接处俯看；本垒、左右打击区、投手丘与一二三垒包周围保持干地。展示种子 27419 中 2B + LF 初始点在浅溪中，82149 中 SS 在浅溪中（非阻塞 P2 备注见下方诚实标注）。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="05 · 内野浅溪与踏石俯看：投手丘后方、二垒两侧与内外野连接处俯看；本垒、左右打击区、投手丘与一二三垒包周围保持干地。展示种子 27419 中 2B + LF 初始点在浅溪中，82149 中 SS 在浅溪中（非阻塞 P2 备注见下方诚实标注）。" loading="lazy" decoding="async" data-src="../images/review/preview-w46vs-05_infield.jpg?v=w46vs">
         </button>
         <figcaption><b>05 · 内野浅溪与踏石俯看</b>：投手丘后方、二垒两侧与内外野连接处俯看；本垒、左右打击区、投手丘与一二三垒包周围保持干地。展示种子 27419 中 2B + LF 初始点在浅溪中，82149 中 SS 在浅溪中（非阻塞 P2 备注见下方诚实标注）。</figcaption>
       </figure>
@@ -886,7 +1095,7 @@
           data-full="../images/review/w46vs_06_grounder.png?v=w46vs"
           data-title="06 · 内野地滚球入溪"
           data-desc="同一颗内野地滚球，初速 12，入溪画面速度 7.81。晴天入溪后滚动减速度为原来的 4.25 倍：内野从 5 增至 21.25、外野从 3.8 增至 16.15；弹跳水平速度保留系数再乘 0.69。">
-          <img fetchpriority="low" src="../images/review/preview-w46vs-06_grounder.jpg?v=w46vs" width="1200" height="675" alt="06 · 内野地滚球入溪：同一颗内野地滚球，初速 12，入溪画面速度 7.81。晴天入溪后滚动减速度为原来的 4.25 倍：内野从 5 增至 21.25、外野从 3.8 增至 16.15；弹跳水平速度保留系数再乘 0.69。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="06 · 内野地滚球入溪：同一颗内野地滚球，初速 12，入溪画面速度 7.81。晴天入溪后滚动减速度为原来的 4.25 倍：内野从 5 增至 21.25、外野从 3.8 增至 16.15；弹跳水平速度保留系数再乘 0.69。" loading="lazy" decoding="async" data-src="../images/review/preview-w46vs-06_grounder.jpg?v=w46vs">
         </button>
         <figcaption><b>06 · 内野地滚球入溪</b>：同一颗内野地滚球，初速 12，入溪画面速度 7.81。晴天入溪后滚动减速度为原来的 4.25 倍：内野从 5 增至 21.25、外野从 3.8 增至 16.15；弹跳水平速度保留系数再乘 0.69。</figcaption>
       </figure>
@@ -895,7 +1104,7 @@
           data-full="../images/review/w46vs_07_wading.png?v=w46vs"
           data-title="07 · 游击手涉水追球"
           data-desc="游击手涉水追到球时速度 3.56。守备在水中以 81% 速度前进，踏石和桥面全速；接近水中球时直接涉水，目标在对岸时按绕行距离和涉水时间选择就近桥头。">
-          <img fetchpriority="low" src="../images/review/preview-w46vs-07_wading.jpg?v=w46vs" width="1200" height="675" alt="07 · 游击手涉水追球：游击手涉水追到球时速度 3.56。守备在水中以 81% 速度前进，踏石和桥面全速；接近水中球时直接涉水，目标在对岸时按绕行距离和涉水时间选择就近桥头。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="07 · 游击手涉水追球：游击手涉水追到球时速度 3.56。守备在水中以 81% 速度前进，踏石和桥面全速；接近水中球时直接涉水，目标在对岸时按绕行距离和涉水时间选择就近桥头。" loading="lazy" decoding="async" data-src="../images/review/preview-w46vs-07_wading.jpg?v=w46vs">
         </button>
         <figcaption><b>07 · 游击手涉水追球</b>：游击手涉水追到球时速度 3.56。守备在水中以 81% 速度前进，踏石和桥面全速；接近水中球时直接涉水，目标在对岸时按绕行距离和涉水时间选择就近桥头。</figcaption>
       </figure>
@@ -904,7 +1113,7 @@
           data-full="../images/review/w46vs_08_stepping_stones.png?v=w46vs"
           data-title="08 · 内野踏石"
           data-desc="捡球后上踏石：踏石为 8 边形倒角不规则低石板（含缝与苔边），无贴花、方台、未加硬碰撞；桥拱和踏石只抬高视觉表面，接球和触垒判定保留原来的坐标。">
-          <img fetchpriority="low" src="../images/review/preview-w46vs-08_stepping_stones.jpg?v=w46vs" width="1200" height="675" alt="08 · 内野踏石：捡球后上踏石：踏石为 8 边形倒角不规则低石板（含缝与苔边），无贴花、方台、未加硬碰撞；桥拱和踏石只抬高视觉表面，接球和触垒判定保留原来的坐标。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="08 · 内野踏石：捡球后上踏石：踏石为 8 边形倒角不规则低石板（含缝与苔边），无贴花、方台、未加硬碰撞；桥拱和踏石只抬高视觉表面，接球和触垒判定保留原来的坐标。" loading="lazy" decoding="async" data-src="../images/review/preview-w46vs-08_stepping_stones.jpg?v=w46vs">
         </button>
         <figcaption><b>08 · 内野踏石</b>：捡球后上踏石：踏石为 8 边形倒角不规则低石板（含缝与苔边），无贴花、方台、未加硬碰撞；桥拱和踏石只抬高视觉表面，接球和触垒判定保留原来的坐标。</figcaption>
       </figure>
@@ -913,7 +1122,7 @@
           data-full="../images/review/w46vs_09_throw.png?v=w46vs"
           data-title="09 · 踏石上向一垒传球"
           data-desc="捡球后上踏石，向一垒传球，拍摄时水平速度 28.36。5 个内野守位（SS / 2B / 3B / 1B / P）在两颗种子中分别跑过涉水与踏石两条路线，共 20 次受控追球、接球并传至目标垒，均在时限内到达。">
-          <img fetchpriority="low" src="../images/review/preview-w46vs-09_throw.jpg?v=w46vs" width="1200" height="675" alt="09 · 踏石上向一垒传球：捡球后上踏石，向一垒传球，拍摄时水平速度 28.36。5 个内野守位（SS / 2B / 3B / 1B / P）在两颗种子中分别跑过涉水与踏石两条路线，共 20 次受控追球、接球并传至目标垒，均在时限内到达。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="09 · 踏石上向一垒传球：捡球后上踏石，向一垒传球，拍摄时水平速度 28.36。5 个内野守位（SS / 2B / 3B / 1B / P）在两颗种子中分别跑过涉水与踏石两条路线，共 20 次受控追球、接球并传至目标垒，均在时限内到达。" loading="lazy" decoding="async" data-src="../images/review/preview-w46vs-09_throw.jpg?v=w46vs">
         </button>
         <figcaption><b>09 · 踏石上向一垒传球</b>：捡球后上踏石，向一垒传球，拍摄时水平速度 28.36。5 个内野守位（SS / 2B / 3B / 1B / P）在两颗种子中分别跑过涉水与踏石两条路线，共 20 次受控追球、接球并传至目标垒，均在时限内到达。</figcaption>
       </figure>
@@ -922,7 +1131,7 @@
           data-full="../images/review/w46vs_10_ricochet.png?v=w46vs"
           data-title="10 · 溪石法线反弹"
           data-desc="球撞击 CreekRock0 后沿实际石面法线偏折；溪石仅通过球面三角扫掠 Stream.impact 参与球反弹（恢复系数 0.78，事件 boulder_hit），无 CollisionShape / StaticBody / Area 硬碰撞节点；每颗种子各 10 个大溪石法线反弹测试通过。">
-          <img fetchpriority="low" src="../images/review/preview-w46vs-10_ricochet.jpg?v=w46vs" width="1200" height="675" alt="10 · 溪石法线反弹：球撞击 CreekRock0 后沿实际石面法线偏折；溪石仅通过球面三角扫掠 Stream.impact 参与球反弹（恢复系数 0.78，事件 boulder_hit），无 CollisionShape / StaticBody / Area 硬碰撞节点；每颗种子各 10 个大溪石法线反弹测试通过。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="10 · 溪石法线反弹：球撞击 CreekRock0 后沿实际石面法线偏折；溪石仅通过球面三角扫掠 Stream.impact 参与球反弹（恢复系数 0.78，事件 boulder_hit），无 CollisionShape / StaticBody / Area 硬碰撞节点；每颗种子各 10 个大溪石法线反弹测试通过。" loading="lazy" decoding="async" data-src="../images/review/preview-w46vs-10_ricochet.jpg?v=w46vs">
         </button>
         <figcaption><b>10 · 溪石法线反弹</b>：球撞击 CreekRock0 后沿实际石面法线偏折；溪石仅通过球面三角扫掠 Stream.impact 参与球反弹（恢复系数 0.78，事件 boulder_hit），无 CollisionShape / StaticBody / Area 硬碰撞节点；每颗种子各 10 个大溪石法线反弹测试通过。</figcaption>
       </figure>
@@ -931,7 +1140,7 @@
           data-full="../images/review/w46vs_11_crossing.png?v=w46vs"
           data-title="11 · 外野石桥跨越"
           data-desc="两翼外野石桥之一；每局确定性生成 3 座过水通道（石桥 / 木栈桥 + 内野踏石），桥面全速。终审额外复核 5 守位 × 3 桥 × 2 种子 = 30 条过桥追球接球传球路线全部经桥面到达、未落水、未越界、0 卡死。">
-          <img fetchpriority="low" src="../images/review/preview-w46vs-11_crossing.jpg?v=w46vs" width="1200" height="675" alt="11 · 外野石桥跨越：两翼外野石桥之一；每局确定性生成 3 座过水通道（石桥 / 木栈桥 + 内野踏石），桥面全速。终审额外复核 5 守位 × 3 桥 × 2 种子 = 30 条过桥追球接球传球路线全部经桥面到达、未落水、未越界、0 卡死。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="11 · 外野石桥跨越：两翼外野石桥之一；每局确定性生成 3 座过水通道（石桥 / 木栈桥 + 内野踏石），桥面全速。终审额外复核 5 守位 × 3 桥 × 2 种子 = 30 条过桥追球接球传球路线全部经桥面到达、未落水、未越界、0 卡死。" loading="lazy" decoding="async" data-src="../images/review/preview-w46vs-11_crossing.jpg?v=w46vs">
         </button>
         <figcaption><b>11 · 外野石桥跨越</b>：两翼外野石桥之一；每局确定性生成 3 座过水通道（石桥 / 木栈桥 + 内野踏石），桥面全速。终审额外复核 5 守位 × 3 桥 × 2 种子 = 30 条过桥追球接球传球路线全部经桥面到达、未落水、未越界、0 卡死。</figcaption>
       </figure>
@@ -940,7 +1149,7 @@
           data-full="../images/review/w46vs_12_footbridge.png?v=w46vs"
           data-title="12 · 外野木栈桥"
           data-desc="另一翼外野木栈桥。桥石、岸草、踏石和山景合为一个静态网格 Riverbank；水面为单层局部流动材质（18 行空间 shader，无屏幕颜色拷贝或全屏折射），水花与尾迹共用 400 实例上限的池。">
-          <img fetchpriority="low" src="../images/review/preview-w46vs-12_footbridge.jpg?v=w46vs" width="1200" height="675" alt="12 · 外野木栈桥：另一翼外野木栈桥。桥石、岸草、踏石和山景合为一个静态网格 Riverbank；水面为单层局部流动材质（18 行空间 shader，无屏幕颜色拷贝或全屏折射），水花与尾迹共用 400 实例上限的池。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="12 · 外野木栈桥：另一翼外野木栈桥。桥石、岸草、踏石和山景合为一个静态网格 Riverbank；水面为单层局部流动材质（18 行空间 shader，无屏幕颜色拷贝或全屏折射），水花与尾迹共用 400 实例上限的池。" loading="lazy" decoding="async" data-src="../images/review/preview-w46vs-12_footbridge.jpg?v=w46vs">
         </button>
         <figcaption><b>12 · 外野木栈桥</b>：另一翼外野木栈桥。桥石、岸草、踏石和山景合为一个静态网格 Riverbank；水面为单层局部流动材质（18 行空间 shader，无屏幕颜色拷贝或全屏折射），水花与尾迹共用 400 实例上限的池。</figcaption>
       </figure>
@@ -949,7 +1158,7 @@
           data-full="../images/review/w46vs_13_plate_terrace.png?v=w46vs"
           data-title="13 · 本垒上方视线"
           data-desc="本垒上方看向投手丘后方浅溪与内野踏石。保护区实测：受保护点到水岸线段的最小距离 4.227、到桥面矩形 5.837，投手丘底半径 2.8；40 种子 × 5 档场深共 200 个布局与终审额外 200 个不同种子锚点 3 单位环带采样 0 失败。">
-          <img fetchpriority="low" src="../images/review/preview-w46vs-13_plate_terrace.jpg?v=w46vs" width="1200" height="675" alt="13 · 本垒上方视线：本垒上方看向投手丘后方浅溪与内野踏石。保护区实测：受保护点到水岸线段的最小距离 4.227、到桥面矩形 5.837，投手丘底半径 2.8；40 种子 × 5 档场深共 200 个布局与终审额外 200 个不同种子锚点 3 单位环带采样 0 失败。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="13 · 本垒上方视线：本垒上方看向投手丘后方浅溪与内野踏石。保护区实测：受保护点到水岸线段的最小距离 4.227、到桥面矩形 5.837，投手丘底半径 2.8；40 种子 × 5 档场深共 200 个布局与终审额外 200 个不同种子锚点 3 单位环带采样 0 失败。" loading="lazy" decoding="async" data-src="../images/review/preview-w46vs-13_plate_terrace.jpg?v=w46vs">
         </button>
         <figcaption><b>13 · 本垒上方视线</b>：本垒上方看向投手丘后方浅溪与内野踏石。保护区实测：受保护点到水岸线段的最小距离 4.227、到桥面矩形 5.837，投手丘底半径 2.8；40 种子 × 5 档场深共 200 个布局与终审额外 200 个不同种子锚点 3 单位环带采样 0 失败。</figcaption>
       </figure>
@@ -958,7 +1167,7 @@
           data-full="../images/review/w46vs_14_diagonal.png?v=w46vs"
           data-title="14 · 斜向全场"
           data-desc="投手丘后方、二垒两侧与内外野连接处斜向俯看。渲染与球 / 守备查询共用同一对岸线（每条含 193 个断面的连续曲线），按局部网格查找水面三角形；边界包含共用边，避免刚好滚到拼接处时漏算水阻。">
-          <img fetchpriority="low" src="../images/review/preview-w46vs-14_diagonal.jpg?v=w46vs" width="1200" height="675" alt="14 · 斜向全场：投手丘后方、二垒两侧与内外野连接处斜向俯看。渲染与球 / 守备查询共用同一对岸线（每条含 193 个断面的连续曲线），按局部网格查找水面三角形；边界包含共用边，避免刚好滚到拼接处时漏算水阻。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="14 · 斜向全场：投手丘后方、二垒两侧与内外野连接处斜向俯看。渲染与球 / 守备查询共用同一对岸线（每条含 193 个断面的连续曲线），按局部网格查找水面三角形；边界包含共用边，避免刚好滚到拼接处时漏算水阻。" loading="lazy" decoding="async" data-src="../images/review/preview-w46vs-14_diagonal.jpg?v=w46vs">
         </button>
         <figcaption><b>14 · 斜向全场</b>：投手丘后方、二垒两侧与内外野连接处斜向俯看。渲染与球 / 守备查询共用同一对岸线（每条含 193 个断面的连续曲线），按局部网格查找水面三角形；边界包含共用边，避免刚好滚到拼接处时漏算水阻。</figcaption>
       </figure>
@@ -1084,7 +1293,7 @@
           data-full="../images/review/w46op3_00_contact_sheet.jpg?v=w46op3"
           data-title="00 · 联机 Phase 3 八图联系表（2200×2756）"
           data-desc="汇总 8 张 1600×900 原生 Metal 实拍：四端四人确认页、1v1 长昵称、AI 补位、双端各两席混合联机、雪天双种子与五项规则、实时 2v2 投打、雪天地形与林间巨石、终局与原房三项选择。确认页已彻底移除「队长」冗余列，逐行展示彩色守位徽章 + 席位 / 玩家昵称 / 电脑标识；Hoshi 已目检通过，DeepSeek 终审 PASS_WITH_NOTES（P0=0 / P1=0），已封板 Done。">
-          <img fetchpriority="high" src="../images/review/preview-w46op3-00_contact_sheet.jpg?v=w46op3" width="1200" height="1503" alt="00 · 联机 Phase 3 八图联系表（2200×2756）：汇总 8 张 1600×900 原生 Metal 实拍：四端四人确认页、1v1 长昵称、AI 补位、双端各两席混合联机、雪天双种子与五项规则、实时 2v2 投打、雪天地形与林间巨石、终局与原房三项选择。确认页已彻底移除「队长」冗余列，逐行展示彩色守位徽章 + 席位 / 玩家昵称 / 电脑标识；Hoshi 已目检通过，DeepSeek 终审 PASS_WITH_NOTES（P0=0 / P1=0），已封板 Done。" loading="eager" decoding="async">
+          <img fetchpriority="high"  width="1200" height="1503" alt="00 · 联机 Phase 3 八图联系表（2200×2756）：汇总 8 张 1600×900 原生 Metal 实拍：四端四人确认页、1v1 长昵称、AI 补位、双端各两席混合联机、雪天双种子与五项规则、实时 2v2 投打、雪天地形与林间巨石、终局与原房三项选择。确认页已彻底移除「队长」冗余列，逐行展示彩色守位徽章 + 席位 / 玩家昵称 / 电脑标识；Hoshi 已目检通过，DeepSeek 终审 PASS_WITH_NOTES（P0=0 / P1=0），已封板 Done。" loading="eager" decoding="async" data-src="../images/review/preview-w46op3-00_contact_sheet.jpg?v=w46op3">
         </button>
         <figcaption><b>00 · 联机 Phase 3 八图联系表（2200×2756）</b>：汇总 8 张 1600×900 原生 Metal 实拍：四端四人确认页、1v1 长昵称、AI 补位、双端各两席混合联机、雪天双种子与五项规则、实时 2v2 投打、雪天地形与林间巨石、终局与原房三项选择。确认页已彻底移除「队长」冗余列，逐行展示彩色守位徽章 + 席位 / 玩家昵称 / 电脑标识；Hoshi 已目检通过，DeepSeek 终审 PASS_WITH_NOTES（P0=0 / P1=0），已封板 Done。</figcaption>
       </figure>
@@ -1097,7 +1306,7 @@
           data-full="../images/review/w46op3_01-lineups.png?v=w46op3"
           data-title="01 · 四端四人阵容确认页（KURO / MORI / RIN / SORA）"
           data-desc="四端四人，KURO、MORI、RIN、SORA 的棒次与守位归属；双栏各九行用定宽 184px 徽章显示席位与控制者昵称（48px 席位色帽 P1..P4 或 AI + 122px 昵称区），本席金色，其余真人按红蓝队着色，电脑灰绿；已彻底移除「队长」列与底栏文字。">
-          <img fetchpriority="low" src="../images/review/preview-w46op3-01-lineups.jpg?v=w46op3" width="1200" height="675" alt="01 · 四端四人阵容确认页（KURO / MORI / RIN / SORA）：四端四人，KURO、MORI、RIN、SORA 的棒次与守位归属；双栏各九行用定宽 184px 徽章显示席位与控制者昵称（48px 席位色帽 P1..P4 或 AI + 122px 昵称区），本席金色，其余真人按红蓝队着色，电脑灰绿；已彻底移除「队长」列与底栏文字。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="01 · 四端四人阵容确认页（KURO / MORI / RIN / SORA）：四端四人，KURO、MORI、RIN、SORA 的棒次与守位归属；双栏各九行用定宽 184px 徽章显示席位与控制者昵称（48px 席位色帽 P1..P4 或 AI + 122px 昵称区），本席金色，其余真人按红蓝队着色，电脑灰绿；已彻底移除「队长」列与底栏文字。" loading="lazy" decoding="async" data-src="../images/review/preview-w46op3-01-lineups.jpg?v=w46op3">
         </button>
         <figcaption><b>01 · 四端四人阵容确认页（KURO / MORI / RIN / SORA）</b>：四端四人，KURO、MORI、RIN、SORA 的棒次与守位归属；双栏各九行用定宽 184px 徽章显示席位与控制者昵称（48px 席位色帽 P1..P4 或 AI + 122px 昵称区），本席金色，其余真人按红蓝队着色，电脑灰绿；已彻底移除「队长」列与底栏文字。</figcaption>
       </figure>
@@ -1106,7 +1315,7 @@
           data-full="../images/review/w46op3_01b-duel.png?v=w46op3"
           data-title="01B · 1v1 长昵称省略"
           data-desc="1v1 确认页，20 字符长昵称按字体实际宽度与字素边界省略，不溢出；对方阵容已锁定。长昵称实拍由 ENet 加入接口传入 20 字符样本，现有手动输入框仍限制 9 字符。">
-          <img fetchpriority="low" src="../images/review/preview-w46op3-01b-duel.jpg?v=w46op3" width="1200" height="675" alt="01B · 1v1 长昵称省略：1v1 确认页，20 字符长昵称按字体实际宽度与字素边界省略，不溢出；对方阵容已锁定。长昵称实拍由 ENet 加入接口传入 20 字符样本，现有手动输入框仍限制 9 字符。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="01B · 1v1 长昵称省略：1v1 确认页，20 字符长昵称按字体实际宽度与字素边界省略，不溢出；对方阵容已锁定。长昵称实拍由 ENet 加入接口传入 20 字符样本，现有手动输入框仍限制 9 字符。" loading="lazy" decoding="async" data-src="../images/review/preview-w46op3-01b-duel.jpg?v=w46op3">
         </button>
         <figcaption><b>01B · 1v1 长昵称省略</b>：1v1 确认页，20 字符长昵称按字体实际宽度与字素边界省略，不溢出；对方阵容已锁定。长昵称实拍由 ENet 加入接口传入 20 字符样本，现有手动输入框仍限制 9 字符。</figcaption>
       </figure>
@@ -1115,7 +1324,7 @@
           data-full="../images/review/w46op3_01c-ai.png?v=w46op3"
           data-title="01C · AI 补位"
           data-desc="各队一位真人，四个队友席由 AI 补齐：两 AI 席位 8 行显示「AI / 电脑」标识，5+4 守位归属（首席 P/C/1B/2B/SS，队友 3B/LF/CF/RF）与席位映射一致。">
-          <img fetchpriority="low" src="../images/review/preview-w46op3-01c-ai.jpg?v=w46op3" width="1200" height="675" alt="01C · AI 补位：各队一位真人，四个队友席由 AI 补齐：两 AI 席位 8 行显示「AI / 电脑」标识，5+4 守位归属（首席 P/C/1B/2B/SS，队友 3B/LF/CF/RF）与席位映射一致。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="01C · AI 补位：各队一位真人，四个队友席由 AI 补齐：两 AI 席位 8 行显示「AI / 电脑」标识，5+4 守位归属（首席 P/C/1B/2B/SS，队友 3B/LF/CF/RF）与席位映射一致。" loading="lazy" decoding="async" data-src="../images/review/preview-w46op3-01c-ai.jpg?v=w46op3">
         </button>
         <figcaption><b>01C · AI 补位</b>：各队一位真人，四个队友席由 AI 补齐：两 AI 席位 8 行显示「AI / 电脑」标识，5+4 守位归属（首席 P/C/1B/2B/SS，队友 3B/LF/CF/RF）与席位映射一致。</figcaption>
       </figure>
@@ -1124,7 +1333,7 @@
           data-full="../images/review/w46op3_01d-mixed.png?v=w46op3"
           data-title="01D · 双端各两席混合联机"
           data-desc="两端各两席 controllers = [1,2,1,2]，同机第二位玩家保留 2P 后缀（KURO 2P / MORI 2P）；同一台机器的搭档保持在一队。">
-          <img fetchpriority="low" src="../images/review/preview-w46op3-01d-mixed.jpg?v=w46op3" width="1200" height="675" alt="01D · 双端各两席混合联机：两端各两席 controllers = [1,2,1,2]，同机第二位玩家保留 2P 后缀（KURO 2P / MORI 2P）；同一台机器的搭档保持在一队。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="01D · 双端各两席混合联机：两端各两席 controllers = [1,2,1,2]，同机第二位玩家保留 2P 后缀（KURO 2P / MORI 2P）；同一台机器的搭档保持在一队。" loading="lazy" decoding="async" data-src="../images/review/preview-w46op3-01d-mixed.jpg?v=w46op3">
         </button>
         <figcaption><b>01D · 双端各两席混合联机</b>：两端各两席 controllers = [1,2,1,2]，同机第二位玩家保留 2P 后缀（KURO 2P / MORI 2P）；同一台机器的搭档保持在一队。</figcaption>
       </figure>
@@ -1133,7 +1342,7 @@
           data-full="../images/review/w46op3_02-weather.png?v=w46op3"
           data-title="02 · 雪天、双种子与五项规则"
           data-desc="雪天确认页：房主可切换天气或重抽地形和天气种子，五项规则与两颗种子在确认页展示；雪区每两半局演化，天气随机流与障碍物独立。">
-          <img fetchpriority="low" src="../images/review/preview-w46op3-02-weather.jpg?v=w46op3" width="1200" height="675" alt="02 · 雪天、双种子与五项规则：雪天确认页：房主可切换天气或重抽地形和天气种子，五项规则与两颗种子在确认页展示；雪区每两半局演化，天气随机流与障碍物独立。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="02 · 雪天、双种子与五项规则：雪天确认页：房主可切换天气或重抽地形和天气种子，五项规则与两颗种子在确认页展示；雪区每两半局演化，天气随机流与障碍物独立。" loading="lazy" decoding="async" data-src="../images/review/preview-w46op3-02-weather.jpg?v=w46op3">
         </button>
         <figcaption><b>02 · 雪天、双种子与五项规则</b>：雪天确认页：房主可切换天气或重抽地形和天气种子，五项规则与两颗种子在确认页展示；雪区每两半局演化，天气随机流与障碍物独立。</figcaption>
       </figure>
@@ -1142,7 +1351,7 @@
           data-full="../images/review/w46op3_03-stadium.png?v=w46op3"
           data-title="03 · 实时投打与顶部 2v2 状态"
           data-desc="实时投打画面，顶部显示 2v2 状态；同一 Godot 进程内建立独立 ENet 端点，视口展示房主一侧，输入为脚本生成的逻辑手柄事件，使用 Switch Pro 提示布局。">
-          <img fetchpriority="low" src="../images/review/preview-w46op3-03-stadium.jpg?v=w46op3" width="1200" height="675" alt="03 · 实时投打与顶部 2v2 状态：实时投打画面，顶部显示 2v2 状态；同一 Godot 进程内建立独立 ENet 端点，视口展示房主一侧，输入为脚本生成的逻辑手柄事件，使用 Switch Pro 提示布局。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="03 · 实时投打与顶部 2v2 状态：实时投打画面，顶部显示 2v2 状态；同一 Godot 进程内建立独立 ENet 端点，视口展示房主一侧，输入为脚本生成的逻辑手柄事件，使用 Switch Pro 提示布局。" loading="lazy" decoding="async" data-src="../images/review/preview-w46op3-03-stadium.jpg?v=w46op3">
         </button>
         <figcaption><b>03 · 实时投打与顶部 2v2 状态</b>：实时投打画面，顶部显示 2v2 状态；同一 Godot 进程内建立独立 ENet 端点，视口展示房主一侧，输入为脚本生成的逻辑手柄事件，使用 Switch Pro 提示布局。</figcaption>
       </figure>
@@ -1151,7 +1360,7 @@
           data-full="../images/review/w46op3_04-field.png?v=w46op3"
           data-title="04 · 雪天地形与林间巨石"
           data-desc="雪天地形和林间巨石，飞行球与守备；房间 / 开局 / 检查点 v4 携带 stage_id、terrain_seed、weather_id、weather_seed、roster_manifest_hash，重建后比对地形二进制 SHA-256，错版接入被拒。">
-          <img fetchpriority="low" src="../images/review/preview-w46op3-04-field.jpg?v=w46op3" width="1200" height="675" alt="04 · 雪天地形与林间巨石：雪天地形和林间巨石，飞行球与守备；房间 / 开局 / 检查点 v4 携带 stage_id、terrain_seed、weather_id、weather_seed、roster_manifest_hash，重建后比对地形二进制 SHA-256，错版接入被拒。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="04 · 雪天地形与林间巨石：雪天地形和林间巨石，飞行球与守备；房间 / 开局 / 检查点 v4 携带 stage_id、terrain_seed、weather_id、weather_seed、roster_manifest_hash，重建后比对地形二进制 SHA-256，错版接入被拒。" loading="lazy" decoding="async" data-src="../images/review/preview-w46op3-04-field.jpg?v=w46op3">
         </button>
         <figcaption><b>04 · 雪天地形与林间巨石</b>：雪天地形和林间巨石，飞行球与守备；房间 / 开局 / 检查点 v4 携带 stage_id、terrain_seed、weather_id、weather_seed、roster_manifest_hash，重建后比对地形二进制 SHA-256，错版接入被拒。</figcaption>
       </figure>
@@ -1160,7 +1369,7 @@
           data-full="../images/review/w46op3_05-result.png?v=w46op3"
           data-title="05 · 终局与原房三项选择"
           data-desc="终局与原房三项选择（原阵容再战 / 换人换队换场 / 离开）；所有仍在线设备同意「原阵容再战」后自动倒计时，沿用阵容、场地和两颗种子，任一方选择换人换队换场则全员投票后返回未锁定双栏页。">
-          <img fetchpriority="low" src="../images/review/preview-w46op3-05-result.jpg?v=w46op3" width="1200" height="675" alt="05 · 终局与原房三项选择：终局与原房三项选择（原阵容再战 / 换人换队换场 / 离开）；所有仍在线设备同意「原阵容再战」后自动倒计时，沿用阵容、场地和两颗种子，任一方选择换人换队换场则全员投票后返回未锁定双栏页。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="05 · 终局与原房三项选择：终局与原房三项选择（原阵容再战 / 换人换队换场 / 离开）；所有仍在线设备同意「原阵容再战」后自动倒计时，沿用阵容、场地和两颗种子，任一方选择换人换队换场则全员投票后返回未锁定双栏页。" loading="lazy" decoding="async" data-src="../images/review/preview-w46op3-05-result.jpg?v=w46op3">
         </button>
         <figcaption><b>05 · 终局与原房三项选择</b>：终局与原房三项选择（原阵容再战 / 换人换队换场 / 离开）；所有仍在线设备同意「原阵容再战」后自动倒计时，沿用阵容、场地和两颗种子，任一方选择换人换队换场则全员投票后返回未锁定双栏页。</figcaption>
       </figure>
@@ -1303,7 +1512,7 @@
           data-full="../images/review/w46ca_00_contact_sheet.jpg?v=w46ca"
           data-title="00 · 挑战者拓展篇五图总览（1920×1080）"
           data-desc="左上：通关后的群岛航图与踢馆信号；右上：挑战者情报、返潮航线技能与归港罗盘；左下三格：风帆海湾纸片剧场、赢球入队与装备奖励结算、29 人挑战者图鉴与热插拔拓展池。本板为纯静态 16:9 实机级 UI 审图提案，先审图再开工，零改游戏代码；Hoshi 已目检 contact_sheet.jpg 通过。">
-          <img fetchpriority="high" src="../images/review/preview-w46ca-00_contact_sheet.jpg?v=w46ca" width="1200" height="675" alt="00 · 挑战者拓展篇五图总览（1920×1080）：左上：通关后的群岛航图与踢馆信号；右上：挑战者情报、返潮航线技能与归港罗盘；左下三格：风帆海湾纸片剧场、赢球入队与装备奖励结算、29 人挑战者图鉴与热插拔拓展池。本板为纯静态 16:9 实机级 UI 审图提案，先审图再开工，零改游戏代码；Hoshi 已目检 contact_sheet.jpg 通过。" loading="eager" decoding="async">
+          <img fetchpriority="high"  width="1200" height="675" alt="00 · 挑战者拓展篇五图总览（1920×1080）：左上：通关后的群岛航图与踢馆信号；右上：挑战者情报、返潮航线技能与归港罗盘；左下三格：风帆海湾纸片剧场、赢球入队与装备奖励结算、29 人挑战者图鉴与热插拔拓展池。本板为纯静态 16:9 实机级 UI 审图提案，先审图再开工，零改游戏代码；Hoshi 已目检 contact_sheet.jpg 通过。" loading="eager" decoding="async" data-src="../images/review/preview-w46ca-00_contact_sheet.jpg?v=w46ca">
         </button>
         <figcaption><b>00 · 挑战者拓展篇五图总览（1920×1080）</b>：左上：通关后的群岛航图与踢馆信号；右上：挑战者情报、返潮航线技能与归港罗盘；左下三格：风帆海湾纸片剧场、赢球入队与装备奖励结算、29 人挑战者图鉴与热插拔拓展池。本板为纯静态 16:9 实机级 UI 审图提案，先审图再开工，零改游戏代码；Hoshi 已目检 contact_sheet.jpg 通过。</figcaption>
       </figure>
@@ -1316,7 +1525,7 @@
           data-full="../images/review/w46ca_01_postgame_worldmap_challengers.png?v=w46ca"
           data-title="01 · 通关后群岛航图与踢馆信号"
           data-desc="八岛全通过，风帆海湾亮起唯一的红色踢馆信号：8 已收编、1 踢馆中、20 待偶遇。A 看情报，X 查图鉴，Y 切回主线；切页保留当前对手，不重抽。保留通关后先回航图、再看情报的两步入口是本次审图重点之一。">
-          <img fetchpriority="low" src="../images/review/preview-w46ca-01_postgame_worldmap_challengers.jpg?v=w46ca" width="1200" height="675" alt="01 · 通关后群岛航图与踢馆信号：八岛全通过，风帆海湾亮起唯一的红色踢馆信号：8 已收编、1 踢馆中、20 待偶遇。A 看情报，X 查图鉴，Y 切回主线；切页保留当前对手，不重抽。保留通关后先回航图、再看情报的两步入口是本次审图重点之一。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="01 · 通关后群岛航图与踢馆信号：八岛全通过，风帆海湾亮起唯一的红色踢馆信号：8 已收编、1 踢馆中、20 待偶遇。A 看情报，X 查图鉴，Y 切回主线；切页保留当前对手，不重抽。保留通关后先回航图、再看情报的两步入口是本次审图重点之一。" loading="lazy" decoding="async" data-src="../images/review/preview-w46ca-01_postgame_worldmap_challengers.jpg?v=w46ca">
         </button>
         <figcaption><b>01 · 通关后群岛航图与踢馆信号</b>：八岛全通过，风帆海湾亮起唯一的红色踢馆信号：8 已收编、1 踢馆中、20 待偶遇。A 看情报，X 查图鉴，Y 切回主线；切页保留当前对手，不重抽。保留通关后先回航图、再看情报的两步入口是本次审图重点之一。</figcaption>
       </figure>
@@ -1325,7 +1534,7 @@
           data-full="../images/review/w46ca_02_challenger_dossier_and_skill.png?v=w46ca"
           data-title="02 · 挑战者情报、返潮航线技能与归港罗盘装备"
           data-desc="逆潮领航员蝠鲼先发：力量 6、守备 8、速度 6。招牌技能「返潮航线」先外偏 0.32 米，飞程 75% 回原线；首次接球能找到最近本垒的可用中继，跑方也看得到线路（球路图只在情报页出现）。装备「归港罗盘」为全员可用路线标记；X 调整阵容与装备，B 回航图，A 接战。反制与装备代价都在开赛前给出。">
-          <img fetchpriority="low" src="../images/review/preview-w46ca-02_challenger_dossier_and_skill.jpg?v=w46ca" width="1200" height="675" alt="02 · 挑战者情报、返潮航线技能与归港罗盘装备：逆潮领航员蝠鲼先发：力量 6、守备 8、速度 6。招牌技能「返潮航线」先外偏 0.32 米，飞程 75% 回原线；首次接球能找到最近本垒的可用中继，跑方也看得到线路（球路图只在情报页出现）。装备「归港罗盘」为全员可用路线标记；X 调整阵容与装备，B 回航图，A 接战。反制与装备代价都在开赛前给出。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="02 · 挑战者情报、返潮航线技能与归港罗盘装备：逆潮领航员蝠鲼先发：力量 6、守备 8、速度 6。招牌技能「返潮航线」先外偏 0.32 米，飞程 75% 回原线；首次接球能找到最近本垒的可用中继，跑方也看得到线路（球路图只在情报页出现）。装备「归港罗盘」为全员可用路线标记；X 调整阵容与装备，B 回航图，A 接战。反制与装备代价都在开赛前给出。" loading="lazy" decoding="async" data-src="../images/review/preview-w46ca-02_challenger_dossier_and_skill.jpg?v=w46ca">
         </button>
         <figcaption><b>02 · 挑战者情报、返潮航线技能与归港罗盘装备</b>：逆潮领航员蝠鲼先发：力量 6、守备 8、速度 6。招牌技能「返潮航线」先外偏 0.32 米，飞程 75% 回原线；首次接球能找到最近本垒的可用中继，跑方也看得到线路（球路图只在情报页出现）。装备「归港罗盘」为全员可用路线标记；X 调整阵容与装备，B 回航图，A 接战。反制与装备代价都在开赛前给出。</figcaption>
       </figure>
@@ -1334,7 +1543,7 @@
           data-full="../images/review/w46ca_03_challenger_paper_theater.png?v=w46ca"
           data-title="03 · 风帆海湾纸片马里奥小剧场（蝠鲼贴地水环）"
           data-desc="海港码头，熊、猫头鹰、蝠鲼、蜘蛛同台，说话者提亮；贴地水环与纸片影子分开绘制（水环沿用方案 2，悬停 20–25 厘米，纯视觉、零槽位，不改碰撞）。A 翻页且每拍至少 300 毫秒，保留原有回看和长按跳过能力，本页只显示 A。">
-          <img fetchpriority="low" src="../images/review/preview-w46ca-03_challenger_paper_theater.jpg?v=w46ca" width="1200" height="675" alt="03 · 风帆海湾纸片马里奥小剧场（蝠鲼贴地水环）：海港码头，熊、猫头鹰、蝠鲼、蜘蛛同台，说话者提亮；贴地水环与纸片影子分开绘制（水环沿用方案 2，悬停 20–25 厘米，纯视觉、零槽位，不改碰撞）。A 翻页且每拍至少 300 毫秒，保留原有回看和长按跳过能力，本页只显示 A。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="03 · 风帆海湾纸片马里奥小剧场（蝠鲼贴地水环）：海港码头，熊、猫头鹰、蝠鲼、蜘蛛同台，说话者提亮；贴地水环与纸片影子分开绘制（水环沿用方案 2，悬停 20–25 厘米，纯视觉、零槽位，不改碰撞）。A 翻页且每拍至少 300 毫秒，保留原有回看和长按跳过能力，本页只显示 A。" loading="lazy" decoding="async" data-src="../images/review/preview-w46ca-03_challenger_paper_theater.jpg?v=w46ca">
         </button>
         <figcaption><b>03 · 风帆海湾纸片马里奥小剧场（蝠鲼贴地水环）</b>：海港码头，熊、猫头鹰、蝠鲼、蜘蛛同台，说话者提亮；贴地水环与纸片影子分开绘制（水环沿用方案 2，悬停 20–25 厘米，纯视觉、零槽位，不改碰撞）。A 翻页且每拍至少 300 毫秒，保留原有回看和长按跳过能力，本页只显示 A。</figcaption>
       </figure>
@@ -1343,7 +1552,7 @@
           data-full="../images/review/w46ca_04_challenger_recruit_and_equip.png?v=w46ca"
           data-title="04 · 赢球入队与装备奖励结算"
           data-desc="示例比分 4 比 2：蝠鲼入队、归港罗盘到账、图鉴由 8 升到 9，同屏确认选人排阵和自由对战可用。X 看图鉴，A 经胜后剧场回航图；胜后对白可跳过，奖励不依赖播放。结算页仅报结果，不重复复述反制细节。">
-          <img fetchpriority="low" src="../images/review/preview-w46ca-04_challenger_recruit_and_equip.jpg?v=w46ca" width="1200" height="675" alt="04 · 赢球入队与装备奖励结算：示例比分 4 比 2：蝠鲼入队、归港罗盘到账、图鉴由 8 升到 9，同屏确认选人排阵和自由对战可用。X 看图鉴，A 经胜后剧场回航图；胜后对白可跳过，奖励不依赖播放。结算页仅报结果，不重复复述反制细节。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="04 · 赢球入队与装备奖励结算：示例比分 4 比 2：蝠鲼入队、归港罗盘到账、图鉴由 8 升到 9，同屏确认选人排阵和自由对战可用。X 看图鉴，A 经胜后剧场回航图；胜后对白可跳过，奖励不依赖播放。结算页仅报结果，不重复复述反制细节。" loading="lazy" decoding="async" data-src="../images/review/preview-w46ca-04_challenger_recruit_and_equip.jpg?v=w46ca">
         </button>
         <figcaption><b>04 · 赢球入队与装备奖励结算</b>：示例比分 4 比 2：蝠鲼入队、归港罗盘到账、图鉴由 8 升到 9，同屏确认选人排阵和自由对战可用。X 看图鉴，A 经胜后剧场回航图；胜后对白可跳过，奖励不依赖播放。结算页仅报结果，不重复复述反制细节。</figcaption>
       </figure>
@@ -1352,7 +1561,7 @@
           data-full="../images/review/w46ca_05_roster40_challenger_pool_overview.png?v=w46ca"
           data-title="05 · 29 人挑战者图鉴与热插拔拓展池"
           data-desc="4/10 投手、1/4 捕手、2/7 内野、2/8 外野；横向按每组人数等分，捕手横排图文。黄框是刚入队，绿勾是已收编，灰锁是未偶遇（灰色立绘保留未遇动物的线索）。方向选人，A 看详情，B 原路返回；扩展说明仅供审图，出货时移除。">
-          <img fetchpriority="low" src="../images/review/preview-w46ca-05_roster40_challenger_pool_overview.jpg?v=w46ca" width="1200" height="675" alt="05 · 29 人挑战者图鉴与热插拔拓展池：4/10 投手、1/4 捕手、2/7 内野、2/8 外野；横向按每组人数等分，捕手横排图文。黄框是刚入队，绿勾是已收编，灰锁是未偶遇（灰色立绘保留未遇动物的线索）。方向选人，A 看详情，B 原路返回；扩展说明仅供审图，出货时移除。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="05 · 29 人挑战者图鉴与热插拔拓展池：4/10 投手、1/4 捕手、2/7 内野、2/8 外野；横向按每组人数等分，捕手横排图文。黄框是刚入队，绿勾是已收编，灰锁是未偶遇（灰色立绘保留未遇动物的线索）。方向选人，A 看详情，B 原路返回；扩展说明仅供审图，出货时移除。" loading="lazy" decoding="async" data-src="../images/review/preview-w46ca-05_roster40_challenger_pool_overview.jpg?v=w46ca">
         </button>
         <figcaption><b>05 · 29 人挑战者图鉴与热插拔拓展池</b>：4/10 投手、1/4 捕手、2/7 内野、2/8 外野；横向按每组人数等分，捕手横排图文。黄框是刚入队，绿勾是已收编，灰锁是未偶遇（灰色立绘保留未遇动物的线索）。方向选人，A 看详情，B 原路返回；扩展说明仅供审图，出货时移除。</figcaption>
       </figure>
@@ -1516,7 +1725,7 @@
           data-full="../images/review/w43sky_00_contact_sheet.jpg?v=w43sky"
           data-title="00 · 选秀故事《岛屿大满贯》三项精修总览（2024×1719 · 2×3 总览）"
           data-desc="总览包含 01 群岛航图、02 云顶空岛、03 故事排阵、04 属性技能、05 赛前剧场、06 实机打击视角（2×3 六格）；其余 07 装备、08 飞龙特写、09 键鼠排阵、10 胜利剧场、11 随机偶遇见下方原图。本板为按 Kuro e4237 三项意见重做后的原生 Metal 1600×900 实拍；Hoshi 已目检 contact_sheet.jpg 通过，DeepSeek 跨模型只读终审同步进行中。">
-          <img fetchpriority="high" src="../images/review/preview-w43sky-00_contact_sheet.jpg?v=w43sky" width="1200" height="1019" alt="00 · 选秀故事《岛屿大满贯》三项精修总览（2024×1719 · 2×3 总览）：总览包含 01 群岛航图、02 云顶空岛、03 故事排阵、04 属性技能、05 赛前剧场、06 实机打击视角（2×3 六格）；其余 07 装备、08 飞龙特写、09 键鼠排阵、10 胜利剧场、11 随机偶遇见下方原图。本板为按 Kuro e4237 三项意见重做后的原生 Metal 1600×900 实拍；Hoshi 已目检 contact_sheet.jpg 通过，DeepSeek 跨模型只读终审同步进行中。" loading="eager" decoding="async">
+          <img fetchpriority="high"  width="1200" height="1019" alt="00 · 选秀故事《岛屿大满贯》三项精修总览（2024×1719 · 2×3 总览）：总览包含 01 群岛航图、02 云顶空岛、03 故事排阵、04 属性技能、05 赛前剧场、06 实机打击视角（2×3 六格）；其余 07 装备、08 飞龙特写、09 键鼠排阵、10 胜利剧场、11 随机偶遇见下方原图。本板为按 Kuro e4237 三项意见重做后的原生 Metal 1600×900 实拍；Hoshi 已目检 contact_sheet.jpg 通过，DeepSeek 跨模型只读终审同步进行中。" loading="eager" decoding="async" data-src="../images/review/preview-w43sky-00_contact_sheet.jpg?v=w43sky">
         </button>
         <figcaption><b>00 · 选秀故事《岛屿大满贯》三项精修总览（2024×1719 · 2×3 总览）</b>：总览包含 01 群岛航图、02 云顶空岛、03 故事排阵、04 属性技能、05 赛前剧场、06 实机打击视角（2×3 六格）；其余 07 装备、08 飞龙特写、09 键鼠排阵、10 胜利剧场、11 随机偶遇见下方原图。本板为按 Kuro e4237 三项意见重做后的原生 Metal 1600×900 实拍；Hoshi 已目检 contact_sheet.jpg 通过，DeepSeek 跨模型只读终审同步进行中。</figcaption>
       </figure>
@@ -1529,7 +1738,7 @@
           data-full="../images/review/w43sky_01_archipelago.png?v=w43sky"
           data-title="01 · 群岛航图（风帆海湾）· 八岛 × 云顶空岛世界大地图"
           data-desc="八岛一屏：风车草原、巨树古林、风帆海湾、矿车峡谷、极地雪岭、樱花山谷、冰桥灯塔、云顶空岛；带已通关印章、锁、当前航标、守位及招募情报。地图上用方向键、摇杆或肩键浏览，鼠标可悬停并点击；当前岛可直接开战，其他岛可查看详细情报。">
-          <img fetchpriority="high" src="../images/review/preview-w43sky-01_archipelago.jpg?v=w43sky" width="1200" height="675" alt="01 · 群岛航图（风帆海湾）· 八岛 × 云顶空岛世界大地图：八岛一屏：风车草原、巨树古林、风帆海湾、矿车峡谷、极地雪岭、樱花山谷、冰桥灯塔、云顶空岛；带已通关印章、锁、当前航标、守位及招募情报。地图上用方向键、摇杆或肩键浏览，鼠标可悬停并点击；当前岛可直接开战，其他岛可查看详细情报。" loading="eager" decoding="async">
+          <img fetchpriority="high"  width="1200" height="675" alt="01 · 群岛航图（风帆海湾）· 八岛 × 云顶空岛世界大地图：八岛一屏：风车草原、巨树古林、风帆海湾、矿车峡谷、极地雪岭、樱花山谷、冰桥灯塔、云顶空岛；带已通关印章、锁、当前航标、守位及招募情报。地图上用方向键、摇杆或肩键浏览，鼠标可悬停并点击；当前岛可直接开战，其他岛可查看详细情报。" loading="eager" decoding="async" data-src="../images/review/preview-w43sky-01_archipelago.jpg?v=w43sky">
         </button>
         <figcaption><b>01 · 群岛航图（风帆海湾）· 八岛 × 云顶空岛世界大地图</b>：八岛一屏：风车草原、巨树古林、风帆海湾、矿车峡谷、极地雪岭、樱花山谷、冰桥灯塔、云顶空岛；带已通关印章、锁、当前航标、守位及招募情报。地图上用方向键、摇杆或肩键浏览，鼠标可悬停并点击；当前岛可直接开战，其他岛可查看详细情报。</figcaption>
       </figure>
@@ -1538,7 +1747,7 @@
           data-full="../images/review/w43sky_02_summit.png?v=w43sky"
           data-title="02 · 云顶空岛（终战）· 黑红飞龙最终对手情报"
           data-desc="已通关 07/08、当前指向第 08 岛云顶空岛最终战（捕手 C · 黑红飞龙）；岛屿情报说明「龙翼腾空 · 疾风掠球，展翼接高球、快传狙击」，通关后开启随机偶遇挑战者。云顶终战保留九名首发和一名替补投手，可调换先发；开赛前再检查实际双方十人名单零交集。">
-          <img fetchpriority="low" src="../images/review/preview-w43sky-02_summit.jpg?v=w43sky" width="1200" height="675" alt="02 · 云顶空岛（终战）· 黑红飞龙最终对手情报：已通关 07/08、当前指向第 08 岛云顶空岛最终战（捕手 C · 黑红飞龙）；岛屿情报说明「龙翼腾空 · 疾风掠球，展翼接高球、快传狙击」，通关后开启随机偶遇挑战者。云顶终战保留九名首发和一名替补投手，可调换先发；开赛前再检查实际双方十人名单零交集。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="02 · 云顶空岛（终战）· 黑红飞龙最终对手情报：已通关 07/08、当前指向第 08 岛云顶空岛最终战（捕手 C · 黑红飞龙）；岛屿情报说明「龙翼腾空 · 疾风掠球，展翼接高球、快传狙击」，通关后开启随机偶遇挑战者。云顶终战保留九名首发和一名替补投手，可调换先发；开赛前再检查实际双方十人名单零交集。" loading="lazy" decoding="async" data-src="../images/review/preview-w43sky-02_summit.jpg?v=w43sky">
         </button>
         <figcaption><b>02 · 云顶空岛（终战）· 黑红飞龙最终对手情报</b>：已通关 07/08、当前指向第 08 岛云顶空岛最终战（捕手 C · 黑红飞龙）；岛屿情报说明「龙翼腾空 · 疾风掠球，展翼接高球、快传狙击」，通关后开启随机偶遇挑战者。云顶终战保留九名首发和一名替补投手，可调换先发；开赛前再检查实际双方十人名单零交集。</figcaption>
       </figure>
@@ -1551,7 +1760,7 @@
           data-full="../images/review/w43sky_03_story_squad.png?v=w43sky"
           data-title="03 · 故事排阵界面（复用正式 Squad Strike 排阵）"
           data-desc="单队布局复用正式比赛的 FighterTileWidget、实体筹码、白手套与属性计算：显示擅长守位看色标、上场守位看筹码、已招募 08/24（见习小柴犬可重复补位）与首发九人分工。故事排阵通过 X 进入，支持方向 / 摇杆 / 鼠标拖动换位。">
-          <img fetchpriority="low" src="../images/review/preview-w43sky-03_story_squad.jpg?v=w43sky" width="1200" height="675" alt="03 · 故事排阵界面（复用正式 Squad Strike 排阵）：单队布局复用正式比赛的 FighterTileWidget、实体筹码、白手套与属性计算：显示擅长守位看色标、上场守位看筹码、已招募 08/24（见习小柴犬可重复补位）与首发九人分工。故事排阵通过 X 进入，支持方向 / 摇杆 / 鼠标拖动换位。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="03 · 故事排阵界面（复用正式 Squad Strike 排阵）：单队布局复用正式比赛的 FighterTileWidget、实体筹码、白手套与属性计算：显示擅长守位看色标、上场守位看筹码、已招募 08/24（见习小柴犬可重复补位）与首发九人分工。故事排阵通过 X 进入，支持方向 / 摇杆 / 鼠标拖动换位。" loading="lazy" decoding="async" data-src="../images/review/preview-w43sky-03_story_squad.jpg?v=w43sky">
         </button>
         <figcaption><b>03 · 故事排阵界面（复用正式 Squad Strike 排阵）</b>：单队布局复用正式比赛的 FighterTileWidget、实体筹码、白手套与属性计算：显示擅长守位看色标、上场守位看筹码、已招募 08/24（见习小柴犬可重复补位）与首发九人分工。故事排阵通过 X 进入，支持方向 / 摇杆 / 鼠标拖动换位。</figcaption>
       </figure>
@@ -1560,7 +1769,7 @@
           data-full="../images/review/w43sky_04_attributes.png?v=w43sky"
           data-title="04 · 属性与招牌技能面板（StatsSkillOverlay 复用）"
           data-desc="复用正式比赛的 StatsSkillOverlay：鳄鱼（默认一垒手 1B）力量 40 / 速度 33 / 守备 78 / 控球 53，招牌技能「甩尾咬合」落地前可预约、推杆翻滚飞扑，55° 尾弓 2 倍横扫近垒；键盘 I 或手柄 Y 查看属性，Tab 或按下左摇杆切换守位。">
-          <img fetchpriority="low" src="../images/review/preview-w43sky-04_attributes.jpg?v=w43sky" width="1200" height="675" alt="04 · 属性与招牌技能面板（StatsSkillOverlay 复用）：复用正式比赛的 StatsSkillOverlay：鳄鱼（默认一垒手 1B）力量 40 / 速度 33 / 守备 78 / 控球 53，招牌技能「甩尾咬合」落地前可预约、推杆翻滚飞扑，55° 尾弓 2 倍横扫近垒；键盘 I 或手柄 Y 查看属性，Tab 或按下左摇杆切换守位。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="04 · 属性与招牌技能面板（StatsSkillOverlay 复用）：复用正式比赛的 StatsSkillOverlay：鳄鱼（默认一垒手 1B）力量 40 / 速度 33 / 守备 78 / 控球 53，招牌技能「甩尾咬合」落地前可预约、推杆翻滚飞扑，55° 尾弓 2 倍横扫近垒；键盘 I 或手柄 Y 查看属性，Tab 或按下左摇杆切换守位。" loading="lazy" decoding="async" data-src="../images/review/preview-w43sky-04_attributes.jpg?v=w43sky">
         </button>
         <figcaption><b>04 · 属性与招牌技能面板（StatsSkillOverlay 复用）</b>：复用正式比赛的 StatsSkillOverlay：鳄鱼（默认一垒手 1B）力量 40 / 速度 33 / 守备 78 / 控球 53，招牌技能「甩尾咬合」落地前可预约、推杆翻滚飞扑，55° 尾弓 2 倍横扫近垒；键盘 I 或手柄 Y 查看属性，Tab 或按下左摇杆切换守位。</figcaption>
       </figure>
@@ -1569,7 +1778,7 @@
           data-full="../images/review/w43sky_09_keyboard.png?v=w43sky"
           data-title="09 · 键鼠排阵与键帽解锁提示"
           data-desc="键鼠与 Switch Pro 图标分别锁定验证：本图为键鼠键帽版排阵界面（与 03 的 Switch Pro 键帽对应），含解锁提示与当前设备键帽切换。按键路由另用模拟输入测试，未进行实体手柄人工验收。">
-          <img fetchpriority="low" src="../images/review/preview-w43sky-09_keyboard.jpg?v=w43sky" width="1200" height="675" alt="09 · 键鼠排阵与键帽解锁提示：键鼠与 Switch Pro 图标分别锁定验证：本图为键鼠键帽版排阵界面（与 03 的 Switch Pro 键帽对应），含解锁提示与当前设备键帽切换。按键路由另用模拟输入测试，未进行实体手柄人工验收。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="09 · 键鼠排阵与键帽解锁提示：键鼠与 Switch Pro 图标分别锁定验证：本图为键鼠键帽版排阵界面（与 03 的 Switch Pro 键帽对应），含解锁提示与当前设备键帽切换。按键路由另用模拟输入测试，未进行实体手柄人工验收。" loading="lazy" decoding="async" data-src="../images/review/preview-w43sky-09_keyboard.jpg?v=w43sky">
         </button>
         <figcaption><b>09 · 键鼠排阵与键帽解锁提示</b>：键鼠与 Switch Pro 图标分别锁定验证：本图为键鼠键帽版排阵界面（与 03 的 Switch Pro 键帽对应），含解锁提示与当前设备键帽切换。按键路由另用模拟输入测试，未进行实体手柄人工验收。</figcaption>
       </figure>
@@ -1582,7 +1791,7 @@
           data-full="../images/review/w43sky_05_paper.png?v=w43sky"
           data-title="05 · 赛前纸片剧场（第一幕 · 决战云顶空岛）"
           data-desc="黑红飞龙对话剧场：熊、猴、黑红飞龙、章鱼纸片角色同台，背景为浮空圣殿、日食、云海与空岛记分牌；「追到云顶空岛，就为重开联赛？」。胜利只签黑红飞龙为第 11 人，另九名对手仍在 13 人偶遇池。">
-          <img fetchpriority="low" src="../images/review/preview-w43sky-05_paper.jpg?v=w43sky" width="1200" height="675" alt="05 · 赛前纸片剧场（第一幕 · 决战云顶空岛）：黑红飞龙对话剧场：熊、猴、黑红飞龙、章鱼纸片角色同台，背景为浮空圣殿、日食、云海与空岛记分牌；「追到云顶空岛，就为重开联赛？」。胜利只签黑红飞龙为第 11 人，另九名对手仍在 13 人偶遇池。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="05 · 赛前纸片剧场（第一幕 · 决战云顶空岛）：黑红飞龙对话剧场：熊、猴、黑红飞龙、章鱼纸片角色同台，背景为浮空圣殿、日食、云海与空岛记分牌；「追到云顶空岛，就为重开联赛？」。胜利只签黑红飞龙为第 11 人，另九名对手仍在 13 人偶遇池。" loading="lazy" decoding="async" data-src="../images/review/preview-w43sky-05_paper.jpg?v=w43sky">
         </button>
         <figcaption><b>05 · 赛前纸片剧场（第一幕 · 决战云顶空岛）</b>：黑红飞龙对话剧场：熊、猴、黑红飞龙、章鱼纸片角色同台，背景为浮空圣殿、日食、云海与空岛记分牌；「追到云顶空岛，就为重开联赛？」。胜利只签黑红飞龙为第 11 人，另九名对手仍在 13 人偶遇池。</figcaption>
       </figure>
@@ -1591,7 +1800,7 @@
           data-full="../images/review/w43sky_06_batting.png?v=w43sky"
           data-title="06 · 实机打击视角（浮空圣殿日食球场）"
           data-desc="仅飞龙剧情终战将云顶球场的庭园网格与日出圆盘替换为合批圣殿和日食，隐藏热气球、调整照明塔位置并沿用原云海；没有新增全屏透明层、动态灯光或比赛视口。图中为第 9 球 · 体力充足的正式打击视角，空岛记分牌、守备与跑者就位。">
-          <img fetchpriority="low" src="../images/review/preview-w43sky-06_batting.jpg?v=w43sky" width="1200" height="675" alt="06 · 实机打击视角（浮空圣殿日食球场）：仅飞龙剧情终战将云顶球场的庭园网格与日出圆盘替换为合批圣殿和日食，隐藏热气球、调整照明塔位置并沿用原云海；没有新增全屏透明层、动态灯光或比赛视口。图中为第 9 球 · 体力充足的正式打击视角，空岛记分牌、守备与跑者就位。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="06 · 实机打击视角（浮空圣殿日食球场）：仅飞龙剧情终战将云顶球场的庭园网格与日出圆盘替换为合批圣殿和日食，隐藏热气球、调整照明塔位置并沿用原云海；没有新增全屏透明层、动态灯光或比赛视口。图中为第 9 球 · 体力充足的正式打击视角，空岛记分牌、守备与跑者就位。" loading="lazy" decoding="async" data-src="../images/review/preview-w43sky-06_batting.jpg?v=w43sky">
         </button>
         <figcaption><b>06 · 实机打击视角（浮空圣殿日食球场）</b>：仅飞龙剧情终战将云顶球场的庭园网格与日出圆盘替换为合批圣殿和日食，隐藏热气球、调整照明塔位置并沿用原云海；没有新增全屏透明层、动态灯光或比赛视口。图中为第 9 球 · 体力充足的正式打击视角，空岛记分牌、守备与跑者就位。</figcaption>
       </figure>
@@ -1600,7 +1809,7 @@
           data-full="../images/review/w43sky_08_dragon.png?v=w43sky"
           data-title="08 · 黑红飞龙终战捕手特写（实机）"
           data-desc="终战黑红飞龙捕手实机特写：龙翼、角与球衣细节在 Metal 实拍下可见；终战保留九名首发和一名替补投手、可调换先发，开赛前检查实际双方十人名单零交集。">
-          <img fetchpriority="low" src="../images/review/preview-w43sky-08_dragon.jpg?v=w43sky" width="1200" height="675" alt="08 · 黑红飞龙终战捕手特写（实机）：终战黑红飞龙捕手实机特写：龙翼、角与球衣细节在 Metal 实拍下可见；终战保留九名首发和一名替补投手、可调换先发，开赛前检查实际双方十人名单零交集。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="08 · 黑红飞龙终战捕手特写（实机）：终战黑红飞龙捕手实机特写：龙翼、角与球衣细节在 Metal 实拍下可见；终战保留九名首发和一名替补投手、可调换先发，开赛前检查实际双方十人名单零交集。" loading="lazy" decoding="async" data-src="../images/review/preview-w43sky-08_dragon.jpg?v=w43sky">
         </button>
         <figcaption><b>08 · 黑红飞龙终战捕手特写（实机）</b>：终战黑红飞龙捕手实机特写：龙翼、角与球衣细节在 Metal 实拍下可见；终战保留九名首发和一名替补投手、可调换先发，开赛前检查实际双方十人名单零交集。</figcaption>
       </figure>
@@ -1609,7 +1818,7 @@
           data-full="../images/review/w43sky_10_victory.png?v=w43sky"
           data-title="10 · 胜利剧场（通关结算后）"
           data-desc="胜利剧场对白：只签黑红飞龙为第 11 人，另九名对手留在 13 人偶遇池；随后进入通关后的挑战者偶遇循环。胜利画面通过置入胜局比分走结算流程（未手打八场），奖杯与解锁提示对应剧情终战。">
-          <img fetchpriority="low" src="../images/review/preview-w43sky-10_victory.jpg?v=w43sky" width="1200" height="675" alt="10 · 胜利剧场（通关结算后）：胜利剧场对白：只签黑红飞龙为第 11 人，另九名对手留在 13 人偶遇池；随后进入通关后的挑战者偶遇循环。胜利画面通过置入胜局比分走结算流程（未手打八场），奖杯与解锁提示对应剧情终战。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="10 · 胜利剧场（通关结算后）：胜利剧场对白：只签黑红飞龙为第 11 人，另九名对手留在 13 人偶遇池；随后进入通关后的挑战者偶遇循环。胜利画面通过置入胜局比分走结算流程（未手打八场），奖杯与解锁提示对应剧情终战。" loading="lazy" decoding="async" data-src="../images/review/preview-w43sky-10_victory.jpg?v=w43sky">
         </button>
         <figcaption><b>10 · 胜利剧场（通关结算后）</b>：胜利剧场对白：只签黑红飞龙为第 11 人，另九名对手留在 13 人偶遇池；随后进入通关后的挑战者偶遇循环。胜利画面通过置入胜局比分走结算流程（未手打八场），奖杯与解锁提示对应剧情终战。</figcaption>
       </figure>
@@ -1622,7 +1831,7 @@
           data-full="../images/review/w43sky_07_equipment.png?v=w43sky"
           data-title="07 · 装备界面（穿戴、分享入口与 AB2V2 导出）"
           data-desc="装备页展示已穿戴装备与分享入口；故事排阵再次按 X 进入装备和 AB2V2 导出。原 24 件装备和分享码格式未变，新增 3 枚装备独立贴纸。">
-          <img fetchpriority="low" src="../images/review/preview-w43sky-07_equipment.jpg?v=w43sky" width="1200" height="675" alt="07 · 装备界面（穿戴、分享入口与 AB2V2 导出）：装备页展示已穿戴装备与分享入口；故事排阵再次按 X 进入装备和 AB2V2 导出。原 24 件装备和分享码格式未变，新增 3 枚装备独立贴纸。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="07 · 装备界面（穿戴、分享入口与 AB2V2 导出）：装备页展示已穿戴装备与分享入口；故事排阵再次按 X 进入装备和 AB2V2 导出。原 24 件装备和分享码格式未变，新增 3 枚装备独立贴纸。" loading="lazy" decoding="async" data-src="../images/review/preview-w43sky-07_equipment.jpg?v=w43sky">
         </button>
         <figcaption><b>07 · 装备界面（穿戴、分享入口与 AB2V2 导出）</b>：装备页展示已穿戴装备与分享入口；故事排阵再次按 X 进入装备和 AB2V2 导出。原 24 件装备和分享码格式未变，新增 3 枚装备独立贴纸。</figcaption>
       </figure>
@@ -1631,7 +1840,7 @@
           data-full="../images/review/w43sky_11_encounter.png?v=w43sky"
           data-title="11 · 通关后随机偶遇循环"
           data-desc="角色收集 10/11、已通关 07/08 后进入挑战者随机偶遇循环：通关后开启随机偶遇挑战者，另九名对手仍在 13 人偶遇池；已通关印章、锁、当前航标与招募情报持续显示。">
-          <img fetchpriority="low" src="../images/review/preview-w43sky-11_encounter.jpg?v=w43sky" width="1200" height="675" alt="11 · 通关后随机偶遇循环：角色收集 10/11、已通关 07/08 后进入挑战者随机偶遇循环：通关后开启随机偶遇挑战者，另九名对手仍在 13 人偶遇池；已通关印章、锁、当前航标与招募情报持续显示。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="11 · 通关后随机偶遇循环：角色收集 10/11、已通关 07/08 后进入挑战者随机偶遇循环：通关后开启随机偶遇挑战者，另九名对手仍在 13 人偶遇池；已通关印章、锁、当前航标与招募情报持续显示。" loading="lazy" decoding="async" data-src="../images/review/preview-w43sky-11_encounter.jpg?v=w43sky">
         </button>
         <figcaption><b>11 · 通关后随机偶遇循环</b>：角色收集 10/11、已通关 07/08 后进入挑战者随机偶遇循环：通关后开启随机偶遇挑战者，另九名对手仍在 13 人偶遇池；已通关印章、锁、当前航标与招募情报持续显示。</figcaption>
       </figure>
@@ -1726,7 +1935,7 @@
           data-full="../images/review/w45cc2_00_overview.png?v=w45cc2"
           data-title="00 · 更新后的九宫格 Metal 实拍总览（3840×2160 原比例等比展示）"
           data-desc="更新后的九宫格总览：上排对峙 / 右打 / 修正后左打，中排挥空入套 / 修正后可能再见长打 / 再见本垒打，下排一垒绕行 / 封杀 / 触杀；由后台 Metal 1600×900 实拍重拼，未翻转画面或 UI；原图 3840×2160 等比完整展示，不裁切。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc2-00_overview.jpg?v=w45cc2" width="1200" height="675" alt="00 · 更新后的九宫格 Metal 实拍总览（3840×2160 原比例等比展示）：更新后的九宫格总览：上排对峙 / 右打 / 修正后左打，中排挥空入套 / 修正后可能再见长打 / 再见本垒打，下排一垒绕行 / 封杀 / 触杀；由后台 Metal 1600×900 实拍重拼，未翻转画面或 UI；原图 3840×2160 等比完整展示，不裁切。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="00 · 更新后的九宫格 Metal 实拍总览（3840×2160 原比例等比展示）：更新后的九宫格总览：上排对峙 / 右打 / 修正后左打，中排挥空入套 / 修正后可能再见长打 / 再见本垒打，下排一垒绕行 / 封杀 / 触杀；由后台 Metal 1600×900 实拍重拼，未翻转画面或 UI；原图 3840×2160 等比完整展示，不裁切。" loading="lazy" decoding="async" data-src="../images/review/preview-w45cc2-00_overview.jpg?v=w45cc2">
         </button>
         <figcaption><b>00 · 更新后的九宫格 Metal 实拍总览（3840×2160 原比例等比展示）</b>：更新后的九宫格总览：上排对峙 / 右打 / 修正后左打，中排挥空入套 / 修正后可能再见长打 / 再见本垒打，下排一垒绕行 / 封杀 / 触杀；由后台 Metal 1600×900 实拍重拼，未翻转画面或 UI；原图 3840×2160 等比完整展示，不裁切。</figcaption>
       </figure>
@@ -1739,7 +1948,7 @@
           data-full="../images/review/w45cc2_swing_comparison.png?v=w45cc2"
           data-title="重点对照 · 左右打同球速五帧逐帧镜像对照（上排右打 / 下排左打 · 3840×864 原比例完整展示）"
           data-desc="上排右打、下排左打，同一正中球、相同球速的五个逐帧采样；左右捕手各在画面两端，金色挥棒轨迹都从捕手侧迎向来球，起棒→过板→收棒逐帧上下镜像，一眼确认左右打 100% 物理对称、不再反挥；截图是后台 Metal 1600×900 实拍，未翻转画面或 UI。">
-          <img fetchpriority="high" src="../images/review/preview-w45cc2-swing_comparison.jpg?v=w45cc2" width="1200" height="270" alt="重点对照 · 左右打同球速五帧逐帧镜像对照（上排右打 / 下排左打 · 3840×864 原比例完整展示）：上排右打、下排左打，同一正中球、相同球速的五个逐帧采样；左右捕手各在画面两端，金色挥棒轨迹都从捕手侧迎向来球，起棒→过板→收棒逐帧上下镜像，一眼确认左右打 100% 物理对称、不再反挥；截图是后台 Metal 1600×900 实拍，未翻转画面或 UI。" loading="eager" decoding="async">
+          <img fetchpriority="high"  width="1200" height="270" alt="重点对照 · 左右打同球速五帧逐帧镜像对照（上排右打 / 下排左打 · 3840×864 原比例完整展示）：上排右打、下排左打，同一正中球、相同球速的五个逐帧采样；左右捕手各在画面两端，金色挥棒轨迹都从捕手侧迎向来球，起棒→过板→收棒逐帧上下镜像，一眼确认左右打 100% 物理对称、不再反挥；截图是后台 Metal 1600×900 实拍，未翻转画面或 UI。" loading="eager" decoding="async" data-src="../images/review/preview-w45cc2-swing_comparison.jpg?v=w45cc2">
         </button>
         <figcaption><b>重点对照 · 左右打同球速五帧逐帧镜像对照（上排右打 / 下排左打 · 3840×864 原比例完整展示）</b>：上排右打、下排左打，同一正中球、相同球速的五个逐帧采样；左右捕手各在画面两端，金色挥棒轨迹都从捕手侧迎向来球，起棒→过板→收棒逐帧上下镜像，一眼确认左右打 100% 物理对称、不再反挥；截图是后台 Metal 1600×900 实拍，未翻转画面或 UI。</figcaption>
       </figure>
@@ -1752,7 +1961,7 @@
           data-full="../images/review/w45cc2_01_duel.png?v=w45cc2"
           data-title="01 · 大场面冷森林色紧绷对峙（已去廉价红边）"
           data-desc="关键局面投打对峙保留心跳，画面持续紧绷；镜头在同一压力等级保持固定焦角，远焦与冷森林色边缘每五次心跳完成一次微缓变化；红色边框保持禁用，已去廉价红边；暂停和退出立即复原。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc2-01_duel.jpg?v=w45cc2" width="1200" height="675" alt="01 · 大场面冷森林色紧绷对峙（已去廉价红边）：关键局面投打对峙保留心跳，画面持续紧绷；镜头在同一压力等级保持固定焦角，远焦与冷森林色边缘每五次心跳完成一次微缓变化；红色边框保持禁用，已去廉价红边；暂停和退出立即复原。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="01 · 大场面冷森林色紧绷对峙（已去廉价红边）：关键局面投打对峙保留心跳，画面持续紧绷；镜头在同一压力等级保持固定焦角，远焦与冷森林色边缘每五次心跳完成一次微缓变化；红色边框保持禁用，已去廉价红边；暂停和退出立即复原。" loading="lazy" decoding="async" data-src="../images/review/preview-w45cc2-01_duel.jpg?v=w45cc2">
         </button>
         <figcaption><b>01 · 大场面冷森林色紧绷对峙（已去廉价红边）</b>：关键局面投打对峙保留心跳，画面持续紧绷；镜头在同一压力等级保持固定焦角，远焦与冷森林色边缘每五次心跳完成一次微缓变化；红色边框保持禁用，已去廉价红边；暂停和退出立即复原。</figcaption>
       </figure>
@@ -1761,7 +1970,7 @@
           data-full="../images/review/w45cc2_02_right.png?v=w45cc2"
           data-title="02 · 右打本垒板侧面挥棒慢镜（原图保留）"
           data-desc="复用已判定的挥棒，不重算输入、时机和击球；仅在关键打席、已经出手且镜头可用时进入，普通两好球不能独立触发；右打保留原动作曲线。棒头世界 Z 采样（捕手方向为正、投手方向为负）：准备 +1.318 → 击球前 24 ms +1.401 → 过板 −0.250 → 击球后 17 ms −1.413。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc2-02_right.jpg?v=w45cc2" width="1200" height="675" alt="02 · 右打本垒板侧面挥棒慢镜（原图保留）：复用已判定的挥棒，不重算输入、时机和击球；仅在关键打席、已经出手且镜头可用时进入，普通两好球不能独立触发；右打保留原动作曲线。棒头世界 Z 采样（捕手方向为正、投手方向为负）：准备 +1.318 → 击球前 24 ms +1.401 → 过板 −0.250 → 击球后 17 ms −1.413。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="02 · 右打本垒板侧面挥棒慢镜（原图保留）：复用已判定的挥棒，不重算输入、时机和击球；仅在关键打席、已经出手且镜头可用时进入，普通两好球不能独立触发；右打保留原动作曲线。棒头世界 Z 采样（捕手方向为正、投手方向为负）：准备 +1.318 → 击球前 24 ms +1.401 → 过板 −0.250 → 击球后 17 ms −1.413。" loading="lazy" decoding="async" data-src="../images/review/preview-w45cc2-02_right.jpg?v=w45cc2">
         </button>
         <figcaption><b>02 · 右打本垒板侧面挥棒慢镜（原图保留）</b>：复用已判定的挥棒，不重算输入、时机和击球；仅在关键打席、已经出手且镜头可用时进入，普通两好球不能独立触发；右打保留原动作曲线。棒头世界 Z 采样（捕手方向为正、投手方向为负）：准备 +1.318 → 击球前 24 ms +1.401 → 过板 −0.250 → 击球后 17 ms −1.413。</figcaption>
       </figure>
@@ -1770,7 +1979,7 @@
           data-full="../images/review/w45cc2_03_left.png?v=w45cc2"
           data-title="03 · 左打镜像本垒板侧面挥棒慢镜 · 已修复反挥（正面迎球）"
           data-desc="原先换到正 X 打击箱后转体 180°，世界 X 和 Z 一起反向，接触解算单独换了棒头 X 分量符号，导致起棒与出棒前后顺序相反；新版本只在打者姿态层做一次局部横向反射，相机、内外角、手肘、肩部让位、接触解算和球棒脱手沿用同一侧，从起棒、过板、收棒到抛棒完整物理镜像。棒头世界 Z：准备 +1.318 → 击球前 24 ms +1.401 → 过板 −0.250 → 击球后 17 ms −1.413，与右打对称；已逐帧检查，左右捕手各在画面两端、金色轨迹都从捕手侧迎向来球。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc2-03_left.jpg?v=w45cc2" width="1200" height="675" alt="03 · 左打镜像本垒板侧面挥棒慢镜 · 已修复反挥（正面迎球）：原先换到正 X 打击箱后转体 180°，世界 X 和 Z 一起反向，接触解算单独换了棒头 X 分量符号，导致起棒与出棒前后顺序相反；新版本只在打者姿态层做一次局部横向反射，相机、内外角、手肘、肩部让位、接触解算和球棒脱手沿用同一侧，从起棒、过板、收棒到抛棒完整物理镜像。棒头世界 Z：准备 +1.318 → 击球前 24 ms +1.401 → 过板 −0.250 → 击球后 17 ms −1.413，与右打对称；已逐帧检查，左右捕手各在画面两端、金色轨迹都从捕手侧迎向来球。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="03 · 左打镜像本垒板侧面挥棒慢镜 · 已修复反挥（正面迎球）：原先换到正 X 打击箱后转体 180°，世界 X 和 Z 一起反向，接触解算单独换了棒头 X 分量符号，导致起棒与出棒前后顺序相反；新版本只在打者姿态层做一次局部横向反射，相机、内外角、手肘、肩部让位、接触解算和球棒脱手沿用同一侧，从起棒、过板、收棒到抛棒完整物理镜像。棒头世界 Z：准备 +1.318 → 击球前 24 ms +1.401 → 过板 −0.250 → 击球后 17 ms −1.413，与右打对称；已逐帧检查，左右捕手各在画面两端、金色轨迹都从捕手侧迎向来球。" loading="lazy" decoding="async" data-src="../images/review/preview-w45cc2-03_left.jpg?v=w45cc2">
         </button>
         <figcaption><b>03 · 左打镜像本垒板侧面挥棒慢镜 · 已修复反挥（正面迎球）</b>：原先换到正 X 打击箱后转体 180°，世界 X 和 Z 一起反向，接触解算单独换了棒头 X 分量符号，导致起棒与出棒前后顺序相反；新版本只在打者姿态层做一次局部横向反射，相机、内外角、手肘、肩部让位、接触解算和球棒脱手沿用同一侧，从起棒、过板、收棒到抛棒完整物理镜像。棒头世界 Z：准备 +1.318 → 击球前 24 ms +1.401 → 过板 −0.250 → 击球后 17 ms −1.413，与右打对称；已逐帧检查，左右捕手各在画面两端、金色轨迹都从捕手侧迎向来球。</figcaption>
       </figure>
@@ -1779,7 +1988,7 @@
           data-full="../images/review/w45cc2_04_receive.png?v=w45cc2"
           data-title="04 · 关键挥空过板入套连贯慢镜"
           data-desc="未击中时按过板、入套、回切顺序完成，再交给原判罚链；捕手动作、缝线旋转与挥棒轨迹使用局部时间；高光慢动作与回放沿用各自开关，全路径严格恢复 Engine.time_scale = 1.0。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc2-04_receive.jpg?v=w45cc2" width="1200" height="675" alt="04 · 关键挥空过板入套连贯慢镜：未击中时按过板、入套、回切顺序完成，再交给原判罚链；捕手动作、缝线旋转与挥棒轨迹使用局部时间；高光慢动作与回放沿用各自开关，全路径严格恢复 Engine.time_scale = 1.0。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="04 · 关键挥空过板入套连贯慢镜：未击中时按过板、入套、回切顺序完成，再交给原判罚链；捕手动作、缝线旋转与挥棒轨迹使用局部时间；高光慢动作与回放沿用各自开关，全路径严格恢复 Engine.time_scale = 1.0。" loading="lazy" decoding="async" data-src="../images/review/preview-w45cc2-04_receive.jpg?v=w45cc2">
         </button>
         <figcaption><b>04 · 关键挥空过板入套连贯慢镜</b>：未击中时按过板、入套、回切顺序完成，再交给原判罚链；捕手动作、缝线旋转与挥棒轨迹使用局部时间；高光慢动作与回放沿用各自开关，全路径严格恢复 Engine.time_scale = 1.0。</figcaption>
       </figure>
@@ -1792,7 +2001,7 @@
           data-full="../images/review/w45cc2_05_xbh.png?v=w45cc2"
           data-title="05 · 修正后的可能再见长打 · 大乱斗青金闪电定格"
           data-desc="预测到深远界内球且现有跑者足够反超时先给短促的青金闪电（图中「强力平飞！」131 km/h · 预计 61 m）；预闪本身不改变判决，正式记为再见二垒打或三垒打才播放胜利音效与 250 ms 定格，边缘过墙球由确认越墙补发、禁止重复触发；此图为修正后的左打长打（旧 05 已替换，02_right 保留），两侧长打配对使用相同球速便于观察收棒，正式演出左打长打仍用原本结果特效。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc2-05_xbh.jpg?v=w45cc2" width="1200" height="675" alt="05 · 修正后的可能再见长打 · 大乱斗青金闪电定格：预测到深远界内球且现有跑者足够反超时先给短促的青金闪电（图中「强力平飞！」131 km/h · 预计 61 m）；预闪本身不改变判决，正式记为再见二垒打或三垒打才播放胜利音效与 250 ms 定格，边缘过墙球由确认越墙补发、禁止重复触发；此图为修正后的左打长打（旧 05 已替换，02_right 保留），两侧长打配对使用相同球速便于观察收棒，正式演出左打长打仍用原本结果特效。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="05 · 修正后的可能再见长打 · 大乱斗青金闪电定格：预测到深远界内球且现有跑者足够反超时先给短促的青金闪电（图中「强力平飞！」131 km/h · 预计 61 m）；预闪本身不改变判决，正式记为再见二垒打或三垒打才播放胜利音效与 250 ms 定格，边缘过墙球由确认越墙补发、禁止重复触发；此图为修正后的左打长打（旧 05 已替换，02_right 保留），两侧长打配对使用相同球速便于观察收棒，正式演出左打长打仍用原本结果特效。" loading="lazy" decoding="async" data-src="../images/review/preview-w45cc2-05_xbh.jpg?v=w45cc2">
         </button>
         <figcaption><b>05 · 修正后的可能再见长打 · 大乱斗青金闪电定格</b>：预测到深远界内球且现有跑者足够反超时先给短促的青金闪电（图中「强力平飞！」131 km/h · 预计 61 m）；预闪本身不改变判决，正式记为再见二垒打或三垒打才播放胜利音效与 250 ms 定格，边缘过墙球由确认越墙补发、禁止重复触发；此图为修正后的左打长打（旧 05 已替换，02_right 保留），两侧长打配对使用相同球速便于观察收棒，正式演出左打长打仍用原本结果特效。</figcaption>
       </figure>
@@ -1801,7 +2010,7 @@
           data-full="../images/review/w45cc2_06_hr.png?v=w45cc2"
           data-title="06 · 再见本垒打 · 大乱斗高潮主闪定格"
           data-desc="不可拦截的再见本垒打给 350 ms 主闪（图中「直冲外野！」156 km/h · 预计 135 m）；边缘过墙球由确认越墙补发，禁止重复触发；击球沿用球场实际边界、飞行预测和可拦截高度，五级力度共用一个单调响应值。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc2-06_hr.jpg?v=w45cc2" width="1200" height="675" alt="06 · 再见本垒打 · 大乱斗高潮主闪定格：不可拦截的再见本垒打给 350 ms 主闪（图中「直冲外野！」156 km/h · 预计 135 m）；边缘过墙球由确认越墙补发，禁止重复触发；击球沿用球场实际边界、飞行预测和可拦截高度，五级力度共用一个单调响应值。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="06 · 再见本垒打 · 大乱斗高潮主闪定格：不可拦截的再见本垒打给 350 ms 主闪（图中「直冲外野！」156 km/h · 预计 135 m）；边缘过墙球由确认越墙补发，禁止重复触发；击球沿用球场实际边界、飞行预测和可拦截高度，五级力度共用一个单调响应值。" loading="lazy" decoding="async" data-src="../images/review/preview-w45cc2-06_hr.jpg?v=w45cc2">
         </button>
         <figcaption><b>06 · 再见本垒打 · 大乱斗高潮主闪定格</b>：不可拦截的再见本垒打给 350 ms 主闪（图中「直冲外野！」156 km/h · 预计 135 m）；边缘过墙球由确认越墙补发，禁止重复触发；击球沿用球场实际边界、飞行预测和可拦截高度，五级力度共用一个单调响应值。</figcaption>
       </figure>
@@ -1810,7 +2019,7 @@
           data-full="../images/review/w45cc2_07_first.png?v=w45cc2"
           data-title="07 · 本垒打完整绕垒 · 一垒跟拍与图形键帽跳过"
           data-desc="本垒打确认后用四秒局部时间跑完四垒，第一段含抛棒，绕垒期间比分仅作显示；固定轴线跟拍，星港湾保留入水和烟花、云顶保留全景；完整播放与跳过都走同一个 home_run 和 finish_play 结算路径；跳过提示沿用随当前设备切换的图形键帽（图中为 SPACE 跳过）；标题演示和全垒打大赛保留独立流程。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc2-07_first.jpg?v=w45cc2" width="1200" height="675" alt="07 · 本垒打完整绕垒 · 一垒跟拍与图形键帽跳过：本垒打确认后用四秒局部时间跑完四垒，第一段含抛棒，绕垒期间比分仅作显示；固定轴线跟拍，星港湾保留入水和烟花、云顶保留全景；完整播放与跳过都走同一个 home_run 和 finish_play 结算路径；跳过提示沿用随当前设备切换的图形键帽（图中为 SPACE 跳过）；标题演示和全垒打大赛保留独立流程。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="07 · 本垒打完整绕垒 · 一垒跟拍与图形键帽跳过：本垒打确认后用四秒局部时间跑完四垒，第一段含抛棒，绕垒期间比分仅作显示；固定轴线跟拍，星港湾保留入水和烟花、云顶保留全景；完整播放与跳过都走同一个 home_run 和 finish_play 结算路径；跳过提示沿用随当前设备切换的图形键帽（图中为 SPACE 跳过）；标题演示和全垒打大赛保留独立流程。" loading="lazy" decoding="async" data-src="../images/review/preview-w45cc2-07_first.jpg?v=w45cc2">
         </button>
         <figcaption><b>07 · 本垒打完整绕垒 · 一垒跟拍与图形键帽跳过</b>：本垒打确认后用四秒局部时间跑完四垒，第一段含抛棒，绕垒期间比分仅作显示；固定轴线跟拍，星港湾保留入水和烟花、云顶保留全景；完整播放与跳过都走同一个 home_run 和 finish_play 结算路径；跳过提示沿用随当前设备切换的图形键帽（图中为 SPACE 跳过）；标题演示和全垒打大赛保留独立流程。</figcaption>
       </figure>
@@ -1823,7 +2032,7 @@
           data-full="../images/review/w45cc2_11_safe.png?v=w45cc2"
           data-title="11 · 近垒先踩垒安全特写回放（先踩垒 · 15 ms）"
           data-desc="近垒回放使用容量 96 的记录环，取判决前最后 320 ms；压线阈值为 240 ms，关键出局也可入选；镜头从接球手套一侧拍摄，复现跑者、守方和球，标出手套与垒包并在判决处短暂停留；顶部显示精确时间差「先踩垒 · 15 ms」，底部为「回放 1B · 安全」与图形键帽跳过提示。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc2-11_safe.jpg?v=w45cc2" width="1200" height="675" alt="11 · 近垒先踩垒安全特写回放（先踩垒 · 15 ms）：近垒回放使用容量 96 的记录环，取判决前最后 320 ms；压线阈值为 240 ms，关键出局也可入选；镜头从接球手套一侧拍摄，复现跑者、守方和球，标出手套与垒包并在判决处短暂停留；顶部显示精确时间差「先踩垒 · 15 ms」，底部为「回放 1B · 安全」与图形键帽跳过提示。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="11 · 近垒先踩垒安全特写回放（先踩垒 · 15 ms）：近垒回放使用容量 96 的记录环，取判决前最后 320 ms；压线阈值为 240 ms，关键出局也可入选；镜头从接球手套一侧拍摄，复现跑者、守方和球，标出手套与垒包并在判决处短暂停留；顶部显示精确时间差「先踩垒 · 15 ms」，底部为「回放 1B · 安全」与图形键帽跳过提示。" loading="lazy" decoding="async" data-src="../images/review/preview-w45cc2-11_safe.jpg?v=w45cc2">
         </button>
         <figcaption><b>11 · 近垒先踩垒安全特写回放（先踩垒 · 15 ms）</b>：近垒回放使用容量 96 的记录环，取判决前最后 320 ms；压线阈值为 240 ms，关键出局也可入选；镜头从接球手套一侧拍摄，复现跑者、守方和球，标出手套与垒包并在判决处短暂停留；顶部显示精确时间差「先踩垒 · 15 ms」，底部为「回放 1B · 安全」与图形键帽跳过提示。</figcaption>
       </figure>
@@ -1832,7 +2041,7 @@
           data-full="../images/review/w45cc2_12_force.png?v=w45cc2"
           data-title="12 · 近垒差之毫厘封杀出局特写回放（先封杀 · 约126 ms）"
           data-desc="顶部显示精确时间差「先封杀 · 约126 ms」，右上为「封杀出局！」横幅，底部「回放 1B · 出局」；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包；判决来自底层只读记录，回放与高光慢动作沿用各自开关。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc2-12_force.jpg?v=w45cc2" width="1200" height="675" alt="12 · 近垒差之毫厘封杀出局特写回放（先封杀 · 约126 ms）：顶部显示精确时间差「先封杀 · 约126 ms」，右上为「封杀出局！」横幅，底部「回放 1B · 出局」；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包；判决来自底层只读记录，回放与高光慢动作沿用各自开关。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="12 · 近垒差之毫厘封杀出局特写回放（先封杀 · 约126 ms）：顶部显示精确时间差「先封杀 · 约126 ms」，右上为「封杀出局！」横幅，底部「回放 1B · 出局」；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包；判决来自底层只读记录，回放与高光慢动作沿用各自开关。" loading="lazy" decoding="async" data-src="../images/review/preview-w45cc2-12_force.jpg?v=w45cc2">
         </button>
         <figcaption><b>12 · 近垒差之毫厘封杀出局特写回放（先封杀 · 约126 ms）</b>：顶部显示精确时间差「先封杀 · 约126 ms」，右上为「封杀出局！」横幅，底部「回放 1B · 出局」；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包；判决来自底层只读记录，回放与高光慢动作沿用各自开关。</figcaption>
       </figure>
@@ -1841,7 +2050,7 @@
           data-full="../images/review/w45cc2_13_tag.png?v=w45cc2"
           data-title="13 · 近垒差之毫厘触杀出局特写回放（先触杀 · 约158 ms）"
           data-desc="顶部显示精确时间差「先触杀 · 约158 ms」，右上为「触杀出局！」横幅，底部「回放 2B · 出局」；持球追触可晚于接球，decision_time 与 glove_time 分开记录；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包。">
-          <img fetchpriority="low" src="../images/review/preview-w45cc2-13_tag.jpg?v=w45cc2" width="1200" height="675" alt="13 · 近垒差之毫厘触杀出局特写回放（先触杀 · 约158 ms）：顶部显示精确时间差「先触杀 · 约158 ms」，右上为「触杀出局！」横幅，底部「回放 2B · 出局」；持球追触可晚于接球，decision_time 与 glove_time 分开记录；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="13 · 近垒差之毫厘触杀出局特写回放（先触杀 · 约158 ms）：顶部显示精确时间差「先触杀 · 约158 ms」，右上为「触杀出局！」横幅，底部「回放 2B · 出局」；持球追触可晚于接球，decision_time 与 glove_time 分开记录；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包。" loading="lazy" decoding="async" data-src="../images/review/preview-w45cc2-13_tag.jpg?v=w45cc2">
         </button>
         <figcaption><b>13 · 近垒差之毫厘触杀出局特写回放（先触杀 · 约158 ms）</b>：顶部显示精确时间差「先触杀 · 约158 ms」，右上为「触杀出局！」横幅，底部「回放 2B · 出局」；持球追触可晚于接球，decision_time 与 glove_time 分开记录；出局后未实际发生的脚步以「约」标示，画面不会虚构一次已踩包。</figcaption>
       </figure>
@@ -1924,7 +2133,7 @@
           data-full="../images/review/w45v4_00_overview.png?v=w45v4"
           data-title="00 · v4 总览拼图（3840×2160 原比例等比展示）"
           data-desc="一页总览：全场、选场、比赛 HUD、三张种子俯拍、大火山口与大岩浆湖特写、局部热柱托举、热壳弹出与落点环、AI 沿岩岸追球与齿墙反弹；原图 3840×2160 未叠画，仅等比缩放、拼接并添加分隔线。">
-          <img fetchpriority="low" src="../images/review/preview-w45v4-00_overview.jpg?v=w45v4" width="1200" height="675" alt="00 · v4 总览拼图（3840×2160 原比例等比展示）：一页总览：全场、选场、比赛 HUD、三张种子俯拍、大火山口与大岩浆湖特写、局部热柱托举、热壳弹出与落点环、AI 沿岩岸追球与齿墙反弹；原图 3840×2160 未叠画，仅等比缩放、拼接并添加分隔线。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="00 · v4 总览拼图（3840×2160 原比例等比展示）：一页总览：全场、选场、比赛 HUD、三张种子俯拍、大火山口与大岩浆湖特写、局部热柱托举、热壳弹出与落点环、AI 沿岩岸追球与齿墙反弹；原图 3840×2160 未叠画，仅等比缩放、拼接并添加分隔线。" loading="lazy" decoding="async" data-src="../images/review/preview-w45v4-00_overview.jpg?v=w45v4">
         </button>
         <figcaption><b>00 · v4 总览拼图（3840×2160 原比例等比展示）</b>：一页总览：全场、选场、比赛 HUD、三张种子俯拍、大火山口与大岩浆湖特写、局部热柱托举、热壳弹出与落点环、AI 沿岩岸追球与齿墙反弹；原图 3840×2160 未叠画，仅等比缩放、拼接并添加分隔线。</figcaption>
       </figure>
@@ -1937,7 +2146,7 @@
           data-full="../images/review/w45v4_09_seed_45.png?v=w45v4"
           data-title="09 · 种子 45 布局（7 处地貌 · 左中外野主火山口半径 4.60 · 同机位俯拍）"
           data-desc="种子 45：左中外野主火山口半径 4.60，右翼多处熔潭；观察相机位于 (0, 52, −14)，朝向 (0, 0, −40)，视场角 42°，外野纵深 100%；在正式比赛中切换种子并复原，逐个比对完整地形数据。">
-          <img fetchpriority="low" src="../images/review/preview-w45v4-09_seed_45.jpg?v=w45v4" width="1200" height="675" alt="09 · 种子 45 布局（7 处地貌 · 左中外野主火山口半径 4.60 · 同机位俯拍）：种子 45：左中外野主火山口半径 4.60，右翼多处熔潭；观察相机位于 (0, 52, −14)，朝向 (0, 0, −40)，视场角 42°，外野纵深 100%；在正式比赛中切换种子并复原，逐个比对完整地形数据。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="09 · 种子 45 布局（7 处地貌 · 左中外野主火山口半径 4.60 · 同机位俯拍）：种子 45：左中外野主火山口半径 4.60，右翼多处熔潭；观察相机位于 (0, 52, −14)，朝向 (0, 0, −40)，视场角 42°，外野纵深 100%；在正式比赛中切换种子并复原，逐个比对完整地形数据。" loading="lazy" decoding="async" data-src="../images/review/preview-w45v4-09_seed_45.jpg?v=w45v4">
         </button>
         <figcaption><b>09 · 种子 45 布局（7 处地貌 · 左中外野主火山口半径 4.60 · 同机位俯拍）</b>：种子 45：左中外野主火山口半径 4.60，右翼多处熔潭；观察相机位于 (0, 52, −14)，朝向 (0, 0, −40)，视场角 42°，外野纵深 100%；在正式比赛中切换种子并复原，逐个比对完整地形数据。</figcaption>
       </figure>
@@ -1946,7 +2155,7 @@
           data-full="../images/review/w45v4_14_seed_2026.png?v=w45v4"
           data-title="14 · 种子 2026 布局（7 处地貌 · 主火山口移到右中外野半径 4.43 · 同机位俯拍）"
           data-desc="与种子 45 同一机位俯拍：主火山口移到右中外野、半径 4.43，左翼伴生较大岩浆池；三张俯拍与正式比赛种子切换共用同一观察机位，展示每局布局与尺寸变化。">
-          <img fetchpriority="low" src="../images/review/preview-w45v4-14_seed_2026.jpg?v=w45v4" width="1200" height="675" alt="14 · 种子 2026 布局（7 处地貌 · 主火山口移到右中外野半径 4.43 · 同机位俯拍）：与种子 45 同一机位俯拍：主火山口移到右中外野、半径 4.43，左翼伴生较大岩浆池；三张俯拍与正式比赛种子切换共用同一观察机位，展示每局布局与尺寸变化。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="14 · 种子 2026 布局（7 处地貌 · 主火山口移到右中外野半径 4.43 · 同机位俯拍）：与种子 45 同一机位俯拍：主火山口移到右中外野、半径 4.43，左翼伴生较大岩浆池；三张俯拍与正式比赛种子切换共用同一观察机位，展示每局布局与尺寸变化。" loading="lazy" decoding="async" data-src="../images/review/preview-w45v4-14_seed_2026.jpg?v=w45v4">
         </button>
         <figcaption><b>14 · 种子 2026 布局（7 处地貌 · 主火山口移到右中外野半径 4.43 · 同机位俯拍）</b>：与种子 45 同一机位俯拍：主火山口移到右中外野、半径 4.43，左翼伴生较大岩浆池；三张俯拍与正式比赛种子切换共用同一观察机位，展示每局布局与尺寸变化。</figcaption>
       </figure>
@@ -1955,7 +2164,7 @@
           data-full="../images/review/w45v4_15_seed_161.png?v=w45v4"
           data-title="15 · 种子 161 布局（9 处地貌 · 主火山口 4.24 + 大岩浆湖 3.93 · 同机位俯拍）"
           data-desc="同机位俯拍：左侧后方半径 4.24 的主火山口，右侧前方半径 3.93 的大岩浆湖，共 9 处大中小错落群落；三档纵深各 400 个布局的主地貌位置均不同，跨局尺寸范围可能重叠。">
-          <img fetchpriority="low" src="../images/review/preview-w45v4-15_seed_161.jpg?v=w45v4" width="1200" height="675" alt="15 · 种子 161 布局（9 处地貌 · 主火山口 4.24 + 大岩浆湖 3.93 · 同机位俯拍）：同机位俯拍：左侧后方半径 4.24 的主火山口，右侧前方半径 3.93 的大岩浆湖，共 9 处大中小错落群落；三档纵深各 400 个布局的主地貌位置均不同，跨局尺寸范围可能重叠。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="15 · 种子 161 布局（9 处地貌 · 主火山口 4.24 + 大岩浆湖 3.93 · 同机位俯拍）：同机位俯拍：左侧后方半径 4.24 的主火山口，右侧前方半径 3.93 的大岩浆湖，共 9 处大中小错落群落；三档纵深各 400 个布局的主地貌位置均不同，跨局尺寸范围可能重叠。" loading="lazy" decoding="async" data-src="../images/review/preview-w45v4-15_seed_161.jpg?v=w45v4">
         </button>
         <figcaption><b>15 · 种子 161 布局（9 处地貌 · 主火山口 4.24 + 大岩浆湖 3.93 · 同机位俯拍）</b>：同机位俯拍：左侧后方半径 4.24 的主火山口，右侧前方半径 3.93 的大岩浆湖，共 9 处大中小错落群落；三档纵深各 400 个布局的主地貌位置均不同，跨局尺寸范围可能重叠。</figcaption>
       </figure>
@@ -1968,7 +2177,7 @@
           data-full="../images/review/w45v4_03_panorama.png?v=w45v4"
           data-title="03 · v4 全场全景（Metal 实拍）"
           data-desc="外野每局确定性生成 6–9 处大中小错落群落，保留中心缓坡、外围熔瀑与 12 面天然折角黑曜石齿墙；地貌继续共用峡谷、比赛场地与上升微尘三个不透明批次，不新增投影灯或热浪后处理。">
-          <img fetchpriority="low" src="../images/review/preview-w45v4-03_panorama.jpg?v=w45v4" width="1200" height="675" alt="03 · v4 全场全景（Metal 实拍）：外野每局确定性生成 6–9 处大中小错落群落，保留中心缓坡、外围熔瀑与 12 面天然折角黑曜石齿墙；地貌继续共用峡谷、比赛场地与上升微尘三个不透明批次，不新增投影灯或热浪后处理。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="03 · v4 全场全景（Metal 实拍）：外野每局确定性生成 6–9 处大中小错落群落，保留中心缓坡、外围熔瀑与 12 面天然折角黑曜石齿墙；地貌继续共用峡谷、比赛场地与上升微尘三个不透明批次，不新增投影灯或热浪后处理。" loading="lazy" decoding="async" data-src="../images/review/preview-w45v4-03_panorama.jpg?v=w45v4">
         </button>
         <figcaption><b>03 · v4 全场全景（Metal 实拍）</b>：外野每局确定性生成 6–9 处大中小错落群落，保留中心缓坡、外围熔瀑与 12 面天然折角黑曜石齿墙；地貌继续共用峡谷、比赛场地与上升微尘三个不透明批次，不新增投影灯或热浪后处理。</figcaption>
       </figure>
@@ -1977,7 +2186,7 @@
           data-full="../images/review/w45v4_10_crater.png?v=w45v4"
           data-title="10 · 大号破口主火山口近景（Metal 实拍）"
           data-desc="大岩体的破口、冷却壳、熔脉和焦土沿不规则轮廓生成，外围直立玄武岩碎块收进碰撞包络；热尘数量及上升高度随半径增长；实际接触阴影实例按各自半径 × 1.85 缩放；100% 纵深大号半径 2.77–4.99、110% 可达 6.28。">
-          <img fetchpriority="low" src="../images/review/preview-w45v4-10_crater.jpg?v=w45v4" width="1200" height="675" alt="10 · 大号破口主火山口近景（Metal 实拍）：大岩体的破口、冷却壳、熔脉和焦土沿不规则轮廓生成，外围直立玄武岩碎块收进碰撞包络；热尘数量及上升高度随半径增长；实际接触阴影实例按各自半径 × 1.85 缩放；100% 纵深大号半径 2.77–4.99、110% 可达 6.28。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="10 · 大号破口主火山口近景（Metal 实拍）：大岩体的破口、冷却壳、熔脉和焦土沿不规则轮廓生成，外围直立玄武岩碎块收进碰撞包络；热尘数量及上升高度随半径增长；实际接触阴影实例按各自半径 × 1.85 缩放；100% 纵深大号半径 2.77–4.99、110% 可达 6.28。" loading="lazy" decoding="async" data-src="../images/review/preview-w45v4-10_crater.jpg?v=w45v4">
         </button>
         <figcaption><b>10 · 大号破口主火山口近景（Metal 实拍）</b>：大岩体的破口、冷却壳、熔脉和焦土沿不规则轮廓生成，外围直立玄武岩碎块收进碰撞包络；热尘数量及上升高度随半径增长；实际接触阴影实例按各自半径 × 1.85 缩放；100% 纵深大号半径 2.77–4.99、110% 可达 6.28。</figcaption>
       </figure>
@@ -1986,7 +2195,7 @@
           data-full="../images/review/w45v4_13_lava_pool.png?v=w45v4"
           data-title="13 · 大型冷却壳岩浆湖近景（Metal 实拍）"
           data-desc="大型岩浆湖可达半径 3.93；落入热壳时沿最近岸线法向求解弹出弧（中心等距时固定朝本垒方向），检查跨越高岩缘时的高度，在岸外 1.65 处落地，水平速度上限 0.94、随后短滚，避免二次弹回。">
-          <img fetchpriority="low" src="../images/review/preview-w45v4-13_lava_pool.jpg?v=w45v4" width="1200" height="675" alt="13 · 大型冷却壳岩浆湖近景（Metal 实拍）：大型岩浆湖可达半径 3.93；落入热壳时沿最近岸线法向求解弹出弧（中心等距时固定朝本垒方向），检查跨越高岩缘时的高度，在岸外 1.65 处落地，水平速度上限 0.94、随后短滚，避免二次弹回。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="13 · 大型冷却壳岩浆湖近景（Metal 实拍）：大型岩浆湖可达半径 3.93；落入热壳时沿最近岸线法向求解弹出弧（中心等距时固定朝本垒方向），检查跨越高岩缘时的高度，在岸外 1.65 处落地，水平速度上限 0.94、随后短滚，避免二次弹回。" loading="lazy" decoding="async" data-src="../images/review/preview-w45v4-13_lava_pool.jpg?v=w45v4">
         </button>
         <figcaption><b>13 · 大型冷却壳岩浆湖近景（Metal 实拍）</b>：大型岩浆湖可达半径 3.93；落入热壳时沿最近岸线法向求解弹出弧（中心等距时固定朝本垒方向），检查跨越高岩缘时的高度，在岸外 1.65 处落地，水平速度上限 0.94、随后短滚，避免二次弹回。</figcaption>
       </figure>
@@ -1999,7 +2208,7 @@
           data-full="../images/review/w45v4_11_local_lift.png?v=w45v4"
           data-title="11 · 飞球经大火山口热柱托举（Metal 实拍）"
           data-desc="局部热柱半径为 r + min(1.6, 0.54r)，上升加速度为 min(8.1, 4.8 + 0.72r)；互不叠加，遇外围熔瀑取较强的 8.5；扫掠先排除水平方向不可能命中的地貌；参考飞球默认布局滞空由 2.23309 秒升至 2.37559 秒；球与火星分离，冷色尾迹与青色落点环可读。">
-          <img fetchpriority="low" src="../images/review/preview-w45v4-11_local_lift.jpg?v=w45v4" width="1200" height="675" alt="11 · 飞球经大火山口热柱托举（Metal 实拍）：局部热柱半径为 r + min(1.6, 0.54r)，上升加速度为 min(8.1, 4.8 + 0.72r)；互不叠加，遇外围熔瀑取较强的 8.5；扫掠先排除水平方向不可能命中的地貌；参考飞球默认布局滞空由 2.23309 秒升至 2.37559 秒；球与火星分离，冷色尾迹与青色落点环可读。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="11 · 飞球经大火山口热柱托举（Metal 实拍）：局部热柱半径为 r + min(1.6, 0.54r)，上升加速度为 min(8.1, 4.8 + 0.72r)；互不叠加，遇外围熔瀑取较强的 8.5；扫掠先排除水平方向不可能命中的地貌；参考飞球默认布局滞空由 2.23309 秒升至 2.37559 秒；球与火星分离，冷色尾迹与青色落点环可读。" loading="lazy" decoding="async" data-src="../images/review/preview-w45v4-11_local_lift.jpg?v=w45v4">
         </button>
         <figcaption><b>11 · 飞球经大火山口热柱托举（Metal 实拍）</b>：局部热柱半径为 r + min(1.6, 0.54r)，上升加速度为 min(8.1, 4.8 + 0.72r)；互不叠加，遇外围熔瀑取较强的 8.5；扫掠先排除水平方向不可能命中的地貌；参考飞球默认布局滞空由 2.23309 秒升至 2.37559 秒；球与火星分离，冷色尾迹与青色落点环可读。</figcaption>
       </figure>
@@ -2008,7 +2217,7 @@
           data-full="../images/review/w45v4_12_lava_skip.png?v=w45v4"
           data-title="12 · 大岩浆湖热壳确定性弹出落草地（Metal 实拍）"
           data-desc="热壳弹出后落草地零吃球；AI 在弹出途中重算拦截时继承球的弹起状态；4,644 条分方向路径与 4,128 个地滚球样本无封路、无穿透、无二次入池、无越界停球；球体、预测与接球窗口共用弹起状态。">
-          <img fetchpriority="low" src="../images/review/preview-w45v4-12_lava_skip.jpg?v=w45v4" width="1200" height="675" alt="12 · 大岩浆湖热壳确定性弹出落草地（Metal 实拍）：热壳弹出后落草地零吃球；AI 在弹出途中重算拦截时继承球的弹起状态；4,644 条分方向路径与 4,128 个地滚球样本无封路、无穿透、无二次入池、无越界停球；球体、预测与接球窗口共用弹起状态。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="12 · 大岩浆湖热壳确定性弹出落草地（Metal 实拍）：热壳弹出后落草地零吃球；AI 在弹出途中重算拦截时继承球的弹起状态；4,644 条分方向路径与 4,128 个地滚球样本无封路、无穿透、无二次入池、无越界停球；球体、预测与接球窗口共用弹起状态。" loading="lazy" decoding="async" data-src="../images/review/preview-w45v4-12_lava_skip.jpg?v=w45v4">
         </button>
         <figcaption><b>12 · 大岩浆湖热壳确定性弹出落草地（Metal 实拍）</b>：热壳弹出后落草地零吃球；AI 在弹出途中重算拦截时继承球的弹起状态；4,644 条分方向路径与 4,128 个地滚球样本无封路、无穿透、无二次入池、无越界停球；球体、预测与接球窗口共用弹起状态。</figcaption>
       </figure>
@@ -2021,7 +2230,7 @@
           data-full="../images/review/w45v4_16_depth_110.png?v=w45v4"
           data-title="16 · 110% 外野纵深内野平贴无遮挡验证（Metal 实拍）"
           data-desc="修复 v3 终审 P2：首圈半径固定为 34，后续 19 圈再插值到各个真实围墙顶点；110% 纵深下读取实际 OutfieldTurf 网格，90 个内野扇形三角全部平贴 y=0.002，深处缓坡峰值仍为 0.805；比赛恢复原纵深后逐项核对种子布局。">
-          <img fetchpriority="low" src="../images/review/preview-w45v4-16_depth_110.jpg?v=w45v4" width="1200" height="675" alt="16 · 110% 外野纵深内野平贴无遮挡验证（Metal 实拍）：修复 v3 终审 P2：首圈半径固定为 34，后续 19 圈再插值到各个真实围墙顶点；110% 纵深下读取实际 OutfieldTurf 网格，90 个内野扇形三角全部平贴 y=0.002，深处缓坡峰值仍为 0.805；比赛恢复原纵深后逐项核对种子布局。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="16 · 110% 外野纵深内野平贴无遮挡验证（Metal 实拍）：修复 v3 终审 P2：首圈半径固定为 34，后续 19 圈再插值到各个真实围墙顶点；110% 纵深下读取实际 OutfieldTurf 网格，90 个内野扇形三角全部平贴 y=0.002，深处缓坡峰值仍为 0.805；比赛恢复原纵深后逐项核对种子布局。" loading="lazy" decoding="async" data-src="../images/review/preview-w45v4-16_depth_110.jpg?v=w45v4">
         </button>
         <figcaption><b>16 · 110% 外野纵深内野平贴无遮挡验证（Metal 实拍）</b>：修复 v3 终审 P2：首圈半径固定为 34，后续 19 圈再插值到各个真实围墙顶点；110% 纵深下读取实际 OutfieldTurf 网格，90 个内野扇形三角全部平贴 y=0.002，深处缓坡峰值仍为 0.805；比赛恢复原纵深后逐项核对种子布局。</figcaption>
       </figure>
@@ -2030,7 +2239,7 @@
           data-full="../images/review/w45v4_02_stage_select.png?v=w45v4"
           data-title="02 · v4 更新实拍卡选场页（Metal 实拍）"
           data-desc="选场卡将 1600×900 实拍原图用 Lanczos 等比缩放到 640×360 并提交为 assets/stadium-cards/volcano.png，导入后再次从菜单进入验证选场画面与场内角色（正式场景检查 60 项通过）；卡面文案「火山口热流 · 岩壁折返」「火山口热流延长滞空 / 黑曜石壁定向高弹 / 岩浆池弹球，每局位置不同」，底部「真格竞技 · 火山口与岩浆池 · 外野墙左中右 102 / 120 / 102 m · 岩壁高 3.0–5.1 m」。">
-          <img fetchpriority="low" src="../images/review/preview-w45v4-02_stage_select.jpg?v=w45v4" width="1200" height="675" alt="02 · v4 更新实拍卡选场页（Metal 实拍）：选场卡将 1600×900 实拍原图用 Lanczos 等比缩放到 640×360 并提交为 assets/stadium-cards/volcano.png，导入后再次从菜单进入验证选场画面与场内角色（正式场景检查 60 项通过）；卡面文案「火山口热流 · 岩壁折返」「火山口热流延长滞空 / 黑曜石壁定向高弹 / 岩浆池弹球，每局位置不同」，底部「真格竞技 · 火山口与岩浆池 · 外野墙左中右 102 / 120 / 102 m · 岩壁高 3.0–5.1 m」。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="02 · v4 更新实拍卡选场页（Metal 实拍）：选场卡将 1600×900 实拍原图用 Lanczos 等比缩放到 640×360 并提交为 assets/stadium-cards/volcano.png，导入后再次从菜单进入验证选场画面与场内角色（正式场景检查 60 项通过）；卡面文案「火山口热流 · 岩壁折返」「火山口热流延长滞空 / 黑曜石壁定向高弹 / 岩浆池弹球，每局位置不同」，底部「真格竞技 · 火山口与岩浆池 · 外野墙左中右 102 / 120 / 102 m · 岩壁高 3.0–5.1 m」。" loading="lazy" decoding="async" data-src="../images/review/preview-w45v4-02_stage_select.jpg?v=w45v4">
         </button>
         <figcaption><b>02 · v4 更新实拍卡选场页（Metal 实拍）</b>：选场卡将 1600×900 实拍原图用 Lanczos 等比缩放到 640×360 并提交为 assets/stadium-cards/volcano.png，导入后再次从菜单进入验证选场画面与场内角色（正式场景检查 60 项通过）；卡面文案「火山口热流 · 岩壁折返」「火山口热流延长滞空 / 黑曜石壁定向高弹 / 岩浆池弹球，每局位置不同」，底部「真格竞技 · 火山口与岩浆池 · 外野墙左中右 102 / 120 / 102 m · 岩壁高 3.0–5.1 m」。</figcaption>
       </figure>
@@ -2089,7 +2298,7 @@
           data-full="../images/review/w44ri_render_01_select_40_roster.png?v=w44ri1"
           data-title="Metal 实拍 01 · 全员选人页（40 动物）"
           data-desc="40 名选手共用一屏、键盘设备模式、投捕内外四组（12P/6C/11IF/11OF 零溢出）；通过主菜单进入选人，40 个 ID 都能实际首发，12 个不同投手首发轮次可排阵开赛。">
-          <img fetchpriority="low" src="../images/review/preview-w44ri-render_01_select_40_roster.jpg?v=w44ri1" width="1200" height="675" alt="Metal 实拍 01 · 全员选人页（40 动物）：40 名选手共用一屏、键盘设备模式、投捕内外四组（12P/6C/11IF/11OF 零溢出）；通过主菜单进入选人，40 个 ID 都能实际首发，12 个不同投手首发轮次可排阵开赛。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="Metal 实拍 01 · 全员选人页（40 动物）：40 名选手共用一屏、键盘设备模式、投捕内外四组（12P/6C/11IF/11OF 零溢出）；通过主菜单进入选人，40 个 ID 都能实际首发，12 个不同投手首发轮次可排阵开赛。" loading="lazy" decoding="async" data-src="../images/review/preview-w44ri-render_01_select_40_roster.jpg?v=w44ri1">
         </button>
         <figcaption><b>Metal 实拍 01 · 全员选人页（40 动物）</b>：40 名选手共用一屏、键盘设备模式、投捕内外四组（12P/6C/11IF/11OF 零溢出）；通过主菜单进入选人，40 个 ID 都能实际首发，12 个不同投手首发轮次可排阵开赛。</figcaption>
       </figure>
@@ -2098,7 +2307,7 @@
           data-full="../images/review/w44ri_render_02_manta_hydro_halo_pitch.png?v=w44ri1"
           data-title="Metal 实拍 02 · 蝠鲼 · 返潮航线"
           data-desc="投手丘实机近景：观察出手、方案 2「贴地清透浮游水环」张开及青瓷色归航弧；放球时按 L，按瞄准侧向外鼓出 0.32 m，飞程 75% 回到原直球线。">
-          <img fetchpriority="low" src="../images/review/preview-w44ri-render_02_manta_hydro_halo_pitch.jpg?v=w44ri1" width="1200" height="675" alt="Metal 实拍 02 · 蝠鲼 · 返潮航线：投手丘实机近景：观察出手、方案 2「贴地清透浮游水环」张开及青瓷色归航弧；放球时按 L，按瞄准侧向外鼓出 0.32 m，飞程 75% 回到原直球线。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="Metal 实拍 02 · 蝠鲼 · 返潮航线：投手丘实机近景：观察出手、方案 2「贴地清透浮游水环」张开及青瓷色归航弧；放球时按 L，按瞄准侧向外鼓出 0.32 m，飞程 75% 回到原直球线。" loading="lazy" decoding="async" data-src="../images/review/preview-w44ri-render_02_manta_hydro_halo_pitch.jpg?v=w44ri1">
         </button>
         <figcaption><b>Metal 实拍 02 · 蝠鲼 · 返潮航线</b>：投手丘实机近景：观察出手、方案 2「贴地清透浮游水环」张开及青瓷色归航弧；放球时按 L，按瞄准侧向外鼓出 0.32 m，飞程 75% 回到原直球线。</figcaption>
       </figure>
@@ -2107,7 +2316,7 @@
           data-full="../images/review/w44ri_render_03_sailfish_hydro_halo_outfield.png?v=w44ri1"
           data-title="Metal 实拍 03 · 旗鱼 · 水环追球"
           data-desc="外野追球接球动作实机近景：观察离地高度（水环水平静止中心 27.7 cm、底沿约 22.4 cm）、倾角与短水痕；滑垒尾鳍对位另由专项测试验证。">
-          <img fetchpriority="low" src="../images/review/preview-w44ri-render_03_sailfish_hydro_halo_outfield.jpg?v=w44ri1" width="1200" height="675" alt="Metal 实拍 03 · 旗鱼 · 水环追球：外野追球接球动作实机近景：观察离地高度（水环水平静止中心 27.7 cm、底沿约 22.4 cm）、倾角与短水痕；滑垒尾鳍对位另由专项测试验证。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="Metal 实拍 03 · 旗鱼 · 水环追球：外野追球接球动作实机近景：观察离地高度（水环水平静止中心 27.7 cm、底沿约 22.4 cm）、倾角与短水痕；滑垒尾鳍对位另由专项测试验证。" loading="lazy" decoding="async" data-src="../images/review/preview-w44ri-render_03_sailfish_hydro_halo_outfield.jpg?v=w44ri1">
         </button>
         <figcaption><b>Metal 实拍 03 · 旗鱼 · 水环追球</b>：外野追球接球动作实机近景：观察离地高度（水环水平静止中心 27.7 cm、底沿约 22.4 cm）、倾角与短水痕；滑垒尾鳍对位另由专项测试验证。</figcaption>
       </figure>
@@ -2116,7 +2325,7 @@
           data-full="../images/review/w44ri_render_04_new_animals_skills_match.png?v=w44ri1"
           data-title="Metal 实拍 04 · 外野 · 开屏换防与回声测壁"
           data-desc="孔雀、蝙蝠、旗鱼同场实机对战与招牌 3D 特效：扇羽、换防连线与技能特效；为同场技能调度展示，墙面预测箭头只在预测到实际撞墙轨迹时出现。">
-          <img fetchpriority="low" src="../images/review/preview-w44ri-render_04_new_animals_skills_match.jpg?v=w44ri1" width="1200" height="675" alt="Metal 实拍 04 · 外野 · 开屏换防与回声测壁：孔雀、蝙蝠、旗鱼同场实机对战与招牌 3D 特效：扇羽、换防连线与技能特效；为同场技能调度展示，墙面预测箭头只在预测到实际撞墙轨迹时出现。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="Metal 实拍 04 · 外野 · 开屏换防与回声测壁：孔雀、蝙蝠、旗鱼同场实机对战与招牌 3D 特效：扇羽、换防连线与技能特效；为同场技能调度展示，墙面预测箭头只在预测到实际撞墙轨迹时出现。" loading="lazy" decoding="async" data-src="../images/review/preview-w44ri-render_04_new_animals_skills_match.jpg?v=w44ri1">
         </button>
         <figcaption><b>Metal 实拍 04 · 外野 · 开屏换防与回声测壁</b>：孔雀、蝙蝠、旗鱼同场实机对战与招牌 3D 特效：扇羽、换防连线与技能特效；为同场技能调度展示，墙面预测箭头只在预测到实际撞墙轨迹时出现。</figcaption>
       </figure>
@@ -2129,7 +2338,7 @@
           data-full="../images/review/w44ri_contact_sheet.jpg?v=w44ri1"
           data-title="40 人扩军 · Metal 总览"
           data-desc="选人、蝠鲼投球、旗鱼追球及外野技能的四幅实拍缩略图与指标索引（1600×900）">
-          <img fetchpriority="low" src="../images/review/preview-w44ri-contact_sheet.jpg?v=w44ri1" width="1200" height="675" alt="40 人扩军 · Metal 总览：选人、蝠鲼投球、旗鱼追球及外野技能的四幅实拍缩略图与指标索引（1600×900）" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="40 人扩军 · Metal 总览：选人、蝠鲼投球、旗鱼追球及外野技能的四幅实拍缩略图与指标索引（1600×900）" loading="lazy" decoding="async" data-src="../images/review/preview-w44ri-contact_sheet.jpg?v=w44ri1">
         </button>
         <figcaption><b>40 人扩军 · Metal 总览</b>：选人、蝠鲼投球、旗鱼追球及外野技能的四幅实拍缩略图与指标索引（1600×900；仅总览做等比缩小与 JPEG 拼图）。</figcaption>
       </figure>
@@ -2200,7 +2409,7 @@
           data-full="../images/review/w44w_concept_01_batting_view.png?v=w44w2"
           data-title="概念预演 01 · 本垒后全景 · 山丘风车"
           data-desc="抬高本垒后机位，四座木风车全部位于围墙外山坡；场内草坪干净，无风车、无石基、无白色箭头贴花与赛前悬牌（1600×900 概念图）。">
-          <img fetchpriority="low" src="../images/review/preview-w44w-concept_01_batting_view.jpg?v=w44w2" width="1200" height="675" alt="概念预演 01 · 本垒后全景 · 山丘风车：抬高本垒后机位，四座木风车全部位于围墙外山坡；场内草坪干净，无风车、无石基、无白色箭头贴花与赛前悬牌（1600×900 概念图）。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="概念预演 01 · 本垒后全景 · 山丘风车：抬高本垒后机位，四座木风车全部位于围墙外山坡；场内草坪干净，无风车、无石基、无白色箭头贴花与赛前悬牌（1600×900 概念图）。" loading="lazy" decoding="async" data-src="../images/review/preview-w44w-concept_01_batting_view.jpg?v=w44w2">
         </button>
         <figcaption><b>概念预演 01 · 本垒后全景 · 山丘风车</b>：抬高本垒后机位，四座木风车全部位于围墙外山坡；场内草坪干净，无风车、无石基、无白色箭头贴花与赛前悬牌（1600×900 概念图）。</figcaption>
       </figure>
@@ -2209,7 +2418,7 @@
           data-full="../images/review/w44w_concept_02_fielding_tactics.png?v=w44w2"
           data-title="概念预演 02 · 战术俯瞰 · 横风落点对照"
           data-desc="相同初速，橘线表示右翼横风球路，米白虚线表示无风参照；仅概念图叠加对照线，图例已去掉「绕行石基」。">
-          <img fetchpriority="low" src="../images/review/preview-w44w-concept_02_fielding_tactics.jpg?v=w44w2" width="1200" height="675" alt="概念预演 02 · 战术俯瞰 · 横风落点对照：相同初速，橘线表示右翼横风球路，米白虚线表示无风参照；仅概念图叠加对照线，图例已去掉「绕行石基」。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="概念预演 02 · 战术俯瞰 · 横风落点对照：相同初速，橘线表示右翼横风球路，米白虚线表示无风参照；仅概念图叠加对照线，图例已去掉「绕行石基」。" loading="lazy" decoding="async" data-src="../images/review/preview-w44w-concept_02_fielding_tactics.jpg?v=w44w2">
         </button>
         <figcaption><b>概念预演 02 · 战术俯瞰 · 横风落点对照</b>：相同初速，橘线表示右翼横风球路，米白虚线表示无风参照；仅概念图叠加对照线，图例已去掉「绕行石基」。</figcaption>
       </figure>
@@ -2218,7 +2427,7 @@
           data-full="../images/review/w44w_concept_03_stadium_select.png?v=w44w2"
           data-title="概念预演 03 · 选场方案 · 雨天九局"
           data-desc="长颈鹿代表动物与新版球场卡（木墙折角），雨天九局；实拍选场为晴天三局，与概念说明一致。">
-          <img fetchpriority="low" src="../images/review/preview-w44w-concept_03_stadium_select.jpg?v=w44w2" width="1200" height="675" alt="概念预演 03 · 选场方案 · 雨天九局：长颈鹿代表动物与新版球场卡（木墙折角），雨天九局；实拍选场为晴天三局，与概念说明一致。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="概念预演 03 · 选场方案 · 雨天九局：长颈鹿代表动物与新版球场卡（木墙折角），雨天九局；实拍选场为晴天三局，与概念说明一致。" loading="lazy" decoding="async" data-src="../images/review/preview-w44w-concept_03_stadium_select.jpg?v=w44w2">
         </button>
         <figcaption><b>概念预演 03 · 选场方案 · 雨天九局</b>：长颈鹿代表动物与新版球场卡（木墙折角），雨天九局；实拍选场为晴天三局，与概念说明一致。</figcaption>
       </figure>
@@ -2231,7 +2440,7 @@
           data-full="../images/review/w44w_render_01_batting_view.png?v=w44w2"
           data-title="Metal 实拍 01 · 发球前的两翼风向"
           data-desc="比赛打击机位，左翼金旗顺风、右翼青旗向左，场内保留自然草皮；风车全部位于围墙外山坡，场内无石基/箭头贴花/悬牌。">
-          <img fetchpriority="low" src="../images/review/preview-w44w-render_01_batting_view.jpg?v=w44w2" width="1200" height="675" alt="Metal 实拍 01 · 发球前的两翼风向：比赛打击机位，左翼金旗顺风、右翼青旗向左，场内保留自然草皮；风车全部位于围墙外山坡，场内无石基/箭头贴花/悬牌。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="Metal 实拍 01 · 发球前的两翼风向：比赛打击机位，左翼金旗顺风、右翼青旗向左，场内保留自然草皮；风车全部位于围墙外山坡，场内无石基/箭头贴花/悬牌。" loading="lazy" decoding="async" data-src="../images/review/preview-w44w-render_01_batting_view.jpg?v=w44w2">
         </button>
         <figcaption><b>Metal 实拍 01 · 发球前的两翼风向</b>：比赛打击机位，左翼金旗顺风、右翼青旗向左，场内保留自然草皮；风车全部位于围墙外山坡，场内无石基/箭头贴花/悬牌。</figcaption>
       </figure>
@@ -2240,7 +2449,7 @@
           data-full="../images/review/w44w_render_02_wind_corridor_curve.png?v=w44w2"
           data-title="Metal 实拍 02 · 横风球路与落点圈"
           data-desc="自由机位记录右侧横风，圆点取自实际飞过的轨迹（20 枚轨迹点显示最近一秒、离开风道即隐藏）；草叶与飘絮随风呈形。">
-          <img fetchpriority="low" src="../images/review/preview-w44w-render_02_wind_corridor_curve.jpg?v=w44w2" width="1200" height="675" alt="Metal 实拍 02 · 横风球路与落点圈：自由机位记录右侧横风，圆点取自实际飞过的轨迹（20 枚轨迹点显示最近一秒、离开风道即隐藏）；草叶与飘絮随风呈形。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="Metal 实拍 02 · 横风球路与落点圈：自由机位记录右侧横风，圆点取自实际飞过的轨迹（20 枚轨迹点显示最近一秒、离开风道即隐藏）；草叶与飘絮随风呈形。" loading="lazy" decoding="async" data-src="../images/review/preview-w44w-render_02_wind_corridor_curve.jpg?v=w44w2">
         </button>
         <figcaption><b>Metal 实拍 02 · 横风球路与落点圈</b>：自由机位记录右侧横风，圆点取自实际飞过的轨迹（20 枚轨迹点显示最近一秒、离开风道即隐藏）；草叶与飘絮随风呈形。</figcaption>
       </figure>
@@ -2249,7 +2458,7 @@
           data-full="../images/review/w44w_render_03_windmill_ai_pathing.png?v=w44w2"
           data-title="Metal 实拍 03 · 木墙折角前追球"
           data-desc="右翼守备员通过比赛追球函数向预判点移动，后方为连续外野墙、墙顶 14 面旗与坡上风车（脚本设置守备员起点并调用真实 CPU 追球，为比赛场景自由镜头，非自然比赛瞬间）。">
-          <img fetchpriority="low" src="../images/review/preview-w44w-render_03_windmill_ai_pathing.jpg?v=w44w2" width="1200" height="675" alt="Metal 实拍 03 · 木墙折角前追球：右翼守备员通过比赛追球函数向预判点移动，后方为连续外野墙、墙顶 14 面旗与坡上风车（脚本设置守备员起点并调用真实 CPU 追球，为比赛场景自由镜头，非自然比赛瞬间）。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="Metal 实拍 03 · 木墙折角前追球：右翼守备员通过比赛追球函数向预判点移动，后方为连续外野墙、墙顶 14 面旗与坡上风车（脚本设置守备员起点并调用真实 CPU 追球，为比赛场景自由镜头，非自然比赛瞬间）。" loading="lazy" decoding="async" data-src="../images/review/preview-w44w-render_03_windmill_ai_pathing.jpg?v=w44w2">
         </button>
         <figcaption><b>Metal 实拍 03 · 木墙折角前追球</b>：右翼守备员通过比赛追球函数向预判点移动，后方为连续外野墙、墙顶 14 面旗与坡上风车（脚本设置守备员起点并调用真实 CPU 追球，为比赛场景自由镜头，非自然比赛瞬间）。</figcaption>
       </figure>
@@ -2258,7 +2467,7 @@
           data-full="../images/review/w44w_render_04_stadium_select.png?v=w44w2"
           data-title="Metal 实拍 04 · 晴天选场与长颈鹿"
           data-desc="七座球场与随机入口（8 卡单排），晴天三局；场地卡显示「左顺风 · 右横风 / 木墙折角」，既有图形键帽与统一字库，长颈鹿为风车草原代表动物。">
-          <img fetchpriority="low" src="../images/review/preview-w44w-render_04_stadium_select.jpg?v=w44w2" width="1200" height="675" alt="Metal 实拍 04 · 晴天选场与长颈鹿：七座球场与随机入口（8 卡单排），晴天三局；场地卡显示「左顺风 · 右横风 / 木墙折角」，既有图形键帽与统一字库，长颈鹿为风车草原代表动物。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="Metal 实拍 04 · 晴天选场与长颈鹿：七座球场与随机入口（8 卡单排），晴天三局；场地卡显示「左顺风 · 右横风 / 木墙折角」，既有图形键帽与统一字库，长颈鹿为风车草原代表动物。" loading="lazy" decoding="async" data-src="../images/review/preview-w44w-render_04_stadium_select.jpg?v=w44w2">
         </button>
         <figcaption><b>Metal 实拍 04 · 晴天选场与长颈鹿</b>：七座球场与随机入口（8 卡单排），晴天三局；场地卡显示「左顺风 · 右横风 / 木墙折角」，既有图形键帽与统一字库，长颈鹿为风车草原代表动物。</figcaption>
       </figure>
@@ -2271,7 +2480,7 @@
           data-full="../images/review/w44w_contact_sheet.jpg?v=w44w2"
           data-title="审图总览拼图 · 风车草原 v2"
           data-desc="3 张概念图 + 4 张 Metal 实拍与 v2 验收指标索引（113.00 FPS / P95 10.41 ms / P99 10.97 ms / 最慢 60 帧 102.30 FPS / 首次触地误差 0 / 专项 500/500 / 核心 7688/7688 · 1600×900）">
-          <img fetchpriority="low" src="../images/review/preview-w44w-contact_sheet.jpg?v=w44w2" width="1200" height="675" alt="审图总览拼图 · 风车草原 v2：3 张概念图 + 4 张 Metal 实拍与 v2 验收指标索引（1600×900）" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="审图总览拼图 · 风车草原 v2：3 张概念图 + 4 张 Metal 实拍与 v2 验收指标索引（1600×900）" loading="lazy" decoding="async" data-src="../images/review/preview-w44w-contact_sheet.jpg?v=w44w2">
         </button>
         <figcaption><b>审图总览拼图 · 风车草原 v2</b>：3 张概念图 + 4 张 Metal 实拍与 v2 验收指标索引（113.00 FPS / P95 10.41 ms / P99 10.97 ms / 最慢 60 帧 102.30 FPS / 首次触地误差 0 / 专项 500/500 / 核心 7688/7688 · 1600×900，v1 的 1540×896 已修正）。</figcaption>
       </figure>
@@ -2339,7 +2548,7 @@
           data-full="../images/review/w44a_render_05_infield_skip.png?v=w44e3"
           data-title="Metal 实拍 05 · 内野石脊小跳（新增 · v3 重点）"
           data-desc="新添加实拍：种子 441、初速 12 m/s、1/120 s 步进 28 次，快速低平球进入石脊后沿法线弹性小跳，球底实测离地 0.283 m；石脊事件触发拦截重算，浅洼增加滚阻（最多 +34%）。">
-          <img fetchpriority="low" src="../images/review/preview-w44a-render_05_infield_skip.jpg?v=w44e3" width="1200" height="675" alt="Metal 实拍 05 · 内野石脊小跳（新增 · v3 重点）：新添加实拍：种子 441、初速 12 m/s、1/120 s 步进 28 次，快速低平球进入石脊后沿法线弹性小跳，球底实测离地 0.283 m；石脊事件触发拦截重算，浅洼增加滚阻（最多 +34%）。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="Metal 实拍 05 · 内野石脊小跳（新增 · v3 重点）：新添加实拍：种子 441、初速 12 m/s、1/120 s 步进 28 次，快速低平球进入石脊后沿法线弹性小跳，球底实测离地 0.283 m；石脊事件触发拦截重算，浅洼增加滚阻（最多 +34%）。" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-render_05_infield_skip.jpg?v=w44e3">
         </button>
         <figcaption><b>Metal 实拍 05 · 内野石脊小跳（新增 · v3 重点）</b>：新添加实拍：种子 441、初速 12 m/s、1/120 s 步进 28 次，快速低平球进入石脊后沿法线弹性小跳，球底实测离地 0.283 m；石脊事件触发拦截重算，浅洼增加滚阻（最多 +34%）。</figcaption>
       </figure>
@@ -2348,7 +2557,7 @@
           data-full="../images/review/w44a_render_01_batting_view.png?v=w44e3"
           data-title="Metal 实拍 01 · 本垒打击主机位"
           data-desc="正式比赛打击机位 1600×900 实拍：种子化内野石脊与浅洼、庭院起伏与两翼非对称林坡，场内无独立碰撞块或箭头；投手丘 3 m 内保留原丘形、靠本垒 3.8 m 与四个垒位保持原标高。">
-          <img fetchpriority="low" src="../images/review/preview-w44a-render_01_batting_view.jpg?v=w44e3" width="1200" height="675" alt="Metal 实拍 01 · 本垒打击主机位：正式比赛打击机位 1600×900 实拍：种子化内野石脊与浅洼、庭院起伏与两翼非对称林坡，场内无独立碰撞块或箭头；投手丘 3 m 内保留原丘形、靠本垒 3.8 m 与四个垒位保持原标高。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="Metal 实拍 01 · 本垒打击主机位：正式比赛打击机位 1600×900 实拍：种子化内野石脊与浅洼、庭院起伏与两翼非对称林坡，场内无独立碰撞块或箭头；投手丘 3 m 内保留原丘形、靠本垒 3.8 m 与四个垒位保持原标高。" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-render_01_batting_view.jpg?v=w44e3">
         </button>
         <figcaption><b>Metal 实拍 01 · 本垒打击主机位</b>：正式比赛打击机位 1600×900 实拍：种子化内野石脊与浅洼、庭院起伏与两翼非对称林坡，场内无独立碰撞块或箭头；投手丘 3 m 内保留原丘形、靠本垒 3.8 m 与四个垒位保持原标高。</figcaption>
       </figure>
@@ -2357,7 +2566,7 @@
           data-full="../images/review/w44a_render_02_elevation_ricochet.png?v=w44e3"
           data-title="Metal 实拍 02 · 石垣折角反弹"
           data-desc="固定机位与脚本控球的古庙石垣折角反弹特写：−24° / +21° 石垣按实际面法线镜面反射并保留 78% 水平速度，擦边推出覆盖朝内速度；沿用 2.3 倍显示球，物理半径不变。">
-          <img fetchpriority="low" src="../images/review/preview-w44a-render_02_elevation_ricochet.jpg?v=w44e3" width="1200" height="675" alt="Metal 实拍 02 · 石垣折角反弹：固定机位与脚本控球的古庙石垣折角反弹特写：−24° / +21° 石垣按实际面法线镜面反射并保留 78% 水平速度，擦边推出覆盖朝内速度；沿用 2.3 倍显示球，物理半径不变。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="Metal 实拍 02 · 石垣折角反弹：固定机位与脚本控球的古庙石垣折角反弹特写：−24° / +21° 石垣按实际面法线镜面反射并保留 78% 水平速度，擦边推出覆盖朝内速度；沿用 2.3 倍显示球，物理半径不变。" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-render_02_elevation_ricochet.jpg?v=w44e3">
         </button>
         <figcaption><b>Metal 实拍 02 · 石垣折角反弹</b>：固定机位与脚本控球的古庙石垣折角反弹特写：−24° / +21° 石垣按实际面法线镜面反射并保留 78% 水平速度，擦边推出覆盖朝内速度；沿用 2.3 倍显示球，物理半径不变。</figcaption>
       </figure>
@@ -2366,7 +2575,7 @@
           data-full="../images/review/w44a_render_03_ai_ramp_pathing.png?v=w44e3"
           data-title="Metal 实拍 03 · 左外野草坡追球"
           data-desc="固定机位与脚本控球的左外野草坡追球实拍：内野两股交叉起伏在半径 26 m 渐变到 31 m 原外野肩坡；落点圈、球影、脚底与草土明暗共享同一地形高度与法线。">
-          <img fetchpriority="low" src="../images/review/preview-w44a-render_03_ai_ramp_pathing.jpg?v=w44e3" width="1200" height="675" alt="Metal 实拍 03 · 左外野草坡追球：固定机位与脚本控球的左外野草坡追球实拍：内野两股交叉起伏在半径 26 m 渐变到 31 m 原外野肩坡；落点圈、球影、脚底与草土明暗共享同一地形高度与法线。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="Metal 实拍 03 · 左外野草坡追球：固定机位与脚本控球的左外野草坡追球实拍：内野两股交叉起伏在半径 26 m 渐变到 31 m 原外野肩坡；落点圈、球影、脚底与草土明暗共享同一地形高度与法线。" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-render_03_ai_ramp_pathing.jpg?v=w44e3">
         </button>
         <figcaption><b>Metal 实拍 03 · 左外野草坡追球</b>：固定机位与脚本控球的左外野草坡追球实拍：内野两股交叉起伏在半径 26 m 渐变到 31 m 原外野肩坡；落点圈、球影、脚底与草土明暗共享同一地形高度与法线。</figcaption>
       </figure>
@@ -2375,7 +2584,7 @@
           data-full="../images/review/w44a_render_04_stadium_select.png?v=w44e3"
           data-title="Metal 实拍 04 · 晴天选场与猫头鹰（无缺字重拍）"
           data-desc="晴天选场实拍（已按修正文案重拍）：选场卡显示「随机缓坡 / 青苔石阶 / 石垣反弹」，字体二进制自 v2 未变、W46 选场套件 96 项通过，猫头鹰代表动物与图形键帽、新版明信片正常。">
-          <img fetchpriority="low" src="../images/review/preview-w44a-render_04_stadium_select.jpg?v=w44e3" width="1200" height="675" alt="Metal 实拍 04 · 晴天选场与猫头鹰（无缺字重拍）：晴天选场实拍（已按修正文案重拍）：选场卡显示「随机缓坡 / 青苔石阶 / 石垣反弹」，字体二进制自 v2 未变、W46 选场套件 96 项通过，猫头鹰代表动物与图形键帽、新版明信片正常。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="Metal 实拍 04 · 晴天选场与猫头鹰（无缺字重拍）：晴天选场实拍（已按修正文案重拍）：选场卡显示「随机缓坡 / 青苔石阶 / 石垣反弹」，字体二进制自 v2 未变、W46 选场套件 96 项通过，猫头鹰代表动物与图形键帽、新版明信片正常。" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-render_04_stadium_select.jpg?v=w44e3">
         </button>
         <figcaption><b>Metal 实拍 04 · 晴天选场与猫头鹰（无缺字重拍）</b>：晴天选场实拍（已按修正文案重拍）：选场卡显示「随机缓坡 / 青苔石阶 / 石垣反弹」，字体二进制自 v2 未变、W46 选场套件 96 项通过，猫头鹰代表动物与图形键帽、新版明信片正常。</figcaption>
       </figure>
@@ -2388,7 +2597,7 @@
           data-full="../images/review/w44a_concept_01_batting_view.png?v=w44e3"
           data-title="概念预演 01 · 本垒广角与庭院起伏"
           data-desc="实际场景概念预演：暖砂岩、翡翠苔色与林间小庙，内野石脊与浅洼、两翼非对称草坡随种子起伏；投手丘/本垒/四垒锚点恒 0 保投打与踩垒精准贴地。">
-          <img fetchpriority="low" src="../images/review/preview-w44a-concept_01_batting_view.jpg?v=w44e3" width="1200" height="675" alt="概念预演 01 · 本垒广角与庭院起伏：实际场景概念预演：暖砂岩、翡翠苔色与林间小庙，内野石脊与浅洼、两翼非对称草坡随种子起伏；投手丘/本垒/四垒锚点恒 0 保投打与踩垒精准贴地。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="概念预演 01 · 本垒广角与庭院起伏：实际场景概念预演：暖砂岩、翡翠苔色与林间小庙，内野石脊与浅洼、两翼非对称草坡随种子起伏；投手丘/本垒/四垒锚点恒 0 保投打与踩垒精准贴地。" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-concept_01_batting_view.jpg?v=w44e3">
         </button>
         <figcaption><b>概念预演 01 · 本垒广角与庭院起伏</b>：实际场景概念预演：暖砂岩、翡翠苔色与林间小庙，内野石脊与浅洼、两翼非对称草坡随种子起伏；投手丘/本垒/四垒锚点恒 0 保投打与踩垒精准贴地。</figcaption>
       </figure>
@@ -2397,7 +2606,7 @@
           data-full="../images/review/w44a_concept_02_ricochet_tactics.png?v=w44e3"
           data-title="概念预演 02 · 全场草坡和折墙球路示意"
           data-desc="概念预演叠加球路示意：白点与橙点为模拟球路，场内无独立碰撞块或箭头；两处外墙折角 −24° / +21° 与两翼非对称草坡自然呈现。">
-          <img fetchpriority="low" src="../images/review/preview-w44a-concept_02_ricochet_tactics.jpg?v=w44e3" width="1200" height="675" alt="概念预演 02 · 全场草坡和折墙球路示意：概念预演叠加球路示意：白点与橙点为模拟球路，场内无独立碰撞块或箭头；两处外墙折角 −24° / +21° 与两翼非对称草坡自然呈现。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="概念预演 02 · 全场草坡和折墙球路示意：概念预演叠加球路示意：白点与橙点为模拟球路，场内无独立碰撞块或箭头；两处外墙折角 −24° / +21° 与两翼非对称草坡自然呈现。" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-concept_02_ricochet_tactics.jpg?v=w44e3">
         </button>
         <figcaption><b>概念预演 02 · 全场草坡和折墙球路示意</b>：概念预演叠加球路示意：白点与橙点为模拟球路，场内无独立碰撞块或箭头；两处外墙折角 −24° / +21° 与两翼非对称草坡自然呈现。</figcaption>
       </figure>
@@ -2406,7 +2615,7 @@
           data-full="../images/review/w44a_concept_03_stadium_select.png?v=w44e3"
           data-title="概念预演 03 · 雨天选场预览"
           data-desc="雨天选场预览：猫头鹰代表动物、图形键帽与新版明信片；古庙卡「随机缓坡 / 青苔石阶 / 石垣反弹」无缺字（已按修正文案重拍）。">
-          <img fetchpriority="low" src="../images/review/preview-w44a-concept_03_stadium_select.jpg?v=w44e3" width="1200" height="675" alt="概念预演 03 · 雨天选场预览：雨天选场预览：猫头鹰代表动物、图形键帽与新版明信片；古庙卡「随机缓坡 / 青苔石阶 / 石垣反弹」无缺字（已按修正文案重拍）。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="概念预演 03 · 雨天选场预览：雨天选场预览：猫头鹰代表动物、图形键帽与新版明信片；古庙卡「随机缓坡 / 青苔石阶 / 石垣反弹」无缺字（已按修正文案重拍）。" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-concept_03_stadium_select.jpg?v=w44e3">
         </button>
         <figcaption><b>概念预演 03 · 雨天选场预览</b>：雨天选场预览：猫头鹰代表动物、图形键帽与新版明信片；古庙卡「随机缓坡 / 青苔石阶 / 石垣反弹」无缺字（已按修正文案重拍）。</figcaption>
       </figure>
@@ -2419,7 +2628,7 @@
           data-full="../images/review/w44a_contact_sheet.jpg?v=w44e3"
           data-title="审图总览拼图 · 古庙石阶 v3"
           data-desc="3 张概念 + 5 张 Metal 实拍 + 种子对照/断言/4K 数据索引（1960×842）">
-          <img fetchpriority="low" src="../images/review/preview-w44a-contact_sheet.jpg?v=w44e3" width="1200" height="515" alt="审图总览拼图 · 古庙石阶 v3：3 张概念 + 5 张 Metal 实拍 + 种子对照/断言/4K 数据索引（1960×842）" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="515" alt="审图总览拼图 · 古庙石阶 v3：3 张概念 + 5 张 Metal 实拍 + 种子对照/断言/4K 数据索引（1960×842）" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-contact_sheet.jpg?v=w44e3">
         </button>
         <figcaption><b>审图总览拼图 · 古庙石阶 v3</b>：3 张概念 + 5 张 Metal 实拍 + 种子对照/断言/4K 数据索引（1960×842 等比完整显示；全部正式图均为 1600×900）。</figcaption>
       </figure>
@@ -2434,7 +2643,7 @@
           data-full="../images/review/w44a_seed_441_batting.png?v=w44e3"
           data-title="种子 441 · 本垒"
           data-desc="固定本垒机位多种子对照：种子 441 内野高差 0.841 m、高坡在右侧；种子 264 内野高差 0.832 m、高坡换到左侧；同点最大变化内野 0.717 m / 外野 0.981 m。">
-          <img fetchpriority="low" src="../images/review/preview-w44a-seed_441_batting.jpg?v=w44e3" width="1200" height="675" alt="种子 441 · 本垒：固定本垒机位多种子对照：种子 441 内野高差 0.841 m、高坡在右侧；种子 264 内野高差 0.832 m、高坡换到左侧；同点最大变化内野 0.717 m / 外野 0.981 m。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="种子 441 · 本垒：固定本垒机位多种子对照：种子 441 内野高差 0.841 m、高坡在右侧；种子 264 内野高差 0.832 m、高坡换到左侧；同点最大变化内野 0.717 m / 外野 0.981 m。" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-seed_441_batting.jpg?v=w44e3">
         </button>
         <figcaption><b>种子 441 · 本垒</b>：固定本垒机位多种子对照：种子 441 内野高差 0.841 m、高坡在右侧；种子 264 内野高差 0.832 m、高坡换到左侧；同点最大变化内野 0.717 m / 外野 0.981 m。</figcaption>
       </figure>
@@ -2443,7 +2652,7 @@
           data-full="../images/review/w44a_seed_264_batting.png?v=w44e3"
           data-title="种子 264 · 本垒"
           data-desc="固定本垒机位多种子对照：种子 441 内野高差 0.841 m、高坡在右侧；种子 264 内野高差 0.832 m、高坡换到左侧；同点最大变化内野 0.717 m / 外野 0.981 m。">
-          <img fetchpriority="low" src="../images/review/preview-w44a-seed_264_batting.jpg?v=w44e3" width="1200" height="675" alt="种子 264 · 本垒：固定本垒机位多种子对照：种子 441 内野高差 0.841 m、高坡在右侧；种子 264 内野高差 0.832 m、高坡换到左侧；同点最大变化内野 0.717 m / 外野 0.981 m。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="种子 264 · 本垒：固定本垒机位多种子对照：种子 441 内野高差 0.841 m、高坡在右侧；种子 264 内野高差 0.832 m、高坡换到左侧；同点最大变化内野 0.717 m / 外野 0.981 m。" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-seed_264_batting.jpg?v=w44e3">
         </button>
         <figcaption><b>种子 264 · 本垒</b>：固定本垒机位多种子对照：种子 441 内野高差 0.841 m、高坡在右侧；种子 264 内野高差 0.832 m、高坡换到左侧；同点最大变化内野 0.717 m / 外野 0.981 m。</figcaption>
       </figure>
@@ -2452,7 +2661,7 @@
           data-full="../images/review/w44a_seed_441_infield.png?v=w44e3"
           data-title="种子 441 · 内野"
           data-desc="32 种子内野高差 0.701–0.892 m、最大抽样坡度 0.285：四道弯曲石脊的中心/长轴/方向与浅洼随种子变化，投手丘 3 m / 靠本垒 3.8 m / 四垒周围安全区恒 0。">
-          <img fetchpriority="low" src="../images/review/preview-w44a-seed_441_infield.jpg?v=w44e3" width="1200" height="675" alt="种子 441 · 内野：32 种子内野高差 0.701–0.892 m、最大抽样坡度 0.285：四道弯曲石脊的中心/长轴/方向与浅洼随种子变化，投手丘 3 m / 靠本垒 3.8 m / 四垒周围安全区恒 0。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="种子 441 · 内野：32 种子内野高差 0.701–0.892 m、最大抽样坡度 0.285：四道弯曲石脊的中心/长轴/方向与浅洼随种子变化，投手丘 3 m / 靠本垒 3.8 m / 四垒周围安全区恒 0。" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-seed_441_infield.jpg?v=w44e3">
         </button>
         <figcaption><b>种子 441 · 内野</b>：32 种子内野高差 0.701–0.892 m、最大抽样坡度 0.285：四道弯曲石脊的中心/长轴/方向与浅洼随种子变化，投手丘 3 m / 靠本垒 3.8 m / 四垒周围安全区恒 0。</figcaption>
       </figure>
@@ -2461,7 +2670,7 @@
           data-full="../images/review/w44a_seed_264_infield.png?v=w44e3"
           data-title="种子 264 · 内野"
           data-desc="32 种子内野高差 0.701–0.892 m、最大抽样坡度 0.285：四道弯曲石脊的中心/长轴/方向与浅洼随种子变化，投手丘 3 m / 靠本垒 3.8 m / 四垒周围安全区恒 0。">
-          <img fetchpriority="low" src="../images/review/preview-w44a-seed_264_infield.jpg?v=w44e3" width="1200" height="675" alt="种子 264 · 内野：32 种子内野高差 0.701–0.892 m、最大抽样坡度 0.285：四道弯曲石脊的中心/长轴/方向与浅洼随种子变化，投手丘 3 m / 靠本垒 3.8 m / 四垒周围安全区恒 0。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="种子 264 · 内野：32 种子内野高差 0.701–0.892 m、最大抽样坡度 0.285：四道弯曲石脊的中心/长轴/方向与浅洼随种子变化，投手丘 3 m / 靠本垒 3.8 m / 四垒周围安全区恒 0。" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-seed_264_infield.jpg?v=w44e3">
         </button>
         <figcaption><b>种子 264 · 内野</b>：32 种子内野高差 0.701–0.892 m、最大抽样坡度 0.285：四道弯曲石脊的中心/长轴/方向与浅洼随种子变化，投手丘 3 m / 靠本垒 3.8 m / 四垒周围安全区恒 0。</figcaption>
       </figure>
@@ -2470,7 +2679,7 @@
           data-full="../images/review/w44a_seed_441_outfield.png?v=w44e3"
           data-title="种子 441 · 外野"
           data-desc="32 种子外野高差 2.186–2.564 m：两翼非对称草坡（高侧 2.08–2.36 / 低侧 1.16–1.52）随种子变化，保留原外野随机数顺序。">
-          <img fetchpriority="low" src="../images/review/preview-w44a-seed_441_outfield.jpg?v=w44e3" width="1200" height="675" alt="种子 441 · 外野：32 种子外野高差 2.186–2.564 m：两翼非对称草坡（高侧 2.08–2.36 / 低侧 1.16–1.52）随种子变化，保留原外野随机数顺序。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="种子 441 · 外野：32 种子外野高差 2.186–2.564 m：两翼非对称草坡（高侧 2.08–2.36 / 低侧 1.16–1.52）随种子变化，保留原外野随机数顺序。" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-seed_441_outfield.jpg?v=w44e3">
         </button>
         <figcaption><b>种子 441 · 外野</b>：32 种子外野高差 2.186–2.564 m：两翼非对称草坡（高侧 2.08–2.36 / 低侧 1.16–1.52）随种子变化，保留原外野随机数顺序。</figcaption>
       </figure>
@@ -2479,7 +2688,7 @@
           data-full="../images/review/w44a_seed_264_outfield.png?v=w44e3"
           data-title="种子 264 · 外野"
           data-desc="32 种子外野高差 2.186–2.564 m：两翼非对称草坡（高侧 2.08–2.36 / 低侧 1.16–1.52）随种子变化，保留原外野随机数顺序。">
-          <img fetchpriority="low" src="../images/review/preview-w44a-seed_264_outfield.jpg?v=w44e3" width="1200" height="675" alt="种子 264 · 外野：32 种子外野高差 2.186–2.564 m：两翼非对称草坡（高侧 2.08–2.36 / 低侧 1.16–1.52）随种子变化，保留原外野随机数顺序。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="种子 264 · 外野：32 种子外野高差 2.186–2.564 m：两翼非对称草坡（高侧 2.08–2.36 / 低侧 1.16–1.52）随种子变化，保留原外野随机数顺序。" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-seed_264_outfield.jpg?v=w44e3">
         </button>
         <figcaption><b>种子 264 · 外野</b>：32 种子外野高差 2.186–2.564 m：两翼非对称草坡（高侧 2.08–2.36 / 低侧 1.16–1.52）随种子变化，保留原外野随机数顺序。</figcaption>
       </figure>
@@ -2488,7 +2697,7 @@
           data-full="../images/review/w44a_seed_441_field.png?v=w44e3"
           data-title="种子 441 · 全场"
           data-desc="全场确定性随机凹凸：普通开赛/重赛生成布局种子，显式种子、会话与回放可重建同一地形；种子 441 vs 264 高坡左右互换。">
-          <img fetchpriority="low" src="../images/review/preview-w44a-seed_441_field.jpg?v=w44e3" width="1200" height="675" alt="种子 441 · 全场：全场确定性随机凹凸：普通开赛/重赛生成布局种子，显式种子、会话与回放可重建同一地形；种子 441 vs 264 高坡左右互换。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="种子 441 · 全场：全场确定性随机凹凸：普通开赛/重赛生成布局种子，显式种子、会话与回放可重建同一地形；种子 441 vs 264 高坡左右互换。" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-seed_441_field.jpg?v=w44e3">
         </button>
         <figcaption><b>种子 441 · 全场</b>：全场确定性随机凹凸：普通开赛/重赛生成布局种子，显式种子、会话与回放可重建同一地形；种子 441 vs 264 高坡左右互换。</figcaption>
       </figure>
@@ -2497,7 +2706,7 @@
           data-full="../images/review/w44a_seed_264_field.png?v=w44e3"
           data-title="种子 264 · 全场"
           data-desc="全场确定性随机凹凸：普通开赛/重赛生成布局种子，显式种子、会话与回放可重建同一地形；种子 441 vs 264 高坡左右互换。">
-          <img fetchpriority="low" src="../images/review/preview-w44a-seed_264_field.jpg?v=w44e3" width="1200" height="675" alt="种子 264 · 全场：全场确定性随机凹凸：普通开赛/重赛生成布局种子，显式种子、会话与回放可重建同一地形；种子 441 vs 264 高坡左右互换。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="种子 264 · 全场：全场确定性随机凹凸：普通开赛/重赛生成布局种子，显式种子、会话与回放可重建同一地形；种子 441 vs 264 高坡左右互换。" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-seed_264_field.jpg?v=w44e3">
         </button>
         <figcaption><b>种子 264 · 全场</b>：全场确定性随机凹凸：普通开赛/重赛生成布局种子，显式种子、会话与回放可重建同一地形；种子 441 vs 264 高坡左右互换。</figcaption>
       </figure>
@@ -2506,7 +2715,7 @@
           data-full="../images/review/w44a_seed_441_clay.png?v=w44e3"
           data-title="种子 441 · 红土"
           data-desc="红土内野贴地对照：草地、红土与两条边沿随地形高度/法线呈现明暗与石纹；垒包根节点按实地高放置，本垒板沿用 0.036 m 表层偏移。">
-          <img fetchpriority="low" src="../images/review/preview-w44a-seed_441_clay.jpg?v=w44e3" width="1200" height="675" alt="种子 441 · 红土：红土内野贴地对照：草地、红土与两条边沿随地形高度/法线呈现明暗与石纹；垒包根节点按实地高放置，本垒板沿用 0.036 m 表层偏移。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="种子 441 · 红土：红土内野贴地对照：草地、红土与两条边沿随地形高度/法线呈现明暗与石纹；垒包根节点按实地高放置，本垒板沿用 0.036 m 表层偏移。" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-seed_441_clay.jpg?v=w44e3">
         </button>
         <figcaption><b>种子 441 · 红土</b>：红土内野贴地对照：草地、红土与两条边沿随地形高度/法线呈现明暗与石纹；垒包根节点按实地高放置，本垒板沿用 0.036 m 表层偏移。</figcaption>
       </figure>
@@ -2515,7 +2724,7 @@
           data-full="../images/review/w44a_seed_264_clay.png?v=w44e3"
           data-title="种子 264 · 红土"
           data-desc="红土内野贴地对照：草地、红土与两条边沿随地形高度/法线呈现明暗与石纹；垒包根节点按实地高放置，本垒板沿用 0.036 m 表层偏移。">
-          <img fetchpriority="low" src="../images/review/preview-w44a-seed_264_clay.jpg?v=w44e3" width="1200" height="675" alt="种子 264 · 红土：红土内野贴地对照：草地、红土与两条边沿随地形高度/法线呈现明暗与石纹；垒包根节点按实地高放置，本垒板沿用 0.036 m 表层偏移。" loading="lazy" decoding="async">
+          <img fetchpriority="low"  width="1200" height="675" alt="种子 264 · 红土：红土内野贴地对照：草地、红土与两条边沿随地形高度/法线呈现明暗与石纹；垒包根节点按实地高放置，本垒板沿用 0.036 m 表层偏移。" loading="lazy" decoding="async" data-src="../images/review/preview-w44a-seed_264_clay.jpg?v=w44e3">
         </button>
         <figcaption><b>种子 264 · 红土</b>：红土内野贴地对照：草地、红土与两条边沿随地形高度/法线呈现明暗与石纹；垒包根节点按实地高放置，本垒板沿用 0.036 m 表层偏移。</figcaption>
       </figure>
@@ -2554,6 +2763,9 @@
       </div>
     </details>
   </section>
+  </section>
+
+
 
 
 
@@ -2569,7 +2781,7 @@
 
 
   <footer class="foot">
-    本页为临时验收页，不进入官网导航；当前仅保留 17 个最新审阅板块。已被更新版本取代的 15 个旧板块已移入 <a href="archive.html">历史审图归档</a>；更早历史素材与每日更新见 <a href="../media/">媒体库</a> / <a href="../changelog/">每日更新</a>；动物逐只审批请进 <a href="animals/">动物全档案审批 Mega 页</a>。看完请回群反馈，下一轮会直接覆盖本页内容。
+    本页为临时验收页，不进入官网导航；已拆为 5 个小 Tab + 按需懒加载：待审核心项 / 动作库 / UI 与模式 / 地图与场景 / 历史已过审归档（13 个旧板块默认不加载任何图片视频）。更早的 15 个旧板块已移入 <a href="archive.html">历史审图归档</a>；更早历史素材与每日更新见 <a href="../media/">媒体库</a> / <a href="../changelog/">每日更新</a>；动物逐只审批请进 <a href="animals/">动物全档案审批 Mega 页</a>。看完请回群反馈，下一轮会直接覆盖本页内容。
   </footer>
 </div>
 
@@ -2635,5 +2847,88 @@
   window.addEventListener('hashchange', check);
 })();
 </script>
+
+<script>
+(function () {
+  var keys = ['pending','actions','uimodes','scenes','archive'];
+  var panels = {};
+  keys.forEach(function (k) { panels[k] = document.getElementById('rv-' + k); });
+  var tabs = [].slice.call(document.querySelectorAll('.rv-tab'));
+  var nav = document.querySelector('.rv-tabs');
+  var active = 'pending';
+  function hydrateImg(img) {
+    var ds = img.getAttribute('data-src');
+    if (ds) { img.src = ds; img.removeAttribute('data-src'); }
+  }
+  function hydrate(panel) {
+    if (!panel) return;
+    [].forEach.call(panel.querySelectorAll('img[data-src]'), hydrateImg);
+    [].forEach.call(panel.querySelectorAll('video'), function (v) {
+      if (v.getAttribute('data-poster')) { v.setAttribute('poster', v.getAttribute('data-poster')); v.removeAttribute('data-poster'); }
+      v.setAttribute('preload', 'none');
+      [].forEach.call(v.querySelectorAll('source[data-src]'), function (s) { s.src = s.getAttribute('data-src'); s.removeAttribute('data-src'); });
+      if (v.getAttribute('data-src')) { v.src = v.getAttribute('data-src'); v.removeAttribute('data-src'); }
+    });
+    [].forEach.call(panel.querySelectorAll('audio'), function (a) {
+      a.setAttribute('preload', 'none');
+      [].forEach.call(a.querySelectorAll('source[data-src]'), function (s) { s.src = s.getAttribute('data-src'); s.removeAttribute('data-src'); });
+    });
+  }
+  function activate(key, opts) {
+    if (keys.indexOf(key) < 0) key = 'pending';
+    active = key;
+    tabs.forEach(function (b) {
+      var on = b.getAttribute('data-tab') === key;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.classList.toggle('active', on);
+    });
+    keys.forEach(function (k) { if (panels[k]) panels[k].hidden = (k !== key); });
+    hydrate(panels[key]);
+    if (opts && opts.hash) { try { history.replaceState(null, '', location.pathname + location.search + '#tab-' + key); } catch (e) {} }
+  }
+  function findOwner(el) {
+    for (var i = 0; i < keys.length; i++) { if (panels[keys[i]] && panels[keys[i]].contains(el)) return keys[i]; }
+    return '';
+  }
+  var aliases = {
+    'pending':'pending','tab-pending':'pending',
+    'actions':'actions','tab-actions':'actions',
+    'uimodes':'uimodes','tab-uimodes':'uimodes',
+    'scenes':'scenes','tab-scenes':'scenes',
+    'archive':'archive','tab-archive':'archive'
+  };
+  function handleHash() {
+    var raw = '';
+    try { raw = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { raw = (location.hash || '').slice(1); }
+    if (!raw) { activate('pending', {}); return; }
+    if (aliases[raw]) { activate(aliases[raw], {}); return; }
+    var el = document.getElementById(raw);
+    if (el) {
+      var owner = findOwner(el);
+      if (owner) {
+        activate(owner, {});
+        setTimeout(function () { try { el.scrollIntoView({ block: 'start', behavior: 'auto' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} } }, 70);
+        return;
+      }
+      // legacy hidden anchors -> archive tab top
+      activate('archive', {});
+      try { window.scrollTo(0, 0); } catch (e) {}
+      return;
+    }
+    if (/^(round-|p1-|w53-|w44-|w45-|w46-|w43-|w48)/.test(raw)) { activate('archive', {}); return; }
+    activate('pending', {});
+  }
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var key = b.getAttribute('data-tab');
+      activate(key, { hash: true });
+      if (nav) { try { var y = window.scrollY + nav.getBoundingClientRect().top - 6; window.scrollTo({ top: Math.max(0, y), behavior: 'auto' }); } catch (e) {} }
+    });
+  });
+  window.addEventListener('hashchange', handleHash);
+  handleHash();
+})();
+</script>
+
 </body>
 </html>
