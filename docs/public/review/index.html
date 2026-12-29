@@ -340,6 +340,23 @@
 .rv-uigrid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:760px){.rv-uigrid-2{grid-template-columns:1fr}}
 
+
+/* ===== D2 五部 60fps 审片视频 / 4 场真机实机 ===== */
+.d2-subtabs{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}
+.d2-subtab{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--bg2);color:var(--gold-soft);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;min-height:40px;cursor:pointer;line-height:1.25}
+.d2-subtab[aria-selected="true"]{background:var(--gold);color:#14251e;border-color:var(--gold);box-shadow:0 5px 14px rgba(227,178,79,.22)}
+.d2-match-panel[hidden]{display:none!important}
+.d2-match-meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:2px 0 6px;padding:7px 9px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:9px;background:rgba(27,51,40,.55);font-size:11px;line-height:1.55;color:var(--muted)}
+.d2-match-meta b{font-size:12px;color:var(--gold-soft)}
+.d2-entry-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:9px;align-items:start}
+.d2-entry-grid p{margin:0 0 5px}
+@media(max-width:760px){
+  .d2-subtabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
+  .d2-subtabs::-webkit-scrollbar{display:none}
+  .d2-subtab{flex:0 0 auto;font-size:11.5px;min-height:44px}
+  .d2-entry-grid{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -372,8 +389,78 @@
   </nav>
 
   <section class="rv-panel" id="rv-pending" role="tabpanel" aria-label="待审核心项">
-    <div class="rv-intro"><b>🆕 待审核心项</b><span>只放当前最新 / 刚产出、需要 Kuro 过目的内容；顶部新增 <b>Review 整改 A1 四大类目动作修复 / A2 蜘蛛章鱼拆分 / B1 5 屏 UI + 32 帧 3D 大地图动效</b>，点击卡片一键直达 Mega 页对应展示区或打开完整动作展厅。</span></div>
+    <div class="rv-intro"><b>🆕 待审核心项</b><span>只放当前最新 / 刚产出、需要 Kuro 过目的内容；顶部新增 <b>D2 五部 60fps 审片视频（过审 3 动物动作技能 + 37/37 R2 动物 4 场 2.0 真机实战）</b>，其后为 <b>Review 整改 A1 四大类目动作修复 / A2 蜘蛛章鱼拆分 / B1 5 屏 UI + 32 帧 3D 大地图动效</b>，点击卡片一键直达 Mega 页对应展示区或打开完整动作展厅。</span></div>
     <div class="rv-cards">
+<article class="rv-card rv-card-wide" id="d2-approved3-skills">
+  <div class="rv-card-body">
+    <div class="rv-kicker">🎬 D2-1 · 过审 3 动物动作技能 · DeepSeek PASS_WITH_NOTES</div>
+    <h3>过审 3 动物（小熊猫 / 章鱼 / 蜘蛛）全套基础动作 + 专属技能 3D 动画</h3>
+    <p>小熊猫空中转棒换手；章鱼八球种 / 八方接球 / 《塞尔达》嘴吐球彩蛋；蜘蛛 8 足零滑冰抓短打 / 快传与机器步态——全套基础动作 + 专属技能 3D 动画，40 秒真 60fps；DeepSeek 严格只读终审 PASS_WITH_NOTES（0 阻断）。</p>
+    <div class="rv-review-grid">
+      <div class="rv-video-wrap">
+        <video controls playsinline webkit-playsinline preload="none" data-poster="../images/review/d2/01_approved3_skills_keyposes.webp" width="1280" height="720" aria-label="D2-1 过审 3 动物全套基础动作与专属技能 40 秒 60fps"><source data-src="../media/approved3_actions_and_skills_60fps.mp4" type="video/mp4"></video>
+        <div class="rv-video-cap">40s · 60fps · 10,932,135 B · 点击播放才拉流（preload="none"）</div>
+      </div>
+      <button class="rv-shot shot" type="button" data-full="../images/review/d2/01_approved3_skills_keyposes.webp" data-title="D2-1 · 过审 3 动物动作技能关键姿态图板" data-desc="小熊猫 / 章鱼 / 蜘蛛全套基础动作与专属技能 3D 动画关键姿态：小熊猫空中转棒换手、章鱼八球种/八方接球/《塞尔达》嘴吐球彩蛋、蜘蛛 8 足零滑冰抓短打/快传；DeepSeek PASS_WITH_NOTES。"><img data-src="../images/review/d2/01_approved3_skills_keyposes.webp" alt="D2-1 过审 3 动物动作技能关键姿态图板" loading="lazy" decoding="async"><span class="rv-zoom">点击放大图板 ↗</span></button>
+    </div>
+    <div class="rv-card-actions"><a class="rv-btn" href="#d2-r2-real20-matches">下一条：37/37 R2 真机实战 4 场 ↓</a></div>
+  </div>
+</article>
+
+<article class="rv-card rv-card-wide" id="d2-r2-real20-matches">
+  <div class="rv-card-body">
+    <div class="rv-kicker">🎮 D2 · 37/37 未过审 R2 动物 · 100% 真实 2.0 实机 4 场 · DeepSeek 防造假 PASS / PASS_WITH_NOTES</div>
+    <h3>全部 37/37 未过审 R2 动物 · 4 场 100% 真实 2.0 Main.tscn 实机实战录像（45s 60fps ×4）</h3>
+    <p>统一 1.00× 原生比例零假缩放；100% Main.tscn 真实物理 / 状态机 / 局内 HUD；纯画面无音轨（未后加假音效）；无锁帧 119+ FPS；全过 DeepSeek 严格只读防造假终审（PASS / PASS_WITH_NOTES）与既有回归测试（99 / 4,845 项）。切换场次只加载所选场次的视频与四幕高光图，默认仅展开第 1 场。</p>
+    <div class="d2-subtabs" role="tablist" aria-label="4 场 2.0 真机实机对战">
+      <button class="d2-subtab active" type="button" role="tab" aria-selected="true" data-d2-match="1">第 1 场 · 9 大主力</button>
+      <button class="d2-subtab" type="button" role="tab" aria-selected="false" data-d2-match="2">第 2 场 · 9 高反差</button>
+      <button class="d2-subtab" type="button" role="tab" aria-selected="false" data-d2-match="3">第 3 场 · 9 物种</button>
+      <button class="d2-subtab" type="button" role="tab" aria-selected="false" data-d2-match="4">第 4 场 · 10 收官</button>
+    </div>
+    <div class="d2-match-panel" data-d2-match="1">
+      <div class="d2-match-meta"><b>D2-4 · 第 1 场：首批 9 大主力（熊 / 长吻鳄 / 猫头鹰 / 猎豹 02 露趾爪套 / 飞龙 / 走蜥 / 猴 / 鹰 / 雪鼬）</b><span>45s · 60fps · 12,707,068 B · 统一 1.00× 原生比例零假缩放 · 无锁 119.38 FPS · DeepSeek 防造假 PASS_WITH_NOTES · 100% Main.tscn 真实物理 / 状态机 / 局内 HUD · 纯画面无音轨（未后加假音效）</span></div>
+      <div class="rv-review-grid">
+        <div class="rv-video-wrap">
+          <video controls playsinline webkit-playsinline preload="none" data-poster="../images/review/d2/01_r2_wave1_highlights.webp" width="1280" height="720" aria-label="D2-4 · R2 未过审模型 2.0 真机实战 · 第 1 场 9 大主力四幕高光"><source data-src="../media/r2_wave1_real20_60fps.mp4" type="video/mp4"></video>
+          <div class="rv-video-cap">45s · 60fps · 12,707,068 B · 统一 1.00× 原生比例零假缩放 · 无锁 119.38 FPS · DeepSeek 防造假 PASS_WITH_NOTES · 点击播放才拉流（preload="none"）</div>
+        </div>
+        <button class="rv-shot shot" type="button" data-full="../images/review/d2/01_r2_wave1_highlights.webp" data-title="D2-4 · R2 未过审模型 2.0 真机实战 · 第 1 场 9 大主力四幕高光" data-desc="R2 未过审动物 2.0 Main.tscn 真机实战四幕高光图板：统一 1.00× 原生比例零假缩放、真实物理 / 状态机 / 局内 HUD、无锁 119+ FPS、纯画面无音轨；DeepSeek 严格只读防造假终审通过。"><img data-src="../images/review/d2/01_r2_wave1_highlights.webp" alt="D2-4 · R2 未过审模型 2.0 真机实战 · 第 1 场 9 大主力四幕高光" loading="lazy" decoding="async"><span class="rv-zoom">点击放大四幕高光 ↗</span></button>
+      </div>
+    </div>
+    <div class="d2-match-panel" data-d2-match="2" hidden data-d2-defer>
+      <div class="d2-match-meta"><b>D2-5 · 第 2 场：9 只高体格反差新物种（长颈鹿 / 犀牛 / 河马 / 火烈鸟 / 眼镜蛇 / 独角仙 / 旗鱼 / 袋鼠 / 火仓鼠）</b><span>45s · 60fps · 12,718,244 B · 统一 1.00× 原生比例零假缩放 · 无锁 119.06 FPS · DeepSeek 防造假 PASS · 100% Main.tscn 真实物理 / 状态机 / 局内 HUD · 纯画面无音轨（未后加假音效）</span></div>
+      <div class="rv-review-grid">
+        <div class="rv-video-wrap">
+          <video controls playsinline webkit-playsinline preload="none" data-poster="../images/review/d2/01_r2_wave2_highlights.webp" width="1280" height="720" aria-label="D2-5 · R2 未过审模型 2.0 真机实战 · 第 2 场 9 高反差四幕高光"><source data-src="../media/r2_wave2_real20_60fps.mp4" type="video/mp4"></video>
+          <div class="rv-video-cap">45s · 60fps · 12,718,244 B · 统一 1.00× 原生比例零假缩放 · 无锁 119.06 FPS · DeepSeek 防造假 PASS · 点击播放才拉流（preload="none"）</div>
+        </div>
+        <button class="rv-shot shot" type="button" data-full="../images/review/d2/01_r2_wave2_highlights.webp" data-title="D2-5 · R2 未过审模型 2.0 真机实战 · 第 2 场 9 高反差四幕高光" data-desc="R2 未过审动物 2.0 Main.tscn 真机实战四幕高光图板：统一 1.00× 原生比例零假缩放、真实物理 / 状态机 / 局内 HUD、无锁 119+ FPS、纯画面无音轨；DeepSeek 严格只读防造假终审通过。"><img data-src="../images/review/d2/01_r2_wave2_highlights.webp" alt="D2-5 · R2 未过审模型 2.0 真机实战 · 第 2 场 9 高反差四幕高光" loading="lazy" decoding="async"><span class="rv-zoom">点击放大四幕高光 ↗</span></button>
+      </div>
+    </div>
+    <div class="d2-match-panel" data-d2-match="3" hidden data-d2-defer>
+      <div class="d2-match-meta"><b>D2-6 · 第 3 场：第 3 批 9 只（鼹鼠 / 长臂猿 / 企鹅 / 考拉 / 变色龙 / 海獭 / 大熊猫 / 野猪 / 螳螂）</b><span>45s · 60fps · 12,314,003 B · 统一 1.00× 原生比例零假缩放 · 无锁 119.69 FPS · DeepSeek 防造假 PASS · 100% Main.tscn 真实物理 / 状态机 / 局内 HUD · 纯画面无音轨（未后加假音效）</span></div>
+      <div class="rv-review-grid">
+        <div class="rv-video-wrap">
+          <video controls playsinline webkit-playsinline preload="none" data-poster="../images/review/d2/01_r2_wave3_highlights.webp" width="1280" height="720" aria-label="D2-6 · R2 未过审模型 2.0 真机实战 · 第 3 场 9 物种四幕高光"><source data-src="../media/r2_wave3_real20_60fps.mp4" type="video/mp4"></video>
+          <div class="rv-video-cap">45s · 60fps · 12,314,003 B · 统一 1.00× 原生比例零假缩放 · 无锁 119.69 FPS · DeepSeek 防造假 PASS · 点击播放才拉流（preload="none"）</div>
+        </div>
+        <button class="rv-shot shot" type="button" data-full="../images/review/d2/01_r2_wave3_highlights.webp" data-title="D2-6 · R2 未过审模型 2.0 真机实战 · 第 3 场 9 物种四幕高光" data-desc="R2 未过审动物 2.0 Main.tscn 真机实战四幕高光图板：统一 1.00× 原生比例零假缩放、真实物理 / 状态机 / 局内 HUD、无锁 119+ FPS、纯画面无音轨；DeepSeek 严格只读防造假终审通过。"><img data-src="../images/review/d2/01_r2_wave3_highlights.webp" alt="D2-6 · R2 未过审模型 2.0 真机实战 · 第 3 场 9 物种四幕高光" loading="lazy" decoding="async"><span class="rv-zoom">点击放大四幕高光 ↗</span></button>
+      </div>
+    </div>
+    <div class="d2-match-panel" data-d2-match="4" hidden data-d2-defer>
+      <div class="d2-match-meta"><b>D2-7 · 第 4 场：最后 10 只收官（美西螈 / 蝙蝠 / 孔雀 / 蜗牛 / 萤火虫 / 蝠鲼 / 海象 / 招潮蟹 / 犰狳 / 北山羊）</b><span>45s · 60fps · 12,324,395 B · 统一 1.00× 原生比例零假缩放 · 无锁 119.79 FPS · DeepSeek 防造假 PASS · 100% Main.tscn 真实物理 / 状态机 / 局内 HUD · 纯画面无音轨（未后加假音效）</span></div>
+      <div class="rv-review-grid">
+        <div class="rv-video-wrap">
+          <video controls playsinline webkit-playsinline preload="none" data-poster="../images/review/d2/01_r2_wave4_highlights.webp" width="1280" height="720" aria-label="D2-7 · R2 未过审模型 2.0 真机实战 · 第 4 场 10 收官四幕高光"><source data-src="../media/r2_wave4_real20_60fps.mp4" type="video/mp4"></video>
+          <div class="rv-video-cap">45s · 60fps · 12,324,395 B · 统一 1.00× 原生比例零假缩放 · 无锁 119.79 FPS · DeepSeek 防造假 PASS · 点击播放才拉流（preload="none"）</div>
+        </div>
+        <button class="rv-shot shot" type="button" data-full="../images/review/d2/01_r2_wave4_highlights.webp" data-title="D2-7 · R2 未过审模型 2.0 真机实战 · 第 4 场 10 收官四幕高光" data-desc="R2 未过审动物 2.0 Main.tscn 真机实战四幕高光图板：统一 1.00× 原生比例零假缩放、真实物理 / 状态机 / 局内 HUD、无锁 119+ FPS、纯画面无音轨；DeepSeek 严格只读防造假终审通过。"><img data-src="../images/review/d2/01_r2_wave4_highlights.webp" alt="D2-7 · R2 未过审模型 2.0 真机实战 · 第 4 场 10 收官四幕高光" loading="lazy" decoding="async"><span class="rv-zoom">点击放大四幕高光 ↗</span></button>
+      </div>
+    </div>
+  </div>
+</article>
+
 <article class="rv-card rv-card-wide" id="r2-orig-ratio">
   <div class="rv-card-body">
     <div class="rv-kicker">🧸 R2 · 回归 2.0 原版头身比 · DeepSeek PASS_WITH_NOTES</div>
@@ -515,8 +602,22 @@
   </section>
 
   <section class="rv-panel" id="rv-actions" role="tabpanel" aria-label="动作库" hidden>
-    <div class="rv-intro"><b>🏃 动作库</b><span>5 大类目 60fps 核心动作库：飞羽 / 长尾爬行 / 双足 / 四足 / 多足触手；顶部新增 <b>R1 整改 A1 四大类目动作修订 + A2 蜘蛛 / 章鱼双独立模组</b>；点击直接播放 60fps 展示片、打开动画展厅或跳归档查看详细验收记录。</span></div>
+    <div class="rv-intro"><b>🏃 动作库</b><span>5 大类目 60fps 核心动作库：飞羽 / 长尾爬行 / 双足 / 四足 / 多足触手；顶部新增 <b>D2-1 过审 3 动物动作技能入口</b> 与 <b>R1 整改 A1 四大类目动作修订 + A2 蜘蛛 / 章鱼双独立模组</b>；点击直接播放 60fps 展示片、打开动画展厅或跳归档查看详细验收记录。</span></div>
     <div class="rv-cards">
+<article class="rv-card rv-card-wide d2-entry-card" id="d2-approved3-entry">
+  <div class="rv-card-body">
+    <div class="rv-kicker">🎬 D2-1 · 过审 3 动物动作技能（入口）</div>
+    <h3>过审 3 动物（小熊猫 / 章鱼 / 蜘蛛）全套基础动作 + 专属技能 3D 动画（40s 60fps）</h3>
+    <div class="d2-entry-grid">
+      <div>
+        <p>小熊猫空中转棒换手、章鱼八球种 / 八方接球 / 《塞尔达》嘴吐球彩蛋、蜘蛛 8 足零滑冰抓短打 / 快传与机器步态；DeepSeek PASS_WITH_NOTES。完整视频在「待审核心项」顶部，一键直达同一份文件。</p>
+        <div class="rv-card-actions"><a class="rv-btn rv-btn-main" href="#d2-approved3-skills">▶ 打开 D2-1 完整视频与图板（Tab 1 顶部）→</a></div>
+      </div>
+      <button class="rv-shot shot" type="button" data-full="../images/review/d2/01_approved3_skills_keyposes.webp" data-title="D2-1 · 过审 3 动物动作技能关键姿态图板" data-desc="小熊猫 / 章鱼 / 蜘蛛全套基础动作与专属技能 3D 动画关键姿态；DeepSeek PASS_WITH_NOTES。"><img data-src="../images/review/d2/01_approved3_skills_keyposes.webp" alt="D2-1 过审 3 动物动作技能关键姿态图板" loading="lazy" decoding="async"><span class="rv-zoom">点击放大图板 ↗</span></button>
+    </div>
+  </div>
+</article>
+
 <article class="rv-card rv-card-wide">
   <div class="rv-card-body">
     <div class="rv-kicker">🛠️ R1-A1 · Review 整改 · DeepSeek PASS_WITH_NOTES</div>
@@ -3058,14 +3159,17 @@
   }
   function hydrate(panel) {
     if (!panel) return;
-    [].forEach.call(panel.querySelectorAll('img[data-src]'), hydrateImg);
+    function isDeferred(el) { return !!(el && el.closest && el.closest('[data-d2-defer]')); }
+    [].forEach.call(panel.querySelectorAll('img[data-src]'), function (img) { if (!isDeferred(img)) hydrateImg(img); });
     [].forEach.call(panel.querySelectorAll('video'), function (v) {
+      if (isDeferred(v)) return;
       if (v.getAttribute('data-poster')) { v.setAttribute('poster', v.getAttribute('data-poster')); v.removeAttribute('data-poster'); }
       v.setAttribute('preload', 'none');
       [].forEach.call(v.querySelectorAll('source[data-src]'), function (s) { s.src = s.getAttribute('data-src'); s.removeAttribute('data-src'); });
       if (v.getAttribute('data-src')) { v.src = v.getAttribute('data-src'); v.removeAttribute('data-src'); }
     });
     [].forEach.call(panel.querySelectorAll('audio'), function (a) {
+      if (isDeferred(a)) return;
       a.setAttribute('preload', 'none');
       [].forEach.call(a.querySelectorAll('source[data-src]'), function (s) { s.src = s.getAttribute('data-src'); s.removeAttribute('data-src'); });
     });
@@ -3123,6 +3227,46 @@
   });
   window.addEventListener('hashchange', handleHash);
   handleHash();
+})();
+</script>
+
+
+<script>
+(function () {
+  var card = document.getElementById('d2-r2-real20-matches');
+  if (!card) return;
+  var tabs = [].slice.call(card.querySelectorAll('.d2-subtab'));
+  var panels = [].slice.call(card.querySelectorAll('.d2-match-panel'));
+  function hydrateDeferred(panel) {
+    if (!panel) return;
+    panel.removeAttribute('data-d2-defer');
+    [].forEach.call(panel.querySelectorAll('img[data-src]'), function (img) {
+      var ds = img.getAttribute('data-src'); if (ds) { img.src = ds; img.removeAttribute('data-src'); }
+    });
+    [].forEach.call(panel.querySelectorAll('video'), function (v) {
+      if (v.getAttribute('data-poster')) { v.setAttribute('poster', v.getAttribute('data-poster')); v.removeAttribute('data-poster'); }
+      v.setAttribute('preload', 'none');
+      [].forEach.call(v.querySelectorAll('source[data-src]'), function (s) {
+        var ds = s.getAttribute('data-src'); if (ds) { s.src = ds; s.removeAttribute('data-src'); }
+      });
+    });
+  }
+  function activate(key) {
+    tabs.forEach(function (b) {
+      var on = b.getAttribute('data-d2-match') === key;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.classList.toggle('active', on);
+    });
+    panels.forEach(function (p) {
+      var on = p.getAttribute('data-d2-match') === key;
+      p.hidden = !on;
+      if (on && p.hasAttribute('data-d2-defer')) hydrateDeferred(p);
+    });
+  }
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () { activate(b.getAttribute('data-d2-match')); });
+  });
+  activate('1');
 })();
 </script>
 
