@@ -357,6 +357,12 @@
   .d2-entry-grid{grid-template-columns:1fr}
 }
 
+
+/* ===== D4 三部实录 / 双渲染折叠配图 ===== */
+.rv-d4-dual{margin:7px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--bg2);padding:6px 9px}
+.rv-d4-dual>summary{cursor:pointer;font-size:11.5px;font-weight:800;color:var(--gold-soft);line-height:1.55}
+.rv-d4-dual .rv-shot{margin-top:5px}
+
 </style>
 </head>
 <body>
@@ -389,8 +395,60 @@
   </nav>
 
   <section class="rv-panel" id="rv-pending" role="tabpanel" aria-label="待审核心项">
-    <div class="rv-intro"><b>🆕 待审核心项</b><span>只放当前最新 / 刚产出、需要 Kuro 过目的内容；顶部新增 <b>D3 两部真机实录（过审 3 动物真机技能实战 + 3D 微缩互动大地图操作）</b> 与 <b>D2 五部 60fps 审片视频（过审 3 动物动作技能 + 37/37 R2 动物 4 场 2.0 真机实战）</b>，其后为 <b>Review 整改 A1 四大类目动作修复 / A2 蜘蛛章鱼拆分 / B1 5 屏 UI + 32 帧 3D 大地图动效</b>，点击卡片一键直达 Mega 页对应展示区或打开完整动作展厅。</span></div>
+    <div class="rv-intro"><b>🆕 待审核心项</b><span>只放当前最新 / 刚产出、需要 Kuro 过目的内容；顶部新增 <b>D4 三部 60fps 实录（首部有声真机 + 其余 4 屏 B1 商业 UI + 4 大 3D 球场双渲染）</b>、<b>D3 两部真机实录（过审 3 动物真机技能实战 + 3D 微缩互动大地图操作）</b> 与 <b>D2 五部 60fps 审片视频（过审 3 动物动作技能 + 37/37 R2 动物 4 场 2.0 真机实战）</b>，其后为 <b>Review 整改 A1 四大类目动作修复 / A2 蜘蛛章鱼拆分 / B1 5 屏 UI + 32 帧 3D 大地图动效</b>，点击卡片一键直达 Mega 页对应展示区或打开完整动作展厅。</span></div>
     <div class="rv-cards">
+<article class="rv-card rv-card-wide" id="d4-audio-live20">
+  <div class="rv-card-body">
+    <div class="rv-kicker">🔊 D4-2 · 首部有声 2.0 真机实战录像 · DeepSeek PASS</div>
+    <h3>首部有声 2.0 真机实战：24 SFX + 2 首无缝 BGM + 盲选静音保护 + 猫头鹰无破空声（43.5s 720p60 AAC 立体声）</h3>
+    <p><b>本片带真实引擎事件音轨，请打开音量试听</b>：依次呈现盲选切档 56ms 固定同音与触顶完全静音、猫头鹰斜向曲球破空声静音抑制、甜点脆响 / 手套闷响 / 裁判呼声与晴空→霓虹屋顶无缝 BGM 切换；54 套 6,505 项两轮冷测通过；无锁 118.43 FPS；真实引擎事件音轨（非后期假音效）。</p>
+    <div class="rv-review-grid">
+      <div class="rv-video-wrap">
+        <video controls playsinline webkit-playsinline preload="none" data-poster="../images/review/d4/01_audio_live20_highlights.webp" width="1280" height="720" aria-label="D4-2 首部有声 2.0 真机实战录像 43.5 秒 60fps AAC 立体声"><source data-src="../media/d4_audio_live20_60fps.mp4" type="video/mp4"></video>
+        <div class="rv-video-cap">43.5s · 720p60 · AAC 立体声 · 11,717,684 B · 点击播放才拉流（preload="none"）· 请打开音量试听</div>
+      </div>
+      <button class="rv-shot shot" type="button" data-full="../images/review/d4/01_audio_live20_highlights.webp" data-title="D4-2 · 首部有声 2.0 真机实战高光图板" data-desc="首部有声 2.0 真机实战：盲选切档 56ms 固定同音与触顶静音、猫头鹰斜向曲球破空声抑制、甜点脆响/手套闷响/裁判呼声与晴空→霓虹屋顶无缝 BGM；真实引擎事件音轨 AAC 立体声，无锁 118.43 FPS。"><img data-src="../images/review/d4/01_audio_live20_highlights.webp" alt="D4-2 首部有声 2.0 真机实战高光图板" loading="lazy" decoding="async"><span class="rv-zoom">点击放大图板 ↗</span></button>
+    </div>
+    <div class="rv-card-actions"><a class="rv-btn" href="#d4-ui-4screens">下一条：其余 4 屏 B1 商业 UI 交互实录 ↓</a></div>
+  </div>
+</article>
+
+<article class="rv-card rv-card-wide" id="d4-ui-4screens">
+  <div class="rv-card-body">
+    <div class="rv-kicker">🖥️ D4-3 · 其余 4 屏 B1 商业 UI 真场景交互实录 · DeepSeek PASS</div>
+    <h3>其余 4 屏 B1 商业 UI 真场景交互实录：分类 2–4P 选装 / 联机大厅 v2 / 真格排位 / 完整结算（42s 720p60）</h3>
+    <p>分类 2–4P 同屏选装、联机大厅 v2 含 P1/P2/P3 三投手槽与独立 2D 装备列及分席经典 / 现代开关、真格排位 Ban 图 + 1-2-2 蛇形选人、完整战绩 / MVP 结算页；真实 Godot 节点树接 D3-1 状态机；全图形化键帽、零内部代号、零越界重叠；54 套 255,388 项断言两轮冷测通过。</p>
+    <div class="rv-review-grid">
+      <div class="rv-video-wrap">
+        <video controls playsinline webkit-playsinline preload="none" data-poster="../images/review/d4/01_ui_4screens_real_board.webp" width="1280" height="720" aria-label="D4-3 其余 4 屏 B1 商业 UI 真场景交互实录 42 秒 60fps"><source data-src="../media/d4_ui_4screens_60fps.mp4" type="video/mp4"></video>
+        <div class="rv-video-cap">42s · 720p60 · 3,553,168 B · 点击播放才拉流（preload="none"）</div>
+      </div>
+      <button class="rv-shot shot" type="button" data-full="../images/review/d4/01_ui_4screens_real_board.webp" data-title="D4-3 · 其余 4 屏 B1 商业 UI 真场景交互实录高光图板" data-desc="分类 2–4P 同屏选装、联机大厅 v2（P1/P2/P3 三投手槽 + 独立 2D 装备列 + 分席经典/现代开关）、真格排位 Ban 图 + 1-2-2 蛇形选人、完整战绩/MVP 结算页；真实 Godot 节点树接 D3-1 状态机。"><img data-src="../images/review/d4/01_ui_4screens_real_board.webp" alt="D4-3 其余 4 屏 B1 商业 UI 真场景交互实录高光图板" loading="lazy" decoding="async"><span class="rv-zoom">点击放大图板 ↗</span></button>
+    </div>
+    <div class="rv-card-actions"><a class="rv-btn" href="#d4-stadiums-3d">下一条：4 大高冲击力 3D 球场真机巡礼 ↓</a></div>
+  </div>
+</article>
+
+<article class="rv-card rv-card-wide" id="d4-stadiums-3d">
+  <div class="rv-card-body">
+    <div class="rv-kicker">🏟️ D4-5 · 四大高冲击力 3D 球场真机巡礼与双渲染实录 · DeepSeek PASS</div>
+    <h3>四大高冲击力 3D 球场真机巡礼与双渲染实录：林谷溪流精修 / 风车草原 / 落樱溪谷 / 极光冰川（40s 720p60）</h3>
+    <p>林谷溪流精修、风车草原、落樱溪谷、极光冰川 4 座真机球场 + F7 6 场切换 + F8 原版 / Tunic 暖光双渲染实时切换 + F9 排位自然态 / 特殊规则双模式；自然地貌零突兀测试块；54 套 26,117 项两轮冷测通过；四场无锁 119.19–119.57 FPS。</p>
+    <div class="rv-review-grid">
+      <div class="rv-video-wrap">
+        <video controls playsinline webkit-playsinline preload="none" data-poster="../images/review/d4/01_stadiums_4x_showcase.webp" width="1280" height="720" aria-label="D4-5 四大高冲击力 3D 球场真机巡礼与双渲染实录 40 秒 60fps"><source data-src="../media/d4_stadiums_showcase_60fps.mp4" type="video/mp4"></video>
+        <div class="rv-video-cap">40s · 720p60 · 10,900,766 B · 点击播放才拉流（preload="none"）</div>
+      </div>
+      <button class="rv-shot shot" type="button" data-full="../images/review/d4/01_stadiums_4x_showcase.webp" data-title="D4-5 · 4 大高冲击力 3D 球场真机巡礼主封面" data-desc="林谷溪流精修、风车草原、落樱溪谷、极光冰川 4 座真机球场 + F7 6 场切换 + F8 原版/Tunic 暖光双渲染 + F9 排位自然态/特殊规则双模式；四场无锁 119.19–119.57 FPS。"><img data-src="../images/review/d4/01_stadiums_4x_showcase.webp" alt="D4-5 4 大高冲击力 3D 球场真机巡礼主封面" loading="lazy" decoding="async"><span class="rv-zoom">点击放大图板 ↗</span></button>
+    </div>
+    <details class="rv-d4-dual">
+      <summary>🆚 双渲染对照配图（原版 / Tunic 暖光 · 点击展开并放大）</summary>
+      <button class="rv-shot shot" type="button" data-full="../images/review/d4/02_stadiums_dual_render_ab.webp" data-title="D4-5 · 原版 / Tunic 暖光双渲染对照图" data-desc="F8 原版 / Tunic 暖光双渲染实时切换对照：同一球场与机位下原版冷调与 Tunic 暖光氛围对比。"><img data-src="../images/review/d4/02_stadiums_dual_render_ab.webp" alt="D4-5 原版 / Tunic 暖光双渲染对照图" loading="lazy" decoding="async"><span class="rv-zoom">点击放大双渲染对照 ↗</span></button>
+    </details>
+    <div class="rv-card-actions"><a class="rv-btn" href="#d3-approved3-real20">下一条：D3 两部真机实录 ↓</a></div>
+  </div>
+</article>
+
 <article class="rv-card rv-card-wide" id="d3-approved3-real20">
   <div class="rv-card-body">
     <div class="rv-kicker">🎮 D3-2 · 过审 3 动物真机技能实战 · DeepSeek 防造假 PASS_WITH_NOTES</div>
