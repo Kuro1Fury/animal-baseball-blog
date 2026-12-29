@@ -7266,6 +7266,17 @@ button{font:inherit;color:inherit;cursor:pointer}
     var ds = img.getAttribute('data-src');
     if (ds) { img.src = ds; img.removeAttribute('data-src'); }
   }
+  function mountLazySource(el) {
+    if (!el) return;
+    var firstSrc = '';
+    [].forEach.call(el.querySelectorAll('source'), function (s) {
+      var ds = s.getAttribute('data-src') || s.getAttribute('src');
+      if (!firstSrc && ds) firstSrc = ds;
+      if (s.parentNode) s.parentNode.removeChild(s);
+    });
+    if (!firstSrc && el.getAttribute('data-src')) firstSrc = el.getAttribute('data-src');
+    if (firstSrc) { el.setAttribute('src', firstSrc); el.removeAttribute('data-src'); }
+  }
   function armLazyMedia(el) {
     if (!el || el.__orcaMediaArmed) return;
     el.__orcaMediaArmed = true;
@@ -7291,14 +7302,12 @@ button{font:inherit;color:inherit;cursor:pointer}
     [].forEach.call(panel.querySelectorAll('video'), function (v) {
       if (v.getAttribute('data-poster')) { v.setAttribute('poster', v.getAttribute('data-poster')); v.removeAttribute('data-poster'); }
       v.setAttribute('preload', 'none');
-      [].forEach.call(v.querySelectorAll('source[data-src]'), function (s) { s.src = s.getAttribute('data-src'); s.removeAttribute('data-src'); });
-      if (v.getAttribute('data-src')) { v.src = v.getAttribute('data-src'); v.removeAttribute('data-src'); }
+      mountLazySource(v);
       armLazyMedia(v);
     });
     [].forEach.call(panel.querySelectorAll('audio'), function (a) {
       a.setAttribute('preload', 'none');
-      [].forEach.call(a.querySelectorAll('source[data-src]'), function (s) { s.src = s.getAttribute('data-src'); s.removeAttribute('data-src'); });
-      if (a.getAttribute('data-src')) { a.src = a.getAttribute('data-src'); a.removeAttribute('data-src'); }
+      mountLazySource(a);
       armLazyMedia(a);
     });
   }

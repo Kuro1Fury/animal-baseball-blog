@@ -3203,6 +3203,17 @@
     var ds = img.getAttribute('data-src');
     if (ds) { img.src = ds; img.removeAttribute('data-src'); }
   }
+  window.mountLazySource = function (el) {
+    if (!el) return;
+    var firstSrc = '';
+    [].forEach.call(el.querySelectorAll('source'), function (s) {
+      var ds = s.getAttribute('data-src') || s.getAttribute('src');
+      if (!firstSrc && ds) firstSrc = ds;
+      if (s.parentNode) s.parentNode.removeChild(s);
+    });
+    if (!firstSrc && el.getAttribute('data-src')) firstSrc = el.getAttribute('data-src');
+    if (firstSrc) { el.setAttribute('src', firstSrc); el.removeAttribute('data-src'); }
+  };
   window.armLazyMedia = function (el) {
     if (!el || el.__orcaMediaArmed) return;
     el.__orcaMediaArmed = true;
@@ -3230,15 +3241,13 @@
       if (isDeferred(v)) return;
       if (v.getAttribute('data-poster')) { v.setAttribute('poster', v.getAttribute('data-poster')); v.removeAttribute('data-poster'); }
       v.setAttribute('preload', 'none');
-      [].forEach.call(v.querySelectorAll('source[data-src]'), function (s) { s.src = s.getAttribute('data-src'); s.removeAttribute('data-src'); });
-      if (v.getAttribute('data-src')) { v.src = v.getAttribute('data-src'); v.removeAttribute('data-src'); }
+      if (window.mountLazySource) window.mountLazySource(v);
       if (window.armLazyMedia) window.armLazyMedia(v);
     });
     [].forEach.call(panel.querySelectorAll('audio'), function (a) {
       if (isDeferred(a)) return;
       a.setAttribute('preload', 'none');
-      [].forEach.call(a.querySelectorAll('source[data-src]'), function (s) { s.src = s.getAttribute('data-src'); s.removeAttribute('data-src'); });
-      if (a.getAttribute('data-src')) { a.src = a.getAttribute('data-src'); a.removeAttribute('data-src'); }
+      if (window.mountLazySource) window.mountLazySource(a);
       if (window.armLazyMedia) window.armLazyMedia(a);
     });
   }
@@ -3314,9 +3323,7 @@
     [].forEach.call(panel.querySelectorAll('video'), function (v) {
       if (v.getAttribute('data-poster')) { v.setAttribute('poster', v.getAttribute('data-poster')); v.removeAttribute('data-poster'); }
       v.setAttribute('preload', 'none');
-      [].forEach.call(v.querySelectorAll('source[data-src]'), function (s) {
-        var ds = s.getAttribute('data-src'); if (ds) { s.src = ds; s.removeAttribute('data-src'); }
-      });
+      if (window.mountLazySource) window.mountLazySource(v);
       if (window.armLazyMedia) window.armLazyMedia(v);
     });
   }
