@@ -3203,6 +3203,25 @@
     var ds = img.getAttribute('data-src');
     if (ds) { img.src = ds; img.removeAttribute('data-src'); }
   }
+  window.armLazyMedia = function (el) {
+    if (!el || el.__orcaMediaArmed) return;
+    el.__orcaMediaArmed = true;
+    function prime() {
+      if (el.__orcaMediaPrimed) return;
+      el.__orcaMediaPrimed = true;
+      try { el.load(); } catch (e) {}
+    }
+    var origPlay = el.play;
+    if (typeof origPlay === 'function') {
+      el.play = function () { prime(); return origPlay.apply(el, arguments); };
+    }
+    var onGesture = function () { prime(); };
+    el.addEventListener('pointerdown', onGesture, { capture: true, passive: true });
+    el.addEventListener('touchstart', onGesture, { capture: true, passive: true });
+    el.addEventListener('click', onGesture, { capture: true, passive: true });
+    el.addEventListener('keydown', onGesture, { capture: true, passive: true });
+    el.addEventListener('playing', function () { el.__orcaMediaPrimed = true; }, { once: true });
+  };
   function hydrate(panel) {
     if (!panel) return;
     function isDeferred(el) { return !!(el && el.closest && el.closest('[data-d2-defer]')); }
@@ -3213,11 +3232,14 @@
       v.setAttribute('preload', 'none');
       [].forEach.call(v.querySelectorAll('source[data-src]'), function (s) { s.src = s.getAttribute('data-src'); s.removeAttribute('data-src'); });
       if (v.getAttribute('data-src')) { v.src = v.getAttribute('data-src'); v.removeAttribute('data-src'); }
+      if (window.armLazyMedia) window.armLazyMedia(v);
     });
     [].forEach.call(panel.querySelectorAll('audio'), function (a) {
       if (isDeferred(a)) return;
       a.setAttribute('preload', 'none');
       [].forEach.call(a.querySelectorAll('source[data-src]'), function (s) { s.src = s.getAttribute('data-src'); s.removeAttribute('data-src'); });
+      if (a.getAttribute('data-src')) { a.src = a.getAttribute('data-src'); a.removeAttribute('data-src'); }
+      if (window.armLazyMedia) window.armLazyMedia(a);
     });
   }
   function activate(key, opts) {
@@ -3295,6 +3317,7 @@
       [].forEach.call(v.querySelectorAll('source[data-src]'), function (s) {
         var ds = s.getAttribute('data-src'); if (ds) { s.src = ds; s.removeAttribute('data-src'); }
       });
+      if (window.armLazyMedia) window.armLazyMedia(v);
     });
   }
   function activate(key) {
