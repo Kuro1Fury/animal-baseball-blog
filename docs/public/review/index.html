@@ -369,6 +369,92 @@
 .rv-d5-badge.ok{background:#e3f7ec;color:#0a6b47;border:1px solid #9ddbb9}
 .rv-d5-badge.cand{background:#fff1c7;color:#7a4d00;border:1px solid #e6c56b}
 
+
+/* ===== W53 Wave 41 vs Wave 52 Dev 70 项差异决策 ===== */
+.w53-summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;padding:11px 12px;margin:0 0 8px;border:1px solid #d9b44a;border-radius:14px;background:linear-gradient(135deg,rgba(21,44,35,.97),rgba(27,51,40,.92));box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.w53-summary-main{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0}
+.w53-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,214,90,.45);background:rgba(255,214,90,.12);color:#ffe6a6;border-radius:999px;padding:5px 9px;font-size:11.5px;font-weight:800;line-height:1.35}
+.w53-chip code{font:800 10.5px/1 ui-monospace,monospace;color:#fff6de;background:rgba(0,0,0,.22);padding:2px 4px;border-radius:5px}
+.w53-chip-dev{border-color:rgba(125,211,252,.55);background:rgba(56,189,248,.14);color:#bae6fd}
+.w53-arrow{color:var(--gold);font-weight:900}
+.w53-meta{font-size:11px;color:var(--muted);font-weight:800}
+.w53-summary-links{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.w53-summary-links .rv-btn{min-height:38px;padding:7px 10px;font-size:11.5px}
+.w53-notice{font-size:11.5px;line-height:1.6;color:#ffe6a6;background:rgba(255,214,90,.08);border:1px solid rgba(255,214,90,.32);border-radius:11px;padding:8px 10px;margin:0 0 8px}
+.w53-overview-card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:9px 10px;margin:0 0 8px}
+.w53-overview-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:11.5px;color:var(--gold-soft);margin:0 0 7px}
+.w53-overview-head span{color:var(--muted);font-weight:700}
+.w53-overview-shot{max-width:1080px;margin:0 auto}
+.w53-filters{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:9px 10px;margin:0 0 9px}
+.w53-filter-row{display:flex;align-items:flex-start;gap:6px;margin:0 0 6px}
+.w53-filter-label{flex:0 0 auto;font-size:11px;font-weight:900;color:var(--gold-soft);padding:6px 2px;min-width:32px}
+.w53-pill-group{display:flex;flex-wrap:wrap;gap:5px;min-width:0;flex:1 1 auto}
+.w53-pill{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--gold-soft);border-radius:999px;padding:6px 9px;font-size:11px;font-weight:800;line-height:1.25;cursor:pointer;min-height:34px;text-align:left}
+.w53-pill.active{background:var(--gold);color:#14251e;border-color:var(--gold)}
+.w53-filter-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:var(--muted);margin-top:3px}
+.w53-reset{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--gold-soft);border-radius:999px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer;min-height:32px}
+.w53-cards{display:grid;grid-template-columns:1fr;gap:8px}
+.w53-card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px 11px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.w53-card[hidden]{display:none!important}
+.w53-card-head{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px}
+.w53-id{font:900 11px/1 ui-monospace,monospace;padding:3px 6px;border-radius:6px;background:var(--gold);color:#14251e}
+.w53-cat-tag{font-size:10.5px;font-weight:800;color:var(--muted)}
+.w53-status-badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:900;border-radius:999px;padding:3px 8px;border:1px solid;line-height:1.35}
+.w53-st-pending{background:rgba(148,163,184,.14);color:#cbd5e1;border-color:rgba(148,163,184,.4)}
+.w53-st-fixing{background:rgba(245,158,11,.16);color:#fcd34d;border-color:rgba(245,158,11,.45)}
+.w53-st-approved{background:rgba(52,211,153,.14);color:#86efac;border-color:rgba(52,211,153,.45)}
+.w53-fb-tag{font-size:10px;font-weight:800;color:#fde68a;border:1px dashed rgba(245,158,11,.45);border-radius:999px;padding:2px 7px}
+.w53-title{margin:0;font-size:14px;line-height:1.4;font-weight:900;color:#fff6de}
+.w53-card-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:9px;align-items:start}
+.w53-card.no-img .w53-card-grid{grid-template-columns:minmax(0,1fr)}
+.w53-card-main{min-width:0}
+.w53-compare{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.w53-state{border:1px solid var(--line);border-radius:9px;padding:7px 8px;background:rgba(8,19,15,.35);min-width:0}
+.w53-state b{display:block;font-size:10px;font-weight:900;color:var(--muted);margin:0 0 3px}
+.w53-state p{margin:0;font-size:11.5px;line-height:1.55;color:#f4f1e6;overflow-wrap:anywhere}
+.w53-dev{border-color:rgba(96,165,250,.42);background:rgba(30,64,175,.14)}
+.w53-dev b{color:#93c5fd}
+.w53-risk{font-size:11px;line-height:1.55;color:#fde68a;background:rgba(245,158,11,.09);border:1px solid rgba(245,158,11,.28);border-radius:8px;padding:5px 7px;margin-top:5px}
+.w53-risk b{color:#fbbf24;margin-right:4px}
+.w53-files{margin-top:4px;font-size:10.5px;color:var(--muted)}
+.w53-files summary{cursor:pointer;color:var(--gold-soft);font-weight:800;padding:4px 0;font-size:11px}
+.w53-files ul{margin:3px 0 0;padding-left:16px;display:grid;gap:1px}
+.w53-files code{font-size:10px;overflow-wrap:anywhere;word-break:break-all}
+.w53-thumb-wrap{margin:0;min-width:0}
+.w53-thumb{display:block}
+.w53-thumb-cap{display:block;font-size:10px;line-height:1.45;color:var(--muted);margin-top:3px}
+.w53-decisions{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.w53-dec-label{font-size:10px;font-weight:900;color:var(--gold-soft);flex:0 0 auto}
+.w53-dec-btn,.w53-copy-btn{border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff6de;border-radius:999px;padding:4px 8px;font-size:10.5px;font-weight:800;cursor:pointer;min-height:30px;line-height:1.25}
+.w53-dec-btn.active{background:var(--gold);color:#14251e;border-color:var(--gold)}
+.w53-copy-btn{color:var(--gold-soft)}
+.w53-dec-status{flex:1 1 100%;font-size:10px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.w53-empty{padding:14px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:12px}
+.w53-archive-note{padding:9px 11px;border:1px solid #d9b44a;border-radius:12px;background:rgba(255,241,199,.1);color:#ffe6a6;font-size:11.5px;line-height:1.6;margin:0 0 10px}
+.w53-archive-sub{font-size:13px;font-weight:900;color:var(--gold-soft);margin:14px 0 6px;padding-top:10px;border-top:1px solid var(--line)}
+.w53-archive-sub:first-of-type{margin-top:4px;padding-top:0;border-top:0}
+.rv-archive-block{min-width:0}
+.w53-archive-block{min-width:0}
+@media(max-width:820px){
+  .w53-card-grid{grid-template-columns:1fr}
+  .w53-compare{grid-template-columns:1fr}
+  .w53-summary{align-items:flex-start}
+  .w53-overview-shot{max-width:100%}
+}
+@media(max-width:520px){
+  .w53-filters{padding:8px}
+  .w53-pill{font-size:10.5px;padding:6px 8px}
+  .w53-title{font-size:13px}
+  .w53-state p{font-size:11px}
+  .w53-filter-label{min-width:28px}
+}
+
+
+.w53-top-archive{background:linear-gradient(135deg,#1d332a,#274638);color:#ffe6a6;border:2px solid #d9b44a}
+.rv-panel[hidden]{display:none!important}
+
+@media(max-width:620px){.rv-tabs{flex-wrap:wrap;overflow:visible}.rv-tab{flex:1 1 100%;justify-content:center}}
+
 </style>
 </head>
 <body>
@@ -380,11 +466,11 @@
 
   <!-- 顶部最新直达入口（保持轻量，不加载大图） -->
   <div class="rv-top">
-    <a class="rv-top-link rv-top-real" href="animals/#real-gameplay">🎮 最新：47s 真实 2.0 实机 A/B 对照录像（100% Main.tscn · 原版球场 A vs 新 Tunic 球场 B）→</a>
-    <a class="rv-top-link rv-top-mega" href="animals/">🐾 Mega 审批页：40 动物 × 200 款 3D · 12 屏 UI · 通宵加料 →</a>
+    <a class="rv-top-link rv-top-mega" href="animals/">🐾 3D 建模 Mega 审批页仍保留：40 动物 × 200 款 3D / 动作 / 技能 →</a>
+    <a class="rv-top-link w53-top-archive" href="#tab-experiments">🧪 实验功能合集归档（暂不审批）：D5–D2 实验版与待审视频 →</a>
     <span class="rv-top-pills"><a class="rv-top-pill" href="animals/#ui">12 屏 UI</a><a class="rv-top-pill" href="animals/#bonus">🎬 加料展区</a><a class="rv-top-pill" href="archive.html">旧版归档 archive.html ↗</a></span>
   </div>
-  <div class="rv-title-row"><h1>临时验收 · Animal Baseball 2.0</h1><span>5 个小 Tab · 按需懒加载 · 首屏只加载「待审核心项」</span></div>
+  <div class="rv-title-row"><h1>Wave 41 基线 vs Wave 52 Dev 版 · 70 项差异决策</h1><span>2 个 Tab · 首屏差异决策页 · 实验版撤入末尾归档（暂不审批）· 3D Mega 页与 33 条批注保留</span></div>
 
   <!-- 旧链接兼容锚点 -->
   <span id="round-v2-3d-batch1-20animals" aria-hidden="true"></span>
@@ -393,14 +479,2122 @@
   <span id="round-v2-w45-3d-styleC-plus-silhouette" aria-hidden="true"></span>
 
   <nav class="rv-tabs" role="tablist" aria-label="验收小 Tab">
-    <button class="rv-tab active" type="button" role="tab" data-tab="pending" aria-selected="true">🆕 待审核心项 <span class="rv-tab-count">最新</span></button>
-    <button class="rv-tab" type="button" role="tab" data-tab="actions" aria-selected="false">🏃 动作库 <span class="rv-tab-count">5 类</span></button>
-    <button class="rv-tab" type="button" role="tab" data-tab="uimodes" aria-selected="false">🖥️ UI 与模式</button>
-    <button class="rv-tab" type="button" role="tab" data-tab="scenes" aria-selected="false">🏟️ 地图与场景</button>
-    <button class="rv-tab" type="button" role="tab" data-tab="archive" aria-selected="false">📦 历史已过审归档</button>
+    <button class="rv-tab active" type="button" role="tab" data-tab="diff" aria-selected="true">📋 Wave 41 基线 vs Wave 52 Dev 版 · 70 项差异决策 <span class="rv-tab-count">70 项</span></button>
+    <button class="rv-tab" type="button" role="tab" data-tab="experiments" aria-selected="false">🧪 实验功能合集归档（暂不审批） <span class="rv-tab-count">历史</span></button>
   </nav>
 
-  <section class="rv-panel" id="rv-pending" role="tabpanel" aria-label="待审核心项">
+  <section class="rv-panel" id="rv-diff" role="tabpanel" aria-label="Wave 41 基线 vs Wave 52 Dev 版 · 70 项差异决策">
+  <div class="w53-summary" id="w53-diff">
+    <div class="w53-summary-main">
+      <span class="w53-chip">基线 <b>Wave 41 聚会 v2</b> <code>7be8a37</code></span>
+      <span class="w53-arrow">→</span>
+      <span class="w53-chip w53-chip-dev">Dev <b>Wave 52 Dev 版</b> <code>8ecd3c29</code></span>
+      <span class="w53-meta">215 commits · 70 项差异 · A–H 8 类</span>
+    </div>
+    <div class="w53-summary-links">
+      <a class="rv-btn rv-btn-main" href="animals/">🐾 3D 建模 Mega 审批页仍保留 →</a>
+      <a class="rv-btn" href="#tab-experiments">🧪 实验功能合集归档（暂不审批）→</a>
+    </div>
+  </div>
+  <div class="w53-notice">🎯 <b>Kuro 决策页</b>：仅对 Wave 41 稳定基线 vs Wave 52 Dev 版 70 项差异做取舍；实验版（D5/D4/D3/D2 等）暂不审批，已全部降级移入末尾「实验功能合集归档（暂不审批）」，未删除任何既有文件；3D 建模 Mega 页原样保留。</div>
+  <div class="w53-overview-card">
+    <div class="w53-overview-head"><b>4×4 真机快速抽检总览</b><span>Wave 41 基线 vs Wave 52 Dev 版 Metal 实拍 · 点击放大 Lightbox</span></div>
+    <button class="rv-shot shot w53-overview-shot" type="button" data-full="./w53-diff/00_w41_vs_w52_diff_overview.webp" data-title="Wave 41 基线 vs Wave 52 Dev 版 · 4×4 真机快速抽检总览" data-desc="四行四列 Metal 真机实拍快速抽检：Wave 41 稳定基线 vs Wave 52 Dev 版差异总览（1600×900）；点击上方筛选逐项拍板。"><img data-src="./w53-diff/00_w41_vs_w52_diff_overview.webp" loading="lazy" decoding="async" alt="Wave 41 基线 vs Wave 52 Dev 版 · 4×4 真机快速抽检总览"><span class="rv-zoom">点击放大 4×4 总览 ↗</span></button>
+  </div>
+  <div class="w53-filters" role="region" aria-label="70 项差异筛选">
+    <div class="w53-filter-row"><span class="w53-filter-label">分类</span><div class="w53-pill-group" role="group" aria-label="按分类筛选">
+      <button class="w53-pill active" type="button" data-w53-cat="all" aria-pressed="true">全部（70）</button>
+<button class="w53-pill" type="button" data-w53-cat="A" aria-pressed="false">A 首次进入与导航（5）</button>
+<button class="w53-pill" type="button" data-w53-cat="B" aria-pressed="false">B 选人编队与设置（8）</button>
+<button class="w53-pill" type="button" data-w53-cat="C" aria-pressed="false">C 局内比赛（15）</button>
+<button class="w53-pill" type="button" data-w53-cat="D" aria-pressed="false">D 动物与技能（8）</button>
+<button class="w53-pill" type="button" data-w53-cat="E" aria-pressed="false">E 球场与地形（8）</button>
+<button class="w53-pill" type="button" data-w53-cat="F" aria-pressed="false">F 赛后重播与统计（5）</button>
+<button class="w53-pill" type="button" data-w53-cat="G" aria-pressed="false">G 外围模式与联机（14）</button>
+<button class="w53-pill" type="button" data-w53-cat="H" aria-pressed="false">H 音画输入与稳定性（7）</button>
+    </div></div>
+    <div class="w53-filter-row"><span class="w53-filter-label">状态</span><div class="w53-pill-group" role="group" aria-label="按状态筛选">
+      <button class="w53-pill active" type="button" data-w53-status="all" aria-pressed="true">全部（70）</button>
+<button class="w53-pill" type="button" data-w53-status="pending" aria-pressed="false">⏳ 待 Kuro 拍板（58）</button>
+<button class="w53-pill" type="button" data-w53-status="fixing" aria-pressed="false">🔧 已获反馈·修复中（11）</button>
+<button class="w53-pill" type="button" data-w53-status="approved" aria-pressed="false">✅ 已获认可（1）</button>
+    </div></div>
+    <div class="w53-filter-meta"><span id="w53-count">显示 70 / 70 项</span><button class="w53-reset" type="button" id="w53-reset">重置筛选</button></div>
+  </div>
+  <div class="w53-cards" id="w53-cards">
+<article class="w53-card" id="w53-D01" data-w53-id="D01" data-w53-cat="A" data-w53-status="fixing" data-w53-title="三步入队指南">
+      <div class="w53-card-head">
+        <span class="w53-id">D01</span>
+        <span class="w53-cat-tag">A · 首次进入与导航</span>
+        <span class="w53-status-badge w53-st-fixing">🔧 已获反馈·修复中</span>
+        <span class="w53-fb-tag">Kuro 反馈 #2</span>
+      </div>
+      <h3 class="w53-title">三步入队指南</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>启动封面过渡后进主页</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>新档选择操作、默认难度、上第一课或进菜单，可跳过</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>只对符合新档条件的交互启动出现，需保留跳过与存档失败提示</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/mode_menu.gd</code></li><li><code>scripts/game/welcome_card.gd</code></li><li><code>scripts/game/player_preferences.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D01">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D01">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D01：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/01_entry.webp" data-title="D01 · 三步入队指南" data-desc="左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置｜Wave 41 基线：启动封面过渡后进主页｜Wave 52 Dev：新档选择操作、默认难度、上第一课或进菜单，可跳过"><img data-src="./w53-diff/images/01_entry.webp" loading="lazy" decoding="async" alt="D01 三步入队指南：左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D02" data-w53-id="D02" data-w53-cat="A" data-w53-status="pending" data-w53-title="标题场景按焦点调度">
+      <div class="w53-card-head">
+        <span class="w53-id">D02</span>
+        <span class="w53-cat-tag">A · 首次进入与导航</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">标题场景按焦点调度</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有球场演示和焦点镜头</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>俱乐部焦点新增热身群像和专属机位，离开时恢复演示球员</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>背景运动可能分散读菜单的注意力</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/mode_menu.gd</code></li><li><code>scripts/game/title_diorama_director.gd</code></li><li><code>scripts/game/title_logo_v2.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D02">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D02">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D02：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/01_entry.webp" data-title="D02 · 标题场景按焦点调度" data-desc="左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置｜Wave 41 基线：已有球场演示和焦点镜头｜Wave 52 Dev：俱乐部焦点新增热身群像和专属机位，离开时恢复演示球员"><img data-src="./w53-diff/images/01_entry.webp" loading="lazy" decoding="async" alt="D02 标题场景按焦点调度：左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D03" data-w53-id="D03" data-w53-cat="A" data-w53-status="pending" data-w53-title="主菜单入口重排">
+      <div class="w53-card-head">
+        <span class="w53-id">D03</span>
+        <span class="w53-cat-tag">A · 首次进入与导航</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">主菜单入口重排</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>五个主要按钮，挑战与俱乐部各有子菜单</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>桌面独立联机入口，挑战加入选秀和练习馆快捷键，俱乐部加入总部，设置扩展</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>网页隐藏联机，不能按桌面按钮数测网页</span></div>
+          <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/game/mode_menu.gd</code></li><li><code>scenes/Main.tscn</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D03">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D03">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D03：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/01_entry.webp" data-title="D03 · 主菜单入口重排" data-desc="左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置｜Wave 41 基线：五个主要按钮，挑战与俱乐部各有子菜单｜Wave 52 Dev：桌面独立联机入口，挑战加入选秀和练习馆快捷键，俱乐部加入总部，设置扩展"><img data-src="./w53-diff/images/01_entry.webp" loading="lazy" decoding="async" alt="D03 主菜单入口重排：左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D04" data-w53-id="D04" data-w53-cat="A" data-w53-status="fixing" data-w53-title="总部退回与主页样式">
+      <div class="w53-card-head">
+        <span class="w53-id">D04</span>
+        <span class="w53-cat-tag">A · 首次进入与导航</span>
+        <span class="w53-status-badge w53-st-fixing">🔧 已获反馈·修复中</span>
+        <span class="w53-fb-tag">Kuro 反馈 #9</span>
+      </div>
+      <h3 class="w53-title">总部退回与主页样式</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>没有总部返回路径</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>先回俱乐部子菜单，再退主页恢复卡片</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>子菜单展开时主页底板透明，容易误判为节点消失</span></div>
+          <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/game/mode_menu.gd</code></li><li><code>scripts/game/clubhouse.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D04">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D04">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D04：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/04_club.webp" data-title="D04 · 总部退回与主页样式" data-desc="52 闪卡 → 剪报 → 退回子菜单 → 再退主页，按行阅读｜Wave 41 基线：没有总部返回路径｜Wave 52 Dev：先回俱乐部子菜单，再退主页恢复卡片"><img data-src="./w53-diff/images/04_club.webp" loading="lazy" decoding="async" alt="D04 总部退回与主页样式：52 闪卡 → 剪报 → 退回子菜单 → 再退主页，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">52 闪卡 → 剪报 → 退回子菜单 → 再退主页，按行阅读</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D05" data-w53-id="D05" data-w53-cat="A" data-w53-status="pending" data-w53-title="Dev 验收档入口">
+      <div class="w53-card-head">
+        <span class="w53-id">D05</span>
+        <span class="w53-cat-tag">A · 首次进入与导航</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">Dev 验收档入口</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>常规本机进度</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>设置内复制隔离存档，可调整名单、跳过故事阶段及验收结果</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>测试入口对玩家可见，需防进度与成就串档</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/mode_menu.gd</code></li><li><code>scripts/equip_draft/dev_page.gd</code></li><li><code>scripts/equip_draft/dev_profile.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D05">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D05">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D05：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card" id="w53-D06" data-w53-id="D06" data-w53-cat="B" data-w53-status="pending" data-w53-title="设备加入与电脑席位">
+      <div class="w53-card-head">
+        <span class="w53-id">D06</span>
+        <span class="w53-cat-tag">B · 选人、编队与设置</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">设备加入与电脑席位</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>本地红蓝分队和设备准备</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>主机可聚焦、增删电脑卡，显示各席操作模式</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>多手柄断连与跨队操作要复测</span></div>
+          <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/game/device_connect_widgets.gd</code></li><li><code>scripts/game/smash_team_menu.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D06">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D06">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D06：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/03_setup.webp" data-title="D06 · 设备加入与电脑席位" data-desc="左列 41，右列 52。上排设备，下排选场｜Wave 41 基线：本地红蓝分队和设备准备｜Wave 52 Dev：主机可聚焦、增删电脑卡，显示各席操作模式"><img data-src="./w53-diff/images/03_setup.webp" loading="lazy" decoding="async" alt="D06 设备加入与电脑席位：左列 41，右列 52。上排设备，下排选场"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">左列 41，右列 52。上排设备，下排选场</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D07" data-w53-id="D07" data-w53-cat="B" data-w53-status="approved" data-w53-title="四十人选人板">
+      <div class="w53-card-head">
+        <span class="w53-id">D07</span>
+        <span class="w53-cat-tag">B · 选人、编队与设置</span>
+        <span class="w53-status-badge w53-st-approved">✅ 已获认可</span>
+        <span class="w53-fb-tag">Kuro 反馈 #1</span>
+      </div>
+      <h3 class="w53-title">四十人选人板</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>24 人头像、守位筹码与右侧阵型</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>40 人头像共用选秀与常规布局，按名单筛选，保留筹码和守位预览</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>Kuro 认可，缩小分辨率时仍须可读</span></div>
+          <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/game/smash_team_menu.gd</code></li><li><code>scripts/game/smash_roster_widgets.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D07">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D07">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D07：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/02_roster.webp" data-title="D07 · 四十人选人板" data-desc="52 选人板，四十人、阵型、守位与替补｜Wave 41 基线：24 人头像、守位筹码与右侧阵型｜Wave 52 Dev：40 人头像共用选秀与常规布局，按名单筛选，保留筹码和守位预览"><img data-src="./w53-diff/images/02_roster.webp" loading="lazy" decoding="async" alt="D07 四十人选人板：52 选人板，四十人、阵型、守位与替补"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">52 选人板，四十人、阵型、守位与替补</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D08" data-w53-id="D08" data-w53-cat="B" data-w53-status="pending" data-w53-title="预设阵容和打序">
+      <div class="w53-card-head">
+        <span class="w53-id">D08</span>
+        <span class="w53-cat-tag">B · 选人、编队与设置</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">预设阵容和打序</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>局内编队与既有杯赛队伍</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>梦之队导入双方、打序与替补联动，常规选人与故事新秀分流</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>旧队空槽和重复守位须校验</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/smash_team_menu.gd</code></li><li><code>scripts/game/lineup_board.gd</code></li><li><code>scripts/core/lineup_config.gd</code></li><li><code>scripts/core/dream_teams.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D08">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D08">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D08：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/02_roster.webp" data-title="D08 · 预设阵容和打序" data-desc="52 选人板，四十人、阵型、守位与替补｜Wave 41 基线：局内编队与既有杯赛队伍｜Wave 52 Dev：梦之队导入双方、打序与替补联动，常规选人与故事新秀分流"><img data-src="./w53-diff/images/02_roster.webp" loading="lazy" decoding="async" alt="D08 预设阵容和打序：52 选人板，四十人、阵型、守位与替补"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">52 选人板，四十人、阵型、守位与替补</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D09" data-w53-id="D09" data-w53-cat="B" data-w53-status="pending" data-w53-title="球场、天气与局数选择">
+      <div class="w53-card-head">
+        <span class="w53-id">D09</span>
+        <span class="w53-cat-tag">B · 选人、编队与设置</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">球场、天气与局数选择</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>六场单排，已有随机选择、侧栏天气，3 或 9 局</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>十二场双排、骰子随机与双随机、天气横排、地形说明与难度同屏</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>随机卡不计入球场，长说明与键帽争空间</span></div>
+          <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/game/stage_select_menu.gd</code></li><li><code>scripts/game/stage_select_widgets.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D09">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D09">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D09：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/03_setup.webp" data-title="D09 · 球场、天气与局数选择" data-desc="左列 41，右列 52。上排设备，下排选场｜Wave 41 基线：六场单排，已有随机选择、侧栏天气，3 或 9 局｜Wave 52 Dev：十二场双排、骰子随机与双随机、天气横排、地形说明与难度同屏"><img data-src="./w53-diff/images/03_setup.webp" loading="lazy" decoding="async" alt="D09 球场、天气与局数选择：左列 41，右列 52。上排设备，下排选场"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">左列 41，右列 52。上排设备，下排选场</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D10" data-w53-id="D10" data-w53-cat="B" data-w53-status="pending" data-w53-title="电脑难度与记忆">
+      <div class="w53-card-head">
+        <span class="w53-id">D10</span>
+        <span class="w53-cat-tag">B · 选人、编队与设置</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">电脑难度与记忆</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>轻松、标准、传奇</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>新手、标准、职业、王牌，记忆偏好，旧编号 2 对应职业</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>同档反应、盗垒和选球策略有变</span></div>
+          <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/core/ai_difficulty.gd</code></li><li><code>scripts/game/stage_select_menu.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D10">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D10">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D10：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/03_setup.webp" data-title="D10 · 电脑难度与记忆" data-desc="左列 41，右列 52。上排设备，下排选场｜Wave 41 基线：轻松、标准、传奇｜Wave 52 Dev：新手、标准、职业、王牌，记忆偏好，旧编号 2 对应职业"><img data-src="./w53-diff/images/03_setup.webp" loading="lazy" decoding="async" alt="D10 电脑难度与记忆：左列 41，右列 52。上排设备，下排选场"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">左列 41，右列 52。上排设备，下排选场</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D11" data-w53-id="D11" data-w53-cat="B" data-w53-status="pending" data-w53-title="特殊规则抽屉">
+      <div class="w53-card-head">
+        <span class="w53-id">D11</span>
+        <span class="w53-cat-tag">B · 选人、编队与设置</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">特殊规则抽屉</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>六个趣味开关与默契</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>增加装备和裁判录像挑战，共八行，二者默认关</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>两项独立状态不能并入旧六位标志</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/v2_party/party_drawer.gd</code></li><li><code>scripts/v2_party/party_rules_engine.gd</code></li><li><code>scripts/game/stage_select_menu.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D11">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D11">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D11：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D12" data-w53-id="D12" data-w53-cat="B" data-w53-status="pending" data-w53-title="赛前穿戴与借队">
+      <div class="w53-card-head">
+        <span class="w53-id">D12</span>
+        <span class="w53-cat-tag">B · 选人、编队与设置</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">赛前穿戴与借队</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>无这套赛前装备配置</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>40 件专属装备、赛前选择、本机解锁与 AB2V2 借队码，效果接入投打守</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>借用与永久解锁须区分，装备影响平衡</span></div>
+          <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/equip_draft/equipment_catalog.gd</code></li><li><code>scripts/equip_draft/equipment_drawer.gd</code></li><li><code>scripts/equip_draft/prematch_loadout.gd</code></li><li><code>scripts/equip_draft/team_share_code.gd</code></li><li><code>scripts/equip_draft/equipment_modifier_pipeline.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D12">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D12">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D12：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card" id="w53-D13" data-w53-id="D13" data-w53-cat="B" data-w53-status="pending" data-w53-title="画质与无障碍">
+      <div class="w53-card-head">
+        <span class="w53-id">D13</span>
+        <span class="w53-cat-tag">B · 选人、编队与设置</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">画质与无障碍</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>无统一个人显示卡</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>60、120 或无限帧率，2× MSAA、镜头震动、球路与好球带配色</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>高帧率有功耗代价，色觉模式需多天气复核</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/welcome_card.gd</code></li><li><code>scripts/game/player_preferences.gd</code></li><li><code>scripts/game/render_budget.gd</code></li><li><code>scripts/game/strike_zone_3d.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D13">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D13">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D13：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/01_entry.webp" data-title="D13 · 画质与无障碍" data-desc="左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置｜Wave 41 基线：无统一个人显示卡｜Wave 52 Dev：60、120 或无限帧率，2× MSAA、镜头震动、球路与好球带配色"><img data-src="./w53-diff/images/01_entry.webp" loading="lazy" decoding="async" alt="D13 画质与无障碍：左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D14" data-w53-id="D14" data-w53-cat="C" data-w53-status="pending" data-w53-title="键盘瞄准与甜区">
+      <div class="w53-card-head">
+        <span class="w53-id">D14</span>
+        <span class="w53-cat-tag">C · 局内比赛</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">键盘瞄准与甜区</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>方向输入瞄准</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>平滑微调或九宫格直选、三档灵敏度与按键反馈</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>切模式需避免残留瞄点</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/input/keyboard_bat_aim.gd</code></li><li><code>scripts/input/player_input.gd</code></li><li><code>scripts/game/strike_zone_3d.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D14">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D14">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D14：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card" id="w53-D15" data-w53-id="D15" data-w53-cat="C" data-w53-status="fixing" data-w53-title="关键打席慢镜与击停">
+      <div class="w53-card-head">
+        <span class="w53-id">D15</span>
+        <span class="w53-cat-tag">C · 局内比赛</span>
+        <span class="w53-status-badge w53-st-fixing">🔧 已获反馈·修复中</span>
+        <span class="w53-fb-tag">Kuro 反馈 #3</span>
+      </div>
+      <h3 class="w53-title">关键打席慢镜与击停</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有 0.46 秒击中侧拍、0.62 秒挥空和 0.22 倍慢镜</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>改变高压触发、机位及轨道，挥空延至 0.80 秒；击中时长不变，普通触球按档击停</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>取消演出仍须且只能结算一次</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/clutch_plate_shot.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li><li><code>scripts/game/contact_impact.gd</code></li><li><code>scripts/game/match_live_wire.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D15">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D15">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D15：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/07_contact.webp" data-title="D15 · 关键打席慢镜与击停" data-desc="上排 41，下排 52。左为击球前，右为侧拍第 15 步｜Wave 41 基线：已有 0.46 秒击中侧拍、0.62 秒挥空和 0.22 倍慢镜｜Wave 52 Dev：改变高压触发、机位及轨道，挥空延至 0.80 秒；击中时长不变，普通触球按档击停"><img data-src="./w53-diff/images/07_contact.webp" loading="lazy" decoding="async" alt="D15 关键打席慢镜与击停：上排 41，下排 52。左为击球前，右为侧拍第 15 步"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">上排 41，下排 52。左为击球前，右为侧拍第 15 步</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D16" data-w53-id="D16" data-w53-cat="C" data-w53-status="fixing" data-w53-title="好球带与上球回看">
+      <div class="w53-card-head">
+        <span class="w53-id">D16</span>
+        <span class="w53-cat-tag">C · 局内比赛</span>
+        <span class="w53-status-badge w53-st-fixing">🔧 已获反馈·修复中</span>
+        <span class="w53-fb-tag">Kuro 反馈 #3</span>
+      </div>
+      <h3 class="w53-title">好球带与上球回看</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有好球带及带球速和历史的回看卡</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>无跑者的 CPU 捕手回传也可显示卡片，临界未挥棒球有擦边定格</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>实测击中慢镜时未见闪窗，不能把擦边定格等同击中</span></div>
+          <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/game/pitch_zone_replay_widget.gd</code></li><li><code>scripts/game/strike_replay_panel.gd</code></li><li><code>scripts/game/strike_zone_3d.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li><li><code>scripts/game/hud.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D16">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D16">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D16：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/07_contact.webp" data-title="D16 · 好球带与上球回看" data-desc="上排 41，下排 52。左为击球前，右为侧拍第 15 步｜Wave 41 基线：已有好球带及带球速和历史的回看卡｜Wave 52 Dev：无跑者的 CPU 捕手回传也可显示卡片，临界未挥棒球有擦边定格"><img data-src="./w53-diff/images/07_contact.webp" loading="lazy" decoding="async" alt="D16 好球带与上球回看：上排 41，下排 52。左为击球前，右为侧拍第 15 步"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">上排 41，下排 52。左为击球前，右为侧拍第 15 步</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D17" data-w53-id="D17" data-w53-cat="C" data-w53-status="fixing" data-w53-title="实况与气势条">
+      <div class="w53-card-head">
+        <span class="w53-id">D17</span>
+        <span class="w53-cat-tag">C · 局内比赛</span>
+        <span class="w53-status-badge w53-st-fixing">🔧 已获反馈·修复中</span>
+        <span class="w53-fb-tag">Kuro 反馈 #4</span>
+      </div>
+      <h3 class="w53-title">实况与气势条</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有比赛消息、播报和击球数据</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>屏幕顶部增加气势、精彩动作及结果短评，暂停菜单可关</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>同优先级可立即替换，和其他播报叠加</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/match_live_wire.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li><li><code>scripts/game/mode_menu.gd</code></li><li><code>scripts/game/match_commentary_bank.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D17">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D17">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D17：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/06_live.webp" data-title="D17 · 实况与气势条" data-desc="好球带、顶部实况与气势条｜Wave 41 基线：已有比赛消息、播报和击球数据｜Wave 52 Dev：屏幕顶部增加气势、精彩动作及结果短评，暂停菜单可关"><img data-src="./w53-diff/images/06_live.webp" loading="lazy" decoding="async" alt="D17 实况与气势条：好球带、顶部实况与气势条"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">好球带、顶部实况与气势条</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D18" data-w53-id="D18" data-w53-cat="C" data-w53-status="fixing" data-w53-title="捕手接球后继续活球">
+      <div class="w53-card-head">
+        <span class="w53-id">D18</span>
+        <span class="w53-cat-tag">C · 局内比赛</span>
+        <span class="w53-status-badge w53-st-fixing">🔧 已获反馈·修复中</span>
+        <span class="w53-fb-tag">Kuro 反馈 #5</span>
+      </div>
+      <h3 class="w53-title">捕手接球后继续活球</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有活球回丘，普通投球接住后未走这套捕手持球流程</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>符合条件时捕手持球、传垒或手动回投手，CPU 可自动处理</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>键盘 I 与手柄 R 提示在 HUD，投手头顶缺少目标提示</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/training_field_3d.gd</code></li><li><code>scripts/game/hud.gd</code></li><li><code>scripts/game/throw_key_bubbles.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D18">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D18">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D18：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/09_return.webp" data-title="D18 · 捕手接球后继续活球" data-desc="捕手接球，右下角回投手提示｜Wave 41 基线：已有活球回丘，普通投球接住后未走这套捕手持球流程｜Wave 52 Dev：符合条件时捕手持球、传垒或手动回投手，CPU 可自动处理"><img data-src="./w53-diff/images/09_return.webp" loading="lazy" decoding="async" alt="D18 捕手接球后继续活球：捕手接球，右下角回投手提示"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">捕手接球，右下角回投手提示</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D19" data-w53-id="D19" data-w53-cat="C" data-w53-status="fixing" data-w53-title="牵制与离垒">
+      <div class="w53-card-head">
+        <span class="w53-id">D19</span>
+        <span class="w53-cat-tag">C · 局内比赛</span>
+        <span class="w53-status-badge w53-st-fixing">🔧 已获反馈·修复中</span>
+        <span class="w53-fb-tag">Kuro 反馈 #6</span>
+      </div>
+      <h3 class="w53-title">牵制与离垒</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有真牵、假动作与离垒，两次失手锁真牵</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>扩展合手后三垒操作、搭档扑回与镜头，第三次未抓出局判犯规推进</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>合手与传球提示压在画面中下部</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/pickoff.gd</code></li><li><code>scripts/game/runner_tactics_hud.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D19">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D19">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D19：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/08_pickoff.webp" data-title="D19 · 牵制与离垒" data-desc="满垒合手，中央下方牵制面板｜Wave 41 基线：已有真牵、假动作与离垒，两次失手锁真牵｜Wave 52 Dev：扩展合手后三垒操作、搭档扑回与镜头，第三次未抓出局判犯规推进"><img data-src="./w53-diff/images/08_pickoff.webp" loading="lazy" decoding="async" alt="D19 牵制与离垒：满垒合手，中央下方牵制面板"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">满垒合手，中央下方牵制面板</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D20" data-w53-id="D20" data-w53-cat="C" data-w53-status="pending" data-w53-title="多跑者指挥">
+      <div class="w53-card-head">
+        <span class="w53-id">D20</span>
+        <span class="w53-cat-tag">C · 局内比赛</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">多跑者指挥</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>常规冲垒、回垒和停垒</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>本地符合条件的进攻方按 J 或 ZL 分人指挥，0.25 倍，每活球累计 2.5 秒</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>对抗及远程禁用，暂停或切阶段须释放时钟</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/runner_tactics.gd</code></li><li><code>scripts/game/runner_tactics_hud.gd</code></li><li><code>scripts/core/play_rules.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D20">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D20">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D20：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D21" data-w53-id="D21" data-w53-cat="C" data-w53-status="pending" data-w53-title="跑垒与近身判决">
+      <div class="w53-card-head">
+        <span class="w53-id">D21</span>
+        <span class="w53-cat-tag">C · 局内比赛</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">跑垒与近身判决</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>按垒间进度与触杀判定</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>补入侧滑脚位、扑垒、近身镜头与触垒采样</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>画面与实际触点必须同源</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/close_play.gd</code></li><li><code>scripts/core/play_rules.gd</code></li><li><code>scripts/ai/baserunning_ai.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D21">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D21">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D21：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D22" data-w53-id="D22" data-w53-cat="C" data-w53-status="pending" data-w53-title="录像挑战">
+      <div class="w53-card-head">
+        <span class="w53-id">D22</span>
+        <span class="w53-cat-tag">C · 局内比赛</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">录像挑战</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>按原即时判决继续</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>本地特殊规则可挑战边角、界线、接球和垒包判决，每队一次，成功保留</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>复核要冻结待决事件并防双结算</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/umpire_challenge.gd</code></li><li><code>scripts/game/umpire_desk.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D22">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D22">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D22：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D23" data-w53-id="D23" data-w53-cat="C" data-w53-status="pending" data-w53-title="投球和打者 AI">
+      <div class="w53-card-head">
+        <span class="w53-id">D23</span>
+        <span class="w53-cat-tag">C · 局内比赛</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">投球和打者 AI</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>基础难度与配球</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>按打者区域历史、球数和技能规划下一球，调整追打与时机</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>老玩家熟悉的配球节奏变化</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/ai/pitch_sequencing_ai.gd</code></li><li><code>scripts/ai/roster40_skill_ai.gd</code></li><li><code>scripts/core/ai_difficulty.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D23">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D23">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D23：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D24" data-w53-id="D24" data-w53-cat="C" data-w53-status="pending" data-w53-title="防守补位与中继">
+      <div class="w53-card-head">
+        <span class="w53-id">D24</span>
+        <span class="w53-cat-tag">C · 局内比赛</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">防守补位与中继</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有追球、补位与传球</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>加强投手正面来球优先级、轮转补位、短距下手快传和长距截传</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>地形反弹时可能反复换追球人</span></div>
+          <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/ai/fielding_backup_ai.gd</code></li><li><code>scripts/core/support_planner.gd</code></li><li><code>scripts/core/fielder_selector.gd</code></li><li><code>scripts/game/team_relay.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D24">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D24">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D24：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D25" data-w53-id="D25" data-w53-cat="C" data-w53-status="pending" data-w53-title="接球窗口与范围提示">
+      <div class="w53-card-head">
+        <span class="w53-id">D25</span>
+        <span class="w53-cat-tag">C · 局内比赛</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">接球窗口与范围提示</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>原接球、守备范围与技能提示</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>扩充接球特例、召回中继提示、变色龙扇形范围与守备技能判定</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>提示范围与实际判定需同步</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/core/catch_judge.gd</code></li><li><code>scripts/core/catch_window.gd</code></li><li><code>scripts/game/fielding_range_visual.gd</code></li><li><code>scripts/classic/classic_defense.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D25">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D25">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D25：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D26" data-w53-id="D26" data-w53-cat="C" data-w53-status="pending" data-w53-title="高墙抢杀与得分演出">
+      <div class="w53-card-head">
+        <span class="w53-id">D26</span>
+        <span class="w53-cat-tag">C · 局内比赛</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">高墙抢杀与得分演出</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有本垒打与精彩镜头</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>墙边扑救、关键接杀、逐垒跟拍、本垒迎接和再见打庆祝</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>跳过时须交还控制权和相机</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/wall_rob_controller.gd</code></li><li><code>scripts/game/broadcast_director.gd</code></li><li><code>scripts/game/superplay_cutin_overlay.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D26">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D26">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D26：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card" id="w53-D27" data-w53-id="D27" data-w53-cat="C" data-w53-status="pending" data-w53-title="现场记分板与观察">
+      <div class="w53-card-head">
+        <span class="w53-id">D27</span>
+        <span class="w53-cat-tag">C · 局内比赛</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">现场记分板与观察</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有场地记分板</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>十二场同步 HUD 局分、临时分、垒况、球速和事件灯，按住 Z 拉近，松开回位</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>换边、暂停、教学与比分刷新顺序敏感</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/stadium_jumbotron_display.gd</code></li><li><code>scripts/game/camera_rig.gd</code></li><li><code>scripts/game/field_builder.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D27">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D27">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D27：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/08_pickoff.webp" data-title="D27 · 现场记分板与观察" data-desc="满垒合手，中央下方牵制面板｜Wave 41 基线：已有场地记分板｜Wave 52 Dev：十二场同步 HUD 局分、临时分、垒况、球速和事件灯，按住 Z 拉近，松开回位"><img data-src="./w53-diff/images/08_pickoff.webp" loading="lazy" decoding="async" alt="D27 现场记分板与观察：满垒合手，中央下方牵制面板"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">满垒合手，中央下方牵制面板</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D28" data-w53-id="D28" data-w53-cat="D" data-w53-status="pending" data-w53-title="新增五名投手">
+      <div class="w53-card-head">
+        <span class="w53-id">D28</span>
+        <span class="w53-cat-tag">D · 动物与技能</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">新增五名投手</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>7 名投手</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>增蝠鲼折返、火烈鸟停顿、眼镜蛇斜切、蜗牛存时和萤火虫预告，共 12 名</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>每局、打席与半局次数限制各异</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/core/animal_catalog.gd</code></li><li><code>scripts/core/pitch_arsenal.gd</code></li><li><code>scripts/game/challenger_skills.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D28">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D28">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D28：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/02_roster.webp" data-title="D28 · 新增五名投手" data-desc="52 选人板，四十人、阵型、守位与替补｜Wave 41 基线：7 名投手｜Wave 52 Dev：增蝠鲼折返、火烈鸟停顿、眼镜蛇斜切、蜗牛存时和萤火虫预告，共 12 名"><img data-src="./w53-diff/images/02_roster.webp" loading="lazy" decoding="async" alt="D28 新增五名投手：52 选人板，四十人、阵型、守位与替补"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">52 选人板，四十人、阵型、守位与替补</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D29" data-w53-id="D29" data-w53-cat="D" data-w53-status="pending" data-w53-title="新增三名捕手">
+      <div class="w53-card-head">
+        <span class="w53-id">D29</span>
+        <span class="w53-cat-tag">D · 动物与技能</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">新增三名捕手</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>蜘蛛、考拉、飞龙</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>加入海象支点接偏传、独角仙挡漏球、美西螈假传</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>漏球和假传期间需区分持球权</span></div>
+          <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/core/animal_catalog.gd</code></li><li><code>scripts/game/challenger_skills.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D29">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D29">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D29：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/02_roster.webp" data-title="D29 · 新增三名捕手" data-desc="52 选人板，四十人、阵型、守位与替补｜Wave 41 基线：蜘蛛、考拉、飞龙｜Wave 52 Dev：加入海象支点接偏传、独角仙挡漏球、美西螈假传"><img data-src="./w53-diff/images/02_roster.webp" loading="lazy" decoding="async" alt="D29 新增三名捕手：52 选人板，四十人、阵型、守位与替补"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">52 选人板，四十人、阵型、守位与替补</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D30" data-w53-id="D30" data-w53-cat="D" data-w53-status="pending" data-w53-title="新增四名内野手">
+      <div class="w53-card-head">
+        <span class="w53-id">D30</span>
+        <span class="w53-cat-tag">D · 动物与技能</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">新增四名内野手</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>7 名内野手</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>招潮蟹拨球、犰狳绕障、螳螂改线、野猪隐藏短打</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>与界线、障碍和两好球短打规则交叉</span></div>
+          <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/core/animal_catalog.gd</code></li><li><code>scripts/game/challenger_skills.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D30">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D30">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D30：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/02_roster.webp" data-title="D30 · 新增四名内野手" data-desc="52 选人板，四十人、阵型、守位与替补｜Wave 41 基线：7 名内野手｜Wave 52 Dev：招潮蟹拨球、犰狳绕障、螳螂改线、野猪隐藏短打"><img data-src="./w53-diff/images/02_roster.webp" loading="lazy" decoding="async" alt="D30 新增四名内野手：52 选人板，四十人、阵型、守位与替补"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">52 选人板，四十人、阵型、守位与替补</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D31" data-w53-id="D31" data-w53-cat="D" data-w53-status="pending" data-w53-title="新增四名外野手">
+      <div class="w53-card-head">
+        <span class="w53-id">D31</span>
+        <span class="w53-cat-tag">D · 动物与技能</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">新增四名外野手</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>7 名外野手</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>孔雀换防、蝙蝠测壁、旗鱼高抛、北山羊沿崖制动</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>依赖场地碰撞与路线预测</span></div>
+          <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/core/animal_catalog.gd</code></li><li><code>scripts/game/challenger_skills.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D31">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D31">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D31：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/02_roster.webp" data-title="D31 · 新增四名外野手" data-desc="52 选人板，四十人、阵型、守位与替补｜Wave 41 基线：7 名外野手｜Wave 52 Dev：孔雀换防、蝙蝠测壁、旗鱼高抛、北山羊沿崖制动"><img data-src="./w53-diff/images/02_roster.webp" loading="lazy" decoding="async" alt="D31 新增四名外野手：52 选人板，四十人、阵型、守位与替补"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">52 选人板，四十人、阵型、守位与替补</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D32" data-w53-id="D32" data-w53-cat="D" data-w53-status="pending" data-w53-title="老角色技能和数值">
+      <div class="w53-card-head">
+        <span class="w53-id">D32</span>
+        <span class="w53-cat-tag">D · 动物与技能</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">老角色技能和数值</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>24 人旧版技能与打力</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>老鹰打力系数 0.96 降至 0.91，河马反推转身、企鹅急停、变色龙钩回、蜘蛛主动拦截等重调</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>不能直接沿用旧平衡结论</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/core/animal_catalog.gd</code></li><li><code>scripts/core/animal_special.gd</code></li><li><code>scripts/game/roster_field_skills.gd</code></li><li><code>scripts/game/animal_skill_actions.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D32">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D32">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D32：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D33" data-w53-id="D33" data-w53-cat="D" data-w53-status="pending" data-w53-title="新增角色再平衡">
+      <div class="w53-card-head">
+        <span class="w53-id">D33</span>
+        <span class="w53-cat-tag">D · 动物与技能</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">新增角色再平衡</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>无新角色参数</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>调整火烈鸟、美西螈、野猪打力及独角仙、招潮蟹技能窗口</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>调整相对扩编初版，非对 41 同角色削弱</span></div>
+          <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/core/challenger_pack.gd</code></li><li><code>scripts/game/challenger_skills.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D33">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D33">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D33：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card" id="w53-D34" data-w53-id="D34" data-w53-cat="D" data-w53-status="pending" data-w53-title="模型、左右打与持具">
+      <div class="w53-card-head">
+        <span class="w53-id">D34</span>
+        <span class="w53-cat-tag">D · 动物与技能</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">模型、左右打与持具</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>原 24 套造型与击球动作</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>追加新角色网格、鳍与甲壳等部件，镜像左打动作，修正握持与飞龙手套淡出</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>极端姿势下检查穿模和接球点</span></div>
+          <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/game/animal_model_builder.gd</code></li><li><code>scripts/game/animal_rig_animator.gd</code></li><li><code>scripts/game/challenger_sculpt.gd</code></li><li><code>scripts/game/animal_3d.gd</code></li><li><code>scripts/game/animal_mesh_sculptor.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D34">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D34">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D34：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/12_modes.webp" data-title="D34 · 模型、左右打与持具" data-desc="挑战入口、图鉴、打击练习馆、联机大厅，按行阅读｜Wave 41 基线：原 24 套造型与击球动作｜Wave 52 Dev：追加新角色网格、鳍与甲壳等部件，镜像左打动作，修正握持与飞龙手套淡出"><img data-src="./w53-diff/images/12_modes.webp" loading="lazy" decoding="async" alt="D34 模型、左右打与持具：挑战入口、图鉴、打击练习馆、联机大厅，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">挑战入口、图鉴、打击练习馆、联机大厅，按行阅读</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D35" data-w53-id="D35" data-w53-cat="D" data-w53-status="pending" data-w53-title="技能特效与头像资源">
+      <div class="w53-card-head">
+        <span class="w53-id">D35</span>
+        <span class="w53-cat-tag">D · 动物与技能</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">技能特效与头像资源</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有基础技能特效与头像</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>40 人三色技能纹样、范围轮廓、头像和出局贴图，粒子池复用</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>同屏多技能可能遮球，需检查回收</span></div>
+          <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/game/field_skill_relief.gd</code></li><li><code>scripts/game/signature_strokes.gd</code></li><li><code>scripts/game/skill_emblems.gd</code></li><li><code>scripts/game/out_feedback.gd</code></li><li><code>scripts/game/field_vfx.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D35">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D35">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D35：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/02_roster.webp" data-title="D35 · 技能特效与头像资源" data-desc="52 选人板，四十人、阵型、守位与替补｜Wave 41 基线：已有基础技能特效与头像｜Wave 52 Dev：40 人三色技能纹样、范围轮廓、头像和出局贴图，粒子池复用"><img data-src="./w53-diff/images/02_roster.webp" loading="lazy" decoding="async" alt="D35 技能特效与头像资源：52 选人板，四十人、阵型、守位与替补"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">52 选人板，四十人、阵型、守位与替补</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D36" data-w53-id="D36" data-w53-cat="E" data-w53-status="fixing" data-w53-title="风车草原的两条风带">
+      <div class="w53-card-head">
+        <span class="w53-id">D36</span>
+        <span class="w53-cat-tag">E · 球场与地形</span>
+        <span class="w53-status-badge w53-st-fixing">🔧 已获反馈·修复中</span>
+        <span class="w53-fb-tag">Kuro 反馈 #7</span>
+      </div>
+      <h3 class="w53-title">风车草原的两条风带</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>无此球场</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>左侧顺风、右侧横风，草原风车与木墙、旗帜和漂浮粒子指路</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>同刻风向不同，修复须同步物理、预判、图示和文案</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/core/wind_field.gd</code></li><li><code>scripts/game/stadium_meadow.gd</code></li><li><code>scripts/core/ball_physics.gd</code></li><li><code>shaders/meadow_drift.gdshader</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D36">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D36">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D36：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/05_meadow.webp" data-title="D36 · 风车草原的两条风带" data-desc="风车草原全景，隐藏 HUD 的取景镜头｜Wave 41 基线：无此球场｜Wave 52 Dev：左侧顺风、右侧横风，草原风车与木墙、旗帜和漂浮粒子指路"><img data-src="./w53-diff/images/05_meadow.webp" loading="lazy" decoding="async" alt="D36 风车草原的两条风带：风车草原全景，隐藏 HUD 的取景镜头"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">风车草原全景，隐藏 HUD 的取景镜头</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D37" data-w53-id="D37" data-w53-cat="E" data-w53-status="pending" data-w53-title="古庙高差与石墙">
+      <div class="w53-card-head">
+        <span class="w53-id">D37</span>
+        <span class="w53-cat-tag">E · 球场与地形</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">古庙高差与石墙</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>无此球场</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>随机草坡、砂岩台地、滚地弹跳与高低落差接球</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>斜面接缝会改变滚地落点</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/core/temple_terraces.gd</code></li><li><code>scripts/game/stadium_temple.gd</code></li><li><code>scripts/core/field_geometry.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D37">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D37">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D37：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D38" data-w53-id="D38" data-w53-cat="E" data-w53-status="pending" data-w53-title="火山峡谷">
+      <div class="w53-card-head">
+        <span class="w53-id">D38</span>
+        <span class="w53-cat-tag">E · 球场与地形</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">火山峡谷</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>无此球场</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>火口热流、岩浆池弹球、黑曜岩斜墙与绕障追击</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>飞行预判、守备和镜头需用同一地形</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/core/volcano_paths.gd</code></li><li><code>scripts/core/volcano_terrain.gd</code></li><li><code>scripts/game/stadium_volcano.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D38">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D38">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D38：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D39" data-w53-id="D39" data-w53-cat="E" data-w53-status="pending" data-w53-title="屋顶球场">
+      <div class="w53-card-head">
+        <span class="w53-id">D39</span>
+        <span class="w53-cat-tag">E · 球场与地形</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">屋顶球场</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>无此球场</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>高空风按半局轮换，天窗触球判安打、玻璃破损跨半局保留，通风口抬升</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>注意边界判决、破损重置和延长局</span></div>
+          <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/core/rooftop_course.gd</code></li><li><code>scripts/core/rooftop_contact.gd</code></li><li><code>scripts/game/rooftop_installations.gd</code></li><li><code>scripts/game/stadium_rooftop_park.gd</code></li><li><code>scripts/core/match_state.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D39">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D39">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D39：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D40" data-w53-id="D40" data-w53-cat="E" data-w53-status="pending" data-w53-title="山谷溪流">
+      <div class="w53-card-head">
+        <span class="w53-id">D40</span>
+        <span class="w53-cat-tag">E · 球场与地形</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">山谷溪流</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>无此球场</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>种子生成水道、桥、踏脚石和岩壁，水中减速、桥面加速追击</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>同坐标水面与桥面判区需一致</span></div>
+          <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/core/valley_stream.gd</code></li><li><code>scripts/game/valley_park.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D40">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D40">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D40：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D41" data-w53-id="D41" data-w53-cat="E" data-w53-status="pending" data-w53-title="极光冰谷">
+      <div class="w53-card-head">
+        <span class="w53-id">D41</span>
+        <span class="w53-cat-tag">E · 球场与地形</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">极光冰谷</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有冰川雪地</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>另增极光、冰面、积雪坡、热汽托球与追球路线</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>新旧冰雪场规则不要混用</span></div>
+          <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/core/aurora_valley.gd</code></li><li><code>scripts/game/stadium_aurora.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D41">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D41">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D41：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card" id="w53-D42" data-w53-id="D42" data-w53-cat="E" data-w53-status="pending" data-w53-title="原六场及昼夜氛围">
+      <div class="w53-card-head">
+        <span class="w53-id">D42</span>
+        <span class="w53-cat-tag">E · 球场与地形</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">原六场及昼夜氛围</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>晴空、森林、冰川、港口、樱花、云顶及天气已存在</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>十二场适配天气、环境活动、场边道具和分区观众</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>天气、地表与灯光组合需分开验收</span></div>
+          <details class="w53-files"><summary>涉及源码路径（7）</summary><ul><li><code>scripts/core/stage_catalog.gd</code></li><li><code>scripts/game/stadium_atmosphere.gd</code></li><li><code>scripts/game/stadium_ambient_life.gd</code></li><li><code>scripts/game/match_time_of_day_atmosphere.gd</code></li><li><code>scripts/game/stadium_harbor_park.gd</code></li><li><code>scripts/game/stadium_cloudtop_park.gd</code></li><li><code>scripts/game/field_builder.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D42">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D42">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D42：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/03_setup.webp" data-title="D42 · 原六场及昼夜氛围" data-desc="左列 41，右列 52。上排设备，下排选场｜Wave 41 基线：晴空、森林、冰川、港口、樱花、云顶及天气已存在｜Wave 52 Dev：十二场适配天气、环境活动、场边道具和分区观众"><img data-src="./w53-diff/images/03_setup.webp" loading="lazy" decoding="async" alt="D42 原六场及昼夜氛围：左列 41，右列 52。上排设备，下排选场"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">左列 41，右列 52。上排设备，下排选场</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D43" data-w53-id="D43" data-w53-cat="F" data-w53-status="fixing" data-w53-title="MVP 封面与最佳一球按钮">
+      <div class="w53-card-head">
+        <span class="w53-id">D43</span>
+        <span class="w53-cat-tag">F · 赛后、重播与统计</span>
+        <span class="w53-status-badge w53-st-fixing">🔧 已获反馈·修复中</span>
+        <span class="w53-fb-tag">Kuro 反馈 #8</span>
+      </div>
+      <h3 class="w53-title">MVP 封面与最佳一球按钮</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有逐局数据、MVP 和玩家颁奖</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>有候选片段时展开封面，展示评分与 V 或方向上回看入口，C 切回技术统计</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>大块金色按钮与底部键帽层级冲突</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/mvp_cover.gd</code></li><li><code>scripts/game/box_score_panel.gd</code></li><li><code>scripts/replay/play_of_game.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D43">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D43">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D43：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/10_mvp.webp" data-title="D43 · MVP 封面与最佳一球按钮" data-desc="MVP 封面、评分与最佳一球按钮｜Wave 41 基线：已有逐局数据、MVP 和玩家颁奖｜Wave 52 Dev：有候选片段时展开封面，展示评分与 V 或方向上回看入口，C 切回技术统计"><img data-src="./w53-diff/images/10_mvp.webp" loading="lazy" decoding="async" alt="D43 MVP 封面与最佳一球按钮：MVP 封面、评分与最佳一球按钮"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">MVP 封面、评分与最佳一球按钮</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D44" data-w53-id="D44" data-w53-cat="F" data-w53-status="fixing" data-w53-title="最佳一球起播与机位">
+      <div class="w53-card-head">
+        <span class="w53-id">D44</span>
+        <span class="w53-cat-tag">F · 赛后、重播与统计</span>
+        <span class="w53-status-badge w53-st-fixing">🔧 已获反馈·修复中</span>
+        <span class="w53-fb-tag">Kuro 反馈 #8</span>
+      </div>
+      <h3 class="w53-title">最佳一球起播与机位</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>原有聚会标记高光</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>另录 60 Hz 投球片段，保留前三评分和最多 12 段，自动机位及触球降速</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>准备等待进入片头，实测可延后至第 844 帧</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/replay/replay_recorder.gd</code></li><li><code>scripts/replay/replay_director_player.gd</code></li><li><code>scripts/replay/replay_code.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D44">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D44">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D44：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/11_replay.webp" data-title="D44 · 最佳一球起播与机位" data-desc="同一封面进入回看，触球后第 3 帧｜Wave 41 基线：原有聚会标记高光｜Wave 52 Dev：另录 60 Hz 投球片段，保留前三评分和最多 12 段，自动机位及触球降速"><img data-src="./w53-diff/images/11_replay.webp" loading="lazy" decoding="async" alt="D44 最佳一球起播与机位：同一封面进入回看，触球后第 3 帧"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">同一封面进入回看，触球后第 3 帧</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D45" data-w53-id="D45" data-w53-cat="F" data-w53-status="pending" data-w53-title="录像库、分享与旧高光">
+      <div class="w53-card-head">
+        <span class="w53-id">D45</span>
+        <span class="w53-cat-tag">F · 赛后、重播与统计</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">录像库、分享与旧高光</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有聚会高光页、复制与导出</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>增加 AB2R1 独立播放器和本机库，旧页接入导演入口，姿势与轨迹分页压缩</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>两套格式和时钟不同，旧高光仍按标记前后截取</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/replay/replay_vault.gd</code></li><li><code>scripts/replay/replay_hud.gd</code></li><li><code>scripts/v2_party/replay_stream.gd</code></li><li><code>scripts/v2_party/highlight_page.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D45">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D45">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D45：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/11_replay.webp" data-title="D45 · 录像库、分享与旧高光" data-desc="同一封面进入回看，触球后第 3 帧｜Wave 41 基线：已有聚会高光页、复制与导出｜Wave 52 Dev：增加 AB2R1 独立播放器和本机库，旧页接入导演入口，姿势与轨迹分页压缩"><img data-src="./w53-diff/images/11_replay.webp" loading="lazy" decoding="async" alt="D45 录像库、分享与旧高光：同一封面进入回看，触球后第 3 帧"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">同一封面进入回看，触球后第 3 帧</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D46" data-w53-id="D46" data-w53-cat="F" data-w53-status="pending" data-w53-title="生涯统计与正式赛资格">
+      <div class="w53-card-head">
+        <span class="w53-id">D46</span>
+        <span class="w53-cat-tag">F · 赛后、重播与统计</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">生涯统计与正式赛资格</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>原有本地战绩与成就墙</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>补齐全名单、投手胜负、场地与击球数据，限定正式赛入账，结算附报刊与奖项</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>投降、验收档、杯赛、重赛各有写入边界</span></div>
+          <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/core/local_records_store.gd</code></li><li><code>scripts/core/box_score.gd</code></li><li><code>scripts/core/career_context.gd</code></li><li><code>scripts/game/player_award_page.gd</code></li><li><code>scripts/game/records_menu.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D46">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D46">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D46：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D47" data-w53-id="D47" data-w53-cat="F" data-w53-status="pending" data-w53-title="里程碑和平台同步">
+      <div class="w53-card-head">
+        <span class="w53-id">D47</span>
+        <span class="w53-cat-tag">F · 赛后、重播与统计</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">里程碑和平台同步</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>本地基础奖章</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>增加 20 项生涯荣誉及冠军展示，离线排队、去重与云档清单</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>平台桥接不代表已连正式 Steamworks</span></div>
+          <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/core/career_honors.gd</code></li><li><code>scripts/core/achievement_manager.gd</code></li><li><code>scripts/game/achievement_toast_and_wall.gd</code></li><li><code>scripts/platform/steam_platform_bridge.gd</code></li><li><code>docs/steam_auto_cloud.json</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D47">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D47">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D47：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card" id="w53-D48" data-w53-id="D48" data-w53-cat="G" data-w53-status="fixing" data-w53-title="总部闪卡、剪报和奖杯">
+      <div class="w53-card-head">
+        <span class="w53-id">D48</span>
+        <span class="w53-cat-tag">G · 外围模式与联机</span>
+        <span class="w53-status-badge w53-st-fixing">🔧 已获反馈·修复中</span>
+        <span class="w53-fb-tag">Kuro 反馈 #9</span>
+      </div>
+      <h3 class="w53-title">总部闪卡、剪报和奖杯</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有战绩馆、成就墙、图鉴</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>总部增加闪卡翻面、赛后剪报与导出、梦之队、奖杯周刊架</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>有报纸时肩键翻报而非切馆，单期看似失灵</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/clubhouse.gd</code></li><li><code>scripts/game/club_card.gd</code></li><li><code>scripts/game/gazette_page.gd</code></li><li><code>scripts/core/club_archive.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D48">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D48">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D48：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/04_club.webp" data-title="D48 · 总部闪卡、剪报和奖杯" data-desc="52 闪卡 → 剪报 → 退回子菜单 → 再退主页，按行阅读｜Wave 41 基线：已有战绩馆、成就墙、图鉴｜Wave 52 Dev：总部增加闪卡翻面、赛后剪报与导出、梦之队、奖杯周刊架"><img data-src="./w53-diff/images/04_club.webp" loading="lazy" decoding="async" alt="D48 总部闪卡、剪报和奖杯：52 闪卡 → 剪报 → 退回子菜单 → 再退主页，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">52 闪卡 → 剪报 → 退回子菜单 → 再退主页，按行阅读</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D49" data-w53-id="D49" data-w53-cat="G" data-w53-status="pending" data-w53-title="梦之队编辑与迁移">
+      <div class="w53-card-head">
+        <span class="w53-id">D49</span>
+        <span class="w53-cat-tag">G · 外围模式与联机</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">梦之队编辑与迁移</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>杯赛旧五槽自建队</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>六槽预设、队徽配色、装备、出场顺序，支持导入对战和杯赛</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>旧槽空值和损坏扩展字段须隔离</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/core/dream_teams.gd</code></li><li><code>scripts/core/cup_clubs.gd</code></li><li><code>scripts/game/cup_club_editor.gd</code></li><li><code>scripts/game/clubhouse.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D49">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D49">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D49：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/04_club.webp" data-title="D49 · 梦之队编辑与迁移" data-desc="52 闪卡 → 剪报 → 退回子菜单 → 再退主页，按行阅读｜Wave 41 基线：杯赛旧五槽自建队｜Wave 52 Dev：六槽预设、队徽配色、装备、出场顺序，支持导入对战和杯赛"><img data-src="./w53-diff/images/04_club.webp" loading="lazy" decoding="async" alt="D49 梦之队编辑与迁移：52 闪卡 → 剪报 → 退回子菜单 → 再退主页，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">52 闪卡 → 剪报 → 退回子菜单 → 再退主页，按行阅读</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D50" data-w53-id="D50" data-w53-cat="G" data-w53-status="pending" data-w53-title="360° 图鉴观赏室">
+      <div class="w53-card-head">
+        <span class="w53-id">D50</span>
+        <span class="w53-cat-tag">G · 外围模式与联机</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">360° 图鉴观赏室</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有拖动旋转、技能预览</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>扩至 40 人，增加缩放、主客皮肤、家族声音与操作提示</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>独立视口退出时需释放资源</span></div>
+          <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/game/animal_codex_menu.gd</code></li><li><code>scripts/game/animal_codex_stage.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D50">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D50">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D50：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/12_modes.webp" data-title="D50 · 360° 图鉴观赏室" data-desc="挑战入口、图鉴、打击练习馆、联机大厅，按行阅读｜Wave 41 基线：已有拖动旋转、技能预览｜Wave 52 Dev：扩至 40 人，增加缩放、主客皮肤、家族声音与操作提示"><img data-src="./w53-diff/images/12_modes.webp" loading="lazy" decoding="async" alt="D50 360° 图鉴观赏室：挑战入口、图鉴、打击练习馆、联机大厅，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">挑战入口、图鉴、打击练习馆、联机大厅，按行阅读</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D51" data-w53-id="D51" data-w53-cat="G" data-w53-status="pending" data-w53-title="群岛选秀故事">
+      <div class="w53-card-head">
+        <span class="w53-id">D51</span>
+        <span class="w53-cat-tag">G · 外围模式与联机</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">群岛选秀故事</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>无主菜单选秀故事</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>序章可重看，纸剧场与两阶段地图、柴犬新秀选人、招募组队、云上决战</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>剧情进度与自由比赛可选池应分离</span></div>
+          <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/equip_draft/draft_journey.gd</code></li><li><code>scripts/equip_draft/journey_pages.gd</code></li><li><code>scripts/equip_draft/island_chart.gd</code></li><li><code>scripts/equip_draft/story_campaign_state.gd</code></li><li><code>scripts/equip_draft/rookie_shiba_roster.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D51">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D51">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D51：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/12_modes.webp" data-title="D51 · 群岛选秀故事" data-desc="挑战入口、图鉴、打击练习馆、联机大厅，按行阅读｜Wave 41 基线：无主菜单选秀故事｜Wave 52 Dev：序章可重看，纸剧场与两阶段地图、柴犬新秀选人、招募组队、云上决战"><img data-src="./w53-diff/images/12_modes.webp" loading="lazy" decoding="async" alt="D51 群岛选秀故事：挑战入口、图鉴、打击练习馆、联机大厅，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">挑战入口、图鉴、打击练习馆、联机大厅，按行阅读</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D52" data-w53-id="D52" data-w53-cat="G" data-w53-status="pending" data-w53-title="赛后挑战者">
+      <div class="w53-card-head">
+        <span class="w53-id">D52</span>
+        <span class="w53-cat-tag">G · 外围模式与联机</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">赛后挑战者</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>无这套插件遭遇与招募流程</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>29 份挑战者登记，附侦察说明、技能特写、再战与装备奖励</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>29 份遭遇配置和新增 16 动物是两个口径</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/equip_draft/challenger_registry.gd</code></li><li><code>scripts/equip_draft/challenger_pages.gd</code></li><li><code>scripts/equip_draft/skill_closeup.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D52">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D52">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D52：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D53" data-w53-id="D53" data-w53-cat="G" data-w53-status="pending" data-w53-title="棒球 101 重编">
+      <div class="w53-card-head">
+        <span class="w53-id">D53</span>
+        <span class="w53-cat-tag">G · 外围模式与联机</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">棒球 101 重编</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>24 课</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>重组为 20 课，串联课程、分步推进、局部慢速、触球暂停和接球决策</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>旧课号不能逐项类比，教学暂停独立于实战</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/tutorial/baseball_101_catalog.gd</code></li><li><code>scripts/tutorial/baseball_101_controller.gd</code></li><li><code>scripts/tutorial/modern_lessons.gd</code></li><li><code>scripts/tutorial/lesson_board.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D53">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D53">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D53：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D54" data-w53-id="D54" data-w53-cat="G" data-w53-status="pending" data-w53-title="动物试炼与守备教学">
+      <div class="w53-card-head">
+        <span class="w53-id">D54</span>
+        <span class="w53-cat-tag">G · 外围模式与联机</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">动物试炼与守备教学</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>24 人各两项，共 48 项</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>扩至 80 项，分页选人，教练与守备练习适配新技能</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>试炼提示与实战开关有差异</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/animal_trial_catalog.gd</code></li><li><code>scripts/game/animal_trial_ui.gd</code></li><li><code>scripts/game/animal_trial_controller.gd</code></li><li><code>scripts/game/fungo_tutorial.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D54">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D54">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D54：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card" id="w53-D55" data-w53-id="D55" data-w53-cat="G" data-w53-status="pending" data-w53-title="自定义打击练习馆">
+      <div class="w53-card-head">
+        <span class="w53-id">D55</span>
+        <span class="w53-cat-tag">G · 外围模式与联机</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">自定义打击练习馆</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有自由训练及自定义局面</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>新增六种球路、65–180 km/h、落点与供球间隔、近 20 球统计，挑战页有快捷入口</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>练习参数和统计不可混入正式比赛</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/batting_cage.gd</code></li><li><code>scripts/game/batting_cage_view.gd</code></li><li><code>scripts/game/practice_drills.gd</code></li><li><code>scripts/game/mode_menu.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D55">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D55">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D55：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/12_modes.webp" data-title="D55 · 自定义打击练习馆" data-desc="挑战入口、图鉴、打击练习馆、联机大厅，按行阅读｜Wave 41 基线：已有自由训练及自定义局面｜Wave 52 Dev：新增六种球路、65–180 km/h、落点与供球间隔、近 20 球统计，挑战页有快捷入口"><img data-src="./w53-diff/images/12_modes.webp" loading="lazy" decoding="async" alt="D55 自定义打击练习馆：挑战入口、图鉴、打击练习馆、联机大厅，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">挑战入口、图鉴、打击练习馆、联机大厅，按行阅读</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D56" data-w53-id="D56" data-w53-cat="G" data-w53-status="pending" data-w53-title="冠军杯季后赛">
+      <div class="w53-card-head">
+        <span class="w53-id">D56</span>
+        <span class="w53-cat-tag">G · 外围模式与联机</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">冠军杯季后赛</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有冠军杯</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>加入可选三局两胜决赛系列、阵容与抽签存档、冠军特刊</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>单场局数和系列胜场须区分</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/championship_cup_controller.gd</code></li><li><code>scripts/game/championship_cup_ui.gd</code></li><li><code>scripts/core/arcade_draw.gd</code></li><li><code>scripts/game/trophy_ceremony_3d.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D56">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D56">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D56：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card" id="w53-D57" data-w53-id="D57" data-w53-cat="G" data-w53-status="pending" data-w53-title="本垒打大赛与街机">
+      <div class="w53-card-head">
+        <span class="w53-id">D57</span>
+        <span class="w53-cat-tag">G · 外围模式与联机</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">本垒打大赛与街机</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有大赛、靶场与绝境挑战</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>大赛扩编、远距得分档、连击、末段加时及平局加赛，其他挑战适配键位与文案</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>屋顶越墙与普通场距离判定不同</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/homerun_derby_controller.gd</code></li><li><code>scripts/game/homerun_derby_ui.gd</code></li><li><code>scripts/game/target_arcade_ui.gd</code></li><li><code>scripts/game/clutch_scenarios_ui.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D57">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D57">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D57：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/12_modes.webp" data-title="D57 · 本垒打大赛与街机" data-desc="挑战入口、图鉴、打击练习馆、联机大厅，按行阅读｜Wave 41 基线：已有大赛、靶场与绝境挑战｜Wave 52 Dev：大赛扩编、远距得分档、连击、末段加时及平局加赛，其他挑战适配键位与文案"><img data-src="./w53-diff/images/12_modes.webp" loading="lazy" decoding="async" alt="D57 本垒打大赛与街机：挑战入口、图鉴、打击练习馆、联机大厅，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">挑战入口、图鉴、打击练习馆、联机大厅，按行阅读</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card" id="w53-D58" data-w53-id="D58" data-w53-cat="G" data-w53-status="pending" data-w53-title="桌面联机与局域网大厅">
+      <div class="w53-card-head">
+        <span class="w53-id">D58</span>
+        <span class="w53-cat-tag">G · 外围模式与联机</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">桌面联机与局域网大厅</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>无主页独立联机入口</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>好友房、房间发现、快速匹配与确认、候场、昵称排阵、观战与再战</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>局域网可用性取决于网段与权限，截图只证入口</span></div>
+          <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/net_sim/online_lobby_ui.gd</code></li><li><code>scripts/net_sim/lan_beacons.gd</code></li><li><code>scripts/net_sim/quick_match.gd</code></li><li><code>scripts/net_sim/online_lineup.gd</code></li><li><code>scripts/game/mode_menu.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D58">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D58">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D58：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/12_modes.webp" data-title="D58 · 桌面联机与局域网大厅" data-desc="挑战入口、图鉴、打击练习馆、联机大厅，按行阅读｜Wave 41 基线：无主页独立联机入口｜Wave 52 Dev：好友房、房间发现、快速匹配与确认、候场、昵称排阵、观战与再战"><img data-src="./w53-diff/images/12_modes.webp" loading="lazy" decoding="async" alt="D58 桌面联机与局域网大厅：挑战入口、图鉴、打击练习馆、联机大厅，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">挑战入口、图鉴、打击练习馆、联机大厅，按行阅读</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D59" data-w53-id="D59" data-w53-cat="G" data-w53-status="pending" data-w53-title="联机同步与恢复">
+      <div class="w53-card-head">
+        <span class="w53-id">D59</span>
+        <span class="w53-cat-tag">G · 外围模式与联机</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">联机同步与恢复</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>未接入这套桌面比赛链路</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>扩至四席与全名单，同步装备、球场、校验点，增加延迟补偿与断线恢复</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>模拟弱网不代表公网表现</span></div>
+          <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/net_sim/authority.gd</code></li><li><code>scripts/net_sim/replica.gd</code></li><li><code>scripts/net_sim/net_lag_compensator.gd</code></li><li><code>scripts/net_sim/lan_room_session.gd</code></li><li><code>scripts/net_sim/roster_wire.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D59">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D59">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D59：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card" id="w53-D60" data-w53-id="D60" data-w53-cat="G" data-w53-status="pending" data-w53-title="Steam 邀请与中继">
+      <div class="w53-card-head">
+        <span class="w53-id">D60</span>
+        <span class="w53-cat-tag">G · 外围模式与联机</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">Steam 邀请与中继</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>无平台自动加载桥接</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>平台检测、好友邀请与 SDR 传输接口，离线回退</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>无正式 AppID 和 GodotSteam 二进制，不能宣称公网已开通</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/platform/steam_platform_bridge.gd</code></li><li><code>scripts/net_poc/steam_sdr_transport.gd</code></li><li><code>scripts/net_poc/steam_sdr_transport_stub.gd</code></li><li><code>project.godot</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D60">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D60">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D60：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        <figure class="w53-thumb-wrap">
+          <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/12_modes.webp" data-title="D60 · Steam 邀请与中继" data-desc="挑战入口、图鉴、打击练习馆、联机大厅，按行阅读｜Wave 41 基线：无平台自动加载桥接｜Wave 52 Dev：平台检测、好友邀请与 SDR 传输接口，离线回退"><img data-src="./w53-diff/images/12_modes.webp" loading="lazy" decoding="async" alt="D60 Steam 邀请与中继：挑战入口、图鉴、打击练习馆、联机大厅，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
+          <figcaption class="w53-thumb-cap">挑战入口、图鉴、打击练习馆、联机大厅，按行阅读</figcaption>
+        </figure>
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D61" data-w53-id="D61" data-w53-cat="H" data-w53-status="pending" data-w53-title="四语言与字形">
+      <div class="w53-card-head">
+        <span class="w53-id">D61</span>
+        <span class="w53-cat-tag">H · 音画、输入与稳定性</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">四语言与字形</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>简中为主</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>简中、英文、日文、西文切换，扩展字体与动态文案模板</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>长文本和混合语言仍需逐屏验收</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/i18n/localization.gd</code></li><li><code>scripts/i18n/local_copy.gd</code></li><li><code>scripts/i18n/pack20.gd</code></li><li><code>project.godot</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D61">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D61">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D61：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D62" data-w53-id="D62" data-w53-cat="H" data-w53-status="pending" data-w53-title="改键与设备键帽">
+      <div class="w53-card-head">
+        <span class="w53-id">D62</span>
+        <span class="w53-cat-tag">H · 音画、输入与稳定性</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">改键与设备键帽</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有键鼠与手柄提示</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>四页键位及动态改键，Xbox、DualSense、Switch Pro、Steam Deck 图形键帽</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>Switch 确认返回与肩键不要按 Xbox 物理位硬套</span></div>
+          <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/game/binding_panel.gd</code></li><li><code>scripts/game/controls_sheet.gd</code></li><li><code>scripts/input/control_bindings.gd</code></li><li><code>scripts/game/input_prompt_glyph.gd</code></li><li><code>scripts/input/cap_art.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D62">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D62">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D62：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D63" data-w53-id="D63" data-w53-cat="H" data-w53-status="pending" data-w53-title="双马达触觉">
+      <div class="w53-card-head">
+        <span class="w53-id">D63</span>
+        <span class="w53-cat-tag">H · 音画、输入与稳定性</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">双马达触觉</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>原有操作反馈</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>按击球、接球与技能触发双马达震动，可调强度</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>不同设备强度与实际支持未实测</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/core/haptics_profile.gd</code></li><li><code>scripts/core/rumble_manager.gd</code></li><li><code>scripts/input/control_bindings.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D63">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D63">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D63：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D64" data-w53-id="D64" data-w53-cat="H" data-w53-status="pending" data-w53-title="声音分层与混音">
+      <div class="w53-card-head">
+        <span class="w53-id">D64</span>
+        <span class="w53-cat-tag">H · 音画、输入与稳定性</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">声音分层与混音</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有音乐、击球音和观众声，主总线限幅</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>新增家族回应、材质脚步、分级助威与离线音效资源，分五总线并加压缩和限幅</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>叠音会影响提示可辨性，未做听感盲测</span></div>
+          <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/audio/family_foley.gd</code></li><li><code>scripts/audio/surface_foley.gd</code></li><li><code>scripts/audio/ballpark_music_engine.gd</code></li><li><code>scripts/game/sfx_manager.gd</code></li><li><code>default_bus_layout.tres</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D64">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D64">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D64：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D65" data-w53-id="D65" data-w53-cat="H" data-w53-status="pending" data-w53-title="闪卡与记分板视觉风格">
+      <div class="w53-card-head">
+        <span class="w53-id">D65</span>
+        <span class="w53-cat-tag">H · 音画、输入与稳定性</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">闪卡与记分板视觉风格</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有纸质按钮、印章、翻页和焦点弹动</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>扩充闪卡箔面、报刊和记分板搪瓷灯饰，既有动效适配多语言</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>切页、跳过、换焦点时需恢复缩放与透明度</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/ui_juice_director.gd</code></li><li><code>scripts/game/club_print.gd</code></li><li><code>scripts/game/pavilion_enamel.gd</code></li><li><code>scripts/equip_draft/skill_closeup.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D65">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D65">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D65：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D66" data-w53-id="D66" data-w53-cat="H" data-w53-status="pending" data-w53-title="渲染预热与重赛资源">
+      <div class="w53-card-head">
+        <span class="w53-id">D66</span>
+        <span class="w53-cat-tag">H · 音画、输入与稳定性</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">渲染预热与重赛资源</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有画质预算和球场加载</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>增加雪地与闪卡预热、粒子复用、回放对象与场地资源生命周期管理</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>首帧成本与长局内存需分测，未承诺帧率提升</span></div>
+          <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/render_budget.gd</code></li><li><code>scripts/game/snow_pipeline_warmup.gd</code></li><li><code>scripts/game/field_vfx.gd</code></li><li><code>scripts/game/mode_menu.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D66">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D66">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D66：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D67" data-w53-id="D67" data-w53-cat="H" data-w53-status="pending" data-w53-title="导出与兼容边界">
+      <div class="w53-card-head">
+        <span class="w53-id">D67</span>
+        <span class="w53-cat-tag">H · 音画、输入与稳定性</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">导出与兼容边界</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>原有桌面与网页工程配置</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>增加 Windows 导出预设、LAN 名称、语言与平台自动加载，扩充回归工具</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>预设不等于已发行；移动触控和新骨架试点不在此 SHA</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>export_presets.cfg</code></li><li><code>project.godot</code></li><li><code>docs/STEAM_STORE_INTEGRATION_GUIDE.md</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D67">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D67">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D67：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D68" data-w53-id="D68" data-w53-cat="C" data-w53-status="pending" data-w53-title="落点金环和球路辨识">
+      <div class="w53-card-head">
+        <span class="w53-id">D68</span>
+        <span class="w53-cat-tag">C · 局内比赛</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">落点金环和球路辨识</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有落点标记与球路拖尾</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>金环按剩余时间收拢，深色底圈、坡面贴合和峡谷描边，牵制犯规推进补垒包效果</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>强对比与地形遮挡须一起检查</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/ball_3d.gd</code></li><li><code>scripts/game/ball_and_base_juice.gd</code></li><li><code>scripts/game/pitch_type_trail_fx.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D68">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D68">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D68：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D69" data-w53-id="D69" data-w53-cat="G" data-w53-status="pending" data-w53-title="拍照与练习输入">
+      <div class="w53-card-head">
+        <span class="w53-id">D69</span>
+        <span class="w53-cat-tag">G · 外围模式与联机</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">拍照与练习输入</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>已有拍照、传球靶场和自定义练习</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>拍照缩放读取改键，裁判复核时不进入拍照；外野传球练习同步实体输入与提示</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>复核、暂停与练习输入不能抢占</span></div>
+          <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/photo_mode_controller.gd</code></li><li><code>scripts/game/outfield_laser_arena.gd</code></li><li><code>scripts/ui/practice_situation.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D69">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D69">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D69：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+<article class="w53-card no-img" id="w53-D70" data-w53-id="D70" data-w53-cat="E" data-w53-status="pending" data-w53-title="比赛随局数入夜">
+      <div class="w53-card-head">
+        <span class="w53-id">D70</span>
+        <span class="w53-cat-tag">E · 球场与地形</span>
+        <span class="w53-status-badge w53-st-pending">⏳ 待 Kuro 拍板</span>
+        
+      </div>
+      <h3 class="w53-title">比赛随局数入夜</h3>
+      <div class="w53-card-grid">
+        <div class="w53-card-main">
+          <div class="w53-compare">
+            <div class="w53-state w53-baseline"><b>Wave 41 基线现状</b><p>原有按天气设置的场景光照</p></div>
+            <div class="w53-state w53-dev"><b>Wave 52 Dev 版改动</b><p>按局次和赛制切换入夜阶段，统一十二场的灯光与氛围</p></div>
+          </div>
+          <div class="w53-risk"><b>风险提示</b><span>需分别看三局和九局推进，不能只看天气卡</span></div>
+          <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/game/match_time_of_day_atmosphere.gd</code></li><li><code>scripts/game/stadium_atmosphere.gd</code></li></ul></details>
+          <div class="w53-decisions" data-w53-decisions="D70">
+            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
+            <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D70">📋 复制前缀文本</button>
+            <span class="w53-dec-status" data-w53-dec-status>D70：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+          </div>
+        </div>
+        
+      </div>
+    </article>
+  </div>
+  <div class="w53-empty" id="w53-empty" hidden>当前筛选条件下没有差异项，请重置筛选。</div>
+</section>
+
+<section class="rv-panel" id="rv-experiments" role="tabpanel" aria-label="实验功能合集归档（暂不审批）" hidden>
+  <div class="w53-archive-note">🧪 <b>实验功能合集归档（暂不审批）</b>：以下为 D5 / D4 / D3 / D2 实验版与待审视频、动作库、UI 与模式、地图场景及历史归档内容。Kuro 已明确暂不审批实验版，全部保留仅作归档；未删除任何既有媒体；未切到本 Tab 时 0 个 mp4/mp3 流量请求，所有视频/音频保留已修复的直赋 <code>el.src</code> + 首次播放意图才 <code>load()</code> 懒加载逻辑。</div>
+  <div class="w53-archive-sub">🆕 旧待审核心项 · D5 / D4 / D3 / D2 实验版与待审视频</div>
+<section class="rv-archive-block" id="rv-pending" aria-label="待审核心项">
     <div class="rv-intro"><b>🆕 待审核心项</b><span>只放当前最新 / 刚产出、需要 Kuro 过目的内容；顶部新增 <b>D5 四部 60fps 实录 + T2.5 40 装备/19 出局切条图板（已审精修 / 未审批候选可剪枝清晰区分）</b>、<b>D4 三部 60fps 实录（首部有声真机 + 其余 4 屏 B1 商业 UI + 4 大 3D 球场双渲染）</b>、<b>D3 两部真机实录（过审 3 动物真机技能实战 + 3D 微缩互动大地图操作）</b> 与 <b>D2 五部 60fps 审片视频（过审 3 动物动作技能 + 37/37 R2 动物 4 场 2.0 真机实战）</b>，其后为 <b>Review 整改 A1 四大类目动作修复 / A2 蜘蛛章鱼拆分 / B1 5 屏 UI + 32 帧 3D 大地图动效</b>，点击卡片一键直达 Mega 页对应展示区或打开完整动作展厅。</span></div>
     <div class="rv-cards">
 <article class="rv-card rv-card-wide" id="d5-audio-vfx-polish">
@@ -773,8 +2967,8 @@
 
     </div>
   </section>
-
-  <section class="rv-panel" id="rv-actions" role="tabpanel" aria-label="动作库" hidden>
+  <div class="w53-archive-sub">🏃 动作库（旧实验审片）</div>
+<section class="rv-archive-block" id="rv-actions" aria-label="动作库">
     <div class="rv-intro"><b>🏃 动作库</b><span>5 大类目 60fps 核心动作库：飞羽 / 长尾爬行 / 双足 / 四足 / 多足触手；顶部新增 <b>D2-1 过审 3 动物动作技能入口</b> 与 <b>R1 整改 A1 四大类目动作修订 + A2 蜘蛛 / 章鱼双独立模组</b>；点击直接播放 60fps 展示片、打开动画展厅或跳归档查看详细验收记录。</span></div>
     <div class="rv-cards">
 <article class="rv-card rv-card-wide d2-entry-card" id="d2-approved3-entry">
@@ -861,8 +3055,8 @@
 
     </div>
   </section>
-
-  <section class="rv-panel" id="rv-uimodes" role="tabpanel" aria-label="UI 与模式" hidden>
+  <div class="w53-archive-sub">🖥️ UI 与模式（旧实验审片）</div>
+<section class="rv-archive-block" id="rv-uimodes" aria-label="UI 与模式">
     <div class="rv-intro"><b>🖥️ UI 与模式</b><span>大地图、装备、远程联机、挑战者、岛屿大满贯与手机触控：顶部新增 <b>D3-3 3D 微缩互动大地图真机操作入口</b> 与 <b>R1 整改 B1 UI 专项精修 5 屏 + 32 帧 Metal 3D 互动大地图选中动效</b>；最新 12/12 屏直达 Mega 页，其余老项点开即跳归档对应板块。</span></div>
     <div class="rv-cards">
 <article class="rv-card rv-card-wide d2-entry-card" id="d3-overworld-entry">
@@ -968,8 +3162,8 @@
 
     </div>
   </section>
-
-  <section class="rv-panel" id="rv-scenes" role="tabpanel" aria-label="地图与场景" hidden>
+  <div class="w53-archive-sub">🏟️ 地图与场景（旧实验审片）</div>
+<section class="rv-archive-block" id="rv-scenes" aria-label="地图与场景">
     <div class="rv-intro"><b>🏟️ 地图与场景</b><span>霓虹屋顶、林谷溪流、火山、风车草原、古庙石阶与关键局面演出；点击进入历史归档对应板块查看完整图板与实拍。</span></div>
     <div class="rv-cards">
   <article class="rv-card rv-card-text">
@@ -1028,8 +3222,8 @@
 
     </div>
   </section>
-
-  <section class="rv-panel" id="rv-archive" role="tabpanel" aria-label="历史已过审归档" hidden>
+  <div class="w53-archive-sub">📦 历史已过审归档</div>
+<section class="rv-archive-block" id="rv-archive" aria-label="历史已过审归档">
     <div class="rv-archive-head"><h2>📦 历史已过审归档</h2><p>以下均为以前已通过的验收项（13 个板块）。<b>打开本 Tab 前不会加载其中任何图片或视频</b>；打开后图片按视口懒加载，视频仍为 <code>preload="none"</code>，点击播放才拉流。更早的 15 个旧板块见 <a href="archive.html">archive.html ↗</a>。</p></div>
 <section class="round" id="round-p1-30dollar-polish-batch1">
     <div class="round-head">
@@ -3248,6 +5442,7 @@
     </details>
   </section>
   </section>
+</section>
 
 
 
@@ -3265,7 +5460,7 @@
 
 
   <footer class="foot">
-    本页为临时验收页，不进入官网导航；已拆为 5 个小 Tab + 按需懒加载：待审核心项 / 动作库 / UI 与模式 / 地图与场景 / 历史已过审归档（13 个旧板块默认不加载任何图片视频）。更早的 15 个旧板块已移入 <a href="archive.html">历史审图归档</a>；更早历史素材与每日更新见 <a href="../media/">媒体库</a> / <a href="../changelog/">每日更新</a>；动物逐只审批请进 <a href="animals/">动物全档案审批 Mega 页</a>。看完请回群反馈，下一轮会直接覆盖本页内容。
+    本页为临时验收页，不进入官网导航；已重构为 2 个 Tab + 按需懒加载：首屏 <b>Wave 41 基线 vs Wave 52 Dev 版 · 70 项差异决策</b>（A–H 8 类、13 张 Metal 真机 WebP、不预拉任何 mp4/mp3），末尾 <b>实验功能合集归档（暂不审批）</b>（D5–D2 实验版与旧审片归档，未删除任何既有文件）。更早的 15 个旧板块已移入 <a href="archive.html">历史审图归档</a>；更早历史素材与每日更新见 <a href="../media/">媒体库</a> / <a href="../changelog/">每日更新</a>；动物逐只 3D 建模审批请进 <a href="animals/">动物全档案审批 Mega 页</a>（保留不变，33 条历史批注零改动）。
   </footer>
 </div>
 
@@ -3334,12 +5529,11 @@
 
 <script>
 (function () {
-  var keys = ['pending','actions','uimodes','scenes','archive'];
-  var panels = {};
-  keys.forEach(function (k) { panels[k] = document.getElementById('rv-' + k); });
+  var keys = ['diff','experiments'];
+  var panels = { diff: document.getElementById('rv-diff'), experiments: document.getElementById('rv-experiments') };
   var tabs = [].slice.call(document.querySelectorAll('.rv-tab'));
   var nav = document.querySelector('.rv-tabs');
-  var active = 'pending';
+  var active = 'diff';
   function hydrateImg(img) {
     var ds = img.getAttribute('data-src');
     if (ds) { img.src = ds; img.removeAttribute('data-src'); }
@@ -3393,7 +5587,7 @@
     });
   }
   function activate(key, opts) {
-    if (keys.indexOf(key) < 0) key = 'pending';
+    if (keys.indexOf(key) < 0) key = 'diff';
     active = key;
     tabs.forEach(function (b) {
       var on = b.getAttribute('data-tab') === key;
@@ -3409,17 +5603,24 @@
     return '';
   }
   var aliases = {
-    'pending':'pending','tab-pending':'pending',
-    'actions':'actions','tab-actions':'actions',
-    'uimodes':'uimodes','tab-uimodes':'uimodes',
-    'scenes':'scenes','tab-scenes':'scenes',
-    'archive':'archive','tab-archive':'archive'
+    'diff':'diff','tab-diff':'diff','w53-diff':'diff',
+    'experiments':'experiments','tab-experiments':'experiments',
+    'pending':'experiments','tab-pending':'experiments',
+    'actions':'experiments','tab-actions':'experiments',
+    'uimodes':'experiments','tab-uimodes':'experiments',
+    'scenes':'experiments','tab-scenes':'experiments',
+    'archive':'experiments','tab-archive':'experiments'
   };
   function handleHash() {
     var raw = '';
     try { raw = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { raw = (location.hash || '').slice(1); }
-    if (!raw) { activate('pending', {}); return; }
-    if (aliases[raw]) { activate(aliases[raw], {}); return; }
+    if (!raw) { activate('diff', {}); return; }
+    if (aliases[raw]) {
+      activate(aliases[raw], {});
+      var target = panels[aliases[raw]];
+      if (target) { try { var nh = nav ? nav.getBoundingClientRect().height : 0; var y = target.getBoundingClientRect().top + window.scrollY - nh - 8; window.scrollTo(0, Math.max(0, y)); } catch (e) {} }
+      return;
+    }
     var el = document.getElementById(raw);
     if (el) {
       var owner = findOwner(el);
@@ -3428,19 +5629,19 @@
         setTimeout(function () { try { el.scrollIntoView({ block: 'start', behavior: 'auto' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} } }, 70);
         return;
       }
-      // legacy hidden anchors -> archive tab top
-      activate('archive', {});
+      activate('experiments', {});
       try { window.scrollTo(0, 0); } catch (e) {}
       return;
     }
-    if (/^(round-|p1-|w53-|w44-|w45-|w46-|w43-|w48)/.test(raw)) { activate('archive', {}); return; }
-    activate('pending', {});
+    if (/^(round-|p1-|w53-|w44-|w45-|w46-|w43-|w48)/.test(raw)) { activate('experiments', {}); return; }
+    activate('diff', {});
   }
   tabs.forEach(function (b) {
     b.addEventListener('click', function () {
       var key = b.getAttribute('data-tab');
       activate(key, { hash: true });
-      if (nav) { try { var y = window.scrollY + nav.getBoundingClientRect().top - 6; window.scrollTo({ top: Math.max(0, y), behavior: 'auto' }); } catch (e) {} }
+      var target = panels[key];
+      if (target) { try { var nh = nav ? nav.getBoundingClientRect().height : 0; var y = target.getBoundingClientRect().top + window.scrollY - nh - 8; window.scrollTo(0, Math.max(0, y)); } catch (e) {} }
     });
   });
   window.addEventListener('hashchange', handleHash);
@@ -3484,6 +5685,100 @@
     b.addEventListener('click', function () { activate(b.getAttribute('data-d2-match')); });
   });
   activate('1');
+})();
+</script>
+
+
+<script>
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('#w53-cards .w53-card'));
+  if (!cards.length) return;
+  var catBtns = [].slice.call(document.querySelectorAll('.w53-pill[data-w53-cat]'));
+  var stBtns = [].slice.call(document.querySelectorAll('.w53-pill[data-w53-status]'));
+  var countEl = document.getElementById('w53-count');
+  var emptyEl = document.getElementById('w53-empty');
+  var resetBtn = document.getElementById('w53-reset');
+  var cat = 'all', st = 'all';
+  function applyFilter() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = (cat === 'all' || card.getAttribute('data-w53-cat') === cat) && (st === 'all' || card.getAttribute('data-w53-status') === st);
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (countEl) countEl.textContent = '显示 ' + shown + ' / ' + cards.length + ' 项';
+    if (emptyEl) emptyEl.hidden = shown > 0;
+  }
+  function setActive(btns, attr, val) {
+    btns.forEach(function (b) {
+      var on = b.getAttribute(attr) === val;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  catBtns.forEach(function (b) {
+    b.addEventListener('click', function () { cat = b.getAttribute('data-w53-cat'); setActive(catBtns, 'data-w53-cat', cat); applyFilter(); });
+  });
+  stBtns.forEach(function (b) {
+    b.addEventListener('click', function () { st = b.getAttribute('data-w53-status'); setActive(stBtns, 'data-w53-status', st); applyFilter(); });
+  });
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    cat = 'all'; st = 'all';
+    setActive(catBtns, 'data-w53-cat', 'all'); setActive(stBtns, 'data-w53-status', 'all'); applyFilter();
+  });
+  var STORE_KEY = 'w53_diff_decisions_v1';
+  var decisions = {};
+  try { decisions = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { decisions = {}; }
+  var PREFIX = { keep: '【保留进基线】', revise: '【需调整】', rollback: '【回滚到 Wave 41】' };
+  function saveDecisions() { try { localStorage.setItem(STORE_KEY, JSON.stringify(decisions)); } catch (e) {} }
+  function fullText(card, dec) {
+    var id = card.getAttribute('data-w53-id');
+    var title = card.getAttribute('data-w53-title') || '';
+    return (PREFIX[dec] || '') + id + ' ' + title;
+  }
+  function renderCard(card) {
+    var id = card.getAttribute('data-w53-id');
+    var rec = decisions['w52diff:' + id] || null;
+    var dec = rec && rec.decision ? rec.decision : '';
+    [].forEach.call(card.querySelectorAll('.w53-dec-btn'), function (b) {
+      b.classList.toggle('active', b.getAttribute('data-w53-dec') === dec);
+    });
+    var stEl = card.querySelector('[data-w53-dec-status]');
+    if (stEl) {
+      if (dec) stEl.textContent = id + '：本机草稿已标记 ' + (PREFIX[dec] || '') + '（键 w52diff:' + id + '，仅保存在本机，不写服务器）';
+      else stEl.textContent = id + '：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）';
+    }
+  }
+  cards.forEach(function (card) {
+    var id = card.getAttribute('data-w53-id');
+    [].forEach.call(card.querySelectorAll('.w53-dec-btn'), function (b) {
+      b.addEventListener('click', function () {
+        var dec = b.getAttribute('data-w53-dec');
+        if (decisions['w52diff:' + id] && decisions['w52diff:' + id].decision === dec) {
+          delete decisions['w52diff:' + id];
+        } else {
+          decisions['w52diff:' + id] = { decision: dec, prefix: PREFIX[dec] || '', text: fullText(card, dec) };
+        }
+        saveDecisions(); renderCard(card);
+      });
+    });
+    var copyBtn = card.querySelector('[data-w53-copy]');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      var rec = decisions['w52diff:' + id];
+      if (!rec) {
+        var stEl0 = card.querySelector('[data-w53-dec-status]');
+        if (stEl0) stEl0.textContent = id + '：尚未选择决策，请先点一个「保留进基线 / 需调整 / 回滚到 Wave 41」再复制。';
+        return;
+      }
+      var txt = rec.text || '';
+      var stEl = card.querySelector('[data-w53-dec-status]');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { if (stEl) stEl.textContent = id + '：已复制前缀文本：' + txt; }).catch(function () { if (stEl) stEl.textContent = id + '：复制失败，请手动选择文本：' + txt; });
+      } else if (stEl) { stEl.textContent = id + '：复制不可用，前缀文本：' + txt; }
+    });
+    renderCard(card);
+  });
+  applyFilter();
 })();
 </script>
 
