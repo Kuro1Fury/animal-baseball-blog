@@ -455,6 +455,42 @@
 
 @media(max-width:620px){.rv-tabs{flex-wrap:wrap;overflow:visible}.rv-tab{flex:1 1 100%;justify-content:center}}
 
+
+/* ===== W53 云端备注与回读（隔离 w53_diff_notes.json） ===== */
+.w53-cloud-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 8px;border:1px solid var(--line);border-radius:11px;background:rgba(12,28,22,.4);padding:6px 8px;margin:0 0 8px;font-size:11px}
+.w53-cloud-status{color:#d9f2e4;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.w53-cloud-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+.w53-key-input{min-height:30px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.2);color:#fff6de;padding:4px 7px;font-size:11px;width:170px;max-width:52vw}
+.w53-mini-btn{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--gold-soft);border-radius:999px;padding:4px 8px;font-size:10.5px;font-weight:800;cursor:pointer;min-height:30px;line-height:1.25;white-space:nowrap}
+.w53-mini-btn:disabled{opacity:.55;cursor:default}
+.w53-mini-link{font-size:11px;color:#ffe6a6;font-weight:800;text-decoration:underline;line-height:1.4}
+.w53-cloud-hint{font-size:10px;color:var(--muted);line-height:1.4}
+.w53-note-input{flex:1 1 150px;min-width:110px;max-width:240px;min-height:30px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.18);color:#fff6de;padding:4px 7px;font-size:10.5px}
+.w53-cloud-submit{border:1px solid rgba(125,211,252,.45);background:rgba(56,189,248,.12);color:#bae6fd;border-radius:999px;padding:4px 8px;font-size:10.5px;font-weight:800;cursor:pointer;min-height:30px;line-height:1.25;white-space:nowrap}
+.w53-cloud-submit:disabled{opacity:.55;cursor:default}
+.w53-dec-status:empty{display:none}
+.w53-cloud-notes{display:grid;gap:4px;margin-top:4px}
+.w53-cloud-notes[hidden]{display:none!important}
+.w53-cloud-note{border:1px solid rgba(125,211,252,.24);border-left:3px solid #7dd3fc;border-radius:8px;padding:5px 7px;background:rgba(56,189,248,.06);font-size:10.5px;line-height:1.5}
+.w53-cloud-note-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.w53-cnote-dec{font-weight:900;border-radius:999px;padding:2px 6px;border:1px solid;font-size:10px;white-space:nowrap}
+.w53-cnote-dec.dec-keep{background:rgba(52,211,153,.14);color:#86efac;border-color:rgba(52,211,153,.4)}
+.w53-cnote-dec.dec-adjust{background:rgba(245,158,11,.14);color:#fcd34d;border-color:rgba(245,158,11,.4)}
+.w53-cnote-dec.dec-rollback{background:rgba(248,113,113,.14);color:#fca5a5;border-color:rgba(248,113,113,.4)}
+.w53-cnote-dec.dec-note{background:rgba(148,163,184,.14);color:#cbd5e1;border-color:rgba(148,163,184,.4)}
+.w53-cnote-status{font-weight:900;font-size:10px;border-radius:999px;padding:2px 6px;border:1px solid;white-space:nowrap}
+.w53-cnote-status.unread{background:rgba(245,158,11,.14);color:#fcd34d;border-color:rgba(245,158,11,.45)}
+.w53-cnote-status.handled{background:rgba(52,211,153,.14);color:#86efac;border-color:rgba(52,211,153,.45)}
+.w53-cnote-time{color:var(--muted);font-size:10px}
+.w53-cnote-del{margin-left:auto;border:1px solid rgba(248,113,113,.35);background:transparent;color:#fca5a5;border-radius:999px;padding:2px 6px;font-size:10px;font-weight:800;cursor:pointer;min-height:26px}
+.w53-cnote-text{color:#f4f1e6;overflow-wrap:anywhere;margin-top:2px}
+.w53-cnote-reply{color:#bae6fd;overflow-wrap:anywhere;margin-top:2px;border-top:1px dashed rgba(125,211,252,.25);padding-top:2px}
+@media(max-width:520px){
+  .w53-note-input{max-width:none;flex:1 1 100%}
+  .w53-cloud-bar{padding:6px 7px}
+  .w53-cnote-del{margin-left:0}
+}
+
 </style>
 </head>
 <body>
@@ -496,6 +532,17 @@
       <a class="rv-btn" href="#tab-experiments">🧪 实验功能合集归档（暂不审批）→</a>
     </div>
   </div>
+  <div class="w53-cloud-bar" id="w53-cloud-bar" aria-live="polite">
+    <div class="w53-cloud-status" id="w53-cloud-status">☁️ 云端备注：加载中…</div>
+    <div class="w53-cloud-actions">
+      <input id="w53-key-input" class="w53-key-input" type="password" autocomplete="off" placeholder="输入批注口令解锁云端备注" aria-label="批注口令" hidden>
+      <button id="w53-key-btn" class="w53-mini-btn" type="button" hidden>解锁</button>
+      <button id="w53-key-refresh" class="w53-mini-btn" type="button" hidden>🔄 刷新云端</button>
+      <button id="w53-key-logout" class="w53-mini-btn" type="button" hidden>退出云端</button>
+      <a id="w53-mirror-link" class="w53-mini-link" href="#" hidden>去阿里云镜像解锁云端备注 →</a>
+      <span class="w53-cloud-hint" id="w53-cloud-hint">与 Mega 页共用口令缓存（ab_review_token）</span>
+    </div>
+  </div>
   <div class="w53-notice">🎯 <b>Kuro 决策页</b>：仅对 Wave 41 稳定基线 vs Wave 52 Dev 版 70 项差异做取舍；实验版（D5/D4/D3/D2 等）暂不审批，已全部降级移入末尾「实验功能合集归档（暂不审批）」，未删除任何既有文件；3D 建模 Mega 页原样保留。</div>
   <div class="w53-overview-card">
     <div class="w53-overview-head"><b>4×4 真机快速抽检总览</b><span>Wave 41 基线 vs Wave 52 Dev 版 Metal 实拍 · 点击放大 Lightbox</span></div>
@@ -518,6 +565,7 @@
 <button class="w53-pill" type="button" data-w53-status="pending" aria-pressed="false">⏳ 待 Kuro 拍板（58）</button>
 <button class="w53-pill" type="button" data-w53-status="fixing" aria-pressed="false">🔧 已获反馈·修复中（11）</button>
 <button class="w53-pill" type="button" data-w53-status="approved" aria-pressed="false">✅ 已获认可（1）</button>
+      <button class="w53-pill" type="button" data-w53-status="noted" aria-pressed="false">📝 仅看已备注</button>
     </div></div>
     <div class="w53-filter-meta"><span id="w53-count">显示 70 / 70 项</span><button class="w53-reset" type="button" id="w53-reset">重置筛选</button></div>
   </div>
@@ -539,13 +587,16 @@
           <div class="w53-risk"><b>风险提示</b><span>只对符合新档条件的交互启动出现，需保留跳过与存档失败提示</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/mode_menu.gd</code></li><li><code>scripts/game/welcome_card.gd</code></li><li><code>scripts/game/player_preferences.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D01">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D01">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D01：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D01 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D01" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/01_entry.webp" data-title="D01 · 三步入队指南" data-desc="左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置｜Wave 41 基线：启动封面过渡后进主页｜Wave 52 Dev：新档选择操作、默认难度、上第一课或进菜单，可跳过"><img data-src="./w53-diff/images/01_entry.webp" loading="lazy" decoding="async" alt="D01 三步入队指南：左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -570,13 +621,16 @@
           <div class="w53-risk"><b>风险提示</b><span>背景运动可能分散读菜单的注意力</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/mode_menu.gd</code></li><li><code>scripts/game/title_diorama_director.gd</code></li><li><code>scripts/game/title_logo_v2.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D02">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D02">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D02：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D02 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D02" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/01_entry.webp" data-title="D02 · 标题场景按焦点调度" data-desc="左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置｜Wave 41 基线：已有球场演示和焦点镜头｜Wave 52 Dev：俱乐部焦点新增热身群像和专属机位，离开时恢复演示球员"><img data-src="./w53-diff/images/01_entry.webp" loading="lazy" decoding="async" alt="D02 标题场景按焦点调度：左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -601,13 +655,16 @@
           <div class="w53-risk"><b>风险提示</b><span>网页隐藏联机，不能按桌面按钮数测网页</span></div>
           <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/game/mode_menu.gd</code></li><li><code>scenes/Main.tscn</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D03">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D03">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D03：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D03 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D03" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/01_entry.webp" data-title="D03 · 主菜单入口重排" data-desc="左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置｜Wave 41 基线：五个主要按钮，挑战与俱乐部各有子菜单｜Wave 52 Dev：桌面独立联机入口，挑战加入选秀和练习馆快捷键，俱乐部加入总部，设置扩展"><img data-src="./w53-diff/images/01_entry.webp" loading="lazy" decoding="async" alt="D03 主菜单入口重排：左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -632,13 +689,16 @@
           <div class="w53-risk"><b>风险提示</b><span>子菜单展开时主页底板透明，容易误判为节点消失</span></div>
           <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/game/mode_menu.gd</code></li><li><code>scripts/game/clubhouse.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D04">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D04">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D04：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D04 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D04" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/04_club.webp" data-title="D04 · 总部退回与主页样式" data-desc="52 闪卡 → 剪报 → 退回子菜单 → 再退主页，按行阅读｜Wave 41 基线：没有总部返回路径｜Wave 52 Dev：先回俱乐部子菜单，再退主页恢复卡片"><img data-src="./w53-diff/images/04_club.webp" loading="lazy" decoding="async" alt="D04 总部退回与主页样式：52 闪卡 → 剪报 → 退回子菜单 → 再退主页，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -663,13 +723,16 @@
           <div class="w53-risk"><b>风险提示</b><span>测试入口对玩家可见，需防进度与成就串档</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/mode_menu.gd</code></li><li><code>scripts/equip_draft/dev_page.gd</code></li><li><code>scripts/equip_draft/dev_profile.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D05">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D05">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D05：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D05 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D05" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -691,13 +754,16 @@
           <div class="w53-risk"><b>风险提示</b><span>多手柄断连与跨队操作要复测</span></div>
           <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/game/device_connect_widgets.gd</code></li><li><code>scripts/game/smash_team_menu.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D06">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D06">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D06：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D06 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D06" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/03_setup.webp" data-title="D06 · 设备加入与电脑席位" data-desc="左列 41，右列 52。上排设备，下排选场｜Wave 41 基线：本地红蓝分队和设备准备｜Wave 52 Dev：主机可聚焦、增删电脑卡，显示各席操作模式"><img data-src="./w53-diff/images/03_setup.webp" loading="lazy" decoding="async" alt="D06 设备加入与电脑席位：左列 41，右列 52。上排设备，下排选场"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -722,13 +788,16 @@
           <div class="w53-risk"><b>风险提示</b><span>Kuro 认可，缩小分辨率时仍须可读</span></div>
           <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/game/smash_team_menu.gd</code></li><li><code>scripts/game/smash_roster_widgets.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D07">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D07">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D07：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D07 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D07" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/02_roster.webp" data-title="D07 · 四十人选人板" data-desc="52 选人板，四十人、阵型、守位与替补｜Wave 41 基线：24 人头像、守位筹码与右侧阵型｜Wave 52 Dev：40 人头像共用选秀与常规布局，按名单筛选，保留筹码和守位预览"><img data-src="./w53-diff/images/02_roster.webp" loading="lazy" decoding="async" alt="D07 四十人选人板：52 选人板，四十人、阵型、守位与替补"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -753,13 +822,16 @@
           <div class="w53-risk"><b>风险提示</b><span>旧队空槽和重复守位须校验</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/smash_team_menu.gd</code></li><li><code>scripts/game/lineup_board.gd</code></li><li><code>scripts/core/lineup_config.gd</code></li><li><code>scripts/core/dream_teams.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D08">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D08">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D08：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D08 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D08" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/02_roster.webp" data-title="D08 · 预设阵容和打序" data-desc="52 选人板，四十人、阵型、守位与替补｜Wave 41 基线：局内编队与既有杯赛队伍｜Wave 52 Dev：梦之队导入双方、打序与替补联动，常规选人与故事新秀分流"><img data-src="./w53-diff/images/02_roster.webp" loading="lazy" decoding="async" alt="D08 预设阵容和打序：52 选人板，四十人、阵型、守位与替补"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -784,13 +856,16 @@
           <div class="w53-risk"><b>风险提示</b><span>随机卡不计入球场，长说明与键帽争空间</span></div>
           <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/game/stage_select_menu.gd</code></li><li><code>scripts/game/stage_select_widgets.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D09">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D09">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D09：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D09 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D09" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/03_setup.webp" data-title="D09 · 球场、天气与局数选择" data-desc="左列 41，右列 52。上排设备，下排选场｜Wave 41 基线：六场单排，已有随机选择、侧栏天气，3 或 9 局｜Wave 52 Dev：十二场双排、骰子随机与双随机、天气横排、地形说明与难度同屏"><img data-src="./w53-diff/images/03_setup.webp" loading="lazy" decoding="async" alt="D09 球场、天气与局数选择：左列 41，右列 52。上排设备，下排选场"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -815,13 +890,16 @@
           <div class="w53-risk"><b>风险提示</b><span>同档反应、盗垒和选球策略有变</span></div>
           <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/core/ai_difficulty.gd</code></li><li><code>scripts/game/stage_select_menu.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D10">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D10">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D10：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D10 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D10" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/03_setup.webp" data-title="D10 · 电脑难度与记忆" data-desc="左列 41，右列 52。上排设备，下排选场｜Wave 41 基线：轻松、标准、传奇｜Wave 52 Dev：新手、标准、职业、王牌，记忆偏好，旧编号 2 对应职业"><img data-src="./w53-diff/images/03_setup.webp" loading="lazy" decoding="async" alt="D10 电脑难度与记忆：左列 41，右列 52。上排设备，下排选场"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -846,13 +924,16 @@
           <div class="w53-risk"><b>风险提示</b><span>两项独立状态不能并入旧六位标志</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/v2_party/party_drawer.gd</code></li><li><code>scripts/v2_party/party_rules_engine.gd</code></li><li><code>scripts/game/stage_select_menu.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D11">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D11">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D11：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D11 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D11" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -874,13 +955,16 @@
           <div class="w53-risk"><b>风险提示</b><span>借用与永久解锁须区分，装备影响平衡</span></div>
           <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/equip_draft/equipment_catalog.gd</code></li><li><code>scripts/equip_draft/equipment_drawer.gd</code></li><li><code>scripts/equip_draft/prematch_loadout.gd</code></li><li><code>scripts/equip_draft/team_share_code.gd</code></li><li><code>scripts/equip_draft/equipment_modifier_pipeline.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D12">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D12">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D12：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D12 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D12" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -902,13 +986,16 @@
           <div class="w53-risk"><b>风险提示</b><span>高帧率有功耗代价，色觉模式需多天气复核</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/welcome_card.gd</code></li><li><code>scripts/game/player_preferences.gd</code></li><li><code>scripts/game/render_budget.gd</code></li><li><code>scripts/game/strike_zone_3d.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D13">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D13">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D13：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D13 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D13" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/01_entry.webp" data-title="D13 · 画质与无障碍" data-desc="左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置｜Wave 41 基线：无统一个人显示卡｜Wave 52 Dev：60、120 或无限帧率，2× MSAA、镜头震动、球路与好球带配色"><img data-src="./w53-diff/images/01_entry.webp" loading="lazy" decoding="async" alt="D13 画质与无障碍：左上 41 主页，右上 52 首次引导，左下 52 主页，右下 52 画质设置"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -933,13 +1020,16 @@
           <div class="w53-risk"><b>风险提示</b><span>切模式需避免残留瞄点</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/input/keyboard_bat_aim.gd</code></li><li><code>scripts/input/player_input.gd</code></li><li><code>scripts/game/strike_zone_3d.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D14">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D14">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D14：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D14 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D14" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -961,13 +1051,16 @@
           <div class="w53-risk"><b>风险提示</b><span>取消演出仍须且只能结算一次</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/clutch_plate_shot.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li><li><code>scripts/game/contact_impact.gd</code></li><li><code>scripts/game/match_live_wire.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D15">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D15">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D15：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D15 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D15" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/07_contact.webp" data-title="D15 · 关键打席慢镜与击停" data-desc="上排 41，下排 52。左为击球前，右为侧拍第 15 步｜Wave 41 基线：已有 0.46 秒击中侧拍、0.62 秒挥空和 0.22 倍慢镜｜Wave 52 Dev：改变高压触发、机位及轨道，挥空延至 0.80 秒；击中时长不变，普通触球按档击停"><img data-src="./w53-diff/images/07_contact.webp" loading="lazy" decoding="async" alt="D15 关键打席慢镜与击停：上排 41，下排 52。左为击球前，右为侧拍第 15 步"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -992,13 +1085,16 @@
           <div class="w53-risk"><b>风险提示</b><span>实测击中慢镜时未见闪窗，不能把擦边定格等同击中</span></div>
           <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/game/pitch_zone_replay_widget.gd</code></li><li><code>scripts/game/strike_replay_panel.gd</code></li><li><code>scripts/game/strike_zone_3d.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li><li><code>scripts/game/hud.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D16">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D16">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D16：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D16 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D16" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/07_contact.webp" data-title="D16 · 好球带与上球回看" data-desc="上排 41，下排 52。左为击球前，右为侧拍第 15 步｜Wave 41 基线：已有好球带及带球速和历史的回看卡｜Wave 52 Dev：无跑者的 CPU 捕手回传也可显示卡片，临界未挥棒球有擦边定格"><img data-src="./w53-diff/images/07_contact.webp" loading="lazy" decoding="async" alt="D16 好球带与上球回看：上排 41，下排 52。左为击球前，右为侧拍第 15 步"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -1023,13 +1119,16 @@
           <div class="w53-risk"><b>风险提示</b><span>同优先级可立即替换，和其他播报叠加</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/match_live_wire.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li><li><code>scripts/game/mode_menu.gd</code></li><li><code>scripts/game/match_commentary_bank.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D17">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D17">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D17：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D17 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D17" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/06_live.webp" data-title="D17 · 实况与气势条" data-desc="好球带、顶部实况与气势条｜Wave 41 基线：已有比赛消息、播报和击球数据｜Wave 52 Dev：屏幕顶部增加气势、精彩动作及结果短评，暂停菜单可关"><img data-src="./w53-diff/images/06_live.webp" loading="lazy" decoding="async" alt="D17 实况与气势条：好球带、顶部实况与气势条"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -1054,13 +1153,16 @@
           <div class="w53-risk"><b>风险提示</b><span>键盘 I 与手柄 R 提示在 HUD，投手头顶缺少目标提示</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/training_field_3d.gd</code></li><li><code>scripts/game/hud.gd</code></li><li><code>scripts/game/throw_key_bubbles.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D18">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D18">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D18：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D18 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D18" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/09_return.webp" data-title="D18 · 捕手接球后继续活球" data-desc="捕手接球，右下角回投手提示｜Wave 41 基线：已有活球回丘，普通投球接住后未走这套捕手持球流程｜Wave 52 Dev：符合条件时捕手持球、传垒或手动回投手，CPU 可自动处理"><img data-src="./w53-diff/images/09_return.webp" loading="lazy" decoding="async" alt="D18 捕手接球后继续活球：捕手接球，右下角回投手提示"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -1085,13 +1187,16 @@
           <div class="w53-risk"><b>风险提示</b><span>合手与传球提示压在画面中下部</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/pickoff.gd</code></li><li><code>scripts/game/runner_tactics_hud.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D19">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D19">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D19：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D19 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D19" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/08_pickoff.webp" data-title="D19 · 牵制与离垒" data-desc="满垒合手，中央下方牵制面板｜Wave 41 基线：已有真牵、假动作与离垒，两次失手锁真牵｜Wave 52 Dev：扩展合手后三垒操作、搭档扑回与镜头，第三次未抓出局判犯规推进"><img data-src="./w53-diff/images/08_pickoff.webp" loading="lazy" decoding="async" alt="D19 牵制与离垒：满垒合手，中央下方牵制面板"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -1116,13 +1221,16 @@
           <div class="w53-risk"><b>风险提示</b><span>对抗及远程禁用，暂停或切阶段须释放时钟</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/runner_tactics.gd</code></li><li><code>scripts/game/runner_tactics_hud.gd</code></li><li><code>scripts/core/play_rules.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D20">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D20">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D20：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D20 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D20" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -1144,13 +1252,16 @@
           <div class="w53-risk"><b>风险提示</b><span>画面与实际触点必须同源</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/close_play.gd</code></li><li><code>scripts/core/play_rules.gd</code></li><li><code>scripts/ai/baserunning_ai.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D21">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D21">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D21：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D21 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D21" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -1172,13 +1283,16 @@
           <div class="w53-risk"><b>风险提示</b><span>复核要冻结待决事件并防双结算</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/umpire_challenge.gd</code></li><li><code>scripts/game/umpire_desk.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D22">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D22">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D22：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D22 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D22" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -1200,13 +1314,16 @@
           <div class="w53-risk"><b>风险提示</b><span>老玩家熟悉的配球节奏变化</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/ai/pitch_sequencing_ai.gd</code></li><li><code>scripts/ai/roster40_skill_ai.gd</code></li><li><code>scripts/core/ai_difficulty.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D23">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D23">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D23：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D23 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D23" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -1228,13 +1345,16 @@
           <div class="w53-risk"><b>风险提示</b><span>地形反弹时可能反复换追球人</span></div>
           <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/ai/fielding_backup_ai.gd</code></li><li><code>scripts/core/support_planner.gd</code></li><li><code>scripts/core/fielder_selector.gd</code></li><li><code>scripts/game/team_relay.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D24">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D24">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D24：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D24 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D24" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -1256,13 +1376,16 @@
           <div class="w53-risk"><b>风险提示</b><span>提示范围与实际判定需同步</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/core/catch_judge.gd</code></li><li><code>scripts/core/catch_window.gd</code></li><li><code>scripts/game/fielding_range_visual.gd</code></li><li><code>scripts/classic/classic_defense.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D25">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D25">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D25：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D25 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D25" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -1284,13 +1407,16 @@
           <div class="w53-risk"><b>风险提示</b><span>跳过时须交还控制权和相机</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/wall_rob_controller.gd</code></li><li><code>scripts/game/broadcast_director.gd</code></li><li><code>scripts/game/superplay_cutin_overlay.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D26">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D26">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D26：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D26 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D26" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -1312,13 +1438,16 @@
           <div class="w53-risk"><b>风险提示</b><span>换边、暂停、教学与比分刷新顺序敏感</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/stadium_jumbotron_display.gd</code></li><li><code>scripts/game/camera_rig.gd</code></li><li><code>scripts/game/field_builder.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D27">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D27">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D27：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D27 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D27" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/08_pickoff.webp" data-title="D27 · 现场记分板与观察" data-desc="满垒合手，中央下方牵制面板｜Wave 41 基线：已有场地记分板｜Wave 52 Dev：十二场同步 HUD 局分、临时分、垒况、球速和事件灯，按住 Z 拉近，松开回位"><img data-src="./w53-diff/images/08_pickoff.webp" loading="lazy" decoding="async" alt="D27 现场记分板与观察：满垒合手，中央下方牵制面板"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -1343,13 +1472,16 @@
           <div class="w53-risk"><b>风险提示</b><span>每局、打席与半局次数限制各异</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/core/animal_catalog.gd</code></li><li><code>scripts/core/pitch_arsenal.gd</code></li><li><code>scripts/game/challenger_skills.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D28">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D28">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D28：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D28 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D28" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/02_roster.webp" data-title="D28 · 新增五名投手" data-desc="52 选人板，四十人、阵型、守位与替补｜Wave 41 基线：7 名投手｜Wave 52 Dev：增蝠鲼折返、火烈鸟停顿、眼镜蛇斜切、蜗牛存时和萤火虫预告，共 12 名"><img data-src="./w53-diff/images/02_roster.webp" loading="lazy" decoding="async" alt="D28 新增五名投手：52 选人板，四十人、阵型、守位与替补"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -1374,13 +1506,16 @@
           <div class="w53-risk"><b>风险提示</b><span>漏球和假传期间需区分持球权</span></div>
           <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/core/animal_catalog.gd</code></li><li><code>scripts/game/challenger_skills.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D29">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D29">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D29：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D29 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D29" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/02_roster.webp" data-title="D29 · 新增三名捕手" data-desc="52 选人板，四十人、阵型、守位与替补｜Wave 41 基线：蜘蛛、考拉、飞龙｜Wave 52 Dev：加入海象支点接偏传、独角仙挡漏球、美西螈假传"><img data-src="./w53-diff/images/02_roster.webp" loading="lazy" decoding="async" alt="D29 新增三名捕手：52 选人板，四十人、阵型、守位与替补"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -1405,13 +1540,16 @@
           <div class="w53-risk"><b>风险提示</b><span>与界线、障碍和两好球短打规则交叉</span></div>
           <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/core/animal_catalog.gd</code></li><li><code>scripts/game/challenger_skills.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D30">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D30">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D30：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D30 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D30" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/02_roster.webp" data-title="D30 · 新增四名内野手" data-desc="52 选人板，四十人、阵型、守位与替补｜Wave 41 基线：7 名内野手｜Wave 52 Dev：招潮蟹拨球、犰狳绕障、螳螂改线、野猪隐藏短打"><img data-src="./w53-diff/images/02_roster.webp" loading="lazy" decoding="async" alt="D30 新增四名内野手：52 选人板，四十人、阵型、守位与替补"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -1436,13 +1574,16 @@
           <div class="w53-risk"><b>风险提示</b><span>依赖场地碰撞与路线预测</span></div>
           <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/core/animal_catalog.gd</code></li><li><code>scripts/game/challenger_skills.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D31">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D31">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D31：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D31 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D31" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/02_roster.webp" data-title="D31 · 新增四名外野手" data-desc="52 选人板，四十人、阵型、守位与替补｜Wave 41 基线：7 名外野手｜Wave 52 Dev：孔雀换防、蝙蝠测壁、旗鱼高抛、北山羊沿崖制动"><img data-src="./w53-diff/images/02_roster.webp" loading="lazy" decoding="async" alt="D31 新增四名外野手：52 选人板，四十人、阵型、守位与替补"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -1467,13 +1608,16 @@
           <div class="w53-risk"><b>风险提示</b><span>不能直接沿用旧平衡结论</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/core/animal_catalog.gd</code></li><li><code>scripts/core/animal_special.gd</code></li><li><code>scripts/game/roster_field_skills.gd</code></li><li><code>scripts/game/animal_skill_actions.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D32">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D32">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D32：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D32 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D32" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -1495,13 +1639,16 @@
           <div class="w53-risk"><b>风险提示</b><span>调整相对扩编初版，非对 41 同角色削弱</span></div>
           <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/core/challenger_pack.gd</code></li><li><code>scripts/game/challenger_skills.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D33">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D33">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D33：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D33 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D33" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -1523,13 +1670,16 @@
           <div class="w53-risk"><b>风险提示</b><span>极端姿势下检查穿模和接球点</span></div>
           <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/game/animal_model_builder.gd</code></li><li><code>scripts/game/animal_rig_animator.gd</code></li><li><code>scripts/game/challenger_sculpt.gd</code></li><li><code>scripts/game/animal_3d.gd</code></li><li><code>scripts/game/animal_mesh_sculptor.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D34">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D34">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D34：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D34 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D34" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/12_modes.webp" data-title="D34 · 模型、左右打与持具" data-desc="挑战入口、图鉴、打击练习馆、联机大厅，按行阅读｜Wave 41 基线：原 24 套造型与击球动作｜Wave 52 Dev：追加新角色网格、鳍与甲壳等部件，镜像左打动作，修正握持与飞龙手套淡出"><img data-src="./w53-diff/images/12_modes.webp" loading="lazy" decoding="async" alt="D34 模型、左右打与持具：挑战入口、图鉴、打击练习馆、联机大厅，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -1554,13 +1704,16 @@
           <div class="w53-risk"><b>风险提示</b><span>同屏多技能可能遮球，需检查回收</span></div>
           <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/game/field_skill_relief.gd</code></li><li><code>scripts/game/signature_strokes.gd</code></li><li><code>scripts/game/skill_emblems.gd</code></li><li><code>scripts/game/out_feedback.gd</code></li><li><code>scripts/game/field_vfx.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D35">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D35">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D35：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D35 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D35" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/02_roster.webp" data-title="D35 · 技能特效与头像资源" data-desc="52 选人板，四十人、阵型、守位与替补｜Wave 41 基线：已有基础技能特效与头像｜Wave 52 Dev：40 人三色技能纹样、范围轮廓、头像和出局贴图，粒子池复用"><img data-src="./w53-diff/images/02_roster.webp" loading="lazy" decoding="async" alt="D35 技能特效与头像资源：52 选人板，四十人、阵型、守位与替补"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -1585,13 +1738,16 @@
           <div class="w53-risk"><b>风险提示</b><span>同刻风向不同，修复须同步物理、预判、图示和文案</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/core/wind_field.gd</code></li><li><code>scripts/game/stadium_meadow.gd</code></li><li><code>scripts/core/ball_physics.gd</code></li><li><code>shaders/meadow_drift.gdshader</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D36">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D36">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D36：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D36 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D36" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/05_meadow.webp" data-title="D36 · 风车草原的两条风带" data-desc="风车草原全景，隐藏 HUD 的取景镜头｜Wave 41 基线：无此球场｜Wave 52 Dev：左侧顺风、右侧横风，草原风车与木墙、旗帜和漂浮粒子指路"><img data-src="./w53-diff/images/05_meadow.webp" loading="lazy" decoding="async" alt="D36 风车草原的两条风带：风车草原全景，隐藏 HUD 的取景镜头"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -1616,13 +1772,16 @@
           <div class="w53-risk"><b>风险提示</b><span>斜面接缝会改变滚地落点</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/core/temple_terraces.gd</code></li><li><code>scripts/game/stadium_temple.gd</code></li><li><code>scripts/core/field_geometry.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D37">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D37">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D37：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D37 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D37" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -1644,13 +1803,16 @@
           <div class="w53-risk"><b>风险提示</b><span>飞行预判、守备和镜头需用同一地形</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/core/volcano_paths.gd</code></li><li><code>scripts/core/volcano_terrain.gd</code></li><li><code>scripts/game/stadium_volcano.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D38">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D38">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D38：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D38 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D38" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -1672,13 +1834,16 @@
           <div class="w53-risk"><b>风险提示</b><span>注意边界判决、破损重置和延长局</span></div>
           <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/core/rooftop_course.gd</code></li><li><code>scripts/core/rooftop_contact.gd</code></li><li><code>scripts/game/rooftop_installations.gd</code></li><li><code>scripts/game/stadium_rooftop_park.gd</code></li><li><code>scripts/core/match_state.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D39">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D39">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D39：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D39 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D39" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -1700,13 +1865,16 @@
           <div class="w53-risk"><b>风险提示</b><span>同坐标水面与桥面判区需一致</span></div>
           <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/core/valley_stream.gd</code></li><li><code>scripts/game/valley_park.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D40">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D40">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D40：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D40 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D40" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -1728,13 +1896,16 @@
           <div class="w53-risk"><b>风险提示</b><span>新旧冰雪场规则不要混用</span></div>
           <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/core/aurora_valley.gd</code></li><li><code>scripts/game/stadium_aurora.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D41">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D41">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D41：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D41 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D41" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -1756,13 +1927,16 @@
           <div class="w53-risk"><b>风险提示</b><span>天气、地表与灯光组合需分开验收</span></div>
           <details class="w53-files"><summary>涉及源码路径（7）</summary><ul><li><code>scripts/core/stage_catalog.gd</code></li><li><code>scripts/game/stadium_atmosphere.gd</code></li><li><code>scripts/game/stadium_ambient_life.gd</code></li><li><code>scripts/game/match_time_of_day_atmosphere.gd</code></li><li><code>scripts/game/stadium_harbor_park.gd</code></li><li><code>scripts/game/stadium_cloudtop_park.gd</code></li><li><code>scripts/game/field_builder.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D42">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D42">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D42：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D42 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D42" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/03_setup.webp" data-title="D42 · 原六场及昼夜氛围" data-desc="左列 41，右列 52。上排设备，下排选场｜Wave 41 基线：晴空、森林、冰川、港口、樱花、云顶及天气已存在｜Wave 52 Dev：十二场适配天气、环境活动、场边道具和分区观众"><img data-src="./w53-diff/images/03_setup.webp" loading="lazy" decoding="async" alt="D42 原六场及昼夜氛围：左列 41，右列 52。上排设备，下排选场"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -1787,13 +1961,16 @@
           <div class="w53-risk"><b>风险提示</b><span>大块金色按钮与底部键帽层级冲突</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/mvp_cover.gd</code></li><li><code>scripts/game/box_score_panel.gd</code></li><li><code>scripts/replay/play_of_game.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D43">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D43">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D43：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D43 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D43" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/10_mvp.webp" data-title="D43 · MVP 封面与最佳一球按钮" data-desc="MVP 封面、评分与最佳一球按钮｜Wave 41 基线：已有逐局数据、MVP 和玩家颁奖｜Wave 52 Dev：有候选片段时展开封面，展示评分与 V 或方向上回看入口，C 切回技术统计"><img data-src="./w53-diff/images/10_mvp.webp" loading="lazy" decoding="async" alt="D43 MVP 封面与最佳一球按钮：MVP 封面、评分与最佳一球按钮"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -1818,13 +1995,16 @@
           <div class="w53-risk"><b>风险提示</b><span>准备等待进入片头，实测可延后至第 844 帧</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/replay/replay_recorder.gd</code></li><li><code>scripts/replay/replay_director_player.gd</code></li><li><code>scripts/replay/replay_code.gd</code></li><li><code>scripts/game/training_field_3d.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D44">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D44">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D44：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D44 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D44" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/11_replay.webp" data-title="D44 · 最佳一球起播与机位" data-desc="同一封面进入回看，触球后第 3 帧｜Wave 41 基线：原有聚会标记高光｜Wave 52 Dev：另录 60 Hz 投球片段，保留前三评分和最多 12 段，自动机位及触球降速"><img data-src="./w53-diff/images/11_replay.webp" loading="lazy" decoding="async" alt="D44 最佳一球起播与机位：同一封面进入回看，触球后第 3 帧"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -1849,13 +2029,16 @@
           <div class="w53-risk"><b>风险提示</b><span>两套格式和时钟不同，旧高光仍按标记前后截取</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/replay/replay_vault.gd</code></li><li><code>scripts/replay/replay_hud.gd</code></li><li><code>scripts/v2_party/replay_stream.gd</code></li><li><code>scripts/v2_party/highlight_page.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D45">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D45">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D45：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D45 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D45" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/11_replay.webp" data-title="D45 · 录像库、分享与旧高光" data-desc="同一封面进入回看，触球后第 3 帧｜Wave 41 基线：已有聚会高光页、复制与导出｜Wave 52 Dev：增加 AB2R1 独立播放器和本机库，旧页接入导演入口，姿势与轨迹分页压缩"><img data-src="./w53-diff/images/11_replay.webp" loading="lazy" decoding="async" alt="D45 录像库、分享与旧高光：同一封面进入回看，触球后第 3 帧"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -1880,13 +2063,16 @@
           <div class="w53-risk"><b>风险提示</b><span>投降、验收档、杯赛、重赛各有写入边界</span></div>
           <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/core/local_records_store.gd</code></li><li><code>scripts/core/box_score.gd</code></li><li><code>scripts/core/career_context.gd</code></li><li><code>scripts/game/player_award_page.gd</code></li><li><code>scripts/game/records_menu.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D46">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D46">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D46：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D46 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D46" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -1908,13 +2094,16 @@
           <div class="w53-risk"><b>风险提示</b><span>平台桥接不代表已连正式 Steamworks</span></div>
           <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/core/career_honors.gd</code></li><li><code>scripts/core/achievement_manager.gd</code></li><li><code>scripts/game/achievement_toast_and_wall.gd</code></li><li><code>scripts/platform/steam_platform_bridge.gd</code></li><li><code>docs/steam_auto_cloud.json</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D47">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D47">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D47：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D47 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D47" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -1936,13 +2125,16 @@
           <div class="w53-risk"><b>风险提示</b><span>有报纸时肩键翻报而非切馆，单期看似失灵</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/clubhouse.gd</code></li><li><code>scripts/game/club_card.gd</code></li><li><code>scripts/game/gazette_page.gd</code></li><li><code>scripts/core/club_archive.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D48">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D48">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D48：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D48 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D48" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/04_club.webp" data-title="D48 · 总部闪卡、剪报和奖杯" data-desc="52 闪卡 → 剪报 → 退回子菜单 → 再退主页，按行阅读｜Wave 41 基线：已有战绩馆、成就墙、图鉴｜Wave 52 Dev：总部增加闪卡翻面、赛后剪报与导出、梦之队、奖杯周刊架"><img data-src="./w53-diff/images/04_club.webp" loading="lazy" decoding="async" alt="D48 总部闪卡、剪报和奖杯：52 闪卡 → 剪报 → 退回子菜单 → 再退主页，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -1967,13 +2159,16 @@
           <div class="w53-risk"><b>风险提示</b><span>旧槽空值和损坏扩展字段须隔离</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/core/dream_teams.gd</code></li><li><code>scripts/core/cup_clubs.gd</code></li><li><code>scripts/game/cup_club_editor.gd</code></li><li><code>scripts/game/clubhouse.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D49">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D49">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D49：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D49 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D49" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/04_club.webp" data-title="D49 · 梦之队编辑与迁移" data-desc="52 闪卡 → 剪报 → 退回子菜单 → 再退主页，按行阅读｜Wave 41 基线：杯赛旧五槽自建队｜Wave 52 Dev：六槽预设、队徽配色、装备、出场顺序，支持导入对战和杯赛"><img data-src="./w53-diff/images/04_club.webp" loading="lazy" decoding="async" alt="D49 梦之队编辑与迁移：52 闪卡 → 剪报 → 退回子菜单 → 再退主页，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -1998,13 +2193,16 @@
           <div class="w53-risk"><b>风险提示</b><span>独立视口退出时需释放资源</span></div>
           <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/game/animal_codex_menu.gd</code></li><li><code>scripts/game/animal_codex_stage.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D50">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D50">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D50：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D50 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D50" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/12_modes.webp" data-title="D50 · 360° 图鉴观赏室" data-desc="挑战入口、图鉴、打击练习馆、联机大厅，按行阅读｜Wave 41 基线：已有拖动旋转、技能预览｜Wave 52 Dev：扩至 40 人，增加缩放、主客皮肤、家族声音与操作提示"><img data-src="./w53-diff/images/12_modes.webp" loading="lazy" decoding="async" alt="D50 360° 图鉴观赏室：挑战入口、图鉴、打击练习馆、联机大厅，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -2029,13 +2227,16 @@
           <div class="w53-risk"><b>风险提示</b><span>剧情进度与自由比赛可选池应分离</span></div>
           <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/equip_draft/draft_journey.gd</code></li><li><code>scripts/equip_draft/journey_pages.gd</code></li><li><code>scripts/equip_draft/island_chart.gd</code></li><li><code>scripts/equip_draft/story_campaign_state.gd</code></li><li><code>scripts/equip_draft/rookie_shiba_roster.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D51">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D51">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D51：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D51 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D51" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/12_modes.webp" data-title="D51 · 群岛选秀故事" data-desc="挑战入口、图鉴、打击练习馆、联机大厅，按行阅读｜Wave 41 基线：无主菜单选秀故事｜Wave 52 Dev：序章可重看，纸剧场与两阶段地图、柴犬新秀选人、招募组队、云上决战"><img data-src="./w53-diff/images/12_modes.webp" loading="lazy" decoding="async" alt="D51 群岛选秀故事：挑战入口、图鉴、打击练习馆、联机大厅，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -2060,13 +2261,16 @@
           <div class="w53-risk"><b>风险提示</b><span>29 份遭遇配置和新增 16 动物是两个口径</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/equip_draft/challenger_registry.gd</code></li><li><code>scripts/equip_draft/challenger_pages.gd</code></li><li><code>scripts/equip_draft/skill_closeup.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D52">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D52">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D52：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D52 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D52" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -2088,13 +2292,16 @@
           <div class="w53-risk"><b>风险提示</b><span>旧课号不能逐项类比，教学暂停独立于实战</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/tutorial/baseball_101_catalog.gd</code></li><li><code>scripts/tutorial/baseball_101_controller.gd</code></li><li><code>scripts/tutorial/modern_lessons.gd</code></li><li><code>scripts/tutorial/lesson_board.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D53">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D53">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D53：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D53 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D53" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -2116,13 +2323,16 @@
           <div class="w53-risk"><b>风险提示</b><span>试炼提示与实战开关有差异</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/animal_trial_catalog.gd</code></li><li><code>scripts/game/animal_trial_ui.gd</code></li><li><code>scripts/game/animal_trial_controller.gd</code></li><li><code>scripts/game/fungo_tutorial.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D54">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D54">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D54：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D54 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D54" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -2144,13 +2354,16 @@
           <div class="w53-risk"><b>风险提示</b><span>练习参数和统计不可混入正式比赛</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/batting_cage.gd</code></li><li><code>scripts/game/batting_cage_view.gd</code></li><li><code>scripts/game/practice_drills.gd</code></li><li><code>scripts/game/mode_menu.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D55">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D55">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D55：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D55 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D55" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/12_modes.webp" data-title="D55 · 自定义打击练习馆" data-desc="挑战入口、图鉴、打击练习馆、联机大厅，按行阅读｜Wave 41 基线：已有自由训练及自定义局面｜Wave 52 Dev：新增六种球路、65–180 km/h、落点与供球间隔、近 20 球统计，挑战页有快捷入口"><img data-src="./w53-diff/images/12_modes.webp" loading="lazy" decoding="async" alt="D55 自定义打击练习馆：挑战入口、图鉴、打击练习馆、联机大厅，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -2175,13 +2388,16 @@
           <div class="w53-risk"><b>风险提示</b><span>单场局数和系列胜场须区分</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/championship_cup_controller.gd</code></li><li><code>scripts/game/championship_cup_ui.gd</code></li><li><code>scripts/core/arcade_draw.gd</code></li><li><code>scripts/game/trophy_ceremony_3d.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D56">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D56">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D56：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D56 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D56" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -2203,13 +2419,16 @@
           <div class="w53-risk"><b>风险提示</b><span>屋顶越墙与普通场距离判定不同</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/homerun_derby_controller.gd</code></li><li><code>scripts/game/homerun_derby_ui.gd</code></li><li><code>scripts/game/target_arcade_ui.gd</code></li><li><code>scripts/game/clutch_scenarios_ui.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D57">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D57">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D57：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D57 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D57" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/12_modes.webp" data-title="D57 · 本垒打大赛与街机" data-desc="挑战入口、图鉴、打击练习馆、联机大厅，按行阅读｜Wave 41 基线：已有大赛、靶场与绝境挑战｜Wave 52 Dev：大赛扩编、远距得分档、连击、末段加时及平局加赛，其他挑战适配键位与文案"><img data-src="./w53-diff/images/12_modes.webp" loading="lazy" decoding="async" alt="D57 本垒打大赛与街机：挑战入口、图鉴、打击练习馆、联机大厅，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -2234,13 +2453,16 @@
           <div class="w53-risk"><b>风险提示</b><span>局域网可用性取决于网段与权限，截图只证入口</span></div>
           <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/net_sim/online_lobby_ui.gd</code></li><li><code>scripts/net_sim/lan_beacons.gd</code></li><li><code>scripts/net_sim/quick_match.gd</code></li><li><code>scripts/net_sim/online_lineup.gd</code></li><li><code>scripts/game/mode_menu.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D58">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D58">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D58：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D58 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D58" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/12_modes.webp" data-title="D58 · 桌面联机与局域网大厅" data-desc="挑战入口、图鉴、打击练习馆、联机大厅，按行阅读｜Wave 41 基线：无主页独立联机入口｜Wave 52 Dev：好友房、房间发现、快速匹配与确认、候场、昵称排阵、观战与再战"><img data-src="./w53-diff/images/12_modes.webp" loading="lazy" decoding="async" alt="D58 桌面联机与局域网大厅：挑战入口、图鉴、打击练习馆、联机大厅，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -2265,13 +2487,16 @@
           <div class="w53-risk"><b>风险提示</b><span>模拟弱网不代表公网表现</span></div>
           <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/net_sim/authority.gd</code></li><li><code>scripts/net_sim/replica.gd</code></li><li><code>scripts/net_sim/net_lag_compensator.gd</code></li><li><code>scripts/net_sim/lan_room_session.gd</code></li><li><code>scripts/net_sim/roster_wire.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D59">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D59">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D59：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D59 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D59" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -2293,13 +2518,16 @@
           <div class="w53-risk"><b>风险提示</b><span>无正式 AppID 和 GodotSteam 二进制，不能宣称公网已开通</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/platform/steam_platform_bridge.gd</code></li><li><code>scripts/net_poc/steam_sdr_transport.gd</code></li><li><code>scripts/net_poc/steam_sdr_transport_stub.gd</code></li><li><code>project.godot</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D60">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D60">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D60：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D60 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D60" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         <figure class="w53-thumb-wrap">
           <button class="rv-shot shot w53-thumb" type="button" data-full="./w53-diff/images/12_modes.webp" data-title="D60 · Steam 邀请与中继" data-desc="挑战入口、图鉴、打击练习馆、联机大厅，按行阅读｜Wave 41 基线：无平台自动加载桥接｜Wave 52 Dev：平台检测、好友邀请与 SDR 传输接口，离线回退"><img data-src="./w53-diff/images/12_modes.webp" loading="lazy" decoding="async" alt="D60 Steam 邀请与中继：挑战入口、图鉴、打击练习馆、联机大厅，按行阅读"><span class="rv-zoom">点击放大真机图 ↗</span></button>
@@ -2324,13 +2552,16 @@
           <div class="w53-risk"><b>风险提示</b><span>长文本和混合语言仍需逐屏验收</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/i18n/localization.gd</code></li><li><code>scripts/i18n/local_copy.gd</code></li><li><code>scripts/i18n/pack20.gd</code></li><li><code>project.godot</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D61">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D61">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D61：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D61 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D61" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -2352,13 +2583,16 @@
           <div class="w53-risk"><b>风险提示</b><span>Switch 确认返回与肩键不要按 Xbox 物理位硬套</span></div>
           <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/game/binding_panel.gd</code></li><li><code>scripts/game/controls_sheet.gd</code></li><li><code>scripts/input/control_bindings.gd</code></li><li><code>scripts/game/input_prompt_glyph.gd</code></li><li><code>scripts/input/cap_art.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D62">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D62">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D62：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D62 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D62" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -2380,13 +2614,16 @@
           <div class="w53-risk"><b>风险提示</b><span>不同设备强度与实际支持未实测</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/core/haptics_profile.gd</code></li><li><code>scripts/core/rumble_manager.gd</code></li><li><code>scripts/input/control_bindings.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D63">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D63">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D63：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D63 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D63" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -2408,13 +2645,16 @@
           <div class="w53-risk"><b>风险提示</b><span>叠音会影响提示可辨性，未做听感盲测</span></div>
           <details class="w53-files"><summary>涉及源码路径（5）</summary><ul><li><code>scripts/audio/family_foley.gd</code></li><li><code>scripts/audio/surface_foley.gd</code></li><li><code>scripts/audio/ballpark_music_engine.gd</code></li><li><code>scripts/game/sfx_manager.gd</code></li><li><code>default_bus_layout.tres</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D64">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D64">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D64：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D64 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D64" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -2436,13 +2676,16 @@
           <div class="w53-risk"><b>风险提示</b><span>切页、跳过、换焦点时需恢复缩放与透明度</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/ui_juice_director.gd</code></li><li><code>scripts/game/club_print.gd</code></li><li><code>scripts/game/pavilion_enamel.gd</code></li><li><code>scripts/equip_draft/skill_closeup.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D65">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D65">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D65：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D65 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D65" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -2464,13 +2707,16 @@
           <div class="w53-risk"><b>风险提示</b><span>首帧成本与长局内存需分测，未承诺帧率提升</span></div>
           <details class="w53-files"><summary>涉及源码路径（4）</summary><ul><li><code>scripts/game/render_budget.gd</code></li><li><code>scripts/game/snow_pipeline_warmup.gd</code></li><li><code>scripts/game/field_vfx.gd</code></li><li><code>scripts/game/mode_menu.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D66">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D66">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D66：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D66 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D66" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -2492,13 +2738,16 @@
           <div class="w53-risk"><b>风险提示</b><span>预设不等于已发行；移动触控和新骨架试点不在此 SHA</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>export_presets.cfg</code></li><li><code>project.godot</code></li><li><code>docs/STEAM_STORE_INTEGRATION_GUIDE.md</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D67">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D67">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D67：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D67 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D67" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -2520,13 +2769,16 @@
           <div class="w53-risk"><b>风险提示</b><span>强对比与地形遮挡须一起检查</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/ball_3d.gd</code></li><li><code>scripts/game/ball_and_base_juice.gd</code></li><li><code>scripts/game/pitch_type_trail_fx.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D68">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D68">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D68：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D68 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D68" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -2548,13 +2800,16 @@
           <div class="w53-risk"><b>风险提示</b><span>复核、暂停与练习输入不能抢占</span></div>
           <details class="w53-files"><summary>涉及源码路径（3）</summary><ul><li><code>scripts/game/photo_mode_controller.gd</code></li><li><code>scripts/game/outfield_laser_arena.gd</code></li><li><code>scripts/ui/practice_situation.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D69">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D69">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D69：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D69 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D69" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -2576,13 +2831,16 @@
           <div class="w53-risk"><b>风险提示</b><span>需分别看三局和九局推进，不能只看天气卡</span></div>
           <details class="w53-files"><summary>涉及源码路径（2）</summary><ul><li><code>scripts/game/match_time_of_day_atmosphere.gd</code></li><li><code>scripts/game/stadium_atmosphere.gd</code></li></ul></details>
           <div class="w53-decisions" data-w53-decisions="D70">
-            <span class="w53-dec-label">快捷批注（本机草稿）</span>
+            <span class="w53-dec-label">快捷批注</span>
             <button class="w53-dec-btn" type="button" data-w53-dec="keep" data-prefix="【保留进基线】">✅ 保留进基线</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="revise" data-prefix="【需调整】">🔧 需调整</button>
             <button class="w53-dec-btn" type="button" data-w53-dec="rollback" data-prefix="【回滚到 Wave 41】">↩ 回滚到 Wave 41</button>
-            <button class="w53-copy-btn" type="button" data-w53-copy="D70">📋 复制前缀文本</button>
-            <span class="w53-dec-status" data-w53-dec-status>D70：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）</span>
+            <input class="w53-note-input" type="text" maxlength="2000" placeholder="补充意见（可选）" aria-label="D70 补充意见" data-w53-note-input>
+            <button class="w53-cloud-submit" type="button" data-w53-cloud-submit>☁️ 提交云端</button>
+            <button class="w53-copy-btn" type="button" data-w53-copy="D70" title="复制本机前缀文本" aria-label="复制前缀文本">📋</button>
+            <span class="w53-dec-status" data-w53-dec-status></span>
           </div>
+          <div class="w53-cloud-notes" data-w53-cloud-notes hidden></div>
         </div>
         
       </div>
@@ -5689,8 +5947,15 @@
 </script>
 
 
+
 <script>
 (function () {
+  'use strict';
+  var IS_MIRROR = location.pathname.indexOf('/animal-baseball-blog/') === 0;
+  var API_BASE = IS_MIRROR ? '/animal-baseball-blog/api/review-diff-notes' : '';
+  var MIRROR_PAGE = 'http://8.155.146.140:8080/animal-baseball-blog/review/';
+  var TOKEN_KEY = 'ab_review_token';
+  var STORE_KEY = 'w53_diff_decisions_v1';
   var cards = [].slice.call(document.querySelectorAll('#w53-cards .w53-card'));
   if (!cards.length) return;
   var catBtns = [].slice.call(document.querySelectorAll('.w53-pill[data-w53-cat]'));
@@ -5699,10 +5964,72 @@
   var emptyEl = document.getElementById('w53-empty');
   var resetBtn = document.getElementById('w53-reset');
   var cat = 'all', st = 'all';
+  var PREFIX = { keep: '【保留进基线】', revise: '【需调整】', rollback: '【回滚到 Wave 41】' };
+  var CLOUD_DEC = { keep: 'keep', revise: 'adjust', rollback: 'rollback' };
+  var DEC_LABEL = { keep: '✅ 保留进基线', adjust: '🔧 需调整', rollback: '↩ 回滚到 Wave 41', note: '💬 备注' };
+  var decisions = {};
+  try { decisions = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { decisions = {}; }
+  function saveDecisions() { try { localStorage.setItem(STORE_KEY, JSON.stringify(decisions)); } catch (e) {} }
+  function lsGetToken() { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
+  function lsSetToken(v) { try { if (v) localStorage.setItem(TOKEN_KEY, v); else localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+  var state = { token: '', unlocked: false, loading: false, notes: [], error: '', busy: {} };
+  // 与 Mega 页一致的 ?key= 解锁：立即移除 URL 中的 key 并缓存到同一个 localStorage 键
+  (function handleUrlKey() {
+    try {
+      var u = new URL(location.href);
+      var raw = u.searchParams.get('key');
+      if (raw !== null) {
+        var key = (raw || '').trim();
+        var remaining = u.searchParams;
+        remaining.delete('key');
+        var qs = remaining.toString();
+        var clean = u.pathname + (qs ? '?' + qs : '') + u.hash;
+        history.replaceState(null, '', clean);
+        if (key) { state.token = key; lsSetToken(key); }
+      }
+    } catch (e) {}
+  })();
+  if (!state.token) state.token = lsGetToken();
+
+  function fullText(card, dec) {
+    var id = card.getAttribute('data-w53-id');
+    var title = card.getAttribute('data-w53-title') || '';
+    return (PREFIX[dec] || '') + id + ' ' + title;
+  }
+  function renderCardLocal(card) {
+    var id = card.getAttribute('data-w53-id');
+    var rec = decisions['w52diff:' + id] || null;
+    var dec = rec && rec.decision ? rec.decision : '';
+    [].forEach.call(card.querySelectorAll('.w53-dec-btn'), function (b) {
+      b.classList.toggle('active', b.getAttribute('data-w53-dec') === dec);
+    });
+    var stEl = card.querySelector('[data-w53-dec-status]');
+    if (stEl && !stEl.getAttribute('data-keep-msg')) {
+      stEl.textContent = rec ? ('本机草稿：' + (PREFIX[dec] || '') + '（未提交云端）') : '';
+    }
+  }
+  function setCardMsg(card, msg) {
+    var stEl = card.querySelector('[data-w53-dec-status]');
+    if (stEl) { stEl.textContent = msg || ''; }
+  }
+  function cloudHasNote(id) {
+    for (var i = 0; i < state.notes.length; i++) { if (state.notes[i] && state.notes[i].item_id === id) return true; }
+    return false;
+  }
+  function hasLocalDraft(id) { return !!decisions['w52diff:' + id]; }
+  function isNoted(card) {
+    var id = card.getAttribute('data-w53-id');
+    if (IS_MIRROR && state.unlocked) return cloudHasNote(id);
+    return hasLocalDraft(id);
+  }
   function applyFilter() {
     var shown = 0;
     cards.forEach(function (card) {
-      var ok = (cat === 'all' || card.getAttribute('data-w53-cat') === cat) && (st === 'all' || card.getAttribute('data-w53-status') === st);
+      var catOk = (cat === 'all' || card.getAttribute('data-w53-cat') === cat);
+      var stOk = true;
+      if (st === 'noted') stOk = isNoted(card);
+      else if (st !== 'all') stOk = card.getAttribute('data-w53-status') === st;
+      var ok = catOk && stOk;
       card.hidden = !ok;
       if (ok) shown++;
     });
@@ -5726,61 +6053,242 @@
     cat = 'all'; st = 'all';
     setActive(catBtns, 'data-w53-cat', 'all'); setActive(stBtns, 'data-w53-status', 'all'); applyFilter();
   });
-  var STORE_KEY = 'w53_diff_decisions_v1';
-  var decisions = {};
-  try { decisions = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { decisions = {}; }
-  var PREFIX = { keep: '【保留进基线】', revise: '【需调整】', rollback: '【回滚到 Wave 41】' };
-  function saveDecisions() { try { localStorage.setItem(STORE_KEY, JSON.stringify(decisions)); } catch (e) {} }
-  function fullText(card, dec) {
-    var id = card.getAttribute('data-w53-id');
-    var title = card.getAttribute('data-w53-title') || '';
-    return (PREFIX[dec] || '') + id + ' ' + title;
-  }
-  function renderCard(card) {
-    var id = card.getAttribute('data-w53-id');
-    var rec = decisions['w52diff:' + id] || null;
-    var dec = rec && rec.decision ? rec.decision : '';
-    [].forEach.call(card.querySelectorAll('.w53-dec-btn'), function (b) {
-      b.classList.toggle('active', b.getAttribute('data-w53-dec') === dec);
+
+  function api(path, opts) {
+    opts = opts || {};
+    var headers = {};
+    if (state.token) headers['X-Review-Token'] = state.token;
+    var init = { method: opts.method || 'GET', headers: headers, cache: 'no-store' };
+    if (opts.body) { headers['Content-Type'] = 'application/json'; init.body = opts.body; }
+    return fetch(API_BASE + path, init).then(function (res) {
+      return res.text().then(function (txt) {
+        var data = null;
+        try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
+        if (!res.ok) {
+          var err = new Error((data && data.message) || ('HTTP ' + res.status));
+          err.status = res.status;
+          err.data = data;
+          throw err;
+        }
+        return data;
+      });
     });
-    var stEl = card.querySelector('[data-w53-dec-status]');
-    if (stEl) {
-      if (dec) stEl.textContent = id + '：本机草稿已标记 ' + (PREFIX[dec] || '') + '（键 w52diff:' + id + '，仅保存在本机，不写服务器）';
-      else stEl.textContent = id + '：未标记（本机草稿，不写服务器；选择后仅保存在本机浏览器）';
+  }
+  function fmtTime(v) {
+    if (!v) return '';
+    return String(v).replace('T', ' ').slice(0, 16);
+  }
+  function notesFor(id) {
+    return state.notes.filter(function (n) { return n && n.item_id === id; });
+  }
+  function renderCloudNotes(card) {
+    var id = card.getAttribute('data-w53-id');
+    var box = card.querySelector('[data-w53-cloud-notes]');
+    if (!box) return;
+    var notes = notesFor(id);
+    box.textContent = '';
+    if (!notes.length) { box.hidden = true; return; }
+    box.hidden = false;
+    notes.forEach(function (note) {
+      var el = document.createElement('div'); el.className = 'w53-cloud-note';
+      var head = document.createElement('div'); head.className = 'w53-cloud-note-head';
+      var decKey = note.decision || 'note';
+      var dec = document.createElement('span'); dec.className = 'w53-cnote-dec dec-' + decKey; dec.textContent = DEC_LABEL[decKey] || ('💬 ' + decKey); head.appendChild(dec);
+      var handled = note.status === 'handled';
+      var stb = document.createElement('span'); stb.className = 'w53-cnote-status ' + (handled ? 'handled' : 'unread'); stb.textContent = handled ? '✅ Hoshi 已回读' : '⏳ 待 Hoshi 回读'; head.appendChild(stb);
+      var tm = document.createElement('span'); tm.className = 'w53-cnote-time'; tm.textContent = fmtTime(note.created_at); head.appendChild(tm);
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'w53-cnote-del'; del.textContent = '删除'; del.title = '删除此云端备注'; del.setAttribute('data-w53-note-del', note.id || '');
+      del.addEventListener('click', function () { deleteCloudNote(note.id, card); });
+      head.appendChild(del);
+      el.appendChild(head);
+      if (note.text) { var tx = document.createElement('div'); tx.className = 'w53-cnote-text'; tx.textContent = note.text; el.appendChild(tx); }
+      if (note.hoshi_reply) { var rp = document.createElement('div'); rp.className = 'w53-cnote-reply'; rp.textContent = 'Hoshi 回复：' + note.hoshi_reply; el.appendChild(rp); }
+      box.appendChild(el);
+    });
+  }
+  function renderCloudBar() {
+    var statusEl = document.getElementById('w53-cloud-status');
+    var keyInput = document.getElementById('w53-key-input');
+    var keyBtn = document.getElementById('w53-key-btn');
+    var refreshBtn = document.getElementById('w53-key-refresh');
+    var logoutBtn = document.getElementById('w53-key-logout');
+    var mirrorLink = document.getElementById('w53-mirror-link');
+    var hintEl = document.getElementById('w53-cloud-hint');
+    if (!statusEl) return;
+    if (!IS_MIRROR) {
+      statusEl.textContent = '☁️ 云端备注：仅阿里云镜像可解锁/提交/回读；主站保留本机草稿';
+      if (keyInput) keyInput.hidden = true;
+      if (keyBtn) keyBtn.hidden = true;
+      if (refreshBtn) refreshBtn.hidden = true;
+      if (logoutBtn) logoutBtn.hidden = true;
+      if (hintEl) hintEl.textContent = '与 Mega 页同款口令缓存（镜像同源）';
+      if (mirrorLink) { mirrorLink.hidden = false; mirrorLink.setAttribute('href', MIRROR_PAGE + (location.hash || '')); }
+      return;
     }
+    if (mirrorLink) mirrorLink.hidden = true;
+    if (hintEl) hintEl.textContent = '与 Mega 页共用口令缓存（ab_review_token）';
+    var noted = 0, unread = 0, handled = 0, seen = {};
+    state.notes.forEach(function (n) {
+      if (!n) return;
+      if (n.item_id && !seen[n.item_id]) { seen[n.item_id] = true; noted++; }
+      if (n.status === 'handled') handled++; else unread++;
+    });
+    if (state.loading) {
+      statusEl.textContent = '☁️ 云端备注：读取中…';
+      if (keyInput) keyInput.hidden = true;
+      if (keyBtn) keyBtn.hidden = true;
+      if (refreshBtn) refreshBtn.hidden = true;
+      if (logoutBtn) logoutBtn.hidden = true;
+      return;
+    }
+    if (state.unlocked) {
+      statusEl.textContent = '☁️ 云端已备注 ' + noted + '/70 · 待回读 ' + unread + ' · 已回读 ' + handled;
+      if (keyInput) keyInput.hidden = true;
+      if (keyBtn) keyBtn.hidden = true;
+      if (refreshBtn) refreshBtn.hidden = false;
+      if (logoutBtn) logoutBtn.hidden = false;
+      return;
+    }
+    statusEl.textContent = state.error ? ('☁️ 云端备注：' + state.error) : '☁️ 云端备注：未解锁（输入口令解锁云端备注；本机草稿可用）';
+    if (keyInput) keyInput.hidden = false;
+    if (keyBtn) { keyBtn.hidden = false; keyBtn.textContent = '解锁'; }
+    if (refreshBtn) refreshBtn.hidden = true;
+    if (logoutBtn) logoutBtn.hidden = !state.token;
+  }
+  function renderAllCloud() {
+    renderCloudBar();
+    cards.forEach(renderCloudNotes);
+    if (st === 'noted') applyFilter();
+  }
+  function handleAuthLoss(msg) {
+    state.unlocked = false; state.loading = false; state.token = ''; lsSetToken(''); state.notes = []; state.error = msg || '口令无效或已失效，请重新输入';
+    renderAllCloud();
+  }
+  function loadCloud() {
+    if (!IS_MIRROR) { renderAllCloud(); return Promise.resolve(); }
+    if (!state.token) {
+      state.unlocked = false; state.loading = false; state.notes = []; state.error = '';
+      renderAllCloud(); return Promise.resolve();
+    }
+    state.loading = true; state.error = '';
+    renderCloudBar();
+    return api('').then(function (notes) {
+      state.loading = false; state.unlocked = true; state.error = '';
+      state.notes = Array.isArray(notes) ? notes : [];
+      renderAllCloud();
+    }).catch(function (err) {
+      state.loading = false;
+      if (err && err.status === 401) { handleAuthLoss('口令不正确或已失效，请重新输入'); return; }
+      state.unlocked = false;
+      state.error = '云端读取失败：' + ((err && err.message) ? err.message : '网络错误');
+      renderAllCloud();
+    });
+  }
+  function deleteCloudNote(noteId, card) {
+    if (!IS_MIRROR) return;
+    if (!state.token || !state.unlocked) { setCardMsg(card, '请先解锁云端备注'); return; }
+    if (!window.confirm('删除这条云端备注？删除后不可恢复。')) return;
+    api('/' + encodeURIComponent(noteId), { method: 'DELETE' }).then(function () {
+      state.notes = state.notes.filter(function (n) { return n.id !== noteId; });
+      setCardMsg(card, '已删除云端备注');
+      renderAllCloud();
+    }).catch(function (err) {
+      if (err && err.status === 401) { handleAuthLoss('口令已失效，请重新输入'); return; }
+      setCardMsg(card, '删除失败：' + ((err && err.message) ? err.message : '网络错误'));
+    });
+  }
+  function submitCloud(card) {
+    var id = card.getAttribute('data-w53-id');
+    if (state.busy[id]) return;
+    var rec = decisions['w52diff:' + id] || null;
+    var localDec = rec && rec.decision ? rec.decision : '';
+    var input = card.querySelector('[data-w53-note-input]');
+    var text = (input && input.value ? input.value : '').trim();
+    var submitBtn = card.querySelector('[data-w53-cloud-submit]');
+    if (!localDec && !text) { setCardMsg(card, '请先选择决策标签或输入补充意见'); return; }
+    var decision = localDec ? (CLOUD_DEC[localDec] || 'note') : 'note';
+    if (decision === 'note' && !text) { setCardMsg(card, '备注内容不能为空'); return; }
+    if (!IS_MIRROR) { setCardMsg(card, '云端备注需在阿里云镜像解锁后提交；本机草稿已保留'); return; }
+    if (!state.token || !state.unlocked) { setCardMsg(card, '请先在上方输入口令解锁云端备注'); return; }
+    state.busy[id] = true;
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '提交中…'; }
+    api('', { method: 'POST', body: JSON.stringify({ item_id: id, decision: decision, text: text }) }).then(function (note) {
+      state.busy[id] = false;
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '☁️ 提交云端'; }
+      state.notes.push(note);
+      state.notes.sort(function (a, b) { return String(b.created_at || '').localeCompare(String(a.created_at || '')) || String(b.id || '').localeCompare(String(a.id || '')); });
+      if (input) input.value = '';
+      setCardMsg(card, '已提交云端，待 Hoshi 回读');
+      renderAllCloud();
+    }).catch(function (err) {
+      state.busy[id] = false;
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '☁️ 提交云端'; }
+      if (err && err.status === 401) { handleAuthLoss('口令已失效，请重新输入'); return; }
+      setCardMsg(card, '提交失败：' + ((err && err.message) ? err.message : '网络错误'));
+    });
+  }
+  function copyText(card, text) {
+    var stEl = card.querySelector('[data-w53-dec-status]');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { if (stEl) stEl.textContent = '已复制：' + text; }).catch(function () { if (stEl) stEl.textContent = '复制失败，请手动选择文本：' + text; });
+    } else if (stEl) { stEl.textContent = '复制不可用，前缀文本：' + text; }
   }
   cards.forEach(function (card) {
     var id = card.getAttribute('data-w53-id');
     [].forEach.call(card.querySelectorAll('.w53-dec-btn'), function (b) {
       b.addEventListener('click', function () {
         var dec = b.getAttribute('data-w53-dec');
-        if (decisions['w52diff:' + id] && decisions['w52diff:' + id].decision === dec) {
-          delete decisions['w52diff:' + id];
-        } else {
-          decisions['w52diff:' + id] = { decision: dec, prefix: PREFIX[dec] || '', text: fullText(card, dec) };
-        }
-        saveDecisions(); renderCard(card);
+        decisions['w52diff:' + id] = { decision: dec, prefix: PREFIX[dec] || '', text: fullText(card, dec) };
+        saveDecisions();
+        renderCardLocal(card);
+        if (st === 'noted' && !(IS_MIRROR && state.unlocked)) applyFilter();
       });
     });
     var copyBtn = card.querySelector('[data-w53-copy]');
     if (copyBtn) copyBtn.addEventListener('click', function () {
       var rec = decisions['w52diff:' + id];
-      if (!rec) {
-        var stEl0 = card.querySelector('[data-w53-dec-status]');
-        if (stEl0) stEl0.textContent = id + '：尚未选择决策，请先点一个「保留进基线 / 需调整 / 回滚到 Wave 41」再复制。';
-        return;
-      }
-      var txt = rec.text || '';
-      var stEl = card.querySelector('[data-w53-dec-status]');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function () { if (stEl) stEl.textContent = id + '：已复制前缀文本：' + txt; }).catch(function () { if (stEl) stEl.textContent = id + '：复制失败，请手动选择文本：' + txt; });
-      } else if (stEl) { stEl.textContent = id + '：复制不可用，前缀文本：' + txt; }
+      if (!rec) { setCardMsg(card, '请先选择决策标签再复制'); return; }
+      copyText(card, rec.text || fullText(card, rec.decision));
     });
-    renderCard(card);
+    var submitBtn = card.querySelector('[data-w53-cloud-submit]');
+    if (submitBtn) submitBtn.addEventListener('click', function () { submitCloud(card); });
+    var noteInput = card.querySelector('[data-w53-note-input]');
+    if (noteInput) noteInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submitCloud(card); } });
+    renderCardLocal(card);
+    renderCloudNotes(card);
   });
+
+  var keyInput = document.getElementById('w53-key-input');
+  var keyBtn = document.getElementById('w53-key-btn');
+  var refreshBtn = document.getElementById('w53-key-refresh');
+  var logoutBtn = document.getElementById('w53-key-logout');
+  function doUnlock() {
+    if (!IS_MIRROR) return;
+    var v = (keyInput && keyInput.value ? keyInput.value : '').trim();
+    if (!v) { state.error = '请输入批注口令'; renderCloudBar(); return; }
+    state.token = v; lsSetToken(v); state.error = '';
+    if (keyInput) keyInput.value = '';
+    loadCloud();
+  }
+  if (keyBtn) keyBtn.addEventListener('click', doUnlock);
+  if (keyInput) keyInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doUnlock(); } });
+  if (refreshBtn) refreshBtn.addEventListener('click', function () { if (state.token) loadCloud(); });
+  if (logoutBtn) logoutBtn.addEventListener('click', function () {
+    state.token = ''; state.unlocked = false; state.notes = []; state.error = ''; state.loading = false; lsSetToken('');
+    renderAllCloud();
+  });
+  function updateMirrorLink() {
+    var a = document.getElementById('w53-mirror-link');
+    if (a) a.setAttribute('href', MIRROR_PAGE + (location.hash || ''));
+  }
+  window.addEventListener('hashchange', updateMirrorLink);
+  updateMirrorLink();
+  renderAllCloud();
   applyFilter();
+  loadCloud();
 })();
 </script>
+
 
 </body>
 </html>
