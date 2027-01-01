@@ -6253,7 +6253,6 @@
     var submitBtn = card.querySelector('[data-w53-cloud-submit]');
     if (submitBtn) submitBtn.addEventListener('click', function () { submitCloud(card); });
     var noteInput = card.querySelector('[data-w53-note-input]');
-    if (noteInput) noteInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submitCloud(card); } });
     renderCardLocal(card);
     renderCloudNotes(card);
   });
